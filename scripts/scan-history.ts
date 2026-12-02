@@ -7,7 +7,7 @@
 import { execFileSync } from "node:child_process";
 
 const git = (...args: string[]) =>
-  execFileSync("git", args, { encoding: "utf8", maxBuffer: 512 * 1024 * 1024 });
+  execFileSync("git", args, { encoding: "utf8", maxBuffer: 512 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
 
 const checks: { name: string; re: RegExp }[] = [
   { name: "home directory path", re: /\/(Users|home)\/[A-Za-z0-9._-]+\//g },
