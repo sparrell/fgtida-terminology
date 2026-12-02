@@ -72,7 +72,9 @@ defmodule FgtidaTerminologyWeb.PagesTest do
     end
 
     @tag isc: 67
-    test "ISC-67 the site labels a missing citation and its inline reference still links", %{conn: conn} do
+    test "ISC-67 the site labels a missing citation and its inline reference still links", %{
+      conn: conn
+    } do
       bib = conn |> get(~p"/bibliography") |> html_response(200)
       doc = LazyHTML.from_document(bib)
       assert LazyHTML.query(doc, "#bib-b-nist .missing") |> LazyHTML.text() =~ "citation missing"

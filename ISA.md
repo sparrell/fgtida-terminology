@@ -155,7 +155,7 @@ Reach: http://127.0.0.1:4000/ → searchbox "Search terms" ; /terms/<slug> → h
 - [x] ISC-65: Anti: a bibliography URL renders as a link only when it is http or https.
 - [ ] ISC-66: `mix terms.validate` fails on an inline `[b-...]` key, in a definition or a note, that has no bibliography entry.
 - [ ] ISC-67: An inline key a contribution cites without listing it imports as a bibliography entry marked `missing: true` and is reported by the importer, and the site labels it "citation missing"; no citation text is invented.
-- [ ] ISC-68: A note that starts "[Editor's Note]" or "Editor's note" (either apostrophe, any case) imports into `editor_notes`, never `source_notes`.
+- [ ] ISC-68: A note that starts "[Editor's Note]" or "Editor's note" (either apostrophe, any case) imports into `editor_notes`, never `source_notes`, and the site shows it with one "Editor's note:" label, never two.
 - [ ] ISC-69: A plural ending in "ies" is a mention of its "y" term ("entities" links to entity).
 
 ### F4 · TR generator (phase 3)

@@ -35,6 +35,21 @@ defmodule FgtidaTerminologyWeb.RenderTest do
              ~s(href="/terms/entity#entity-1">entities</a>)
   end
 
+  @tag isc: 68
+  test "ISC-68 an editor's note shows one label, not two" do
+    alias FgtidaTerminologyWeb.TermComponents, as: T
+
+    for n <- [
+          "[Editor’s Note] Same text.",
+          "Editor's note: Same text.",
+          "[Editor's Note]: Same text."
+        ],
+        do: assert(T.strip_editor_marker(n) == "Same text.", n)
+
+    assert T.strip_editor_marker("NOTE – the editor's note is later.") ==
+             "NOTE – the editor's note is later."
+  end
+
   @tag isc: 42
   test "ISC-42 a script tag in a definition renders as text", %{c: c} do
     h = html(c, "trust", "trust-1")

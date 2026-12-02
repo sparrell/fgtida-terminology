@@ -51,7 +51,9 @@ defmodule FgtidaTerminologyWeb.TermComponents do
           class="notes text-sm space-y-1 border-l-2 border-info pl-2"
         >
           <li :for={n <- @entry.editor_notes} class="whitespace-pre-line">
-            <span class="font-semibold">Editor's note:</span> {Rst.plain(n, catalog: @catalog)}
+            <span class="font-semibold">Editor's note:</span> {Rst.plain(strip_editor_marker(n),
+              catalog: @catalog
+            )}
           </li>
         </ul>
 
@@ -85,6 +87,10 @@ defmodule FgtidaTerminologyWeb.TermComponents do
     <span :if={!@bib && @entry.origin not in [nil, "new"]} class="badge badge-sm origin">[{@entry.origin}]</span>
     """
   end
+
+  @doc ~S|The note text without its own leading "[Editor's Note]" or "Editor's note:", since the card adds that label.|
+  def strip_editor_marker(n),
+    do: String.replace(n, ~r/^\s*\[?\s*editor['’]s\s+note\s*\]?\s*:?\s*/iu, "")
 
   @doc "Citation text without RST inline markup, for attributes such as title."
   def plain_text(s) when is_binary(s), do: String.replace(s, ~r/\*\*|\*|``/, "")
