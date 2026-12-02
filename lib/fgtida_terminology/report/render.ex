@@ -24,7 +24,10 @@ defmodule FgtidaTerminology.Report.Render do
 
   @doc "Write `out` (.docx) from the RST `inputs`."
   def docx(inputs, out, clause) do
-    run("pandoc", pandoc_common(inputs, clause) ++ ["--reference-doc=#{priv("reference.docx")}", "-o", out])
+    run(
+      "pandoc",
+      pandoc_common(inputs, clause) ++ ["--reference-doc=#{priv("reference.docx")}", "-o", out]
+    )
   end
 
   @doc "Write `out` (.pdf) from the RST `inputs`, via an HTML file beside it."

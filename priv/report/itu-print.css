@@ -1,21 +1,30 @@
 /* Print styling for the terms clause, after the ITU-T Technical Report template:
-   A4, Times New Roman 12 pt, bold run-in headings, numbered clauses, page number at the foot. */
+   A4, Times New Roman 12 pt (SimSun for Chinese), bold headings, numbered clauses,
+   flush-left notes, page number centred at the top. */
 @page {
   size: A4;
-  margin: 2cm 2cm 2.5cm 2cm;
-  @bottom-center { content: "– " counter(page) " –"; font: 10pt "Times New Roman", serif; }
+  margin: 2cm 2cm 2cm 2cm;
+  @top-center { content: "– " counter(page) " –"; font: 9pt "Times New Roman", serif; }
 }
-html { font: 12pt/1.25 "Times New Roman", Times, serif; color: #000; }
+html { font: 12pt/1.25 "Times New Roman", Times, "SimSun", "Songti SC", serif; color: #000; }
 body { margin: 0; max-width: none; }
 h1, h2, h3 { font-size: 12pt; font-weight: bold; margin: 18pt 0 6pt; page-break-after: avoid; }
 h1 .header-section-number, h2 .header-section-number { display: inline-block; min-width: 2.2em; }
 p { margin: 6pt 0 0; text-align: left; }
-blockquote { margin: 6pt 0 0 1.5cm; }
-blockquote p { margin: 4pt 0 0; font-size: 11pt; }
-dl { margin: 6pt 0 0; display: grid; grid-template-columns: 4.6cm 1fr; column-gap: 0.4cm; row-gap: 6pt; }
-dt { overflow-wrap: anywhere; }
-dd { margin: 0; }
-dd p { margin: 0; }
-a { color: #000; text-decoration: none; }
-dd a { color: #0000ee; word-break: break-all; }
+/* Notes, as the ITU "Note" style */
+blockquote { margin: 4pt 0 0; }
+blockquote p { margin: 4pt 0 0; }
+/* Lists quoted in a definition keep their source labels: ITU enumlev1, label at the margin,
+   text at 1.4 cm */
+.enumlev1 p { margin: 4pt 0 0; padding-left: 1.4cm; text-indent: -1.4cm; }
+.enumlev1 .label { display: inline-block; min-width: 1.4cm; text-indent: 0; }
+/* Bibliography heading: ITU "Heading 1 Centered", on a new page */
+h1.centered { text-align: center; break-before: page; margin-top: 0; }
+/* Bibliography: key, then the citation at a 4 cm hanging indent */
+.reftext { break-inside: avoid; }
+.reftext p { margin: 6pt 0 0; padding-left: 4cm; text-indent: -4cm; }
+.reftext .key { display: inline-block; min-width: 4cm; text-indent: 0; white-space: nowrap; }
+.reftext.long .key { display: block; margin-left: -4cm; }
+a { color: #0000ff; text-decoration: underline; overflow-wrap: anywhere; }
+h1 a, h2 a { color: #000; text-decoration: none; }
 strong { font-weight: bold; }

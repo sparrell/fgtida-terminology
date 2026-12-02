@@ -88,6 +88,12 @@ defmodule Mix.Tasks.Terms.Report do
       )
 
       Enum.each(written, &Mix.shell().info("  wrote #{&1}"))
+
+      for {key, ids} <- r.missing do
+        Mix.shell().error(
+          "terms.report: [#{key}] printed as \"citation missing\" (cited by #{Enum.join(ids, ", ")})"
+        )
+      end
     else
       {:error, reason} -> fail(reason)
     end

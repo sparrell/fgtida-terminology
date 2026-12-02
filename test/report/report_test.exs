@@ -110,7 +110,14 @@ defmodule FgtidaTerminology.ReportTest do
     r = build!()
     text = r.definitions <> r.references
 
-    for bad <- ["raw:: latex", "Input contribution", "Editor:", "tr_editor", "Contact:", "Abstract"] do
+    for bad <- [
+          "raw:: latex",
+          "Input contribution",
+          "Editor:",
+          "tr_editor",
+          "Contact:",
+          "Abstract"
+        ] do
       refute text =~ bad, "found #{bad}"
     end
   end
@@ -261,5 +268,41 @@ defmodule FgtidaTerminology.ReportTest do
 
     assert code == 0, msg
     assert msg =~ "3.1.1 2D real person digital human"
+  end
+
+  @tag isc: 84
+  test "ISC-84 keys printed as citation missing are reported with their citing entries" do
+    assert build!().missing == [{"b-Ghost", ["anchor-ghost"]}]
+
+    out = tmp_dir("report-missing")
+
+    err =
+      ExUnit.CaptureIO.capture_io(:stderr, fn ->
+        ExUnit.CaptureIO.capture_io(fn ->
+          Mix.Tasks.Terms.Report.run(["--status", "contributed", "--out", out])
+        end)
+      end)
+
+    for key <- ["b-NIST", "b-OIX-TFIS", "b-ITU-T Y.2702", "b-ITU-T X.arch-design"] do
+      assert err =~ "[#{key}] printed as \"citation missing\""
+    end
+  end
+
+  @tag isc: 85
+  test "ISC-85 definitions of one term follow the bibliography ITU order" do
+    {:ok, r} = Report.build("data/fgtida", statuses: ["contributed"])
+
+    [trust_block] =
+      Regex.run(
+        ~r/(?:^\d\.1\.\d+ \*\*trust\*\* \[[^\]]+\]:.*\n(?:\n|    .*\n)*)+/m,
+        r.definitions
+      )
+
+    origins =
+      Regex.scan(~r/^\d\.1\.\d+ \*\*trust\*\* \[([^\]]+)\]/m, trust_block)
+      |> Enum.map(&List.last/1)
+
+    assert length(origins) > 3
+    assert origins == Enum.sort_by(origins, &Report.itu_order/1)
   end
 end

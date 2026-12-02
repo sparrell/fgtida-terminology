@@ -175,6 +175,12 @@ Why: The TR editor gets the clause in one step, in the group's own build format.
 - [ ] ISC-77: Every reported definition's text, source notes and editor's notes appear verbatim, and a `citation missing` source is printed as "citation missing", never filled in.
 - [ ] ISC-78: Anti: a selection with no definitions exits non-zero with the reason, never writes an empty clause silently.
 - [ ] ISC-79: pandoc reads the generated RST with `--fail-if-warnings`.
+- [ ] ISC-80: Chinese text (3.1.22, [b-CAICT-2024]) renders as the source characters in the Word-rendered .docx and in the .pdf (judge miss, 2026-12-02: mojibake in docx).
+- [ ] ISC-81: No bibliography key collides with its citation in either output: a key wider than the 4 cm key column puts its citation on the next line at the indent, and a key never wraps (judge miss: "[b-UNCITRAL MLIT]UNCITRAL").
+- [ ] ISC-82: Both outputs carry a centred page number "– N –" at the top of every page, and notes are flush-left 12 pt, as in the ITU template (judge miss).
+- [ ] ISC-83: A lettered list quoted inside a definition keeps its source labels "(a)", "(b)" in both outputs (judge miss: PDF re-lettered eIDAS as "a.").
+- [ ] ISC-84: `terms.report` lists on stderr every bibliography key it prints as "citation missing", with the entries that cite it.
+- [ ] ISC-85: Definitions of the same term are ordered by their origin key in ITU order, the same order as the bibliography.
 
 ### F5 · Public site and web editing (phase 4, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
@@ -256,6 +262,12 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-77 | bash | verbatim text and notes, missing citations flagged | pass | `mix test --only isc:77` | derived: verbatim |  | integrity |
 | ISC-78 | bash | empty selection fails loud | non-zero exit | `mix test --only isc:78` | derived: fail-loud |  | liveness |
 | ISC-79 | bash | generated RST parses cleanly | exit 0 | `mix test --only isc:79` | literal |  | build |
+| ISC-80 | eval | CJK renders in docx and pdf | judge pass | Word-exported docx p3 and pdf p3 page images | derived: tr-style |  | build |
+| ISC-81 | eval | bibliography keys never collide | judge pass | Word-exported docx and pdf bibliography pages | derived: tr-style |  | build |
+| ISC-82 | eval | page numbers and note style | judge pass | page images of both outputs | derived: tr-style |  | build |
+| ISC-83 | eval | quoted list labels kept | judge pass | 3.1.87 eIDAS page in both outputs | derived: verbatim |  | build |
+| ISC-84 | bash | missing citations reported | pass | `mix test --only isc:84` | derived: fail-loud |  | liveness |
+| ISC-85 | bash | same-term order matches bibliography order | pass | `mix test --only isc:85` | literal |  | integrity |
 | ISC-47 | manual | STRIDE threat model written before phase 4 | file reviewed | review docs/threat-model.md before any public deploy | literal |  | build |
 | ISC-56 | manual | ASVS checks before phase 4 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
 

@@ -48,7 +48,8 @@ defmodule FgtidaTerminology.Report do
                  references: references_rst(keys, bib),
                  count: length(entries),
                  keys: keys,
-                 statuses: statuses
+                 statuses: statuses,
+                 missing: missing_citations(entries, keys, bib)
                }}
 
             unknown ->
@@ -93,6 +94,7 @@ defmodule FgtidaTerminology.Report do
         e["kind"] == "definition",
         e["status"] in statuses do
       %{
+        id: e["id"],
         term: display(t),
         sort: String.downcase(t["term"] || ""),
         origin: e["origin"],
@@ -101,7 +103,15 @@ defmodule FgtidaTerminology.Report do
         editor_notes: e["editor_notes"] || []
       }
     end
-    |> Enum.sort_by(&{&1.sort, &1.origin || ""})
+    |> Enum.sort_by(&{&1.sort, itu_order(&1.origin || "")})
+  end
+
+  # Keys printed as "citation missing", each with the ids of the entries that cite it.
+  defp missing_citations(entries, keys, bib) do
+    for k <- keys, bib[k]["missing"] do
+      ids = for e <- entries, k in cited_keys([e]), do: e.id
+      {k, ids}
+    end
   end
 
   defp display(%{"term" => term, "abbreviation" => abbr}) when is_binary(abbr) and abbr != "",
