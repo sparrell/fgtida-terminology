@@ -264,7 +264,8 @@ teardown: kill the mix phx.server it launched
 
 ## Verification
 
-- ISC-1: `git log --oneline` on `main` — a2599cc, ee24e19
+- ISC-1: `git log --oneline` on `main` — a2599cc (phase 1 code and data), ee24e19 (security tests, scan fix), 0319ab9 (ISA closed)
+- Code map for the closed criteria: `lib/fgtida_terminology/terms/{yaml_safe,yaml_emit,store,validator,rst,importer}.ex` and `lib/mix/tasks/terms.{validate,import}.ex` (F1, F2); `router.ex` CSP, `priv/static/theme.js` and `root.html.heex` (ISC-53); `scripts/scan-history.ts` (ISC-8); `scripts/import-idempotent.sh` (ISC-39); tests under `test/terms/` and `test/fgtida_terminology_web/`
 - ISC-2/3/4: LICENSE (MIT, contributors), README IPR note, SECURITY.md committed in a2599cc
 - ISC-5/6/7: `mix hex.audit`, `mix deps.audit`, `mix sobelow --exit medium` exit 0 (2026-12-02)
 - ISC-8: `bun scripts/scan-history.ts` 0 hits on 152 file versions; a planted path, token and email gave 3 hits and exit 1
