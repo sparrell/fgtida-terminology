@@ -1,0 +1,115 @@
+term: artificial intelligence
+slug: artificial-intelligence
+abbreviation: AI
+entries:
+- id: artificial-intelligence-iso-iec-22989
+  kind: definition
+  text: |-
+    <discipline> research and development of mechanisms and applications of AI systems.
+  origin: b-ISO/IEC 22989
+  source_notes:
+  - |-
+    Note 1 to entry: Research and development can take place across any number of fields such as computer science, data science, humanities, mathematics and natural sciences.
+  editor_notes:
+  - |-
+    Editor's note: If chosen, the associated definition of *AI system* should be included, along with the subsequent terms necessary in the AI system definition.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045
+- id: artificial-intelligence-iso-iec-2382
+  kind: definition
+  text: |-
+    An interdisciplinary field, usually regarded as a branch of computer science, dealing with models and systems for the performance of functions generally associated with human intelligence, such as reasoning and learning.
+  origin: b-ISO/IEC 2382
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045
+- id: artificial-intelligence-m-3080
+  kind: definition
+  text: |-
+    Computerized system that uses cognition to understand information and solve problems.
+  origin: b-ITU-T M.3080
+  source_notes:
+  - |-
+    NOTE 1 – ISO/IEC 22989:2022 defines AI as "an interdisciplinary field, usually regarded as a branch of computer science, dealing with models and systems for the performance of functions generally associated with human intelligence, such as reasoning and learning".
+  - |-
+    NOTE 2 – In computer science AI research is defined as the study of "intelligent agents": any device that perceives its environment and takes actions to achieve its goals.
+  - |-
+    NOTE 3 – This includes pattern recognition, the application of machine learning and related techniques.
+  - |-
+    NOTE 4 – Artificial-intelligence is the whole idea and concept of machines being able to carry out tasks in a way that mimics human intelligence and would be considered "smart".
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045
+- id: artificial-intelligence-ieee-usa
+  kind: definition
+  text: |-
+    the theory and development of computer systems that are able to perform tasks which normally require human intelligence such as, visual perception, speech recognition, learning, decision-making, and natural language processing.
+  origin: b-IEEE-USA
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045
+- id: artificial-intelligence-fgeai-wg7-007
+  kind: definition
+  text: |-
+    A capability of a machine to simulate intelligent behaviour, including the ability to learn from experience, adapt to new inputs, and perform tasks associated with human cognition.
+  origin: b-FGEAI-WG7-007
+  source_notes:
+  - |-
+    Note 1 to entry: This working definition is consistent with framing used in ITU-T Y.3172 [b-ITU-T Y.3172].
+  editor_notes:
+  - |-
+    Editor's note: This is a working definition within FG-EAI, not a published one.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045
+- id: artificial-intelligence-stanford-hai
+  kind: definition
+  text: |-
+    Artificial Intelligence (AI) is a term coined in 1955 by John McCarthy, Stanford's first faculty member in AI, who described it as "the science and engineering of making intelligent machines." Today it is a broad term for computer systems that can perform tasks with human-like intelligence, such as understanding language, recognizing images, learning from data, reasoning, and making decisions. Modern AI often works by finding patterns in large amounts of data and using those patterns to generate predictions or responses. It can be narrow (good at a specific task) or more general-purpose, like today's large language learning models that can handle many tasks.
+  origin: b-Stanford-HAI
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045

@@ -1,0 +1,20 @@
+term: thing
+slug: thing
+entries:
+- id: thing-x-1252-2021
+  kind: definition
+  text: |-
+    An entity that cannot be held legally accountable. A thing may be an animal (e.g., pet, livestock), a natural object (e.g., house, car, phone), or a digital object (e.g., software program, network service, data structure). Mutually exclusive from identity owner.
+  origin: b-ITU-T X.1252
+  clause: "6.86"
+  citation: "ITU-T X.1252 (04/2021), 6.86"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

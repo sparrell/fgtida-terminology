@@ -1,0 +1,17 @@
+name: FG-TIDA
+title: ITU-T Focus Group on Trust and Identity for Humans and Agentic AI
+ladder:
+  - contributed
+  - wg0
+  - fg
+off_ladder:
+  - rejected
+  - withdrawn
+  - superseded
+hidden:
+  - rejected
+  - withdrawn
+  - superseded
+key_prefix: b-
+output_path: output/fgtida
+tr_editor:

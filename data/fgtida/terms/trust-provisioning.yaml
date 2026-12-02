@@ -1,0 +1,23 @@
+term: trust provisioning
+slug: trust-provisioning
+entries:
+- id: trust-provisioning-y-3057-2021
+  kind: definition
+  text: |-
+    A process to evaluate trust and provide trust-related information (e.g., trust index) to help decision-making of stakeholders through identifying characteristics of entities.
+  origin: b-ITU-T Y.3057
+  clause: "3.2.1"
+  citation: "ITU-T Y.3057 (12/2021), 3.2.1"
+  source_notes:
+  - |-
+    NOTE – Various trust perspectives can be considered separately for trust evaluation.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

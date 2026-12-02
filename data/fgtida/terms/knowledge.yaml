@@ -1,0 +1,25 @@
+term: knowledge
+slug: knowledge
+entries:
+- id: knowledge-iso-iec-22989
+  kind: definition
+  text: |-
+    <artificial intelligence> abstracted information about objects, events, concepts, or rules, their relationship and properties, organized for goal-oriented systemic use.
+  origin: b-ISO/IEC 22989
+  source_notes:
+  - |-
+    Note 1 to entry: Knowledge in the AI domain does not imply a cognitive capability, contrary to usage of the term in some other domains. In particular, knowledge does not imply the cognitive act of understanding.
+  - |-
+    Note 2 to entry: Information can exist in numeric or symbolic form.
+  - |-
+    Note 3 to entry: Information is data that has been contextualized, so that it is interpretable. Data is created through abstraction or measurement from the world.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045

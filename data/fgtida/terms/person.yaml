@@ -1,0 +1,57 @@
+term: person
+slug: person
+entries:
+- id: person-ieee-7012
+  kind: definition
+  text: |-
+    A person is an individual human being. It is interchangeable with the word individual.
+  origin: b-IEEE 7012
+  clause: "3.1"
+  citation: "IEEE Std 7012-2025, 3.1"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048
+- id: person-iso-iec-23126
+  kind: definition
+  text: any entity (3.1) which is a natural or legal person
+  origin: b-ISO/IEC 23126
+  clause: "3.15"
+  citation: "ISO/IEC 23126:2021, 3.15"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048
+- id: person-iso-23164
+  kind: definition
+  text: human being
+  origin: b-ISO 23164
+  clause: "3.10.2"
+  citation: "ISO/TS 23164:2025, 3.10.2"
+  source_notes:
+  - |-
+    EXAMPLE: Marie Curie, born on the 7th November 1867 and died on the 4th July 1934 is a person.
+  - |-
+    Note 1 to entry: The beginning and end of person is not arbitrary and are physical events associated with conception or birth and with death. The exact instant at which a person begins or ends can depend upon law and philosophy, but nonetheless a person cannot be arbitrarily declared to have ended at a point in time, and the cells that make up his or her body be declared to be a new person.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

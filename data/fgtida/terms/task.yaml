@@ -1,0 +1,23 @@
+term: task
+slug: task
+entries:
+- id: task-iso-iec-22989
+  kind: definition
+  text: |-
+    <artificial intelligence> action required to achieve a specific goal.
+  origin: b-ISO/IEC 22989
+  source_notes:
+  - |-
+    Note 1 to entry: Actions can be physical or cognitive. For instance, computing or creation of predictions.
+  - |-
+    Note 2 to entry: Examples of tasks include classification, regression, ranking, clustering and dimensionality reduction.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045

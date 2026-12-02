@@ -1,0 +1,27 @@
+term: trusted cloud service
+slug: trusted-cloud-service
+entries:
+- id: trusted-cloud-service-y-3501-2016
+  kind: definition
+  text: |-
+    A cloud service that satisfies a set of requirements such as transparency for governance, management and security so that a cloud service customer (CSC) can be confident in using the cloud service.
+  origin: b-ITU-T Y.3501
+  clause: "3.2.1"
+  citation: "ITU-T Y.3501 (06/2016), 3.2.1"
+  source_notes:
+  - |-
+    NOTE 1 – The set of requirements will vary depending on the involved cloud service customer, the nature of the cloud service and the governing jurisdiction.
+  - |-
+    NOTE 2 – The set of requirements could also be related to additional cross-cutting aspects [ITU-T Y.3502] such as performance, resiliency, reversibility, SLAs, etc.
+  - |-
+    NOTE 3 – Transparency means that the cloud service provider (CSP) should commit to the CSC that they have appropriate and clear control and reporting mechanisms for governance, management and security, such as SLA commitments, online announcements, data handling policies, etc.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

@@ -1,0 +1,23 @@
+term: digital human
+slug: digital-human
+entries:
+- id: digital-human-f-748-15-2022
+  kind: definition
+  text: |-
+    A computer application that integrates the technologies of computer graphics, computer vision, intelligent speech and natural language processing. It can be used for digital content generation and human-computer interaction to help improve content production efficiency and user experience.
+  origin: b-ITU-T F.748.15
+  clause: "3.2.1"
+  citation: "ITU-T F.748.15 (03/2022), 3.2.1"
+  editor_notes:
+  - |-
+    Editor's note: Reused in F.748.14 (03/2022) 3.1.2 and the base of the SG21 family (F.748.14, .27, .31, .50, .58: 2D, 3-D, intelligent driven and real-person digital humans). A digital human is software that presents as a human, so it falls under UNESCO para. 127 and EU AI Act Art. 50(1) below, not under the ToR's "humans".
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

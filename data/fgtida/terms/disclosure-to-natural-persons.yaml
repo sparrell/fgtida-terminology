@@ -1,0 +1,19 @@
+term: disclosure to natural persons
+slug: disclosure-to-natural-persons
+entries:
+- id: disclosure-to-natural-persons-eu-ai-act
+  kind: provision
+  text: |-
+    Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use. This obligation shall not apply to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence.
+  origin: b-EU-AI-Act
+  citation: "EU AI Act, Reg. (EU) 2024/1689, Art. 50(1)"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

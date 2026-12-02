@@ -1,0 +1,20 @@
+term: circle of trust
+slug: circle-of-trust
+entries:
+- id: circle-of-trust-x-1251-2009
+  kind: definition
+  text: |-
+    A set of criteria established for joining organizations within a federation for the purposes of trusted access to each other's resources. Note that a circle of trust is also the end result of joining organizations within a federation.
+  origin: b-ITU-T X.1251
+  clause: "3.2.1"
+  citation: "ITU-T X.1251 (09/2009), 3.2.1"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

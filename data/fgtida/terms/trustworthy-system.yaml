@@ -1,0 +1,19 @@
+term: trustworthy system
+slug: trustworthy-system
+entries:
+- id: trustworthy-system-nist-sp-800-12r1
+  kind: definition
+  text: |-
+    Computer hardware, software and procedures that— 1) are reasonably secure from intrusion and misuse; 2) provide a reasonable level of availability, reliability, and correct operation; 3) are reasonably suited to performing their intended functions; and 4) adhere to generally accepted security procedures.
+  origin: b-NIST SP 800-12r1
+  citation: NIST SP 800-12 Rev. 1
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

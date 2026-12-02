@@ -1,0 +1,63 @@
+term: trust service
+slug: trust-service
+entries:
+- id: trust-service-eidas
+  kind: definition
+  text: |-
+    ‘trust service’ means an electronic service normally provided for remuneration which consists of any of the following:
+  origin: b-eIDAS
+  citation: |-
+    eIDAS, Reg. (EU) No 910/2014 as amended by Reg. (EU) 2024/1183, Art. 3(16)
+  source_notes:
+  - |-
+    (a) the issuance of certificates for electronic signatures, certificates for electronic seals, certificates for website authentication or certificates for the provision of other trust services;
+  - |-
+    (b) the validation of certificates for electronic signatures, certificates for electronic seals, certificates for website authentication or certificates for the provision of other trust services;
+  - |-
+    (c) the creation of electronic signatures or electronic seals;
+  - |-
+    (d) the validation of electronic signatures or electronic seals;
+  - |-
+    (e) the preservation of electronic signatures, electronic seals, certificates for electronic signatures or certificates for electronic seals;
+  - |-
+    (f) the management of remote electronic signature creation devices or remote electronic seal creation devices;
+  - "(g) the issuance of electronic attestations of attributes;"
+  - "(h) the validation of electronic attestation of attributes;"
+  - "(i) the creation of electronic timestamps;"
+  - "(j) the validation of electronic timestamps;"
+  - |-
+    (k) the provision of electronic registered delivery services;
+  - |-
+    (l) the validation of data transmitted through electronic registered delivery services and related evidence;
+  - |-
+    (m) the electronic archiving of electronic data and electronic documents;
+  - |-
+    (n) the recording of electronic data in an electronic ledger;
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-service-uncitral-mlit-2022
+  kind: definition
+  text: |-
+    "Trust service" means an electronic service that provides assurance of certain qualities of a data message and includes the methods for creating and managing electronic signatures, electronic seals, electronic time stamps, website authentication, electronic archiving and electronic registered delivery services.
+  origin: b-UNCITRAL-MLIT
+  clause: Art. 1(l)
+  citation: |-
+    UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022), Art. 1(l)
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

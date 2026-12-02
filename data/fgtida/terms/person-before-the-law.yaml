@@ -1,0 +1,38 @@
+term: person before the law
+slug: person-before-the-law
+entries:
+- id: person-before-the-law-udhr-1948
+  kind: provision
+  text: |-
+    Everyone has the right to recognition everywhere as a person before the law.
+  origin: b-UDHR
+  clause: Art. 6
+  citation: "Universal Declaration of Human Rights (1948), Art. 6"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048
+- id: person-before-the-law-iccpr-1966
+  kind: provision
+  text: |-
+    Everyone shall have the right to recognition everywhere as a person before the law.
+  origin: b-ICCPR
+  clause: Art. 16
+  citation: |-
+    International Covenant on Civil and Political Rights (1966), Art. 16
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

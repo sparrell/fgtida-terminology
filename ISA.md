@@ -1,0 +1,266 @@
+---
+name: "FG-TIDA Terminology"
+task: "Terminology data, site and TR generator for FG-TIDA"
+slug: 20261201-233233_fgtida-terminology
+project: FGTIDA
+phase: building
+progress: 0/59
+started: 2026-12-01T23:32:33Z
+updated: 2026-12-01T23:32:33Z
+principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
+principal_stated_goal_source: prompt
+principal_stated_goal_signal: 2
+principal_stated_goal_locked: 2026-12-01T23:32:33Z
+context_sufficient: true
+interview_invoked: false
+absence_review: skipped — phase 1 is local data tooling and the principal reviews L3/L2 before any build; rerun before phase 4 (public editing)
+source_prompt: ../kvx/prompts/terminology-website.md
+---
+
+## Ideal State
+
+### L3 · One sentence
+
+Every candidate definition FG-TIDA considers lives once, in plain git-tracked YAML with its source and contributor attached, and from that one record any WG0 member can search and compare every definition of a term side by side, and the TR editor gets the terminology clause and bibliography in one step.
+
+### L2 · Summary
+
+The terminology work of FG-TIDA rests on one plain-text record that people read on a site, review in a GitHub diff, and turn into the TR without retyping a word.
+
+- A WG0 member types "trust" and sees all of its definitions side by side, each with its source, status and who brought it, and can jump to any defined term used inside a definition.
+- Contributors are never lost: every definition keeps its contributor, organization and contribution number through every import, edit and status change, and git holds the history.
+- Whoever the group appoints as TR editor runs one command and gets the terms clause and bibliography as RST for the group's own build, plus .docx and .pdf, in ITU TR style with `[b-...]` and `[new]` marks.
+- The tool is ready to hand to FG-TIDA, and later to FG-EAI TG1.1: open source, secure by design, and run by the group rather than by any one person.
+
+### L1 · Full articulation
+
+FG-TIDA's terminology Technical Report has to choose among many candidate definitions of words like *trust*, *human* and *AI*, which come from ITU-T Recommendations, ISO/IEC, NIST, dictionaries, law and draft SG17 texts. Today they live in four contributions (WG0-045 to 048) as reStructuredText, and the group will keep adding, accepting and rejecting definitions meeting by meeting.
+
+The finished tool holds every definition once, as YAML records in git, in the formats FG-TIDA already uses (YAML for structured data, RST inline markup inside text fields). A term has many definitions. Each definition is verbatim, keeps its source notes, editor's notes and `(sic)` marks, and carries its origin (`[new]` or a bibliography key and clause), its status on the group's ladder (contributed → wg0 → fg, or rejected, withdrawn or superseded), and its attribution: contributor, organization (sFractal Consulting for Duncan), date and contribution number. Each status change records the date and the meeting or document that made it. The data files read as cleanly in a GitHub diff as on the site, and a validator refuses anything malformed before it lands.
+
+A WG0 member opens the site, searches by term, by definition text, source, status, contributor or contribution, and sees every candidate for a term side by side. Any defined term inside a definition is a link, longest match first. Rejected, withdrawn and superseded definitions stay in the record and history but leave the default view and never reach a report.
+
+Whoever the group appoints as TR editor runs one command and gets the terms clause and bibliography as RST chapters that drop into an FG-TIDA spec-template repo, plus .docx and .pdf. Terms defined elsewhere carry `[b-...]`, new terms carry `[new]`, and the bibliography is in ITU order. The output is the TR alone, with no contribution cover page and no editor named.
+
+It is built for several groups from the start (FG-TIDA now, FG-EAI TG1.1 later, each with its own status ladder, key prefix and output path). It is MIT-licensed, has no secrets or private paths in its history, and has a supply chain that is pinned, audited and scanned. It goes public, and later takes web edits from fewer than ten allowlisted editors who sign in with GitHub, only on Duncan's word.
+
+## Problem
+
+Candidate definitions for FG-TIDA are scattered across four RST contributions in two citation styles. WG0-045 and WG0-046 cite `[b-key]` against a keyed bibliography. WG0-047 and WG0-048 cite the full source inline and list the bibliography by publisher, without keys. Meeting by meeting, the group needs to compare definitions, track which are accepted, and keep attribution, and in the end it has to produce a TR clause in ITU style. Doing that by hand loses contributor attribution (it happened on the FG-EAI glossary on 2026-11-28) and invites copy errors.
+
+## Vision
+
+Duncan demos it at a WG0 meeting: he types "trust" and the screen shows fourteen definitions in one column, each with an X.1252, NIST or draft-SG17 badge, its status and "Duncan Sparrell, sFractal Consulting, FG-TIDA-WG0-047". He clicks "trust anchor" inside one definition and lands on that term. Then he runs `mix terms.report` and opens a .docx that looks like clause 3 of a real ITU TR. Euphoric surprise: the room asks whether FG-EAI can use it too, and the answer is yes, because it was built for several groups from day one.
+
+## Out of Scope
+
+- No database in phases 1–3; git-tracked YAML is the source of truth.
+- No public deploy, no web editing and no sign-in before phase 4, and phase 4 only on Duncan's word.
+- No FG-EAI data in phases 1–3. The multi-group model is built, and FG-EAI's ladder and cover-page wrapper are added when it joins.
+- No Python authored anywhere (running CUTEspecs/Sphinx as an existing tool is fine), and no npm.
+- No TR editor named anywhere; the field exists and stays empty until the group appoints one.
+
+## Principles
+
+- Verbatim beats tidy: source text, notes and `(sic)` marks are kept exactly; editorial comment lives only in editor's notes.
+- Attribution is part of the data, never metadata that a tool may drop.
+- The files are the product, and the site is a view of them. A GitHub diff must be as readable as the page.
+- Fail loud: an importer or validator that cannot place a line reports it and never guesses silently.
+
+## Constraints
+
+- Elixir 1.20 / OTP 29, Phoenix 1.8 (LiveView for search), bun for any JS tooling. No Python authored, no npm.
+- Data: YAML records under `data/<group>/terms/<slug>.yaml` and `data/<group>/bibliography.yaml`, with RST inline markup inside text fields, matching FG-TIDA spec-template conventions.
+- YAML parsed without creating atoms from input, with size and depth limits.
+- MIT license; README carries the FG-TIDA participation/IPR note from spec-template.
+- Local git from the first minute. A private GitHub repo `sparrell/fgtida-terminology` is created only after Duncan says yes to the name. It goes public only on a separate yes.
+- Organization for Duncan is sFractal Consulting, never CDP.
+
+## Features
+
+### F0 · Cross-cutting
+Why: The repo is safe to make public on day one and stays that way, because it will be handed to a UN standards group.
+
+- [ ] ISC-1: The project is a git repo on branch `main` whose every phase lands as local commits.
+- [ ] ISC-2: `LICENSE` is the MIT license text.
+- [ ] ISC-3: `README.md` carries the FG-TIDA participation/IPR note copied from spec-template.
+- [ ] ISC-4: `SECURITY.md` says how to report a vulnerability.
+- [ ] ISC-5: `mix hex.audit` exits 0.
+- [ ] ISC-6: `mix deps.audit` (mix_audit) exits 0.
+- [ ] ISC-7: `mix sobelow --exit medium` exits 0, with any skipped finding recorded with a reason in `.sobelow-conf`.
+- [ ] ISC-8: Anti: no secrets, tokens, `/Users/` paths, email addresses or phone numbers appear in any tracked file or in git history (probe: a scan script over `git log -p`).
+- [ ] ISC-9: Anti: `git ls-files` lists no file matching `*.py` or `package-lock.json`.
+- [ ] ISC-10: Each tagged release commits a CycloneDX SBOM generated by `mix sbom.cyclonedx`.
+- [ ] ISC-11: Anti: the `tr_editor` field is empty in every group config.
+
+### F1 · Data model and validator
+Why: One schema serves every group, and nothing malformed ever lands, so the files stay trustworthy as the group edits them.
+
+- [ ] ISC-12: Each group config `data/<group>/group.yaml` names its settings (status ladder, bibliography key prefix, output path).
+- [ ] ISC-48: The `fgtida` ladder runs contributed → wg0 → fg, with off-ladder statuses (rejected, withdrawn, superseded).
+- [ ] ISC-13: A term file holds one term (display form, slug, optional abbreviation) with a list of entries.
+- [ ] ISC-57: Each entry has a kind (definition, provision, undefined).
+- [ ] ISC-14: Each definition has a stable id unique across its group.
+- [ ] ISC-15: Each definition keeps source notes in a field separate from editor's notes.
+- [ ] ISC-16: Each definition's origin is `new` or a bibliography key, with an optional clause.
+- [ ] ISC-17: Each definition's status is one of its group's ladder values.
+- [ ] ISC-18: Each `contributed` definition carries at least one attribution (contributor, organization, date, contribution number).
+- [ ] ISC-19: Each definition carries a status history whose every entry names its change (date, meeting or document).
+- [ ] ISC-20: Each bibliography entry has its fields (key, full citation, optional publisher, date, URL, draft flag).
+- [ ] ISC-21: `mix terms.validate` fails on a definition id used twice.
+- [ ] ISC-22: `mix terms.validate` fails on an origin key that is not in the bibliography.
+- [ ] ISC-23: `mix terms.validate` fails on a `see` override whose target does not exist.
+- [ ] ISC-24: `mix terms.validate` fails on a status that is not on the group's ladder.
+- [ ] ISC-25: `mix terms.validate` fails on a contributed definition with no attribution.
+- [ ] ISC-26: Anti: a malformed or oversized YAML file makes the validator exit non-zero with its location (file, line), never a stack trace.
+- [ ] ISC-27: Anti: loading YAML creates no new atoms (probe: atom count is unchanged after loading a file full of unknown keys).
+- [ ] ISC-28: `mix terms.validate` exits 0 on the committed data.
+
+### F2 · Importer and initial data
+Why: The four submitted contributions become the first record with zero silent drops, so the group starts from exactly what Duncan submitted.
+
+- [ ] ISC-29: `mix terms.import --from <dir>` reads the contributions from the directory given (no hard-coded path).
+- [ ] ISC-30: Imported definition counts equal the RST entry counts: WG0-045 13, WG0-046 6, WG0-047 89, WG0-048 22.
+- [ ] ISC-31: Every imported definition's text matches its RST entry (notes, `(sic)` marks included) after whitespace normalization.
+- [ ] ISC-32: Every imported definition has status `contributed`.
+- [ ] ISC-49: Every imported definition carries an attribution (Duncan Sparrell, sFractal Consulting, its contribution number, its submission date from `SUBMITTED.md`).
+- [ ] ISC-33: Every `[b-...]` key in WG0-045/046 resolves to a bibliography entry carrying that contribution's citation text.
+- [ ] ISC-34: Every inline citation in WG0-047/048 resolves to a bibliography key (by rule for ITU-T Recommendations, by the reviewed `import/keymap.yaml` otherwise).
+- [ ] ISC-50: Every imported WG0-047/048 entry keeps its full inline citation in a `citation` field.
+- [ ] ISC-35: Every `[DRAFT]` entry keeps its mark in the imported text.
+- [ ] ISC-51: Every bibliography entry cited by a `[DRAFT]` entry has `draft: true`.
+- [ ] ISC-36: A term that appears in several contributions becomes one term file holding every definition.
+- [ ] ISC-52: A definition submitted identically in two contributions is stored once, keeping both attributions.
+- [ ] ISC-37: The importer exits non-zero listing every unparsed line, unless `--allow-unparsed` is given.
+- [ ] ISC-38: Anti: no attribution is dropped: the count of (definition, contribution) pairs after import equals the RST entry count of 130.
+- [ ] ISC-39: Re-running the importer on the same input produces no git diff.
+- [ ] ISC-58: The 8 entries under WG0-048 "Related provisions" import with kind `provision`.
+- [ ] ISC-59: Entries whose text is "(no definition)" import with kind `undefined`.
+
+### F3 · Local read-only site (phase 2)
+Why: A WG0 member finds and compares every definition of a term in seconds.
+Reach: http://127.0.0.1:4000/ → searchbox "Search terms" ; /terms/<slug> → heading "<term>" ; /bibliography → heading "Bibliography"
+
+- [ ] ISC-40: Searching "trust" lists every non-hidden trust definition with its labels (source, status badge, attribution) (probe: Interceptor at desktop, phone widths).
+- [ ] ISC-41: A defined term inside a definition links to that term, longest match first, never to itself.
+- [ ] ISC-42: Anti: a `<script>` inside a definition renders as text (probe: rendering test).
+- [ ] ISC-43: Anti: the local server binds 127.0.0.1 only.
+- [ ] ISC-53: Responses carry a strict Content-Security-Policy with no inline script.
+- [ ] ISC-44: The harness runs end to end: launch, ready, a search driven through the F3 `Reach:` entry, evidence captured, teardown.
+
+### F4 · TR generator (phase 3)
+Why: The TR editor gets the clause in one step, in the group's own build format.
+
+- [ ] ISC-45: `mix terms.report --group fgtida --status fg` writes RST chapters (definitions, references) in the style of WG0-045..048.
+- [ ] ISC-54: Anti: report output carries no cover block, no editor name.
+- [ ] ISC-46: The `--format docx` output renders like clause 3 of a real ITU TR (probe: rendered page images judged against a real TR).
+- [ ] ISC-55: The `--format pdf` output renders like clause 3 of a real ITU TR (probe: rendered page images judged against a real TR).
+
+### F5 · Public site and web editing (phase 4, on Duncan's word)
+Why: The group edits its own record, through a door that is safe on the open internet.
+
+- [ ] ISC-47: Before phase 4 ships, `docs/threat-model.md` holds a STRIDE model of the editor flow.
+- [ ] ISC-56: Before phase 4 ships, the OWASP ASVS checks pass (L1 for reading, L2 for editing).
+
+## Test Strategy
+
+| isc | type | check | threshold | tool | anchors_to | severity | tier |
+|-----|------|-------|-----------|------|------------|----------|------|
+| ISC-1 | bash | repo on main with commits | exit 0 | `test "$(git branch --show-current)" = main && git log --oneline \| head -1` | literal |  | liveness |
+| ISC-2 | bash | MIT license present | match | `rg -q 'MIT License' LICENSE` | literal |  | liveness |
+| ISC-3 | bash | IPR note in README | match | `rg -qi 'intellectual property' README.md` | literal |  | liveness |
+| ISC-4 | bash | security policy present | file exists | `test -s SECURITY.md` | literal |  | liveness |
+| ISC-5 | bash | hex audit clean | exit 0 | `mix hex.audit` | literal |  | integrity |
+| ISC-6 | bash | mix_audit clean | exit 0 | `mix deps.audit` | literal |  | integrity |
+| ISC-7 | bash | sobelow clean at medium | exit 0 | `mix sobelow --exit medium` | literal |  | integrity |
+| ISC-8 | bash | no secrets or private data in history | 0 hits | `bun scripts/scan-history.ts` | derived: public-safe |  | integrity |
+| ISC-9 | bash | no python or npm lockfile tracked | 0 files | `test -z "$(git ls-files '*.py' 'package-lock.json')"` | literal |  | liveness |
+| ISC-10 | bash | SBOM generated | file exists | `mix sbom.cyclonedx -o sbom.cdx.json -f && test -s sbom.cdx.json` | literal |  | build |
+| ISC-11 | bash | tr_editor empty in group configs | pass | `mix test --only isc:11` | literal |  | liveness |
+| ISC-12 | bash | group config names its settings | pass | `mix test --only isc:12` | literal |  | liveness |
+| ISC-48 | bash | fgtida ladder values | pass | `mix test --only isc:48` | literal |  | liveness |
+| ISC-13 | bash | term file shape | pass | `mix test --only isc:13` | literal |  | liveness |
+| ISC-57 | bash | entry kind field | pass | `mix test --only isc:57` | literal |  | liveness |
+| ISC-14 | bash | definition ids unique | pass | `mix test --only isc:14` | literal |  | liveness |
+| ISC-15 | bash | text and note fields separate | pass | `mix test --only isc:15` | literal |  | liveness |
+| ISC-16 | bash | origin new or bib key | pass | `mix test --only isc:16` | literal |  | liveness |
+| ISC-17 | bash | status on ladder | pass | `mix test --only isc:17` | literal |  | liveness |
+| ISC-18 | bash | contributed has attribution | pass | `mix test --only isc:18` | literal |  | liveness |
+| ISC-19 | bash | status history entries complete | pass | `mix test --only isc:19` | literal |  | liveness |
+| ISC-20 | bash | bibliography entry shape | pass | `mix test --only isc:20` | literal |  | liveness |
+| ISC-21 | bash | validator rejects duplicate id | non-zero exit | `mix test --only isc:21` | literal |  | liveness |
+| ISC-22 | bash | validator rejects unknown bib key | non-zero exit | `mix test --only isc:22` | literal |  | liveness |
+| ISC-23 | bash | validator rejects dangling see | non-zero exit | `mix test --only isc:23` | literal |  | liveness |
+| ISC-24 | bash | validator rejects off-ladder status | non-zero exit | `mix test --only isc:24` | literal |  | liveness |
+| ISC-25 | bash | validator rejects missing attribution | non-zero exit | `mix test --only isc:25` | literal |  | liveness |
+| ISC-26 | bash | malformed YAML reported not crashed | file and line, no stacktrace | `mix test --only isc:26` | derived: fail-loud |  | liveness |
+| ISC-27 | bash | no atoms created from input | atom count unchanged | `mix test --only isc:27` | literal |  | liveness |
+| ISC-28 | bash | committed data validates | exit 0 | `mix terms.validate` | literal |  | liveness |
+| ISC-29 | bash | importer takes source path argument | pass | `mix test --only isc:29` | literal |  | liveness |
+| ISC-30 | bash | per-contribution counts match RST | 13/6/89/22 | `mix test --only isc:30` | literal |  | integrity |
+| ISC-31 | bash | verbatim text matches RST | 0 mismatches | `mix test --only isc:31` | derived: verbatim |  | integrity |
+| ISC-32 | bash | status contributed on every import | 130 of 130 | `mix test --only isc:32` | literal |  | integrity |
+| ISC-49 | bash | attribution on every import | 130 of 130 | `mix test --only isc:49` | derived: attribution |  | integrity |
+| ISC-33 | bash | b-keys carry their citations | all keys resolved | `mix test --only isc:33` | literal |  | integrity |
+| ISC-34 | bash | inline citations keyed | all keyed | `mix test --only isc:34` | literal |  | integrity |
+| ISC-50 | bash | inline citation text kept | all kept | `mix test --only isc:50` | literal |  | integrity |
+| ISC-35 | bash | DRAFT marks kept | all drafts | `mix test --only isc:35` | literal |  | integrity |
+| ISC-51 | bash | draft sources flagged | all drafts | `mix test --only isc:51` | literal |  | integrity |
+| ISC-36 | bash | repeated terms merged | pass | `mix test --only isc:36` | literal |  | integrity |
+| ISC-52 | bash | identical definitions keep both attributions | pass | `mix test --only isc:52` | derived: attribution |  | integrity |
+| ISC-37 | bash | unparsed lines reported and fail | non-zero with list | `mix test --only isc:37` | derived: fail-loud |  | liveness |
+| ISC-38 | bash | attribution pair count | 130 | `mix test --only isc:38` | derived: attribution |  | integrity |
+| ISC-39 | bash | import idempotent | empty diff | `bash scripts/import-idempotent.sh` | literal |  | integrity |
+| ISC-58 | bash | related provisions kind | 8 provisions | `mix test --only isc:58` | literal |  | integrity |
+| ISC-59 | bash | no-definition entries kind | all undefined | `mix test --only isc:59` | literal |  | integrity |
+| ISC-40 | screenshot | trust search shows all definitions | all visible at both widths | Interceptor at 127.0.0.1:4000 | literal |  | build |
+| ISC-41 | bash | cross-link longest match no self-link | pass | `mix test --only isc:41` | literal |  | liveness |
+| ISC-42 | bash | script tag escaped | rendered as text | `mix test --only isc:42` | literal |  | liveness |
+| ISC-43 | bash | localhost bind | 127.0.0.1 only | `mix test --only isc:43` | literal |  | liveness |
+| ISC-53 | bash | CSP header strict | no unsafe-inline | `mix test --only isc:53` | literal |  | liveness |
+| ISC-44 | bash | harness full pass | exit 0 | `bun scripts/harness-pass.ts` | derived: harness |  | build |
+| ISC-45 | bash | RST report chapters shape | pass | `mix test --only isc:45` | literal |  | integrity |
+| ISC-54 | bash | no cover block or editor in report | 0 hits | `mix test --only isc:54` | literal |  | integrity |
+| ISC-46 | eval | docx renders like ITU TR clause 3 | judge pass | rendered docx page images vs reference TR | derived: tr-style |  | build |
+| ISC-55 | eval | pdf renders like ITU TR clause 3 | judge pass | rendered pdf page images vs reference TR | derived: tr-style |  | build |
+| ISC-47 | manual | STRIDE threat model written before phase 4 | file reviewed | review docs/threat-model.md before any public deploy | literal |  | build |
+| ISC-56 | manual | ASVS checks before phase 4 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
+
+## Harness
+
+```yaml
+surface: web
+targets:
+  local: http://127.0.0.1:4000
+launch: mix phx.server
+ready: curl -sf http://127.0.0.1:4000/
+ready_timeout: 60s
+doctor: mix terms.validate
+drive: interceptor
+identity: none (read-only site)
+seed: data/ is the seed
+isolation: serial
+evidence: ./.harness/evidence
+teardown: kill the mix phx.server it launched
+```
+
+## Decisions
+
+- 2026-12-01 23:32: Inline citations in WG0-047/048 get derived keys from the primary source (e.g. `ITU-T X.1252 (04/2021), 6.9` → key `b-ITU-T X.1252`, edition `04/2021`, clause `6.9`), and the full inline citation is kept on the definition so nothing is lost. Citations the rule cannot key (NIST chains, dictionaries, law) go through a reviewed key map `import/keymap.yaml`, never a guess.
+- 2026-12-01 23:32: An identical definition (same source, clause and text) submitted in two contributions is stored once with both attributions, which is why attribution is a list (ISC-18, ISC-36).
+- 2026-12-01 23:32: Phoenix is generated in phase 1 with `--no-ecto --no-mailer` so the repo shape is fixed early; there is no database.
+- 2026-12-01 23:32: Absence review skipped for phase 1 (local data tooling only; the principal checks direction at Restate). It runs before phase 4.
+- 2026-12-01 23:32: The GitHub private repo, its settings (secret scanning, push protection, Dependabot, branch protection, SHA-pinned Actions) and the Scorecard run wait for Duncan's yes on the repo name, so they are fog until then.
+
+## Not yet specified
+
+- fog: GitHub repo settings and CI criteria. They resolve once Duncan approves creating `sparrell/fgtida-terminology`.
+- fog: Word styles for FG-TIDA. They depend on whether FG-TIDA has a reference .docx; until then the output uses pandoc's default style and is marked unstyled.
+- fog: phase 4 criteria (OAuth allowlist, GitHub App edits, rate limits, HSTS). They resolve when Duncan calls phase 4.
+
+## Articulation Log
+
+### 2026-12-01 23:39 · restate
+Shown: L3 + L2 (as of this block)
+Principal: "yes"
+Folded: nothing; direction confirmed. Before the build, compound criteria were split (ISC-48 to ISC-56 added) and entry kinds added for WG0-048 "Related provisions" and "(no definition)" entries (ISC-57 to ISC-59).

@@ -1,0 +1,20 @@
+term: trust assertion atom
+slug: trust-assertion-atom
+entries:
+- id: trust-assertion-atom-xstr-atcp-2026
+  kind: definition
+  text: |-
+    [DRAFT] an atomic, cryptographically bound unit of trust information about an AI agent, comprising a trust score primitive, an associated confidence interval, and a binding to the verified agent identity to which the assertion refers.
+  origin: b-ITU-T XSTR.atcp
+  citation: |-
+    ITU-T draft XSTR.atcp (proposed as X.atcp), SG17 TD 331-WP4 Rev.2 (06/2026), 3.2.2
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

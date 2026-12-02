@@ -1,0 +1,257 @@
+term: trust
+slug: trust
+entries:
+- id: trust-fg-tida-tor
+  kind: undefined
+  text: ""
+  origin: b-FG-TIDA-ToR
+  citation: FG-TIDA ToR
+  source_notes:
+  - |-
+    Note: The ToR does not define trust; defining it is part of objective 3.1. It characterizes trust as "a dynamic property that must be continuously evaluated, taking into account behaviour, context, delegation, and technical-policy compliance", and in A.2.2 as "a dynamic and time-bound property" with establishment, evaluation, degradation and revocation.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-iso-iec-24028
+  kind: definition
+  text: |-
+    degree to which a user (3.43) or other stakeholder (3.37) has confidence that a product or system (3.38) will behave as intended
+  origin: b-ISO/IEC 24028
+  clause: "3.41"
+  citation: "ISO/IEC TR 24028:2020, 3.41"
+  source_notes:
+  - "[SOURCE:ISO/IEC 25010:2011, 4.1.3.2]"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-xstr-trust-2026
+  kind: definition
+  text: |-
+    [DRAFT] confidence of one party or entity that another party or entity will behave as expected in accordance with agreed rules, policies, and applicable legal, contractual, and security requirements.
+  origin: b-ITU-T XSTR.trust
+  citation: "ITU-T draft TR XSTR.trust, SG17 TD 220-WP3 (09/2026), 3.2.1"
+  source_notes:
+  - |-
+    NOTE - For the purposes of this definition, an entity may include, but is not limited to, a person, organization, system, service, application, network function, artificial intelligence (AI) agent, or device.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-x-max-trust-2026
+  kind: definition
+  text: |-
+    [DRAFT] the firm belief in the reliability and truth of information or in the ability and disposition of an entity to act appropriately, within a specified context.
+  origin: b-ITU-T X.Max-trust
+  clause: |-
+    1st revised baseline, SG17 C-0554 (06/2026), 3.1.4, citing [b-ITU-T X.1252]
+  citation: |-
+    ITU-T draft X.Max-trust, 1st revised baseline, SG17 C-0554 (06/2026), 3.1.4, citing [b-ITU-T X.1252]
+  source_notes:
+  - |-
+    NOTE – [b-ITU-T X.1252] is the baseline identity management terms and definitions Recommendation of ITU-T SG17. This definition is aligned with [b-ITU-T X.arch-design] clause 3.1.13. The previous candidate definition from [b-ITU-T Y.3052] is retained in the Bibliography for historical reference.
+  - |-
+    [Editor’s Note] This is the wording of ITU-T X.1252 (04/2010), which X.1252 (04/2021) 6.87 replaced. It is kept here only because the draft uses it.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-x-1163-2015
+  kind: definition
+  text: |-
+    The relationship between two entities where each one is certain that the other will behave exactly as it expects.
+  origin: b-ITU-T X.1163
+  clause: "3.2.6"
+  citation: "ITU-T X.1163 (05/2015), 3.2.6"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-x-1252-2021
+  kind: definition
+  text: |-
+    The confidence of one party or entity that another party or entity will behave in a well-defined way that does not violate agreed-upon rules, policies or legal clauses of the identity management system.
+  origin: b-ITU-T X.1252
+  clause: "6.87"
+  citation: "ITU-T X.1252 (04/2021), 6.87"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-x-810-1995
+  kind: definition
+  text: |-
+    Entity X is said to trust entity Y for a set of activities if and only if entity X relies upon entity Y behaving in a particular way with respect to the activities.
+  origin: b-ITU-T X.810
+  clause: "3.3.28"
+  citation: "ITU-T X.810 (11/1995) \\| ISO/IEC 10181-1, 3.3.28"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-y-2701-2007
+  kind: definition
+  text: |-
+    Entity X is said to trust entity Y for a set of activities if and only if entity X relies upon entity Y behaving in a particular way with respect to the activities.
+  origin: b-ITU-T Y.2701
+  clause: "3.2.9"
+  citation: "ITU-T Y.2701 (04/2007), 3.2.9"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-y-2720-2009
+  kind: definition
+  text: |-
+    A measure of reliance on the character, ability, strength, or truth of someone or something.
+  origin: b-ITU-T Y.2720
+  clause: "3.3.17"
+  citation: "ITU-T Y.2720 (01/2009), 3.3.17"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-y-3052-2017
+  kind: definition
+  text: |-
+    The measurable belief and/or confidence which represents accumulated value from history and the expecting value for the future.
+  origin: b-ITU-T Y.3052
+  clause: "3.2.1"
+  citation: "ITU-T Y.3052 (03/2017), 3.2.1"
+  source_notes:
+  - |-
+    NOTE – Trust is quantitatively and/or qualitatively calculated and measured. Trust is used to evaluate values of entities, value-chains among multiple stakeholders and human behaviours, including decision making.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-nist-sp-800-152
+  kind: definition
+  text: |-
+    A characteristic of an entity that indicates its ability to perform certain functions or services correctly, fairly and impartially, along with assurance that the entity and its identifier are genuine.
+  origin: b-NIST SP 800-152
+  citation: NIST SP 800-152
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-nist-sp-800-160v1r1
+  kind: definition
+  text: |-
+    A belief that an entity meets certain expectations and therefore, can be relied upon.
+  origin: b-NIST SP 800-160v1r1
+  citation: "NIST SP 800-160v1r1, from MTR210263"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-nist-sp-800-161r1-upd1
+  kind: definition
+  text: |-
+    The confidence one element has in another, that the second element will behave as expected.
+  origin: b-NIST SP 800-161r1-upd1
+  citation: |-
+    NIST SP 800-161r1-upd1; NISTIR 7622; NISTIR 8320B; from Software Assurance in Acquisition
+  source_notes:
+  - |-
+    [Editor’s Note] NISTIR 8320A has the same text without the comma.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-nist-sp-800-95
+  kind: definition
+  text: |-
+    The willingness to take actions expecting beneficial outcomes, based on assertions by other parties.
+  origin: b-NIST SP 800-95
+  citation: |-
+    NIST SP 800-95, from the Open Grid Services Architecture Glossary of Terms
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

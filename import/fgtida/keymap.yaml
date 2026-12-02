@@ -1,0 +1,159 @@
+# Reviewed bibliography keys for inline citations that no rule keys (WG0-047, WG0-048).
+#
+# Each row: an inline citation starting with `prefix` gets bibliography key `key`.
+# The full inline citation is always kept on the definition, so a chained citation
+# ("NIST SP 800-161r1-upd1; NISTIR 7622; ...") loses nothing by being keyed to its
+# first source. Citation text comes from the contribution's own bibliography chapter.
+# A text after the prefix becomes the clause only when it reads as one (",3.2.1",
+# ", Art. 7(2)", ", para. 127", ", abstract").
+
+# FG-TIDA
+- prefix: FG-TIDA ToR
+  key: b-FG-TIDA-ToR
+  citation: FG-TIDA, *Terms of Reference*
+  url: https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx
+  publisher: ITU-T
+
+# ITU-T SG17 draft texts
+- prefix: ITU-T draft X.Max-trust
+  key: b-ITU-T X.Max-trust
+  citation: Draft ITU-T X.Max-trust, 1st revised baseline, SG17 C-0554 (06/2026)
+  publisher: ITU-T
+  draft: true
+- prefix: ITU-T draft TR XSTR.trust
+  key: b-ITU-T XSTR.trust
+  citation: Draft ITU-T TR XSTR.trust, SG17 TD 220-WP3 (09/2026)
+  publisher: ITU-T
+  draft: true
+- prefix: ITU-T draft TR XSTR.ltf-AAI
+  key: b-ITU-T XSTR.ltf-AAI
+  citation: Draft ITU-T TR XSTR.ltf-AAI, SG17 TD 302-WP4 (05/2026)
+  publisher: ITU-T
+  draft: true
+- prefix: ITU-T draft XSTR.atcp
+  key: b-ITU-T XSTR.atcp
+  citation: Draft ITU-T XSTR.atcp (proposed as X.atcp), SG17 TD 331-WP4 Rev.2 (06/2026)
+  publisher: ITU-T
+  draft: true
+
+# NIST and CNSS (WG0-047 bibliography: "All NIST and CNSS definitions as given in the NIST CSRC Glossary")
+- prefix: CNSSI 4009-2022
+  key: b-CNSSI 4009
+  citation: CNSSI 4009-2022, *Committee on National Security Systems (CNSS) Glossary*
+  url: https://csrc.nist.gov/glossary
+  publisher: CNSS
+- prefix: NIST SP 800-12 Rev. 1
+  key: b-NIST SP 800-12r1
+  citation: NIST SP 800-12 Rev. 1, as given in the NIST CSRC Glossary
+  url: https://csrc.nist.gov/glossary
+  publisher: NIST
+- prefix: NIST SP 800-95
+  key: b-NIST SP 800-95
+  citation: NIST SP 800-95, as given in the NIST CSRC Glossary
+  url: https://csrc.nist.gov/glossary
+  publisher: NIST
+- prefix: NIST SP 800-152
+  key: b-NIST SP 800-152
+  citation: NIST SP 800-152, as given in the NIST CSRC Glossary
+  url: https://csrc.nist.gov/glossary
+  publisher: NIST
+- prefix: NIST SP 800-160v1r1
+  key: b-NIST SP 800-160v1r1
+  citation: NIST SP 800-160 Vol. 1 Rev. 1, as given in the NIST CSRC Glossary
+  url: https://csrc.nist.gov/glossary
+  publisher: NIST
+- prefix: NIST SP 800-160 Vol. 2 Rev. 1
+  key: b-NIST SP 800-160v2r1
+  citation: NIST SP 800-160 Vol. 2 Rev. 1, as given in the NIST CSRC Glossary
+  url: https://csrc.nist.gov/glossary
+  publisher: NIST
+- prefix: NIST SP 800-161r1-upd1
+  key: b-NIST SP 800-161r1-upd1
+  citation: NIST SP 800-161r1-upd1, as given in the NIST CSRC Glossary
+  url: https://csrc.nist.gov/glossary
+  publisher: NIST
+- prefix: NISTIR 8062
+  key: b-NISTIR 8062
+  citation: NISTIR 8062, as given in the NIST CSRC Glossary
+  url: https://csrc.nist.gov/glossary
+  publisher: NIST
+- prefix: NISTIR 8320A
+  key: b-NISTIR 8320A
+  citation: NISTIR 8320A, as given in the NIST CSRC Glossary
+  url: https://csrc.nist.gov/glossary
+  publisher: NIST
+
+# European Union
+- prefix: eIDAS
+  key: b-eIDAS
+  citation: "eIDAS: Regulation (EU) No 910/2014, as amended by Regulation (EU) 2024/1183"
+  publisher: European Union
+- prefix: EU AI Act
+  key: b-EU-AI-Act
+  citation: EU Artificial Intelligence Act, Regulation (EU) 2024/1689
+  url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
+  publisher: European Union
+
+# United Nations
+- prefix: UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022)
+  key: b-UNCITRAL-MLIT
+  citation: UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022)
+  publisher: UNCITRAL
+- prefix: UNCITRAL Model Law (2022)
+  key: b-UNCITRAL-MLIT
+  citation: UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022)
+  publisher: UNCITRAL
+- prefix: UNCITRAL Model Law on Automated Contracting (2024)
+  key: b-UNCITRAL-MLAC
+  citation: United Nations Commission on International Trade Law (UNCITRAL), *Model Law on Automated Contracting* (2024)
+  url: https://uncitral.un.org/en/mlac
+  publisher: UNCITRAL
+- prefix: UNESCO Recommendation on the Ethics of Artificial Intelligence (2021)
+  key: b-UNESCO
+  citation: UNESCO, *Recommendation on the Ethics of Artificial Intelligence* (2021)
+  url: https://unesdoc.unesco.org/ark:/48223/pf0000381137
+  publisher: UNESCO
+- prefix: UNESCO Recommendation on the Ethics of AI (2021)
+  key: b-UNESCO
+  citation: UNESCO, *Recommendation on the Ethics of Artificial Intelligence* (2021)
+  url: https://unesdoc.unesco.org/ark:/48223/pf0000381137
+  publisher: UNESCO
+- prefix: Universal Declaration of Human Rights (1948)
+  key: b-UDHR
+  citation: "*Universal Declaration of Human Rights* (1948)"
+  url: https://www.un.org/en/about-us/universal-declaration-of-human-rights
+  publisher: United Nations
+- prefix: International Covenant on Civil and Political Rights (1966)
+  key: b-ICCPR
+  citation: "*International Covenant on Civil and Political Rights* (1966)"
+  url: https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights
+  publisher: United Nations
+
+# ISO, IEEE, OMG
+- prefix: IEEE Std 7012-2025
+  key: b-IEEE 7012
+  citation: IEEE Std 7012-2025
+  url: https://ieeexplore.ieee.org/document/11360682
+  publisher: IEEE
+- prefix: IEEE 3152-2024
+  key: b-IEEE 3152
+  citation: IEEE Std 3152-2024
+  url: https://standards.ieee.org/ieee/3152/11718/
+  publisher: IEEE
+- prefix: OMG Commons Ontology Library, Organizations module
+  key: b-OMG-Commons
+  citation: OMG Commons Ontology Library, Organizations module
+  url: https://www.omg.org/spec/Commons/Organizations/
+  publisher: OMG
+
+# United States law and dictionary
+- prefix: "US law: 1 U.S.C. § 8(a)"
+  key: b-1 USC 8
+  citation: 1 U.S.C. § 8 (Born-Alive Infants Protection Act, Pub. L. 107–207, 2002)
+  url: https://www.law.cornell.edu/uscode/text/1/8
+  publisher: United States
+- prefix: "“Human being.” Merriam-Webster.com Dictionary"
+  key: b-Merriam-Webster
+  citation: "\"Human being.\" *Merriam-Webster.com Dictionary*, Merriam-Webster. Accessed 22 Nov. 2026"
+  url: https://www.merriam-webster.com/dictionary/human%20being
+  publisher: Merriam-Webster

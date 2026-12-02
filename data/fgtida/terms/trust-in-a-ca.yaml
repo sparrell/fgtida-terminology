@@ -1,0 +1,20 @@
+term: trust in a CA
+slug: trust-in-a-ca
+entries:
+- id: trust-in-a-ca-x-509-2019
+  kind: definition
+  text: |-
+    Belief that the certification authority (CA) will act reliability (sic) and truthfully in the management of its public-key certificates and will comply with its published certification practise statement and relevant legislation.
+  origin: b-ITU-T X.509
+  clause: "3.5.76"
+  citation: "ITU-T X.509 (10/2019), 3.5.76"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

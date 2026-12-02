@@ -1,0 +1,20 @@
+term: human or machine agency
+slug: human-or-machine-agency
+entries:
+- id: human-or-machine-agency-ieee-3152
+  kind: provision
+  text: |-
+    Elements to improve transparency in the identification of the agency behind media or communications, such as machine intelligence, a human being, or a combination of entities, are defined in this standard. The goal is to facilitate transparency, understanding, and trust during online, telephone, robotic, or other electronic interactions, thereby strengthening provisions for public safety and security.
+  origin: b-IEEE 3152
+  clause: abstract
+  citation: "IEEE 3152-2024, abstract"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

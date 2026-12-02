@@ -1,0 +1,20 @@
+term: trustworthiness indicators
+slug: trustworthiness-indicators
+entries:
+- id: trustworthiness-indicators-x-1212-2017
+  kind: definition
+  text: |-
+    Symbols presented by a web user agent that will be used to inform the trustworthiness of the website to end users.
+  origin: b-ITU-T X.1212
+  clause: "3.2.1"
+  citation: "ITU-T X.1212 (03/2017), 3.2.1"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

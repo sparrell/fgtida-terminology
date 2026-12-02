@@ -1,0 +1,20 @@
+term: trust service provider
+slug: trust-service-provider
+entries:
+- id: trust-service-provider-uncitral-mlit-2022
+  kind: definition
+  text: |-
+    "Trust service provider" means a person who enters into an arrangement for the provision of one or more trust services with a subscriber.
+  origin: b-UNCITRAL-MLIT
+  clause: Art. 1(m)
+  citation: "UNCITRAL Model Law (2022), Art. 1(m)"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

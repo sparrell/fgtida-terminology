@@ -1,0 +1,53 @@
+term: AI system
+slug: ai-system
+entries:
+- id: ai-system-iso-iec-22989
+  kind: definition
+  text: |-
+    engineered system that generates outputs such as content, forecasts, recommendations or decisions for a given set of human-defined objectives.
+  origin: b-ISO/IEC 22989
+  source_notes:
+  - |-
+    Note 1 to entry: The engineered system can use various techniques and approaches related to artificial intelligence to develop a model to represent data, knowledge, processes, etc. which can be used to conduct tasks.
+  - |-
+    Note 2 to entry: AI systems are designed to operate with varying levels of automation.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045
+- id: ai-system-oecd
+  kind: definition
+  text: |-
+    An AI system is a machine-based system that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments. Different AI systems vary in their levels of autonomy and adaptiveness after deployment.
+  origin: b-OECD
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045
+- id: ai-system-unesco
+  kind: definition
+  text: |-
+    systems which have the capacity to process data and information in a way that resembles intelligent behaviour, and typically includes aspects of reasoning, learning, perception, prediction, planning or control.
+  origin: b-UNESCO
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-045
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-045

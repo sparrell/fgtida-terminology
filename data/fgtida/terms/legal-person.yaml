@@ -1,0 +1,23 @@
+term: legal person
+slug: legal-person
+entries:
+- id: legal-person-omg-commons
+  kind: definition
+  text: |-
+    party that is recognized as having rights and obligations under the law, including but not limited to the right to sue and be sued, enter into contracts, own property, and incur financial and other obligations
+  origin: b-OMG-Commons
+  citation: |-
+    OMG Commons Ontology Library, Organizations module, “legal person”
+  source_notes:
+  - |-
+    Explanatory note: To have legal personality means to be capable of having legal rights and duties within a certain legal system, such as to enter into contracts, sue, and be sued. Legal personality is a prerequisite to legal capacity, the ability of any legal person to amend (enter into, transfer, etc.) rights and obligations.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

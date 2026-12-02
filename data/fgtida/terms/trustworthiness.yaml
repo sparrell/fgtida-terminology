@@ -1,0 +1,180 @@
+term: trustworthiness
+slug: trustworthiness
+entries:
+- id: trustworthiness-cnssi-4009
+  kind: definition
+  text: |-
+    The attribute of a person or enterprise that provides confidence to others of the qualifications, capabilities, and reliability of that entity to perform specific tasks and fulfill assigned responsibilities.
+  origin: b-CNSSI 4009
+  citation: |-
+    CNSSI 4009-2022, as used in NIST SP 800-53 Rev. 5, SP 800-53A Rev. 5, SP 800-37 Rev. 2, SP 800-39
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trustworthiness-iso-iec-22989
+  kind: definition
+  text: |-
+    ability to meet stakeholder (3.5.13) expectations in a verifiable way
+  origin: b-ISO/IEC 22989
+  clause: "3.5.16"
+  citation: "ISO/IEC 22989:2022, 3.5.16"
+  source_notes:
+  - |-
+    Note 1 to entry: Depending on the context or sector, and also on the specific product or service, data and technology used, different characteristics apply and need verification to ensure stakeholders’ (3.5.13) expectations are met.
+  - |-
+    Note 2 to entry: Characteristics of trustworthiness include, for instance, reliability, availability, resilience, security, privacy, safety, accountability, transparency, integrity, authenticity, quality and usability.
+  - |-
+    Note 3 to entry: Trustworthiness is an attribute that can be applied to services, products, technology, data and information as well as, in the context of governance, to organizations.
+  - |-
+    [SOURCE:ISO/IEC TR 24028:2020, 3.42, modified — Stakeholders’ expectations replaced by stakeholder expectations; comma between quality and usability replaced by “and”.]
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trustworthiness-iso-iec-24028
+  kind: definition
+  text: |-
+    ability to meet stakeholders' (3.37) expectations in a verifiable way
+  origin: b-ISO/IEC 24028
+  clause: "3.42"
+  citation: "ISO/IEC TR 24028:2020, 3.42"
+  source_notes:
+  - |-
+    Note 1 to entry: Depending on the context or sector and also on the specific product or service, data (3.11) and technology used, different characteristics apply and need verification (3.47) to ensure stakeholders expectations are met.
+  - |-
+    Note 2 to entry: Characteristics of trustworthiness include, for instance, reliability (3.30), availability, resilience, security (3.35), privacy (3.28), safety (3.34), accountability (3.1), transparency, integrity (3.21), authenticity, quality, usability.
+  - |-
+    Note 3 to entry: Trustworthiness is an attribute (3.6) that can be applied to services, products, technology, data and information (3.20) as well as, in the context of governance, to organizations.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trustworthiness-iso-iec-5723
+  kind: definition
+  text: |-
+    ability to meet stakeholders’ (3.3.8) expectations in a verifiable (3.3.12) way
+  origin: b-ISO/IEC 5723
+  clause: "3.1.1"
+  citation: "ISO/IEC TS 5723:2022, 3.1.1"
+  source_notes:
+  - |-
+    Note 1 to entry: Depending on the context or sector, and also on the specific product or service, data, technology and process used, different characteristics apply and need verification to ensure stakeholders’ expectations are met.
+  - |-
+    Note 2 to entry: Characteristics of trustworthiness include, for instance, accountability (3.2.1), accuracy (3.2.2), authenticity (3.2.3), availability (3.2.4), controllability (3.2.5), integrity (3.2.7, 3.2.8), privacy (3.2.9), quality (3.2.10, 3.2.11), reliability (3.2.12, 3.2.13), resilience (3.2.14, 3.2.15), robustness (3.2.16), safety (3.2.17), security (3.2.18), transparency (3.2.19, 3.2.20) and usability (3.2.21).
+  - |-
+    Note 3 to entry: Trustworthiness is an attribute that can be applied to services, products, technology, data and information as well as to organizations.
+  - |-
+    Note 4 to entry: Verifiability (3.3.12) includes measurability (3.3.5) and demonstrability by means of objective evidence (3.3.7).
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trustworthiness-y-3062-2025
+  kind: definition
+  text: |-
+    A measurable and quantifiable confidence to meet the stakeholders' requirements or expectations.
+  origin: b-ITU-T Y.3062
+  clause: "3.2.1"
+  citation: "ITU-T Y.3062 (02/2025), 3.2.1"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trustworthiness-nist-sp-800-160v2r1
+  kind: definition
+  text: |-
+    Worthy of being trusted to fulfill whatever critical requirements may be needed for a particular component, subsystem, system, network, application, mission, business function, enterprise, or other entity.
+  origin: b-NIST SP 800-160v2r1
+  citation: NIST SP 800-160 Vol. 2 Rev. 1
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trustworthiness-nist-sp-800-160v1r1
+  kind: definition
+  text: |-
+    Worthy of being trusted to fulfill whatever critical requirements may be needed for a particular component, subsystem, system, network, application, mission, enterprise, or other entity.
+  origin: b-NIST SP 800-160v1r1
+  citation: "NIST SP 800-160v1r1, from Neumann04"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trustworthiness-nist-sp-800-161r1-upd1
+  kind: definition
+  text: |-
+    The interdependent combination of attributes of a person, system, or enterprise that provides confidence to others of the qualifications, capabilities, and reliability of that entity to perform specific tasks and fulfill assigned responsibilities. The degree to which a system (including the technology components that are used to build the system) can be expected to preserve the confidentiality, integrity, and availability of the information being processed, stored, or transmitted by the system across the full range of threats.
+  origin: b-NIST SP 800-161r1-upd1
+  citation: "NIST SP 800-161r1-upd1, adapted from SP 800-53 Rev. 5"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trustworthiness-nistir-8062
+  kind: definition
+  text: |-
+    Worthy of being trusted to fulfill whatever critical requirements may be needed for a particular component, subsystem, system, network, application, mission, enterprise, or other entity.
+  origin: b-NISTIR 8062
+  citation: "NISTIR 8062, adapted from Neumann04"
+  source_notes:
+  - |-
+    Note: From a privacy perspective, a trustworthy system is a system that meets specific privacy requirements in addition to meeting other critical requirements.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

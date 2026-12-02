@@ -1,0 +1,19 @@
+term: trusted identity information
+slug: trusted-identity-information
+entries:
+- id: trusted-identity-information-q-3614-2014
+  kind: definition
+  text: Network generated user public identity information.
+  origin: b-ITU-T Q.3614
+  clause: "3.2.8"
+  citation: "ITU-T Q.3614 (01/2014), 3.2.8"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

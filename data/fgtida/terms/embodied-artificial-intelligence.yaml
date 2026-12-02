@@ -1,0 +1,40 @@
+term: embodied artificial intelligence
+slug: embodied-artificial-intelligence
+abbreviation: EAI
+entries:
+- id: embodied-artificial-intelligence-f-748-66
+  kind: definition
+  text: |-
+    Artificial intelligence integrated into physical systems that interact autonomously with and adapt to the physical world.
+  origin: b-ITU-T F.748.66
+  editor_notes:
+  - |-
+    Editor's note: This is the only published standard found that defines the term. Depending on the definition of *artificial intelligence*, on which this definition depends, and on the meaning of "integrated into", it may have different interpretations.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-046
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-046
+- id: embodied-artificial-intelligence-ieee-smc
+  kind: definition
+  text: |-
+    Embodied AI refers to systems that integrate cognitive abilities with sensory and action capabilities, enabling machines to perceive, reason, and act autonomously in dynamic environments.
+  origin: b-IEEE-SMC
+  editor_notes:
+  - |-
+    Editor's note: This text is from a technical committee description of the IEEE Systems, Man, and Cybernetics Society. It is not an IEEE standard.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-046
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-046

@@ -1,0 +1,37 @@
+term: trust anchor
+slug: trust-anchor
+entries:
+- id: trust-anchor-x-1252-2021
+  kind: definition
+  text: |-
+    An identity owner who may serve as a starting point in the decentralized web of trust. A trust anchor has two unique privileges: to add new identity owners to the network; and to issue trust anchor invitations. A trust anchor must meet the trust anchor qualifications and agree to the trust anchor obligations defined in the trust framework. All trustees and stewards are automatically trust anchors.
+  origin: b-ITU-T X.1252
+  clause: "6.88"
+  citation: "ITU-T X.1252 (04/2021), 6.88"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047
+- id: trust-anchor-x-509-2019
+  kind: definition
+  text: |-
+    An entity that is trusted by a relying party and used for validating public-key certificates.
+  origin: b-ITU-T X.509
+  clause: "3.5.72"
+  citation: "ITU-T X.509 (10/2019), 3.5.72"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-047
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-047

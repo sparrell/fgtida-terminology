@@ -1,0 +1,20 @@
+term: anthropomorphization
+slug: anthropomorphization
+entries:
+- id: anthropomorphization-unesco-2021
+  kind: provision
+  text: |-
+    Member States should implement policies to raise awareness about the anthropomorphization of AI technologies and technologies that recognize and mimic human emotions, including in the language used to mention them, and assess the manifestations, ethical implications and possible limitations of such anthropomorphization, in particular in the context of robot-human interaction and especially when children are involved.
+  origin: b-UNESCO
+  clause: para. 128
+  citation: "UNESCO Recommendation on the Ethics of AI (2021), para. 128"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

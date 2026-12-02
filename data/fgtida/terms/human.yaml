@@ -1,0 +1,21 @@
+term: human
+slug: human
+entries:
+- id: human-fg-tida-tor
+  kind: undefined
+  text: ""
+  origin: b-FG-TIDA-ToR
+  citation: FG-TIDA ToR
+  editor_notes:
+  - |-
+    Editor's note: The ToR uses "humans" throughout ("identity relationships therefore span human-to-human, human-to-agent, and agent-to-agent interactions") and says agentic AI systems "act on behalf of humans … and must remain ultimately accountable to human stakeholders". Annex A.3 "Human digital identity" names use cases in education, displaced persons, financial services and health.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

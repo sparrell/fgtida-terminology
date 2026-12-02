@@ -1,0 +1,21 @@
+term: physical AI
+slug: physical-ai
+entries:
+- id: physical-ai-nvidia
+  kind: definition
+  text: |-
+    Physical AI enables autonomous machines, such as robots in factories and robotaxis, to perceive, understand, and perform complex actions in the physical world.
+  origin: b-NVIDIA
+  editor_notes:
+  - |-
+    Editor's note: ISO/IEC JTC 1/SC 42 (ISO/IEC AWI TR 27260, *Standardization landscape for physical AI*) and IEEE (P4501) have projects that use the term *physical AI*. Neither has published a definition. Sources differ on whether *physical AI* is a synonym of *embodied AI* or a broader term.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-046
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-046

@@ -1,0 +1,21 @@
+term: attribution to a person
+slug: attribution-to-a-person
+entries:
+- id: attribution-to-a-person-uncitral-mlac-2024
+  kind: provision
+  text: |-
+    If paragraph 1 does not apply, an action carried out by an automated system is attributed to the person who uses the system for that purpose.
+  origin: b-UNCITRAL-MLAC
+  clause: Art. 7(2)
+  citation: |-
+    UNCITRAL Model Law on Automated Contracting (2024), Art. 7(2)
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-048
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-048

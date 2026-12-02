@@ -1,0 +1,21 @@
+term: embodied intelligence
+slug: embodied-intelligence
+abbreviation: "具身智能"
+entries:
+- id: embodied-intelligence-caict-2024
+  kind: definition
+  text: "具身智能是指通过机器人等物理实体与环境交互，能进行环境感知、信息认知、自主决策和采取行动，并能够从经验反馈中实现智能增长和行动自适应的智能系统。"
+  origin: b-CAICT-2024
+  editor_notes:
+  - |-
+    Editor's note: Informal English translation: an intelligent system that interacts with the environment through physical entities such as robots, can perceive its environment, process information, make decisions autonomously and take action, and can grow its intelligence and adapt its actions from experience feedback. "Embodied intelligence" is the term used in Chinese and in some IEEE projects for the same concept as *embodied artificial intelligence*.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-11-23"
+    contribution: FG-TIDA-WG0-046
+  status_history:
+  - status: contributed
+    date: "2026-11-23"
+    by: FG-TIDA-WG0-046

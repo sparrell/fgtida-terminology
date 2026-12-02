@@ -1,0 +1,290 @@
+- key: b-1 USC 8
+  citation: |-
+    1 U.S.C. § 8 (Born-Alive Infants Protection Act, Pub. L. 107–207, 2002)
+  publisher: United States
+  url: "https://www.law.cornell.edu/uscode/text/1/8"
+- key: b-CAICT-2024
+  citation: |-
+    China Academy of Information and Communications Technology (CAICT), *具身智能发展报告* (Embodied Intelligence Development Report), 2024, p. 4
+  url: "https://www.caict.ac.cn/kxyj/qwfb/bps/202408/P020240830312499650772.pdf"
+- key: b-CNSSI 4009
+  citation: |-
+    CNSSI 4009-2022, *Committee on National Security Systems (CNSS) Glossary*
+  publisher: CNSS
+  url: "https://csrc.nist.gov/glossary"
+- key: b-eIDAS
+  citation: |-
+    eIDAS: Regulation (EU) No 910/2014, as amended by Regulation (EU) 2024/1183
+  publisher: European Union
+- key: b-EU-AI-Act
+  citation: "EU Artificial Intelligence Act, Regulation (EU) 2024/1689"
+  publisher: European Union
+  url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
+- key: b-FG-TIDA-ToR
+  citation: "FG-TIDA, *Terms of Reference*"
+  publisher: ITU-T
+  url: "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx"
+- key: b-FGEAI-I-099
+  citation: |-
+    ITU-T Focus Group on Embodied AI for Multimedia Technologies, FGEAI-I-099, draft Technical Report on terminology
+- key: b-FGEAI-I-134
+  citation: |-
+    ITU-T Focus Group on Embodied AI for Multimedia Technologies, FGEAI-I-134, proposed terminology working method (Hangzhou meeting, October 2026)
+- key: b-FGEAI-I-226R1
+  citation: |-
+    ITU-T Focus Group on Embodied AI for Multimedia Technologies, FGEAI-I-226R1, report of the TG1.1 meeting, Hangzhou, 13-16 October 2026
+- key: b-FGEAI-WG7-007
+  citation: |-
+    ITU-T Focus Group on Embodied AI for Multimedia Technologies, WG7 document 007 (working definition, not published)
+- key: b-ICCPR
+  citation: |-
+    *International Covenant on Civil and Political Rights* (1966)
+  publisher: United Nations
+  url: "https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights"
+- key: b-IEEE 3152
+  citation: IEEE Std 3152-2024
+  publisher: IEEE
+  url: "https://standards.ieee.org/ieee/3152/11718/"
+- key: b-IEEE 7012
+  citation: IEEE Std 7012-2025
+  publisher: IEEE
+  url: "https://ieeexplore.ieee.org/document/11360682"
+- key: b-IEEE-SMC
+  citation: |-
+    IEEE Systems, Man, and Cybernetics Society, Technical Committee on Embodied AI Systems
+  url: "https://www.ieeesmc.org/wp-content/uploads/2024/10/TC-EmbodiedAI.pdf"
+- key: b-IEEE-USA
+  citation: IEEE-USA Artificial Intelligence Policy Committee
+  url: "https://ieeeusa.org/?p=968"
+- key: b-ISO 23164
+  citation: "ISO/TS 23164:2025"
+  publisher: ISO
+  url: "https://www.iso.org/obp/ui/#iso:std:iso:ts:23164:ed-1:v1:en"
+- key: b-ISO 24371
+  citation: "ISO/TR 24371:2025"
+  publisher: ISO
+  url: "https://www.iso.org/obp/ui/#iso:std:iso:tr:24371:ed-1:v1:en"
+- key: b-ISO 25237
+  citation: "ISO 25237:2017"
+  publisher: ISO
+  url: "https://www.iso.org/obp/ui/#iso:std:iso:25237:ed-1:v1:en"
+- key: "b-ISO 8373:2021"
+  citation: "ISO 8373:2021, *Robotics — Vocabulary*"
+- key: b-ISO/IEC 22989
+  citation: |-
+    ISO/IEC 22989:2022, *Information technology — Artificial intelligence — Artificial intelligence concepts and terminology*
+- key: b-ISO/IEC 23126
+  citation: "ISO/IEC 23126:2021"
+  publisher: ISO
+  url: "https://www.iso.org/obp/ui/#iso:std:iso-iec:23126:ed-1:v1:en"
+- key: b-ISO/IEC 2382
+  citation: "ISO/IEC 2382:2015, *Information technology — Vocabulary*"
+- key: b-ISO/IEC 24028
+  citation: |-
+    ISO/IEC TR 24028:2020, *Information technology — Artificial intelligence — Overview of trustworthiness in artificial intelligence*
+  publisher: ISO
+- key: b-ISO/IEC 5723
+  citation: "ISO/IEC TS 5723:2022, *Trustworthiness — Vocabulary*"
+  publisher: ISO
+- key: b-ITU-T F.748.14
+  citation: Recommendation ITU-T F.748.14 (03/2022)
+  publisher: ITU-T
+  url: "https://www.itu.int/rec/T-REC-F.748.14-202203-I/en"
+- key: b-ITU-T F.748.15
+  citation: Recommendation ITU-T F.748.15 (03/2022)
+  publisher: ITU-T
+  url: "https://www.itu.int/rec/T-REC-F.748.15-202203-I/en"
+- key: b-ITU-T F.748.66
+  citation: |-
+    Recommendation ITU-T F.748.66 (12/2025), *Requirements and framework for embodied artificial intelligence systems*
+- key: b-ITU-T F.751.2
+  citation: Recommendation ITU-T F.751.2 (08/2020)
+  publisher: ITU-T
+- key: b-ITU-T H.705.3
+  citation: Recommendation ITU-T H.705.3 (06/2024)
+  publisher: ITU-T
+- key: b-ITU-T M.3080
+  citation: |-
+    Recommendation ITU-T M.3080, *Framework of artificial intelligence enhanced telecom operation and management (AITOM)*
+- key: b-ITU-T M.3410
+  citation: Recommendation ITU-T M.3410 (08/2008)
+  publisher: ITU-T
+- key: b-ITU-T Q.3614
+  citation: Recommendation ITU-T Q.3614 (01/2014)
+  publisher: ITU-T
+- key: b-ITU-T X.1129
+  citation: Recommendation ITU-T X.1129 (12/2025)
+  publisher: ITU-T
+- key: b-ITU-T X.1163
+  citation: Recommendation ITU-T X.1163 (05/2015)
+  publisher: ITU-T
+- key: b-ITU-T X.1212
+  citation: Recommendation ITU-T X.1212 (03/2017)
+  publisher: ITU-T
+- key: b-ITU-T X.1250
+  citation: Recommendation ITU-T X.1250 (12/2025)
+  publisher: ITU-T
+- key: b-ITU-T X.1251
+  citation: Recommendation ITU-T X.1251 (09/2009)
+  publisher: ITU-T
+- key: b-ITU-T X.1252
+  citation: Recommendation ITU-T X.1252 (04/2021)
+  publisher: ITU-T
+- key: b-ITU-T X.1255
+  citation: Recommendation ITU-T X.1255 (09/2013)
+  publisher: ITU-T
+- key: b-ITU-T X.1276
+  citation: Recommendation ITU-T X.1276 (05/2018)
+  publisher: ITU-T
+- key: b-ITU-T X.1403
+  citation: Recommendation ITU-T X.1403 (09/2020)
+  publisher: ITU-T
+- key: b-ITU-T X.1713
+  citation: Recommendation ITU-T X.1713 (04/2024)
+  publisher: ITU-T
+- key: b-ITU-T X.1812
+  citation: Recommendation ITU-T X.1812 (05/2022)
+  publisher: ITU-T
+- key: b-ITU-T X.509
+  citation: Recommendation ITU-T X.509 (10/2019)
+  publisher: ITU-T
+- key: b-ITU-T X.800
+  citation: Recommendation ITU-T X.800 (03/1991)
+  publisher: ITU-T
+- key: b-ITU-T X.810
+  citation: "Recommendation ITU-T X.810 (11/1995) \\| ISO/IEC 10181-1"
+  publisher: ITU-T
+- key: b-ITU-T X.843
+  citation: "Recommendation ITU-T X.843 (10/2000) \\| ISO/IEC 15945"
+  publisher: ITU-T
+- key: b-ITU-T X.Max-trust
+  citation: |-
+    Draft ITU-T X.Max-trust, 1st revised baseline, SG17 C-0554 (06/2026)
+  publisher: ITU-T
+  draft: true
+- key: b-ITU-T XSTR.atcp
+  citation: |-
+    Draft ITU-T XSTR.atcp (proposed as X.atcp), SG17 TD 331-WP4 Rev.2 (06/2026)
+  publisher: ITU-T
+  draft: true
+- key: b-ITU-T XSTR.ltf-AAI
+  citation: "Draft ITU-T TR XSTR.ltf-AAI, SG17 TD 302-WP4 (05/2026)"
+  publisher: ITU-T
+  draft: true
+- key: b-ITU-T XSTR.trust
+  citation: "Draft ITU-T TR XSTR.trust, SG17 TD 220-WP3 (09/2026)"
+  publisher: ITU-T
+  draft: true
+- key: b-ITU-T Y.2701
+  citation: Recommendation ITU-T Y.2701 (04/2007)
+  publisher: ITU-T
+- key: b-ITU-T Y.2720
+  citation: Recommendation ITU-T Y.2720 (01/2009)
+  publisher: ITU-T
+- key: b-ITU-T Y.3052
+  citation: Recommendation ITU-T Y.3052 (03/2017)
+  publisher: ITU-T
+- key: b-ITU-T Y.3053
+  citation: Recommendation ITU-T Y.3053 (01/2018)
+  publisher: ITU-T
+- key: b-ITU-T Y.3057
+  citation: Recommendation ITU-T Y.3057 (12/2021)
+  publisher: ITU-T
+- key: b-ITU-T Y.3058
+  citation: Recommendation ITU-T Y.3058 (09/2023)
+  publisher: ITU-T
+- key: b-ITU-T Y.3060
+  citation: Recommendation ITU-T Y.3060 (09/2023)
+  publisher: ITU-T
+- key: b-ITU-T Y.3062
+  citation: Recommendation ITU-T Y.3062 (02/2025)
+  publisher: ITU-T
+- key: b-ITU-T Y.3140
+  citation: Recommendation ITU-T Y.3140 (03/2023)
+  publisher: ITU-T
+- key: b-ITU-T Y.3172
+  citation: |-
+    Recommendation ITU-T Y.3172 (2019), *Architectural framework for machine learning in future networks including IMT-2020*
+- key: b-ITU-T Y.3260
+  citation: Recommendation ITU-T Y.3260 (09/2024)
+  publisher: ITU-T
+- key: b-ITU-T Y.3261
+  citation: Recommendation ITU-T Y.3261 (11/2025)
+  publisher: ITU-T
+- key: b-ITU-T Y.3501
+  citation: Recommendation ITU-T Y.3501 (06/2016)
+  publisher: ITU-T
+- key: b-ITU-T Y.4500.3
+  citation: Recommendation ITU-T Y.4500.3 (01/2023)
+  publisher: ITU-T
+- key: b-Merriam-Webster
+  citation: |-
+    "Human being." *Merriam-Webster.com Dictionary*, Merriam-Webster. Accessed 22 Nov. 2026
+  publisher: Merriam-Webster
+  url: "https://www.merriam-webster.com/dictionary/human%20being"
+- key: b-NIST SP 800-12r1
+  citation: "NIST SP 800-12 Rev. 1, as given in the NIST CSRC Glossary"
+  publisher: NIST
+  url: "https://csrc.nist.gov/glossary"
+- key: b-NIST SP 800-152
+  citation: "NIST SP 800-152, as given in the NIST CSRC Glossary"
+  publisher: NIST
+  url: "https://csrc.nist.gov/glossary"
+- key: b-NIST SP 800-160v1r1
+  citation: |-
+    NIST SP 800-160 Vol. 1 Rev. 1, as given in the NIST CSRC Glossary
+  publisher: NIST
+  url: "https://csrc.nist.gov/glossary"
+- key: b-NIST SP 800-160v2r1
+  citation: |-
+    NIST SP 800-160 Vol. 2 Rev. 1, as given in the NIST CSRC Glossary
+  publisher: NIST
+  url: "https://csrc.nist.gov/glossary"
+- key: b-NIST SP 800-161r1-upd1
+  citation: "NIST SP 800-161r1-upd1, as given in the NIST CSRC Glossary"
+  publisher: NIST
+  url: "https://csrc.nist.gov/glossary"
+- key: b-NIST SP 800-95
+  citation: "NIST SP 800-95, as given in the NIST CSRC Glossary"
+  publisher: NIST
+  url: "https://csrc.nist.gov/glossary"
+- key: b-NISTIR 8062
+  citation: "NISTIR 8062, as given in the NIST CSRC Glossary"
+  publisher: NIST
+  url: "https://csrc.nist.gov/glossary"
+- key: b-NISTIR 8320A
+  citation: "NISTIR 8320A, as given in the NIST CSRC Glossary"
+  publisher: NIST
+  url: "https://csrc.nist.gov/glossary"
+- key: b-NVIDIA
+  citation: "NVIDIA, *What Is Physical AI?* (glossary)"
+  url: "https://www.nvidia.com/en-us/glossary/generative-physical-ai/"
+- key: b-OECD
+  citation: |-
+    OECD, *Recommendation of the Council on Artificial Intelligence*, OECD/LEGAL/0449 (2019, amended 2024)
+  url: "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449"
+- key: b-OMG-Commons
+  citation: "OMG Commons Ontology Library, Organizations module"
+  publisher: OMG
+  url: "https://www.omg.org/spec/Commons/Organizations/"
+- key: b-Stanford-HAI
+  citation: |-
+    Stanford Institute for Human-Centered Artificial Intelligence (HAI), *AI Definitions*
+  url: "https://hai.stanford.edu/ai-definitions/what-is-artificial-intelligence-ai"
+- key: b-UDHR
+  citation: "*Universal Declaration of Human Rights* (1948)"
+  publisher: United Nations
+  url: "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+- key: b-UNCITRAL-MLAC
+  citation: |-
+    United Nations Commission on International Trade Law (UNCITRAL), *Model Law on Automated Contracting* (2024)
+  publisher: UNCITRAL
+  url: "https://uncitral.un.org/en/mlac"
+- key: b-UNCITRAL-MLIT
+  citation: |-
+    UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022)
+  publisher: UNCITRAL
+- key: b-UNESCO
+  citation: |-
+    UNESCO, *Recommendation on the Ethics of Artificial Intelligence* (2021)
+  url: "https://unesdoc.unesco.org/ark:/48223/pf0000381137"
