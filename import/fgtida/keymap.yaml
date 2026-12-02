@@ -4,12 +4,13 @@
 # The full inline citation is always kept on the definition, so a chained citation
 # ("NIST SP 800-161r1-upd1; NISTIR 7622; ...") loses nothing by being keyed to its
 # first source. Citation text comes from the contribution's own bibliography chapter.
+# Keys follow ITU style: publisher and document separated by a space (b-NIST SP 800-152).
 # A text after the prefix becomes the clause only when it reads as one (",3.2.1",
 # ", Art. 7(2)", ", para. 127", ", abstract").
 
 # FG-TIDA
 - prefix: FG-TIDA ToR
-  key: b-FG-TIDA-ToR
+  key: b-FG-TIDA ToR
   citation: FG-TIDA, *Terms of Reference*
   url: https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx
   publisher: ITU-T
@@ -89,22 +90,22 @@
   citation: "eIDAS: Regulation (EU) No 910/2014, as amended by Regulation (EU) 2024/1183"
   publisher: European Union
 - prefix: EU AI Act
-  key: b-EU-AI-Act
+  key: b-EU AI Act
   citation: EU Artificial Intelligence Act, Regulation (EU) 2024/1689
   url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
   publisher: European Union
 
 # United Nations
 - prefix: UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022)
-  key: b-UNCITRAL-MLIT
+  key: b-UNCITRAL MLIT
   citation: UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022)
   publisher: UNCITRAL
 - prefix: UNCITRAL Model Law (2022)
-  key: b-UNCITRAL-MLIT
+  key: b-UNCITRAL MLIT
   citation: UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022)
   publisher: UNCITRAL
 - prefix: UNCITRAL Model Law on Automated Contracting (2024)
-  key: b-UNCITRAL-MLAC
+  key: b-UNCITRAL MLAC
   citation: United Nations Commission on International Trade Law (UNCITRAL), *Model Law on Automated Contracting* (2024)
   url: https://uncitral.un.org/en/mlac
   publisher: UNCITRAL
@@ -141,7 +142,7 @@
   url: https://standards.ieee.org/ieee/3152/11718/
   publisher: IEEE
 - prefix: OMG Commons Ontology Library, Organizations module
-  key: b-OMG-Commons
+  key: b-OMG Commons
   citation: OMG Commons Ontology Library, Organizations module
   url: https://www.omg.org/spec/Commons/Organizations/
   publisher: OMG

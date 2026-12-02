@@ -47,7 +47,7 @@ entries:
   kind: definition
   text: |-
     "Trust service" means an electronic service that provides assurance of certain qualities of a data message and includes the methods for creating and managing electronic signatures, electronic seals, electronic time stamps, website authentication, electronic archiving and electronic registered delivery services.
-  origin: b-UNCITRAL-MLIT
+  origin: b-UNCITRAL MLIT
   clause: Art. 1(l)
   citation: |-
     UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022), Art. 1(l)

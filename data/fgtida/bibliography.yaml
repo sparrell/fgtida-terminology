@@ -16,11 +16,11 @@
   citation: |-
     eIDAS: Regulation (EU) No 910/2014, as amended by Regulation (EU) 2024/1183
   publisher: European Union
-- key: b-EU-AI-Act
+- key: b-EU AI Act
   citation: "EU Artificial Intelligence Act, Regulation (EU) 2024/1689"
   publisher: European Union
   url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
-- key: b-FG-TIDA-ToR
+- key: b-FG-TIDA ToR
   citation: "FG-TIDA, *Terms of Reference*"
   publisher: ITU-T
   url: "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx"
@@ -263,7 +263,7 @@
   citation: |-
     OECD, *Recommendation of the Council on Artificial Intelligence*, OECD/LEGAL/0449 (2019, amended 2024)
   url: "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449"
-- key: b-OMG-Commons
+- key: b-OMG Commons
   citation: "OMG Commons Ontology Library, Organizations module"
   publisher: OMG
   url: "https://www.omg.org/spec/Commons/Organizations/"
@@ -275,12 +275,12 @@
   citation: "*Universal Declaration of Human Rights* (1948)"
   publisher: United Nations
   url: "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
-- key: b-UNCITRAL-MLAC
+- key: b-UNCITRAL MLAC
   citation: |-
     United Nations Commission on International Trade Law (UNCITRAL), *Model Law on Automated Contracting* (2024)
   publisher: UNCITRAL
   url: "https://uncitral.un.org/en/mlac"
-- key: b-UNCITRAL-MLIT
+- key: b-UNCITRAL MLIT
   citation: |-
     UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022)
   publisher: UNCITRAL

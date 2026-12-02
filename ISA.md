@@ -260,11 +260,14 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 00:20: The strict CSP (ISC-53) landed in phase 1 because sobelow flags its absence at high confidence (ISC-7); the Phoenix theme script moved from inline to `priv/static/theme.js`. Whether LiveView's topbar and theme toggle work under it is checked in the phase 2 browser pass.
 - 2026-12-02 00:30: Sobelow's remaining findings are low-confidence directory-traversal notes on the import task's file reads; the paths come from the operator's command line, so they stay unsuppressed and are noted in the README.
 - 2026-12-02 00:35: Commits are authored as Duncan Sparrell with a GitHub no-reply style address so no personal email lands in history; Duncan can change it before the first push.
+- 2026-12-02 00:12: Duncan approved: keep the no-reply author, in GitHub's ID form, set in the repo's git config; the 4 unpushed commits were re-authored. He reviewed the key map and confirmed that "UNCITRAL Model Law (2022)" is the identity-management and trust-services Model Law (one key, `b-UNCITRAL MLIT`).
+- 2026-12-02 00:12: Duncan chose ITU-style keys, with publisher and document separated by a space (`b-EU AI Act`, `b-OMG Commons`). Keys copied from WG0-045/046 as submitted (`b-IEEE-USA`, `b-Stanford-HAI`) stay as submitted, and `b-Merriam-Webster` keeps the hyphen that is part of the name.
 - 2026-12-02 00:35: The ISC-27 atom check runs in its own synchronous test module after a warm-up load; the first parse loads parser modules and creates their atoms, which are not from input.
 
 ## Verification
 
-- ISC-1: `git log --oneline` on `main` — a2599cc (phase 1 code and data), ee24e19 (security tests, scan fix), 0319ab9 (ISA closed)
+- ISC-1: `git log --oneline` on `main` (hashes changed 2026-12-02 when the 4 local commits took the no-reply author)
+- ISC-34: after the key-style change, `mix terms.import --force`, `mix terms.validate` and all 52 tests pass; definition ids unchanged
 - Code map for the closed criteria: `lib/fgtida_terminology/terms/{yaml_safe,yaml_emit,store,validator,rst,importer}.ex` and `lib/mix/tasks/terms.{validate,import}.ex` (F1, F2); `router.ex` CSP, `priv/static/theme.js` and `root.html.heex` (ISC-53); `scripts/scan-history.ts` (ISC-8); `scripts/import-idempotent.sh` (ISC-39); tests under `test/terms/` and `test/fgtida_terminology_web/`
 - ISC-2/3/4: LICENSE (MIT, contributors), README IPR note, SECURITY.md committed in a2599cc
 - ISC-5/6/7: `mix hex.audit`, `mix deps.audit`, `mix sobelow --exit medium` exit 0 (2026-12-02)

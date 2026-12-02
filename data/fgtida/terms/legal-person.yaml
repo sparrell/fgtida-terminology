@@ -5,7 +5,7 @@ entries:
   kind: definition
   text: |-
     party that is recognized as having rights and obligations under the law, including but not limited to the right to sue and be sued, enter into contracts, own property, and incur financial and other obligations
-  origin: b-OMG-Commons
+  origin: b-OMG Commons
   citation: |-
     OMG Commons Ontology Library, Organizations module, “legal person”
   source_notes:
