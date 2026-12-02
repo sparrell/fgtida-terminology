@@ -192,14 +192,20 @@ defmodule FgtidaTerminology.Catalog do
       phrases
       |> Enum.uniq()
       |> Enum.sort_by(&{-String.length(&1), &1})
-      |> Enum.map_join("|", &Regex.escape/1)
+      |> Enum.map_join("|", &(&1 |> Regex.escape() |> String.replace(~r/(\\\s)+/, "[\\s-]+")))
 
-    Regex.compile!("(?<![\\p{L}\\p{N}])(?:#{alts})(?:e?s)?(?![\\p{L}\\p{N}])", "iu")
+    # A hyphen joins words: "FG-EAI" is one word, so "EAI" never matches inside it,
+    # while "real person" also matches "real-person".
+    Regex.compile!(
+      "(?<![\\p{L}\\p{N}-])(?:#{alts})(?:e?s)?(?![\\p{L}\\p{N}]|-[\\p{L}\\p{N}])",
+      "iu"
+    )
   end
 
   @doc "The link target for a matched mention, singular or plural."
   def target_for(targets, mention) do
-    m = String.downcase(mention)
+    raw = String.downcase(mention)
+    m = if Map.has_key?(targets, raw), do: raw, else: String.replace(raw, ~r/[\s-]+/u, " ")
 
     targets[m] ||
       (String.ends_with?(m, "es") && targets[String.slice(m, 0..-3//1)]) ||

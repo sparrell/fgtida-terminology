@@ -35,6 +35,23 @@ defmodule FgtidaTerminologyWeb.RenderTest do
              ~s(href="/terms/entity#entity-1">entities</a>)
   end
 
+  @tag isc: 73
+  test "ISC-73 a hyphen joins words", %{c: c} do
+    r = fn t ->
+      Rst.render(t, catalog: c, self: "x", see: %{}) |> Phoenix.HTML.safe_to_string()
+    end
+
+    # never from inside a hyphenated word (like "EAI" in "FG-EAI")
+    refute r.("Within FG-entity and trust-based work.") =~ "termlink"
+    refute r.("A pre-trust step.") =~ "termlink"
+    # a multi-word term matches its hyphenated form, whole
+    assert r.("A trust-anchor key.") =~
+             ~s(<a class="termlink" href="/terms/trust-anchor">trust-anchor</a>)
+
+    # a hyphen used as a dash, with spaces, still leaves the word linkable
+    assert r.("Some - trust - here.") =~ ~s(>trust</a>)
+  end
+
   @tag isc: 72
   test "ISC-72 terms inside emphasis link; literals never do", %{c: c} do
     r = fn t, self ->
