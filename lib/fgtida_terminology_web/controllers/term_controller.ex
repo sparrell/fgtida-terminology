@@ -8,7 +8,10 @@ defmodule FgtidaTerminologyWeb.TermController do
 
     case c.by_slug[slug] do
       nil ->
-        conn |> put_status(:not_found) |> put_view(FgtidaTerminologyWeb.ErrorHTML) |> render(:"404")
+        conn
+        |> put_status(:not_found)
+        |> put_view(FgtidaTerminologyWeb.ErrorHTML)
+        |> render(:"404")
 
       t ->
         render(conn, :show,

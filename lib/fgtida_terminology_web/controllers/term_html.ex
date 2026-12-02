@@ -17,7 +17,9 @@ defmodule FgtidaTerminologyWeb.TermHTML do
         <.entry_card :for={e <- @visible} entry={e} catalog={@catalog} self={@term.slug} />
       </div>
       <details :if={@hidden != []} id="hidden-entries" class="border border-base-300 rounded-box p-3">
-        <summary class="cursor-pointer text-sm">Rejected, withdrawn or superseded ({length(@hidden)})</summary>
+        <summary class="cursor-pointer text-sm">
+          Rejected, withdrawn or superseded ({length(@hidden)})
+        </summary>
         <div class="grid gap-3 md:grid-cols-2 mt-3">
           <.entry_card :for={e <- @hidden} entry={e} catalog={@catalog} self={@term.slug} />
         </div>
@@ -32,10 +34,15 @@ defmodule FgtidaTerminologyWeb.TermHTML do
       <h1 class="text-3xl font-bold">Bibliography</h1>
       <p class="text-sm opacity-70">{length(@catalog.bib_list)} sources</p>
       <ol class="space-y-3">
-        <li :for={b <- @catalog.bib_list} id={b.anchor} class="bib-entry scroll-mt-20 border-b border-base-300 pb-3">
+        <li
+          :for={b <- @catalog.bib_list}
+          id={b.anchor}
+          class="bib-entry scroll-mt-20 border-b border-base-300 pb-3"
+        >
           <p>
             <span class="font-mono font-semibold">[{b.key}]</span>
             <span :if={b.draft?} class="badge badge-warning badge-sm ml-1">draft</span>
+            <span :if={b.missing?} class="badge badge-error badge-sm ml-1 missing">citation missing</span>
           </p>
           <p>{Rst.plain(b.citation)}</p>
           <p :if={b.publisher} class="text-sm opacity-70">{b.publisher}</p>
@@ -45,7 +52,10 @@ defmodule FgtidaTerminologyWeb.TermHTML do
           <p :if={b.url && !safe_url(b.url)} class="text-sm break-all opacity-70">{b.url}</p>
           <p :if={(cited = Catalog.cited_by(@catalog, b.key)) != []} class="text-xs opacity-80">
             Cited by:
-            <span :for={{t, i} <- Enum.with_index(cited)}><span :if={i > 0}>, </span><a href={"/terms/#{t.slug}"} class="link">{t.term}</a></span>
+            <span :for={{t, i} <- Enum.with_index(cited)}><span :if={i > 0}>, </span><a
+              href={"/terms/#{t.slug}"}
+              class="link"
+            >{t.term}</a></span>
           </p>
         </li>
       </ol>

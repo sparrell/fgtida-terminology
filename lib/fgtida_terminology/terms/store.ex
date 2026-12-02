@@ -83,7 +83,8 @@ defmodule FgtidaTerminology.Terms.Store do
         {"citation", b.citation},
         {"publisher", b[:publisher]},
         {"url", b.url},
-        {"draft", if(b.draft, do: true, else: nil)}
+        {"draft", if(b.draft, do: true, else: nil)},
+        {"missing", if(b[:missing], do: true, else: nil)}
       ]
     end)
     |> YamlEmit.encode()

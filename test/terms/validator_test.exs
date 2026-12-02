@@ -162,8 +162,13 @@ defmodule FgtidaTerminology.Terms.ValidatorTest do
   @tag isc: 15
   test "ISC-15 source notes and editor's notes are separate fields" do
     for e <- entries() do
-      assert Enum.all?(e["source_notes"] || [], &(not String.starts_with?(&1, "Editor's note")))
-      assert Enum.all?(e["editor_notes"] || [], &String.starts_with?(&1, "Editor's note"))
+      # one rule for "is this the editor's note", shared with the importer (any apostrophe, bracketed or not)
+      assert Enum.all?(
+               e["source_notes"] || [],
+               &(not FgtidaTerminology.Terms.Importer.editor_note?(&1))
+             )
+
+      assert Enum.all?(e["editor_notes"] || [], &FgtidaTerminology.Terms.Importer.editor_note?/1)
     end
   end
 

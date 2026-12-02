@@ -7,7 +7,9 @@ defmodule FgtidaTerminologyWeb.PagesTest do
 
   describe "committed FG-TIDA data" do
     @tag isc: 40
-    test "ISC-40 searching trust lists every non-hidden trust definition with its labels", %{conn: conn} do
+    test "ISC-40 searching trust lists every non-hidden trust definition with its labels", %{
+      conn: conn
+    } do
       c = Catalog.get()
       trust = c.by_slug["trust"]
       {:ok, view, html} = live(conn, ~p"/?q=trust")
@@ -20,7 +22,9 @@ defmodule FgtidaTerminologyWeb.PagesTest do
       end
 
       # the exact term comes first
-      [first | _] = Regex.scan(~r/<h2[^>]*>.*?href="\/terms\/([^"]+)"/s, html, capture: :all_but_first)
+      [first | _] =
+        Regex.scan(~r/<h2[^>]*>.*?href="\/terms\/([^"]+)"/s, html, capture: :all_but_first)
+
       assert first == ["trust"]
     end
 
@@ -45,7 +49,9 @@ defmodule FgtidaTerminologyWeb.PagesTest do
       refute has_element?(view2, "article#trust-xstr-trust-2026")
 
       # a contribution that brought no trust definition empties it
-      {:ok, view3, _} = live(conn, ~p"/?q=trust&contribution=FG-TIDA-WG0-046&source=b-ISO/IEC 24028")
+      {:ok, view3, _} =
+        live(conn, ~p"/?q=trust&contribution=FG-TIDA-WG0-046&source=b-ISO/IEC 24028")
+
       refute has_element?(view3, "article#trust-iso-iec-24028")
     end
 
@@ -63,6 +69,16 @@ defmodule FgtidaTerminologyWeb.PagesTest do
       html = conn |> get(~p"/bibliography") |> html_response(200)
       assert html =~ "<h1"
       assert html =~ ~s(id="bib-b-iso-iec-24028")
+    end
+
+    @tag isc: 67
+    test "ISC-67 the site labels a missing citation and its inline reference still links", %{conn: conn} do
+      bib = conn |> get(~p"/bibliography") |> html_response(200)
+      doc = LazyHTML.from_document(bib)
+      assert LazyHTML.query(doc, "#bib-b-nist .missing") |> LazyHTML.text() =~ "citation missing"
+
+      term = build_conn() |> get(~p"/terms/zero-trust") |> html_response(200)
+      assert term =~ ~s(href="/bibliography#bib-b-nist">[b-NIST]</a>)
     end
 
     test "an unknown term is a 404", %{conn: conn} do
@@ -83,15 +99,21 @@ defmodule FgtidaTerminologyWeb.PagesTest do
     end
 
     @tag isc: 61
-    test "ISC-61 a term page shows visible entries with labels and hides the rest in a collapsed section", %{conn: conn} do
+    test "ISC-61 a term page shows visible entries with labels and hides the rest in a collapsed section",
+         %{conn: conn} do
       html = conn |> get(~p"/terms/trust") |> html_response(200)
       doc = LazyHTML.from_document(html)
       q = &LazyHTML.query(doc, &1)
 
       assert Enum.count(q.("main > div > div > article#trust-1")) == 1
       assert q.("article#trust-1 .entry-status") |> LazyHTML.text() =~ "contributed"
-      assert q.("article#trust-1 .origin") |> LazyHTML.attribute("href") == ["/bibliography#bib-b-itu-t-x-1252"]
-      assert q.("article#trust-1 .attribution") |> LazyHTML.text() =~ "Duncan Sparrell, sFractal Consulting, FG-TIDA-WG0-047"
+
+      assert q.("article#trust-1 .origin") |> LazyHTML.attribute("href") == [
+               "/bibliography#bib-b-itu-t-x-1252"
+             ]
+
+      assert q.("article#trust-1 .attribution") |> LazyHTML.text() =~
+               "Duncan Sparrell, sFractal Consulting, FG-TIDA-WG0-047"
 
       # the rejected entry is only inside the closed <details>, never in the visible grid
       assert Enum.count(q.("details#hidden-entries article#trust-old")) == 1

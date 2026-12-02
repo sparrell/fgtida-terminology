@@ -45,12 +45,20 @@ defmodule FgtidaTerminology.SiteFixtures do
 
     anchor =
       "term: trust anchor\nslug: trust-anchor\nentries:\n" <>
-        entry("trust-anchor-1", "An authoritative entity for which trust is assumed.") <>
-        entry("trust-anchor-2", "A key that is trusted. Trust anchors are listed; trustees are not.")
+        entry(
+          "trust-anchor-1",
+          "An authoritative entity for which trust is assumed between two entities."
+        ) <>
+        entry(
+          "trust-anchor-2",
+          "A key that is trusted. Trust anchors are listed; trustees are not."
+        )
 
     entity =
       "term: entity\nslug: entity\nentries:\n" <>
-        entry("entity-1", "Something that has a separate existence and can be relied on; see trust.",
+        entry(
+          "entity-1",
+          "Something that has a separate existence and can be relied on; see trust.",
           see: "  see:\n    trust: trust-anchor-2\n"
         )
 

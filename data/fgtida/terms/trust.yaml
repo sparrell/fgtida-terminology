@@ -69,6 +69,7 @@ entries:
   source_notes:
   - |-
     NOTE – [b-ITU-T X.1252] is the baseline identity management terms and definitions Recommendation of ITU-T SG17. This definition is aligned with [b-ITU-T X.arch-design] clause 3.1.13. The previous candidate definition from [b-ITU-T Y.3052] is retained in the Bibliography for historical reference.
+  editor_notes:
   - |-
     [Editor’s Note] This is the wording of ITU-T X.1252 (04/2010), which X.1252 (04/2021) 6.87 replaced. It is kept here only because the draft uses it.
   status: contributed
@@ -225,7 +226,7 @@ entries:
   origin: b-NIST SP 800-161r1-upd1
   citation: |-
     NIST SP 800-161r1-upd1; NISTIR 7622; NISTIR 8320B; from Software Assurance in Acquisition
-  source_notes:
+  editor_notes:
   - |-
     [Editor’s Note] NISTIR 8320A has the same text without the comma.
   status: contributed

@@ -104,6 +104,9 @@ defmodule FgtidaTerminology.Terms.Validator do
             unless(b["draft"] in [nil, true, false],
               do: err(file, "entry #{i + 1}: draft must be true or false")
             ),
+            unless(b["missing"] in [nil, true, false],
+              do: err(file, "entry #{i + 1}: missing must be true or false")
+            ),
             unless(
               b["url"] == nil or
                 (is_binary(b["url"]) and String.starts_with?(b["url"], ["https://", "http://"])),
@@ -170,12 +173,21 @@ defmodule FgtidaTerminology.Terms.Validator do
       )
     ]
     |> Enum.reject(&is_nil/1)
+    |> Kernel.++(check_inline_refs(e, at, keys))
     |> Kernel.++(check_attributions(e, at))
     |> Kernel.++(check_history(e, at, statuses))
     |> Kernel.++(check_see(e, at, targets))
   end
 
   defp check_entry(_, path, _, _, _), do: [err(path, "an entry must be a mapping")]
+
+  defp check_inline_refs(e, at, keys) do
+    texts = [e["text"] | list(e["source_notes"]) ++ list(e["editor_notes"])]
+
+    for k <- FgtidaTerminology.Terms.Importer.inline_refs(texts),
+        k not in keys,
+        do: at.("inline reference [#{k}] has no bibliography entry")
+  end
 
   defp check_attributions(e, at) do
     attrs = list(e["attributions"])

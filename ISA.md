@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 48/59
+progress: 58/65
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-02T00:40:00Z
+updated: 2026-12-02T07:10:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -141,18 +141,22 @@ Why: The four submitted contributions become the first record with zero silent d
 Why: A WG0 member finds and compares every definition of a term in seconds.
 Reach: http://127.0.0.1:4000/ → searchbox "Search terms" ; /terms/<slug> → heading "<term>" ; /bibliography → heading "Bibliography"
 
-- [ ] ISC-40: Searching "trust" lists every non-hidden trust definition with its labels (source, status badge, attribution) (probe: Interceptor at desktop, phone widths).
-- [ ] ISC-41: A defined term inside a definition links to that term, longest match first, never to itself.
-- [ ] ISC-42: Anti: a `<script>` inside a definition renders as text (probe: rendering test).
+- [x] ISC-40: Searching "trust" lists every non-hidden trust definition with its labels (source, status badge, attribution) (probe: Interceptor at desktop, phone widths).
+- [x] ISC-41: A defined term inside a definition links to that term, longest match first, never to itself.
+- [x] ISC-42: Anti: a `<script>` inside a definition renders as text (probe: rendering test).
 - [x] ISC-43: Anti: the local server binds 127.0.0.1 only.
 - [x] ISC-53: Responses carry a strict Content-Security-Policy with no inline script.
-- [ ] ISC-44: The harness runs end to end: launch, ready, a search driven through the F3 `Reach:` entry, evidence captured, teardown.
-- [ ] ISC-60: Search filters (status, source, contributor, contribution) combine with the query, and the URL carries them so a search can be shared.
-- [ ] ISC-61: `/terms/<slug>` lists every non-hidden entry with origin, status badge and attribution, and holds hidden entries (rejected, withdrawn, superseded) in a collapsed section.
-- [ ] ISC-62: Every `[b-...]` inside a definition and every origin badge links to its entry on `/bibliography`.
-- [ ] ISC-63: A term mention links to the definition when its term has one visible definition, to the term page when it has several, and to the `see` override's target when one is set.
-- [ ] ISC-64: Anti: the search input is capped at 200 characters and matched as plain text, never as a regex, path or command.
-- [ ] ISC-65: Anti: a bibliography URL renders as a link only when it is http or https.
+- [x] ISC-44: The harness runs end to end: launch, ready, a search driven through the F3 `Reach:` entry, evidence captured, teardown.
+- [x] ISC-60: Search filters (status, source, contributor, contribution) combine with the query, and the URL carries them so a search can be shared.
+- [x] ISC-61: `/terms/<slug>` lists every non-hidden entry with origin, status badge and attribution, and holds hidden entries (rejected, withdrawn, superseded) in a collapsed section.
+- [x] ISC-62: Every `[b-...]` inside a definition and every origin badge links to its entry on `/bibliography`.
+- [x] ISC-63: A term mention links to the definition when its term has one visible definition, to the term page when it has several, and to the `see` override's target when one is set.
+- [x] ISC-64: Anti: the search input is capped at 200 characters and matched as plain text, never as a regex, path or command.
+- [x] ISC-65: Anti: a bibliography URL renders as a link only when it is http or https.
+- [ ] ISC-66: `mix terms.validate` fails on an inline `[b-...]` key, in a definition or a note, that has no bibliography entry.
+- [ ] ISC-67: An inline key a contribution cites without listing it imports as a bibliography entry marked `missing: true` and is reported by the importer, and the site labels it "citation missing"; no citation text is invented.
+- [ ] ISC-68: A note that starts "[Editor's Note]" or "Editor's note" (either apostrophe, any case) imports into `editor_notes`, never `source_notes`.
+- [ ] ISC-69: A plural ending in "ies" is a mention of its "y" term ("entities" links to entity).
 
 ### F4 · TR generator (phase 3)
 Why: The TR editor gets the clause in one step, in the group's own build format.
@@ -219,12 +223,19 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-39 | bash | import idempotent | empty diff | `bash scripts/import-idempotent.sh` | literal |  | integrity |
 | ISC-58 | bash | related provisions kind | 8 provisions | `mix test --only isc:58` | literal |  | integrity |
 | ISC-59 | bash | no-definition entries kind | all undefined | `mix test --only isc:59` | literal |  | integrity |
-| ISC-40 | screenshot | trust search shows all definitions | all visible at both widths | Interceptor at 127.0.0.1:4000 | literal |  | build |
+| ISC-40 | screenshot | trust search shows all definitions | all visible at both widths | Interceptor at 127.0.0.1:4000 (VerifyViewport 1440, 390) | literal |  | build |
+| ISC-40 | bash | every visible trust entry rendered with labels | pass | `mix test --only isc:40` | literal |  | liveness |
 | ISC-41 | bash | cross-link longest match no self-link | pass | `mix test --only isc:41` | literal |  | liveness |
 | ISC-42 | bash | script tag escaped | rendered as text | `mix test --only isc:42` | literal |  | liveness |
 | ISC-43 | bash | localhost bind | 127.0.0.1 only | `mix test --only isc:43` | literal |  | liveness |
 | ISC-53 | bash | CSP header strict | no unsafe-inline | `mix test --only isc:53` | literal |  | liveness |
 | ISC-44 | bash | harness full pass | exit 0 | `bun scripts/harness-pass.ts` | derived: harness |  | build |
+| ISC-60 | bash | filters combine and live in the URL | pass | `mix test --only isc:60` | literal |  | liveness |
+| ISC-61 | bash | term page labels and collapsed hidden entries | pass | `mix test --only isc:61` | literal |  | liveness |
+| ISC-62 | bash | b-refs and origin badges reach bibliography anchors | pass | `mix test --only isc:62` | literal |  | liveness |
+| ISC-63 | bash | one definition, several, see override targets | pass | `mix test --only isc:63` | literal |  | liveness |
+| ISC-64 | bash | query capped and literal | 200 chars, no regex | `mix test --only isc:64` | derived: input-safety |  | liveness |
+| ISC-65 | bash | only http(s) URLs are links | no javascript: href | `mix test --only isc:65` | derived: input-safety |  | liveness |
 | ISC-45 | bash | RST report chapters shape | pass | `mix test --only isc:45` | literal |  | integrity |
 | ISC-54 | bash | no cover block or editor in report | 0 hits | `mix test --only isc:54` | literal |  | integrity |
 | ISC-46 | eval | docx renders like ITU TR clause 3 | judge pass | rendered docx page images vs reference TR | derived: tr-style |  | build |
@@ -234,6 +245,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
+- phase 2: built 2026-12-02 (commit d8d1c8b); acceptance pending a fresh-agent browser pass (Opus, audit mode, brief = Duncan's words, the prompt file, the URL, the return shape).
 - acceptance: pass 2026-12-02 .harness/evidence/phase1-acceptance.txt — phase 1 (F1, F2, F0 repo checks) accepted by the builder's run of the real commands (`mix terms.import --from ../contributions`, `mix terms.validate`, `mix test`, audits, history scan); CLI work, so no browser acceptance owed. Phases 2–4 not started.
 
 ## Harness
@@ -268,6 +280,12 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 00:35: Commits are authored as Duncan Sparrell with a GitHub no-reply style address so no personal email lands in history; Duncan can change it before the first push.
 - 2026-12-02 00:12: Duncan approved: keep the no-reply author, in GitHub's ID form, set in the repo's git config; the 4 unpushed commits were re-authored. He reviewed the key map and confirmed that "UNCITRAL Model Law (2022)" is the identity-management and trust-services Model Law (one key, `b-UNCITRAL MLIT`).
 - 2026-12-02 00:12: Duncan chose ITU-style keys, with publisher and document separated by a space (`b-EU AI Act`, `b-OMG Commons`). Keys copied from WG0-045/046 as submitted (`b-IEEE-USA`, `b-Stanford-HAI`) stay as submitted, and `b-Merriam-Webster` keeps the hyphen that is part of the name.
+- 2026-12-02 07:00: Phase 2 criteria ISC-60..65 added before the code, from the prompt's website section (combined filters, term page, b-ref links, link targets with see overrides) plus two input-safety anti-criteria.
+- 2026-12-02 07:00: A term mention's plural ("trust anchors") is a mention of that term, so it never falls back to a shorter term or links to itself; found in the browser pass, where "trust anchors" linked its first word to "trust".
+- 2026-12-02 07:00: The browser pass found three layout defects the tests could not see: daisyUI's own `.status` class shrank the status badge (renamed `entry-status`), daisyUI card paragraphs stretched to fill the card (`[&_p]:grow-0`), and the header overlapped at 390 px (theme toggle hidden below `sm`). Term links had no visible style until `.termlink` was styled.
+- 2026-12-02 07:00: The catalog is cached in `:persistent_term` keyed by the data files' mtimes and the module's code version, so edited YAML or recompiled code never serves a stale index.
+- 2026-12-02 07:00: Sobelow adds one low-confidence DOS.Regex note on the catalog's phrase regex; its alternatives are `Regex.escape`d term names from the committed data, never user input (the query is matched with `String.contains?`), so it stays unsuppressed.
+- 2026-12-02 07:00: The harness drives the browser through the public `interceptor` CLI with a context name from `INTERCEPTOR_CONTEXT`, so the script names no private path.
 - 2026-12-02 00:35: The ISC-27 atom check runs in its own synchronous test module after a warm-up load; the first parse loads parser modules and creates their atoms, which are not from input.
 
 ## Verification
@@ -284,6 +302,10 @@ teardown: kill the mix phx.server it launched
 - ISC-29..38, 49..52, 58, 59: `mix test test/terms/importer_test.exs` pass with TERMS_SOURCE; counts 13/6/89/22, 130 attribution pairs; ISC-31 seen failing on a one-word edit, ISC-38 on a dropped attribution
 - ISC-39: `bash scripts/import-idempotent.sh` — no change
 - ISC-43/53: `test/fgtida_terminology_web/security_headers_test.exs` pass; ISC-53 seen failing with 'unsafe-inline' added
+- ISC-40: Interceptor test profile, typed "trust" into searchbox "Search terms": URL patched to `?q=trust`, 89 entries in 61 terms, "trust" first with 14 definitions; captures `.harness/evidence/search-trust-{1440,390}.png`, `term-trust-anchor-390.png`, `bibliography-1440.png`; `mix test --only isc:40` pass
+- ISC-41..42, 60..65: `test/site/render_test.exs` and `test/site/pages_test.exs` pass (64 tests total); each seen failing under a one-line mutation of the code it guards (scratch mutate.ts run 2026-12-02), and the plural rule seen failing without `(?:e?s)?`
+- ISC-44: `bun scripts/harness-pass.ts` exit 0: launch, ready, doctor, open, searchbox ref, type, live result, exact term first, attribution, teardown; evidence `.harness/evidence/harness-*.json`
+- Phase 2 code map: `lib/fgtida_terminology/{catalog,search}.ex`, `lib/fgtida_terminology_web/{rst.ex,live/search_live.ex,controllers/term_controller.ex,controllers/term_html.ex,components/term_components.ex,components/layouts.ex}`, `assets/css/app.css`; commit d8d1c8b; audits and history scan (181 versions, 0 hits) clean after it
 
 ## Not yet specified
 

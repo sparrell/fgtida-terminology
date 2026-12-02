@@ -50,6 +50,12 @@ defmodule Mix.Tasks.Terms.Import do
             "bibliography #{c.key}: kept #{inspect(c.kept)}; other wording #{inspect(c.other)}"
           )
 
+    for m <- r.missing_refs,
+        do:
+          Mix.shell().info(
+            "citation missing: [#{m.key}] is cited in #{Enum.join(m.docs, ", ")} but in no bibliography; imported as missing: true"
+          )
+
     for u <- r.unparsed, do: Mix.shell().error("unparsed #{u.doc} line #{u.line}: #{u.text}")
 
     for u <- r.unkeyed,

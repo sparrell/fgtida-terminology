@@ -157,6 +157,9 @@
 - key: b-ITU-T X.843
   citation: "Recommendation ITU-T X.843 (10/2000) \\| ISO/IEC 15945"
   publisher: ITU-T
+- key: b-ITU-T X.arch-design
+  citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
+  missing: true
 - key: b-ITU-T X.Max-trust
   citation: |-
     Draft ITU-T X.Max-trust, 1st revised baseline, SG17 C-0554 (06/2026)
@@ -178,6 +181,9 @@
 - key: b-ITU-T Y.2701
   citation: Recommendation ITU-T Y.2701 (04/2007)
   publisher: ITU-T
+- key: b-ITU-T Y.2702
+  citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
+  missing: true
 - key: b-ITU-T Y.2720
   citation: Recommendation ITU-T Y.2720 (01/2009)
   publisher: ITU-T
@@ -222,6 +228,9 @@
     "Human being." *Merriam-Webster.com Dictionary*, Merriam-Webster. Accessed 22 Nov. 2026
   publisher: Merriam-Webster
   url: "https://www.merriam-webster.com/dictionary/human%20being"
+- key: b-NIST
+  citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
+  missing: true
 - key: b-NIST SP 800-12r1
   citation: "NIST SP 800-12 Rev. 1, as given in the NIST CSRC Glossary"
   publisher: NIST
@@ -263,6 +272,9 @@
   citation: |-
     OECD, *Recommendation of the Council on Artificial Intelligence*, OECD/LEGAL/0449 (2019, amended 2024)
   url: "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449"
+- key: b-OIX-TFIS
+  citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
+  missing: true
 - key: b-OMG Commons
   citation: "OMG Commons Ontology Library, Organizations module"
   publisher: OMG

@@ -82,11 +82,13 @@ defmodule FgtidaTerminology.Terms.Importer do
 
     {terms, merges} = group_terms(entries)
     bib = mark_drafts(bib, entries)
+    {bib, missing} = add_missing_refs(bib, entries)
 
     %{
       terms: terms,
       bibliography: bib,
-      report: %{report | merged: merges, conflicts: bib_conflicts(bib)}
+      report:
+        Map.merge(report, %{merged: merges, conflicts: bib_conflicts(bib), missing_refs: missing})
     }
   end
 
@@ -237,6 +239,41 @@ defmodule FgtidaTerminology.Terms.Importer do
     end)
   end
 
+  @inline_ref ~r/\[(b-[^\]\n]+)\]/u
+
+  @doc "Every [b-...] key cited inside the given texts (an entry's text and notes)."
+  def inline_refs(texts),
+    do: for(t <- texts, is_binary(t), [_, k] <- Regex.scan(@inline_ref, t), uniq: true, do: k)
+
+  # A key cited inline (usually inside a NOTE quoted from the source) that no
+  # contribution's bibliography lists. It becomes an entry marked missing, so the
+  # validator passes and the gap stays visible; its citation is never guessed.
+  defp add_missing_refs(bib, entries) do
+    cited =
+      for e <- entries,
+          k <- inline_refs([e.text | e.source_notes ++ e.editor_notes]),
+          reduce: %{} do
+        acc -> Map.update(acc, k, [e.doc], &Enum.uniq(&1 ++ [e.doc]))
+      end
+
+    missing = for {k, docs} <- cited, not Map.has_key?(bib, k), do: %{key: k, docs: docs}
+
+    bib =
+      Enum.reduce(missing, bib, fn %{key: k, docs: docs}, bib ->
+        Map.put(bib, k, %{
+          key: k,
+          citation: "Cited in #{Enum.join(docs, ", ")} but not listed in its bibliography",
+          url: nil,
+          draft: false,
+          publisher: nil,
+          missing: true,
+          variants: []
+        })
+      end)
+
+    {bib, Enum.sort_by(missing, & &1.key)}
+  end
+
   defp mark_drafts(bib, entries) do
     draft_keys =
       for e <- entries, String.starts_with?(e.text, "[DRAFT]"), into: MapSet.new(), do: e.origin
@@ -251,7 +288,7 @@ defmodule FgtidaTerminology.Terms.Importer do
 
   defp entry_record(e, src, c, attribution) do
     {term, abbr} = split_abbreviation(e.term)
-    {editor, source_notes} = Enum.split_with(e.notes, &String.starts_with?(&1, "Editor's note"))
+    {editor, source_notes} = Enum.split_with(e.notes, &editor_note?/1)
     text = normalize(e.text)
 
     kind =
@@ -276,6 +313,9 @@ defmodule FgtidaTerminology.Terms.Importer do
       doc: c.doc
     }
   end
+
+  @doc ~S|True for the editor's note, not the source's: "[Editor's Note] ..." or "Editor's note: ...", either apostrophe, any case.|
+  def editor_note?(n), do: Regex.match?(~r/^\s*\[?\s*editor['’]s\s+note/iu, n)
 
   def normalize(s), do: s |> String.split(~r/\s+/u, trim: true) |> Enum.join(" ")
 

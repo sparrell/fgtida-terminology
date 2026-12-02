@@ -44,11 +44,21 @@ defmodule FgtidaTerminologyWeb.SearchLive do
       <section>
         <h1 class="text-2xl font-bold">Terms and candidate definitions</h1>
         <p class="text-sm opacity-70">
-          {length(@catalog.terms)} terms · {Enum.sum(Enum.map(@catalog.terms, &visible_count/1))} entries in the default view · {@catalog.group["title"]}
+          {length(@catalog.terms)} terms · {Enum.sum(Enum.map(@catalog.terms, &visible_count/1))} entries in the default view · {@catalog.group[
+            "title"
+          ]}
         </p>
       </section>
 
-      <.form for={@form} id="search-form" phx-change="search" phx-submit="search" action={~p"/"} method="get" class="space-y-3">
+      <.form
+        for={@form}
+        id="search-form"
+        phx-change="search"
+        phx-submit="search"
+        action={~p"/"}
+        method="get"
+        class="space-y-3"
+      >
         <input
           type="search"
           name="s[q]"
@@ -62,20 +72,54 @@ defmodule FgtidaTerminologyWeb.SearchLive do
           class="input input-bordered w-full text-base"
         />
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <.filter name="status" label="Status" value={@spec["status"]} options={[{"Current (default)", ""}] ++ Enum.map(Catalog.statuses(@catalog), &{&1, &1}) ++ [{"All, incl. hidden", "all"}]} />
-          <.filter name="source" label="Source" value={@spec["source"]} options={[{"Any source", ""}] ++ Enum.map(Catalog.sources(@catalog), &{&1, &1})} />
-          <.filter name="contributor" label="Contributor" value={@spec["contributor"]} options={[{"Anyone", ""}] ++ Enum.map(Catalog.contributors(@catalog), &{&1, &1})} />
-          <.filter name="contribution" label="Contribution" value={@spec["contribution"]} options={[{"Any contribution", ""}] ++ Enum.map(Catalog.contributions(@catalog), &{&1, &1})} />
+          <.filter
+            name="status"
+            label="Status"
+            value={@spec["status"]}
+            options={
+              [{"Current (default)", ""}] ++
+                Enum.map(Catalog.statuses(@catalog), &{&1, &1}) ++ [{"All, incl. hidden", "all"}]
+            }
+          />
+          <.filter
+            name="source"
+            label="Source"
+            value={@spec["source"]}
+            options={[{"Any source", ""}] ++ Enum.map(Catalog.sources(@catalog), &{&1, &1})}
+          />
+          <.filter
+            name="contributor"
+            label="Contributor"
+            value={@spec["contributor"]}
+            options={[{"Anyone", ""}] ++ Enum.map(Catalog.contributors(@catalog), &{&1, &1})}
+          />
+          <.filter
+            name="contribution"
+            label="Contribution"
+            value={@spec["contribution"]}
+            options={
+              [{"Any contribution", ""}] ++ Enum.map(Catalog.contributions(@catalog), &{&1, &1})
+            }
+          />
         </div>
         <noscript><button type="submit" class="btn btn-sm">Search</button></noscript>
       </.form>
 
       <section :if={@active?} id="results" class="space-y-6">
         <p class="text-sm opacity-70" id="result-count">
-          {@entry_count} {if @entry_count == 1, do: "entry", else: "entries"} in {length(@results)} {if length(@results) == 1, do: "term", else: "terms"}
+          {@entry_count} {if @entry_count == 1, do: "entry", else: "entries"} in {length(@results)} {if length(
+                                                                                                          @results
+                                                                                                        ) ==
+                                                                                                          1,
+                                                                                                        do:
+                                                                                                          "term",
+                                                                                                        else:
+                                                                                                          "terms"}
           <button type="button" phx-click="clear" class="link ml-2">Clear</button>
         </p>
-        <p :if={@results == []} class="opacity-70">Nothing matches. Try fewer words, or set Status to "All, incl. hidden".</p>
+        <p :if={@results == []} class="opacity-70">
+          Nothing matches. Try fewer words, or set Status to "All, incl. hidden".
+        </p>
         <div :for={r <- @results} class="term-result space-y-2">
           <h2 class="text-xl font-semibold"><.term_title term={r.term} /></h2>
           <div class="grid gap-3 md:grid-cols-2">

@@ -12,30 +12,52 @@ defmodule FgtidaTerminologyWeb.TermComponents do
   def entry_card(assigns) do
     e = assigns.entry
     bib = e.origin && assigns.catalog.bib[e.origin]
-    assigns = assign(assigns, bib: bib, draft?: (bib && bib.draft?) || String.contains?(e.text, "[DRAFT]"))
+
+    assigns =
+      assign(assigns,
+        bib: bib,
+        draft?: (bib && bib.draft?) || String.contains?(e.text, "[DRAFT]")
+      )
 
     ~H"""
     <article id={@entry.id} class="entry card bg-base-100 border border-base-300 scroll-mt-20">
       <div class="card-body p-4 gap-2 [&_p]:grow-0">
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
           <.origin_badge entry={@entry} bib={@bib} />
-          <span :if={@entry.clause} class="badge badge-ghost badge-sm" title="Clause">{clause_label(@entry.clause)}</span>
+          <span
+            :if={@entry.clause}
+            class="badge badge-ghost badge-sm"
+            title={"Clause: " <> @entry.clause}
+          >{clause_label(@entry.clause)}</span>
           <span :if={@draft?} class="badge badge-warning badge-sm">draft source</span>
-          <span :if={@entry.kind != "definition"} class="badge badge-outline badge-sm">{kind_label(@entry.kind)}</span>
+          <span :if={@entry.kind != "definition"} class="badge badge-outline badge-sm">{kind_label(
+            @entry.kind
+          )}</span>
           <span class={["badge badge-sm entry-status", status_class(@entry.status)]}>{@entry.status}</span>
         </div>
 
-        <p :if={@entry.text != ""} class="definition whitespace-pre-line leading-relaxed">{Rst.render(@entry.text, catalog: @catalog, self: @self, see: @entry.see)}</p>
+        <p :if={@entry.text != ""} class="definition whitespace-pre-line leading-relaxed">
+          {Rst.render(@entry.text, catalog: @catalog, self: @self, see: @entry.see)}
+        </p>
         <p :if={@entry.text == ""} class="italic opacity-70">No definition given in the source.</p>
 
         <ul :if={@entry.source_notes != []} class="notes text-sm space-y-1 opacity-90">
-          <li :for={n <- @entry.source_notes} class="whitespace-pre-line">{Rst.plain(n, catalog: @catalog)}</li>
+          <li :for={n <- @entry.source_notes} class="whitespace-pre-line">
+            {Rst.plain(n, catalog: @catalog)}
+          </li>
         </ul>
-        <ul :if={@entry.editor_notes != []} class="notes text-sm space-y-1 border-l-2 border-info pl-2">
-          <li :for={n <- @entry.editor_notes} class="whitespace-pre-line"><span class="font-semibold">Editor's note:</span> {Rst.plain(n, catalog: @catalog)}</li>
+        <ul
+          :if={@entry.editor_notes != []}
+          class="notes text-sm space-y-1 border-l-2 border-info pl-2"
+        >
+          <li :for={n <- @entry.editor_notes} class="whitespace-pre-line">
+            <span class="font-semibold">Editor's note:</span> {Rst.plain(n, catalog: @catalog)}
+          </li>
         </ul>
 
-        <p :if={@entry.citation} class="citation text-xs opacity-70">Source: {Rst.plain(@entry.citation, catalog: @catalog)}</p>
+        <p :if={@entry.citation} class="citation text-xs opacity-70">
+          Source: {Rst.plain(@entry.citation, catalog: @catalog)}
+        </p>
 
         <p :for={a <- @entry.attributions} class="attribution text-xs opacity-80">
           {attribution(a)}
@@ -51,13 +73,22 @@ defmodule FgtidaTerminologyWeb.TermComponents do
 
   defp origin_badge(assigns) do
     ~H"""
-    <a :if={@bib} href={"/bibliography##{@bib.anchor}"} class="badge badge-primary badge-sm origin" title={@bib.citation}>
+    <a
+      :if={@bib}
+      href={"/bibliography##{@bib.anchor}"}
+      class="badge badge-primary badge-sm origin"
+      title={plain_text(@bib.citation)}
+    >
       [{@bib.key}]
     </a>
     <span :if={!@bib && @entry.origin in [nil, "new"]} class="badge badge-accent badge-sm origin">[new]</span>
     <span :if={!@bib && @entry.origin not in [nil, "new"]} class="badge badge-sm origin">[{@entry.origin}]</span>
     """
   end
+
+  @doc "Citation text without RST inline markup, for attributes such as title."
+  def plain_text(s) when is_binary(s), do: String.replace(s, ~r/\*\*|\*|``/, "")
+  def plain_text(_), do: nil
 
   def attribution(a) when is_map(a) do
     [a["contributor"], a["organization"], a["contribution"]]
@@ -87,7 +118,9 @@ defmodule FgtidaTerminologyWeb.TermComponents do
 
   def term_title(assigns) do
     ~H"""
-    <a :if={@link} href={"/terms/#{@term.slug}"} class="link link-hover">{@term.term}</a><span :if={!@link}>{@term.term}</span><span
+    <a :if={@link} href={"/terms/#{@term.slug}"} class="link link-hover">{@term.term}</a><span :if={
+      !@link
+    }>{@term.term}</span><span
       :if={@term.abbreviation}
       class="opacity-60 font-normal"
     > ({@term.abbreviation})</span>

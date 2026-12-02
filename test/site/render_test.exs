@@ -29,6 +29,12 @@ defmodule FgtidaTerminologyWeb.RenderTest do
     assert h =~ ~s(>Entity</a>)
   end
 
+  @tag isc: 69
+  test "ISC-69 an -ies plural links to its -y term", %{c: c} do
+    assert html(c, "trust-anchor", "trust-anchor-1") =~
+             ~s(href="/terms/entity#entity-1">entities</a>)
+  end
+
   @tag isc: 42
   test "ISC-42 a script tag in a definition renders as text", %{c: c} do
     h = html(c, "trust", "trust-1")
@@ -52,6 +58,7 @@ defmodule FgtidaTerminologyWeb.RenderTest do
     # trust has one visible (the other is rejected), so a plain mention goes to that definition
     assert html(c, "trust-anchor", "trust-anchor-1") =~ ~s(href="/terms/trust#trust-1">trust</a>)
     # entity's see override sends "trust" to trust-anchor-2 instead
-    assert html(c, "entity", "entity-1") =~ ~s(href="/terms/trust-anchor#trust-anchor-2">trust</a>)
+    assert html(c, "entity", "entity-1") =~
+             ~s(href="/terms/trust-anchor#trust-anchor-2">trust</a>)
   end
 end

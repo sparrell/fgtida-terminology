@@ -138,7 +138,8 @@ defmodule FgtidaTerminology.Catalog do
       citation: b["citation"] || "",
       publisher: blank_nil(b["publisher"]),
       url: blank_nil(b["url"]),
-      draft?: b["draft"] == true
+      draft?: b["draft"] == true,
+      missing?: b["missing"] == true
     }
   end
 
@@ -160,6 +161,14 @@ defmodule FgtidaTerminology.Catalog do
           into: %{} do
         {String.downcase(phrase), %{slug: t.slug, href: term_href(t)}}
       end
+
+    # "entity" is also matched as "entities"; s/es plurals are handled in the regex.
+    targets =
+      Enum.reduce(targets, targets, fn {p, tgt}, acc ->
+        if String.ends_with?(p, "y") and String.length(p) > 2,
+          do: Map.put_new(acc, String.slice(p, 0..-2//1) <> "ies", tgt),
+          else: acc
+      end)
 
     {phrase_regex(Map.keys(targets)), targets}
   end
@@ -226,7 +235,15 @@ defmodule FgtidaTerminology.Catalog do
   def contributions(c), do: attribution_values(c, "contribution")
 
   defp attribution_values(c, field) do
-    for(t <- c.terms, e <- t.entries, a <- e.attributions, is_map(a), v = a[field], is_binary(v), do: v)
+    for(
+      t <- c.terms,
+      e <- t.entries,
+      a <- e.attributions,
+      is_map(a),
+      v = a[field],
+      is_binary(v),
+      do: v
+    )
     |> Enum.uniq()
     |> Enum.sort()
   end

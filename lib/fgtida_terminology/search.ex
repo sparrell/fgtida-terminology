@@ -51,7 +51,11 @@ defmodule FgtidaTerminology.Search do
           true -> Enum.filter(entries, &entry_matches?(&1, q))
         end
 
-      if shown == [], do: [], else: [%{term: t, entries: shown, name_match?: name_match?, rank: rank(t, q, name_match?)}]
+      if shown == [],
+        do: [],
+        else: [
+          %{term: t, entries: shown, name_match?: name_match?, rank: rank(t, q, name_match?)}
+        ]
     end)
     |> Enum.sort_by(&{&1.rank, String.downcase(&1.term.term)})
   end
@@ -70,7 +74,8 @@ defmodule FgtidaTerminology.Search do
 
   defp rank(_t, _q, false), do: 3
 
-  defp names(t), do: Enum.reject([t.term, t.abbreviation], &is_nil/1) |> Enum.map(&String.downcase/1)
+  defp names(t),
+    do: Enum.reject([t.term, t.abbreviation], &is_nil/1) |> Enum.map(&String.downcase/1)
 
   defp name_match?(t, q), do: Enum.any?(names(t), &String.contains?(&1, q))
 
@@ -79,7 +84,9 @@ defmodule FgtidaTerminology.Search do
       [e.text, e.origin, e.clause, e.citation, e.status] ++
         e.source_notes ++
         e.editor_notes ++
-        Enum.flat_map(e.attributions, fn a -> [a["contributor"], a["organization"], a["contribution"]] end)
+        Enum.flat_map(e.attributions, fn a ->
+          [a["contributor"], a["organization"], a["contribution"]]
+        end)
 
     Enum.any?(fields, fn f -> is_binary(f) and String.contains?(String.downcase(f), q) end)
   end
