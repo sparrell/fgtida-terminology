@@ -169,6 +169,12 @@ Why: The TR editor gets the clause in one step, in the group's own build format.
 - [ ] ISC-54: Anti: report output carries no cover block, no editor name.
 - [ ] ISC-46: The `--format docx` output renders like clause 3 of a real ITU TR (probe: rendered page images judged against a real TR).
 - [ ] ISC-55: The `--format pdf` output renders like clause 3 of a real ITU TR (probe: rendered page images judged against a real TR).
+- [ ] ISC-74: A definition with a bibliography origin is listed under "3.1 Terms defined elsewhere" with its `[b-...]` key; a `new` one under "3.2 Terms defined in this Technical Report" marked `[new]`; each is numbered 3.1.n or 3.2.n, sorted by term.
+- [ ] ISC-75: The bibliography lists exactly the keys the reported entries cite (origins and inline keys in text and notes), in ITU order: ITU-T Recommendations by series and number, then ISO and ISO/IEC by number, then the rest alphabetically.
+- [ ] ISC-76: Only `definition` entries at the requested statuses reach the report; the default status is the top of the group's ladder; asking for a hidden status (rejected, withdrawn, superseded) is refused.
+- [ ] ISC-77: Every reported definition's text, source notes and editor's notes appear verbatim, and a `citation missing` source is printed as "citation missing", never filled in.
+- [ ] ISC-78: Anti: a selection with no definitions exits non-zero with the reason, never writes an empty clause silently.
+- [ ] ISC-79: pandoc reads the generated RST with `--fail-if-warnings`.
 
 ### F5 · Public site and web editing (phase 4, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
@@ -244,6 +250,12 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-54 | bash | no cover block or editor in report | 0 hits | `mix test --only isc:54` | literal |  | integrity |
 | ISC-46 | eval | docx renders like ITU TR clause 3 | judge pass | rendered docx page images vs reference TR | derived: tr-style |  | build |
 | ISC-55 | eval | pdf renders like ITU TR clause 3 | judge pass | rendered pdf page images vs reference TR | derived: tr-style |  | build |
+| ISC-74 | bash | 3.1 elsewhere, 3.2 new, numbered and sorted | pass | `mix test --only isc:74` | literal |  | integrity |
+| ISC-75 | bash | bibliography exact and in ITU order | pass | `mix test --only isc:75` | literal |  | integrity |
+| ISC-76 | bash | status and kind selection | pass | `mix test --only isc:76` | literal |  | integrity |
+| ISC-77 | bash | verbatim text and notes, missing citations flagged | pass | `mix test --only isc:77` | derived: verbatim |  | integrity |
+| ISC-78 | bash | empty selection fails loud | non-zero exit | `mix test --only isc:78` | derived: fail-loud |  | liveness |
+| ISC-79 | bash | generated RST parses cleanly | exit 0 | `mix test --only isc:79` | literal |  | build |
 | ISC-47 | manual | STRIDE threat model written before phase 4 | file reviewed | review docs/threat-model.md before any public deploy | literal |  | build |
 | ISC-56 | manual | ASVS checks before phase 4 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
 

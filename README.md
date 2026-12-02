@@ -2,8 +2,8 @@
 
 Candidate terms, definitions and bibliography for the terminology Technical Report of the
 ITU-T Focus Group on Trust and Identity for Humans and Agentic AI (FG-TIDA), kept as plain
-YAML in git, with a read-only site to search and compare them and (coming) a generator for
-the TR's terminology clause.
+YAML in git, with a read-only site to search and compare them and a generator for the TR's
+terminology clause and bibliography.
 
 ## Contributing
 
@@ -33,8 +33,28 @@ Statuses for `fgtida`: `contributed` → `wg0` → `fg`, plus `rejected`, `withd
 ```
 mix terms.validate                     # schema, ids, keys, statuses, attributions; non-zero on any problem
 mix terms.import --from <dir>          # seed from submitted RST contributions (see below)
+mix terms.report --format docx,pdf     # the TR terms clause and bibliography (see below)
 mix test                               # all checks; tests tagged :source need TERMS_SOURCE
 ```
+
+`terms.report` writes the terms clause and bibliography in ITU Technical Report style to the
+group's `output_path` (or `--out DIR`):
+
+- `02_definitions.rst` and `07_references.rst`, chapters that drop into an FG-TIDA
+  `spec-template` repo, whose own build numbers the sections. Terms defined elsewhere carry
+  their `[b-...]` key, terms defined in the report carry `[new]`, each numbered 3.1.n or
+  3.2.n (`--clause N` for another clause number). The bibliography holds only the sources
+  cited, ITU-T Recommendations first, then ISO and ISO/IEC, then the rest.
+- `--format docx`: `terms-clause.docx`, made by pandoc with `priv/report/reference.docx`
+  (ITU template look: A4, Times New Roman 12 pt, bibliography as hanging-indent "Reftext"
+  paragraphs). Rebuild that file with `bun scripts/make-reference-docx.ts`.
+- `--format pdf`: `terms-clause.pdf`, pandoc HTML printed by headless Chrome (set `CHROME`
+  if it is not in the default place).
+
+`--status` picks which definitions go in (default: the top of the ladder, `fg`; a comma
+list such as `wg0,fg` works). Hidden statuses are refused, and a selection with no
+definitions is an error rather than an empty clause. The output has no cover page and names
+no editor. Needs pandoc 3.
 
 `terms.import` reads `SUBMITTED.md` in the directory given and every listed package with a
 `src/doc/chapters/02_definitions.rst`. Citations written as `[b-key]` use the package's
@@ -45,7 +65,8 @@ unless `--force` is given, so it is for seeding, never for data the group has si
 
 ## Requirements
 
-Elixir 1.20 on Erlang/OTP 29 (see `.tool-versions`). No database.
+Elixir 1.20 on Erlang/OTP 29 (see `.tool-versions`). No database. pandoc 3 and Chrome for
+`terms.report --format docx|pdf`.
 
 ## Security
 
