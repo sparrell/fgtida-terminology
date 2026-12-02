@@ -39,7 +39,12 @@ defmodule FgtidaTerminologyWeb.TermComponents do
         <p :if={@entry.text != ""} class="definition whitespace-pre-line leading-relaxed">
           {Rst.render(@entry.text, catalog: @catalog, self: @self, see: @entry.see)}
         </p>
-        <p :if={@entry.text == ""} class="italic opacity-70">No definition given in the source.</p>
+        <p :if={@entry.text == "" and @entry.kind != "provision"} class="italic opacity-70">
+          No definition given in the source.
+        </p>
+        <p :if={@entry.text == "" and @entry.kind == "provision"} class="italic opacity-70">
+          Text not quoted; see the linked source.
+        </p>
 
         <ul :if={@entry.source_notes != []} class="notes text-sm space-y-1 opacity-90">
           <li :for={n <- @entry.source_notes} class="whitespace-pre-line">

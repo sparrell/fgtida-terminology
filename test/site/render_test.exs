@@ -92,6 +92,27 @@ defmodule FgtidaTerminologyWeb.RenderTest do
     assert h =~ "<strong>firm</strong>"
   end
 
+  @tag isc: 90
+  test "ISC-90 an RST hyperlink links only for http and https; a :ref: role shows its text" do
+    r = fn t -> Rst.plain(t) |> Phoenix.HTML.safe_to_string() end
+
+    assert r.("[`RFC 8693 (Jan 2020), § 4.1 <https://www.rfc-editor.org/rfc/rfc8693.html>`__]") ==
+             ~s|[<a class="extlink" href="https://www.rfc-editor.org/rfc/rfc8693.html" rel="noopener noreferrer">RFC 8693 (Jan 2020), § 4.1</a>]|
+
+    assert r.("`named <http://example.org/a?b=1&c=2>`_") =~
+             ~s(href="http://example.org/a?b=1&amp;c=2")
+
+    h = r.("`x <javascript:alert(1)>`__ and `y <data:text/html,hi>`__")
+    refute h =~ "<a"
+    assert h == "x and y"
+
+    assert r.("See the :ref:`Louisiana mandate entry <louisiana-mandate>`.") ==
+             "See the Louisiana mandate entry."
+
+    assert r.("``literal <x>``") == "<code>literal &lt;x&gt;</code>"
+    assert r.("`<script>` <https://e.org>`__") =~ "&lt;script&gt;"
+  end
+
   @tag isc: 62
   test "ISC-62 a [b-...] reference links to its bibliography entry", %{c: c} do
     h = html(c, "trust", "trust-1")

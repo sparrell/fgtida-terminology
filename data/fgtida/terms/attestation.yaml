@@ -1,0 +1,38 @@
+term: attestation
+slug: attestation
+entries:
+- id: attestation-iso-iec-17000
+  kind: definition
+  text: |-
+    issue of a statement, based on a decision (7.2), that fulfilment of specified requirements (5.1) has been demonstrated
+  origin: b-ISO/IEC 17000
+  clause: "§ 7.3"
+  citation: |-
+    `ISO/IEC 17000:2020, second edition (May 2020), § 7.3 <https://www.iso.org/standard/73029.html>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: attestation-nist-sp-800-63-4
+  kind: provision
+  text: ""
+  origin: b-NIST SP 800-63-4
+  clause: "Appendix B, Glossary"
+  citation: |-
+    `NIST SP 800-63-4, final (Jul 2025), Appendix B, Glossary <https://pages.nist.gov/800-63-4/sp800-63.html#def>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

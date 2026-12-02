@@ -2,8 +2,9 @@ defmodule FgtidaTerminologyWeb.Rst do
   @moduledoc """
   Renders the RST inline markup used inside text fields to safe HTML.
 
-  Handled: `**strong**`, `*emphasis*`, ` ``literal`` ` and `[b-key]` bibliography
-  references. Every piece of input text is HTML-escaped before it is placed, so markup
+  Handled: `**strong**`, `*emphasis*`, ` ``literal`` `, `[b-key]` bibliography
+  references, external hyperlinks (`` `text <url>`__ ``, linked only for http and https)
+  and `:ref:` roles (shown as their text). Every piece of input text is HTML-escaped before it is placed, so markup
   in the data can never become a tag. Plain text runs also get term cross-links
   (`FgtidaTerminology.Catalog` builds the phrase index, longest phrase first); a
   mention of the term being rendered stays plain text.
@@ -12,7 +13,7 @@ defmodule FgtidaTerminologyWeb.Rst do
   alias FgtidaTerminology.Catalog
   import Phoenix.HTML, only: [html_escape: 1]
 
-  @inline ~r/(\*\*[^*\n]+\*\*)|(``[^`\n]+``)|(\*[^*\s][^*\n]*?\*)|(\[b-[^\]\n]+\])/u
+  @inline ~r/(:ref:`[^`\n]+`)|(`[^`\n]+?\s<[^>\s]+>`__?)|(\*\*[^*\n]+\*\*)|(``[^`\n]+``)|(\*[^*\s][^*\n]*?\*)|(\[b-[^\]\n]+\])/u
 
   @doc """
   Render `text`. Options: `:catalog` (for links; without it nothing is linked),
@@ -34,6 +35,33 @@ defmodule FgtidaTerminologyWeb.Rst do
 
   @doc "Render markup and bibliography links, without term cross-links."
   def plain(text, opts \\ []), do: render(text, Keyword.put(opts, :links, false))
+
+  defp segment(":ref:" <> rest, _c, _ctx) do
+    inner = String.trim(rest, "`")
+
+    case Regex.run(~r/^(.+?)\s<[^>]+>$/s, inner) do
+      [_, text] -> esc(text)
+      _ -> esc(inner)
+    end
+  end
+
+  defp segment("`" <> rest = s, c, ctx) when binary_part(rest, 0, 1) != "`" do
+    case Regex.run(~r/^(.+?)\s<([^>\s]+)>`__?$/s, rest) do
+      [_, text, url] ->
+        if Regex.match?(~r/^https?:\/\//i, url),
+          do: [
+            ~s(<a class="extlink" href="),
+            esc(url),
+            ~s(" rel="noopener noreferrer">),
+            esc(text),
+            "</a>"
+          ],
+          else: esc(text)
+
+      _ ->
+        link_text(s, c, ctx)
+    end
+  end
 
   defp segment("**" <> rest = s, c, ctx) do
     if String.ends_with?(rest, "**") and byte_size(rest) > 2,

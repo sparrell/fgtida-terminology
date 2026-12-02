@@ -106,13 +106,15 @@
 
 /* Term cross-links and bibliography references: visible as links wherever they appear. */
 a.termlink,
-a.bibref {
+a.bibref,
+a.extlink {
   color: var(--color-primary);
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 3px;
 }
 a.termlink:hover,
-a.bibref:hover {
+a.bibref:hover,
+a.extlink:hover {
   text-decoration-style: solid;
 }

@@ -80,6 +80,8 @@ defmodule FgtidaTerminology.Terms.Importer do
         {entries ++ Enum.reverse(new_entries), bib, rep}
       end)
 
+    {entries, bib, report} = add_manifests(entries, bib, report, import_dir)
+
     {terms, merges} = group_terms(entries)
     bib = mark_drafts(bib, entries)
     {bib, missing} = add_missing_refs(bib, entries)
@@ -93,6 +95,131 @@ defmodule FgtidaTerminology.Terms.Importer do
   end
 
   defp empty_report, do: %{unparsed: [], unkeyed: [], counts: %{}, merged: [], conflicts: []}
+
+  # ---------- reviewed manifests (contributions by others, in layouts the RST parser
+  # does not read). One file per contribution under `import/<group>/manifests/`; its
+  # text fields are verbatim from the contribution named in `source_file`, and its
+  # attributions are that contribution's own authors.
+
+  @kinds ~w(definition provision undefined)
+
+  @doc "The manifest files under `import_dir`, in name order."
+  def manifest_files(import_dir),
+    do: Path.wildcard(Path.join([import_dir, "manifests", "*.yaml"])) |> Enum.sort()
+
+  @doc "Load and check one manifest; `{:ok, map}` or `{:error, [reason]}`."
+  def load_manifest(path) do
+    with {:ok, m} when is_map(m) <- YamlSafe.load_file(path) do
+      errs =
+        [
+          unless(str?(m["contribution"]), do: "contribution is required"),
+          unless(str?(to_s(m["date"])), do: "date is required"),
+          unless(str?(m["source_file"]), do: "source_file is required"),
+          unless(
+            is_list(m["attributions"]) and m["attributions"] != [] and
+              Enum.all?(
+                m["attributions"],
+                &(str?(&1["contributor"]) and str?(&1["organization"]))
+              ),
+            do: "attributions need contributor and organization"
+          ),
+          unless(is_list(m["entries"]) and m["entries"] != [], do: "entries are required")
+        ] ++
+          for {e, i} <- Enum.with_index(List.wrap(m["entries"]), 1),
+              msg <- manifest_entry_errors(e),
+              do: "entry #{i}: #{msg}"
+
+      case Enum.reject(errs, &is_nil/1) do
+        [] -> {:ok, m}
+        list -> {:error, Enum.map(list, &"#{path}: #{&1}")}
+      end
+    else
+      {:ok, _} -> {:error, ["#{path}: a manifest must be a mapping"]}
+      {:error, e} -> {:error, ["#{path}: #{inspect(e)}"]}
+    end
+  end
+
+  defp manifest_entry_errors(e) when is_map(e) do
+    [
+      unless(str?(e["term"]), do: "term is required"),
+      unless(e["kind"] in @kinds, do: "kind must be one of #{Enum.join(@kinds, ", ")}"),
+      unless(str?(e["origin"]), do: "origin is required"),
+      unless(is_binary(e["text"] || ""), do: "text must be a string")
+    ]
+    |> Enum.reject(&is_nil/1)
+  end
+
+  defp manifest_entry_errors(_), do: ["an entry must be a mapping"]
+
+  defp add_manifests(entries, bib, report, import_dir) do
+    Enum.reduce(manifest_files(import_dir), {entries, bib, report}, fn path, {acc, bib, rep} ->
+      case load_manifest(path) do
+        {:error, errs} ->
+          {acc, bib,
+           update_in(
+             rep.unparsed,
+             &(&1 ++ Enum.map(errs, fn e -> %{doc: path, line: 0, text: e} end))
+           )}
+
+        {:ok, m} ->
+          doc = m["contribution"]
+          date = to_s(m["date"])
+
+          bib =
+            Enum.reduce(List.wrap(m["bibliography"]), bib, fn b, bib ->
+              add_bib(bib, %{
+                bib: %{
+                  key: b["key"],
+                  citation: b["citation"],
+                  url: b["url"],
+                  draft: b["draft"] == true,
+                  publisher: b["publisher"]
+                }
+              })
+            end)
+
+          attributions =
+            for a <- m["attributions"],
+                do: [
+                  {"contributor", a["contributor"]},
+                  {"organization", a["organization"]},
+                  {"date", date},
+                  {"contribution", doc}
+                ]
+
+          new =
+            for e <- m["entries"] do
+              %{
+                term: e["term"],
+                abbreviation: e["abbreviation"],
+                kind: e["kind"],
+                text: normalize(e["text"] || ""),
+                origin: e["origin"],
+                clause: blank(to_s(e["clause"])),
+                citation: e["citation"],
+                source_notes: Enum.map(List.wrap(e["source_notes"]), &normalize/1),
+                editor_notes: Enum.map(List.wrap(e["editor_notes"]), &normalize/1),
+                attributions: attributions,
+                history: [[{"status", "contributed"}, {"date", date}, {"by", doc}]],
+                doc: doc,
+                source_slug:
+                  if(e["origin"] == "new",
+                    do: "new-" <> Store.slugify(String.replace(doc, ~r/^FG-TIDA-/, "")),
+                    else: nil
+                  )
+              }
+            end
+
+          {acc ++ new, bib, update_in(rep.counts, &Map.put(&1, doc, length(new)))}
+      end
+    end)
+  end
+
+  defp str?(s), do: is_binary(s) and String.trim(s) != ""
+  defp to_s(nil), do: nil
+  defp to_s(s) when is_binary(s), do: s
+  defp to_s(%Date{} = d), do: Date.to_iso8601(d)
+  defp to_s(x), do: to_string(x)
 
   @doc "Rows of SUBMITTED.md whose package holds a definitions chapter."
   def submitted(source_dir) do
@@ -376,6 +503,8 @@ defmodule FgtidaTerminology.Terms.Importer do
 
     out
   end
+
+  defp source_slug(%{source_slug: s}) when is_binary(s), do: s
 
   defp source_slug(e) do
     key = e.origin |> String.replace_prefix("b-", "") |> String.replace(~r/^ITU-T /, "")

@@ -1,0 +1,24 @@
+term: evidence freshness
+slug: evidence-freshness
+entries:
+- id: evidence-freshness-new-wg0-044
+  kind: definition
+  text: |-
+    The property that authorization evidence carries the time at which its underlying facts were observed, so that a relying party can judge whether the determination still stands at the time of reliance.
+  origin: new
+  clause: "2.10"
+  source_notes:
+  - |-
+    Boundary - Freshness concerns the observation time of the facts, not the expiry time of the token; a valid token can carry stale evidence.
+  - |-
+    Alignment - Consistent with the observation-time position raised in IETF WIMSE discussions of authorization evidence.
+  status: contributed
+  attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-044
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-044

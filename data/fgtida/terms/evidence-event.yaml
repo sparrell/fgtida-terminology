@@ -1,0 +1,21 @@
+term: Evidence event
+slug: evidence-event
+entries:
+- id: evidence-event-new-wg0-002
+  kind: definition
+  text: |-
+    An occurrence eligible to trigger a state transition in an eligibility state machine because it arrives as a checkable record: a complaint, a drift signal, an audit finding, a monitoring alarm. An event that cannot be recorded is not an evidence event, whatever its urgency.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: themes#33"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

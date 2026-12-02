@@ -1,0 +1,21 @@
+term: Stale decision
+slug: stale-decision
+entries:
+- id: stale-decision-new-wg0-002
+  kind: definition
+  text: |-
+    A governed decision marked as no longer current without thereby being reversed. Staleness is a status distinct from revocation: the decision's validity window has closed, while its record remains authoritative about what was decided and on what inputs.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: themes#33"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

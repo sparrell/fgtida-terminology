@@ -1,0 +1,21 @@
+term: Registry (LGD-I)
+slug: registry-lgd-i
+entries:
+- id: registry-lgd-i-new-wg0-002
+  kind: definition
+  text: |-
+    The law that every governed entity is registered at birth: before an agent, model, tool, or dataset may act within a governed domain, its identity and configuration are entered into a registry whose records persist across the whole lifecycle. Registration is an obligation, not an honor.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: lgd-theory; demonstrated: lgd-medai-demo Act I"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

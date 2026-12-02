@@ -1,0 +1,21 @@
+term: Silent-failure mode
+slug: silent-failure-mode
+entries:
+- id: silent-failure-mode-new-wg0-002
+  kind: definition
+  text: |-
+    A named, recurring pattern that produces silent failures. Each catalog entry carries a runnable reproduction, a fixing recipe, and a negative control, with status and an as-of date.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "runnable: silent-failure-catalog"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

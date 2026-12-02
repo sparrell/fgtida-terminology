@@ -21,3 +21,31 @@ entries:
   - status: contributed
     date: "2026-11-23"
     by: FG-TIDA-WG0-045
+- id: task-a2a
+  kind: definition
+  text: |-
+    A Task is the unit of work that an Agent Client asks an Agent Server to carry out on behalf of its Principal. A Task is stateful, has a stable identifier (in A2A, the ``task_id``) and a lifecycle that the Agent Server tracks as task state, for example submitted, working, authentication required, and completed or failed [b-A2A]. A task may be long-running: the Agent Server may work asynchronously, stream partial results, or pause and resume after the Agent Client has gone offline. The task, rather than any single connection or request, is therefore the unit to which the Agent Server’s identity requirements and the Agent Client’s proofs are bound.
+  origin: b-A2A
+  clause: "2.1.2"
+  status: contributed
+  attributions:
+  - contributor: Debora Comparin
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Ward Duchamps
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Paul Sydney Orozco
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Alejandro Yonatan Arguello
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-060

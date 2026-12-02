@@ -1,0 +1,21 @@
+term: authority
+slug: authority
+entries:
+- id: authority-wex-authority
+  kind: definition
+  text: |-
+    Authority is the official permission or right to act, often on behalf of another.
+  origin: b-Wex authority
+  clause: opening sentence
+  citation: |-
+    `Cornell Legal Information Institute, Wex, authority (reviewed Jun 2021), opening sentence <https://www.law.cornell.edu/wex/authority>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

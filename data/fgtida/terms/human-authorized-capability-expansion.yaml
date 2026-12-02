@@ -1,0 +1,27 @@
+term: Human-authorized capability expansion
+slug: human-authorized-capability-expansion
+entries:
+- id: human-authorized-capability-expansion-new-wg0-002
+  kind: definition
+  text: |-
+    a transition that enlarges an agent's capability envelope, permitted only with a distinct human authorization in addition to any evidence.
+  origin: new
+  clause: "4, C4"
+  source_notes:
+  - |-
+    **Source sentence (#40):** "A bright-line rule: even when evidence is present, a capability-expansion transition is denied unless a distinct human authorization flag is set. Authority is not capability; crossing a capability tier requires a human receipt."
+  - |-
+    **Mapping:** WG2 — "Release authority for escalated actions, and human oversight operations generally, are addressed by the work under FG-TIDA/themes#16" (WG2 charter line 138; #16 open, leigao-research). This term is the gate-side statement of that work.
+  - "**Conflict:** none."
+  - |-
+    **Instance:** the script's human-authorization flag — a capability-expansion transition is denied without it (one of the seven self-checks, TEST-RUN.txt).
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

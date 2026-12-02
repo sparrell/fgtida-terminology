@@ -1,0 +1,20 @@
+term: Endorsement
+slug: endorsement
+entries:
+- id: endorsement-ietf-rfc-9334
+  kind: provision
+  text: ""
+  origin: b-IETF RFC 9334
+  clause: "§§ 4.2, 8.2–8.3"
+  citation: |-
+    `IETF RFC 9334 (Jan 2023), §§ 4.2, 8.2–8.3 <https://www.rfc-editor.org/rfc/rfc9334.html#section-4.2>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

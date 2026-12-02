@@ -1,0 +1,21 @@
+term: Authorship record
+slug: authorship-record
+entries:
+- id: authorship-record-new-wg0-002
+  kind: definition
+  text: |-
+    The field recording who fixed an expected outcome, under what standing, against what reference. Recording authorship is provenance, not a vote.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: lgd-theory; demonstrated: themes#21"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

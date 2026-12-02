@@ -1,0 +1,39 @@
+term: Verifier
+slug: verifier
+entries:
+- id: verifier-new-wg0-002
+  kind: definition
+  text: |-
+    A third party that checks a record, credential, or attestation against a reference. Distinct from Verifier (reinforcement-learning sense, Blanco #51 4.1.150): a function scoring verifiable rewards.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "(trust sense)"
+  - "note offered: themes#51 comment, 2026-10-27"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002
+- id: verifier-fg-tida-wg2-005
+  kind: provision
+  text: ""
+  origin: b-FG-TIDA-WG2-005
+  clause: Terms and definitions
+  citation: |-
+    `FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

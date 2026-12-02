@@ -1,0 +1,30 @@
+term: AI agent identity
+slug: ai-agent-identity
+entries:
+- id: ai-agent-identity-xstr-id-aa-dis
+  kind: definition
+  text: |-
+    Digital identity assigned to an AI agent that enables its authentication, authorization, accountability, and traceability across systems and trust domains.
+  origin: b-ITU-T XSTR.id-AA-dis
+  citation: "[ITU-T XSTR.id-AA-dis]"
+  source_notes:
+  - |-
+    An AI agent identity is distinct from, but linked to, the identity of the user or organization on whose behalf the AI agent acts, so that the actions of the AI agent can be attributed to a responsible party. It may include identifiers, credentials, and attributes such as the provider or operator of the AI agent and the scope of its delegated authority. Since AI agents may be dynamically instantiated, modified, or decommissioned, an AI agent identity may be short-lived or task-specific and may need to be issued, updated, or revoked accordingly.
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050

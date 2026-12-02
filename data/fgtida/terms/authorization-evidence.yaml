@@ -1,0 +1,24 @@
+term: authorization evidence
+slug: authorization-evidence
+entries:
+- id: authorization-evidence-new-wg0-044
+  kind: definition
+  text: |-
+    The verifiable record produced by an authorization determination, bound to the specific subject instance and to the single determination event it records.
+  origin: new
+  clause: "2.6"
+  source_notes:
+  - |-
+    Boundary - Evidence is the record of a decision, not the decision itself and not the credential presented before it; a statement about a class of agents is policy, not evidence.
+  - |-
+    Alignment - Extends the evidence-binding position reflected in IETF WIMSE discussions of agent authorization.
+  status: contributed
+  attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-044
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-044

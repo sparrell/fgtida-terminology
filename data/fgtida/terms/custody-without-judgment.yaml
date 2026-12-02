@@ -1,0 +1,21 @@
+term: Custody without judgment
+slug: custody-without-judgment
+entries:
+- id: custody-without-judgment-new-wg0-002
+  kind: definition
+  text: |-
+    The property that separates whoever holds a record set from judgment over its content: the holder carries and protects the records, but holds neither authorship over the reference nor judgment over the taxonomy.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: lgd-theory; themes#27"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

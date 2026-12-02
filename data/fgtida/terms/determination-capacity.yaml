@@ -1,0 +1,26 @@
+term: Determination capacity
+slug: determination-capacity
+entries:
+- id: determination-capacity-new-wg0-058
+  kind: definition
+  text: |-
+    the technical and human resources and capabilities actually available to resolve a decision-relevant question to the required degree within the applicable constraints and useful response time.
+  origin: new
+  clause: T3
+  source_notes:
+  - |-
+    **Scope and distinction.** Capacity includes observation, retrieval, computation, verification, communication and human attention where they are needed. A named reviewer or an escalation path does not establish that the question can be resolved before the intervention is no longer useful. Knowledge, authority and available capacity are different properties.
+  - |-
+    **Example.** The required reviewer is authorized, but cannot examine the evidence within the remaining decision window. Further automated requests consume time without making that reviewer available.
+  - |-
+    **Source basis.** Foundation section 1.1, preserved source sections 3.2–3.3 and 18.2; Requirements S4 and evaluation condition T4 (Requirements §3); general interface IF-S6. The source uses the capacity concept; this definition consolidates its operational meaning. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__ `[R8] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/00_CANONICAL_REQUIREMENTS_CHALLENGES_SUFFICIENCY_HYPOTHESES_KPIS.md>`__
+  status: contributed
+  attributions:
+  - contributor: "Iván Abril Palma"
+    organization: The Integral Management Society / Tegrity.AI
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-058
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-058

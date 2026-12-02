@@ -1,0 +1,22 @@
+term: Restore condition
+slug: restore-condition
+entries:
+- id: restore-condition-new-wg0-002
+  kind: definition
+  text: |-
+    The structured commitment registered at the moment a downgrade takes effect, recording what will permit reinstatement: the evidence list that must arrive, the role entitled to verify it, and the validity window within which that verification holds. A downgrade without a restore condition is a one-way gate.
+  origin: new
+  clause: "3"
+  source_notes:
+  - |-
+    runnable: lgd-medai-demo REVERIFY → RESUMED; specified: themes#33
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

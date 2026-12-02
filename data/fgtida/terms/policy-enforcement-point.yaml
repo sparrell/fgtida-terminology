@@ -1,0 +1,66 @@
+term: policy enforcement point
+slug: policy-enforcement-point
+abbreviation: PEP
+entries:
+- id: policy-enforcement-point-ietf-rfc-3198
+  kind: definition
+  text: A logical entity that enforces policy decisions.
+  origin: b-IETF RFC 3198
+  citation: "[IETF RFC 3198]"
+  source_notes:
+  - |-
+    In the context of agentic AI, a PEP may be placed, for example, between an AI agent and the resources or tools that the agent accesses. In such cases, the policy decisions enforced by the PEP may be based on information about both the AI agent and the entity on whose behalf the agent acts.
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050
+- id: policy-enforcement-point-nist-sp-800-207
+  kind: definition
+  text: |-
+    This system is responsible for enabling, monitoring, and eventually terminating connections between a subject and an enterprise resource.
+  origin: b-NIST SP 800-207
+  clause: "§ 3, opening sentence"
+  citation: |-
+    `NIST SP 800-207 (Aug 2020), § 3, opening sentence <https://doi.org/10.6028/NIST.SP.800-207>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: policy-enforcement-point-nist-sp-800-162
+  kind: provision
+  text: ""
+  origin: b-NIST SP 800-162
+  clause: |-
+    § 2.4.3, Access Control Mechanism Distribution in Enterprise ABAC
+  citation: |-
+    `NIST SP 800-162 (Jan 2014, updated 2 Aug 2019), § 2.4.3, Access Control Mechanism Distribution in Enterprise ABAC <https://doi.org/10.6028/NIST.SP.800-162>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

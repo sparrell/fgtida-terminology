@@ -1,0 +1,360 @@
+# Reviewed import manifest: FG-TIDA-WG0-002 v0.3. Text fields are verbatim from source_file (whitespace normalized).
+contribution: FG-TIDA-WG0-002
+version: "0.3"
+date: 2026-11-27
+title: Candidate Glossary Entries for WG0 Deliverable D1
+source_file: fg-tida-contribution-6-0.3/chapters/01_contribution.rst
+url: https://tida-datatracker.org/doc/fg-tida-contribution-6/
+attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+bibliography: []
+entries:
+  - term: Registry (LGD-I)
+    kind: definition
+    text: "The law that every governed entity is registered at birth: before an agent, model, tool, or dataset may act within a governed domain, its identity and configuration are entered into a registry whose records persist across the whole lifecycle. Registration is an obligation, not an honor."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: lgd-theory; demonstrated: lgd-medai-demo Act I"
+  - term: Evidence (LGD-II)
+    kind: definition
+    text: "The law that every key act leaves evidence: each consequential transition in a governed lifecycle must produce a checkable record at the time it happens, so that later parties can evaluate against what was recorded rather than what is remembered."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: lgd-theory; demonstrated: lgd-medai-demo Act II"
+  - term: Gate (LGD-III)
+    kind: definition
+    text: "The law that every evolution passes a gate: transitions between lifecycle states are permitted only by predicates evaluated over evidence at the moment of transition, never by the momentum of the prior state."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: lgd-theory; demonstrated: lgd-medai-demo"
+  - term: Evidence event
+    kind: definition
+    text: "An occurrence eligible to trigger a state transition in an eligibility state machine because it arrives as a checkable record: a complaint, a drift signal, an audit finding, a monitoring alarm. An event that cannot be recorded is not an evidence event, whatever its urgency."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: themes#33"
+  - term: One-way gate
+    kind: definition
+    text: "A transition design in which exit from a state is defined but re-entry is not: revocation without a registered restore condition."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: themes#33"
+  - term: Decision provenance
+    kind: definition
+    text: "The record of what a governed decision was based on: the inputs evaluated, the reference (policy, specification, prior decision) it was evaluated against, and the standing of whoever made it. Decision provenance is what makes a past decision re-evaluable rather than merely reconstructable."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: themes#33"
+  - term: Validity window
+    kind: definition
+    text: "The period during which a verification, a decision, or a registered restore condition may be relied on without re-execution."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: themes#33"
+  - term: Restore condition
+    kind: definition
+    text: "The structured commitment registered at the moment a downgrade takes effect, recording what will permit reinstatement: the evidence list that must arrive, the role entitled to verify it, and the validity window within which that verification holds. A downgrade without a restore condition is a one-way gate."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "runnable: lgd-medai-demo REVERIFY → RESUMED; specified: themes#33"
+  - term: Re-evaluation-ready record
+    kind: definition
+    text: "A decision record that carries the inputs the original decision was based on, not only its outcome, so that a later re-evaluation evaluates against the authored reference rather than from memory."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: themes#33; demonstrated: lgd-medai-demo"
+  - term: Stale decision
+    kind: definition
+    text: "A governed decision marked as no longer current without thereby being reversed. Staleness is a status distinct from revocation: the decision's validity window has closed, while its record remains authoritative about what was decided and on what inputs."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: themes#33"
+  - term: Eligibility state machine
+    kind: definition
+    text: "The formal object in which eligibility is a first-class variable: a state set (active / restricted / suspended / retired), transitions triggered by evidence events, a gate predicate on each transition, and a restore condition attached to every downgrade."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "runnable: lgd-medai-demo"
+  - term: Silent failure
+    kind: definition
+    text: A failure of validation in which a check reports success while the property it was meant to check is not being verified.
+    origin: new
+    clause: "3"
+    source_notes:
+      - "runnable: silent-failure-catalog SF-001–SF-015"
+  - term: Silent-failure mode
+    kind: definition
+    text: "A named, recurring pattern that produces silent failures. Each catalog entry carries a runnable reproduction, a fixing recipe, and a negative control, with status and an as-of date."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "runnable: silent-failure-catalog"
+  - term: Negative control
+    kind: definition
+    text: Proof that a check can detect a real break. Every catalog fixing recipe requires one; a fix without a negative control is itself a silent-failure suspect.
+    origin: new
+    clause: "3"
+    source_notes:
+      - "runnable: silent-failure-catalog"
+  - term: Definition provenance
+    kind: definition
+    text: "The principle that definitions and taxonomies are themselves authored references requiring version, definitions, and change history, with the standing of the author recorded."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: lgd-theory; confirmed: themes#21"
+  - term: Authored-or-derived split
+    kind: definition
+    text: The per-case statement of whether an expected verdict was fixed by an author or derived by construction from a frozen reference.
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: lgd-theory"
+  - term: Custody without judgment
+    kind: definition
+    text: "The property that separates whoever holds a record set from judgment over its content: the holder carries and protects the records, but holds neither authorship over the reference nor judgment over the taxonomy."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: lgd-theory; themes#27"
+  - term: Authorship record
+    kind: definition
+    text: "The field recording who fixed an expected outcome, under what standing, against what reference. Recording authorship is provenance, not a vote."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: lgd-theory; demonstrated: themes#21"
+  - term: Lifecycle thread
+    kind: definition
+    text: "The composition of three mechanisms that each have long precedent (registration, evidence, gated transitions) into one lifecycle-wide governance thread, specified at a minimal, checkable level."
+    origin: new
+    clause: "3"
+    source_notes:
+      - (registry / evidence / gates)
+      - "specified: lgd-theory; demonstrated: lgd-medai-demo"
+  - term: Evidence-gated lifecycle governance
+    kind: definition
+    text: Governance in which each lifecycle transition is permitted by evidence checked at a gate.
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: lgd-theory; demonstrated: lgd-medai-demo DENIED → GATE_PASSED → PAUSE → ROLLBACK → REVERIFY → RESUMED"
+  - term: Non-monotonic eligibility re-evaluation
+    kind: definition
+    text: Eligibility as a first-class variable that can be downgraded and reinstated under governed transitions when evidence changes after deployment.
+    origin: new
+    clause: "3"
+    source_notes:
+      - "specified: lgd-theory; themes#33"
+  - term: Agent Identity Registry
+    kind: definition
+    text: "A maintained, versioned record of agents and their accountable operators that exist within a trust lifecycle — establishing who is on the books before any trust decision is evaluated."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "proposed: themes#51 comment, 2026-11-05; cf. themes#39"
+  - term: Evidence Record
+    kind: definition
+    text: "A structured, integrity-protected assertion about an agent's state or behavior, classified by a grading scale to inform verifier decisions independently of the resulting authorization."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "proposed: themes#51 comment, 2026-11-05; grade defined by themes#42"
+  - term: Authorization Gate
+    kind: definition
+    text: "A decision point that admits or denies an agent action based on required evidence meeting a minimum grade, and emits an evidence-graded verdict that records the grade it rests on."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "proposed: themes#51 comment, 2026-11-05; verdict shape per themes#43"
+  - term: Trust
+    kind: definition
+    text: "A relational state in which a relying party, based on context and available evidence, is prepared to delegate action to, or rely on the output of, an agent."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "working definition proposed: themes#51 comment, 2026-10-24; informed by NIST AI RMF, ISO/IEC 22989:2022 (3.5.16), ISO/IEC 42001:2023"
+  - term: Trustworthiness
+    kind: definition
+    text: "A property of an agent, established by evidence that a verifier can examine, that the agent will behave within agreed expectations. In a verification regime the assessable target is trustworthiness, not trust."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "working definition proposed: themes#51 comment, 2026-10-24"
+  - term: Verifier
+    kind: definition
+    text: "A third party that checks a record, credential, or attestation against a reference. Distinct from Verifier (reinforcement-learning sense, Blanco #51 4.1.150): a function scoring verifiable rewards."
+    origin: new
+    clause: "3"
+    source_notes:
+      - (trust sense)
+      - "note offered: themes#51 comment, 2026-10-27"
+  - term: Denial receipt
+    kind: definition
+    text: "The inspectable record produced when a gate denies a transition, naming the missing evidence; a denial without a receipt is indistinguishable from no check having happened."
+    origin: new
+    clause: "3"
+    source_notes:
+      - "prose-derived: themes#40; cf. WG2 charter line 300"
+  - term: Families A–E
+    kind: undefined
+    text: ""
+    origin: new
+    clause: "4, B3–B7"
+    source_notes:
+      - "**Evidence:** runnable — silent-failure-catalog."
+      - "**Mapping:** WG2 — Family C (wrong evidence) and Family D (drifting oracle) are the failure modes of enforcement-point evidence; WG2's \"suppressed decision\" language (charter line 300) sits in Family A/B territory."
+      - "**Conflict:** none."
+      - "**Instance:** the catalog files per family — A: SF-001–SF-004; B: SF-005–SF-007; C: SF-008–SF-010; D: SF-011–SF-012; E: SF-013–SF-015 (catalog HEAD \\`ee919b9\\`)."
+  - term: Runnable reproduction
+    kind: definition
+    text: "A minimal executable demonstration of a mode, usually under ten lines."
+    origin: new
+    clause: "4, B9"
+    source_notes:
+      - "**Evidence:** runnable — each catalog entry carries one."
+      - "**Mapping:** WG0 D1 — evidence standard for glossary examples."
+      - "**Conflict:** none."
+      - "**Instance:** each catalog entry carries one (e.g. SF-001, in-file); the #40 script's seven self-checks are the executable form (§3)."
+  - term: Self-testing linter
+    kind: definition
+    text: "A linter that scans a project's own gates for silent-failure patterns and verifies its own detection ability on a seeded corpus (\\`gate-lint.py --selftest\\`)."
+    origin: new
+    clause: "4, B10"
+    source_notes:
+      - "**Evidence:** runnable — \\`gate-lint.py --selftest\\`."
+      - "**Mapping:** WG1/WG2 — tooling term; probably too implementation-specific for D1 main entries — offered as a candidate, flagged as droppable."
+      - "**Conflict:** none."
+      - "**Instance:** `\\`tools/gate-lint.py\\` <https://github.com/zhaoxinghua09-cell/silent-failure-catalog/blob/ee919b9/tools/gate-lint.py>`__ in the catalog (HEAD \\`ee919b9\\`); \\`--selftest\\` is the command the definition cites."
+  - term: Pluggable evaluator slots
+    kind: definition
+    text: "Evaluators as pluggable components under a stable lifecycle frame; a planted judge is exactly a slot swap under frozen conditions, making evaluator diversity a property of the frame rather than a workaround."
+    origin: new
+    clause: "4, B18"
+    source_notes:
+      - "**Evidence:** specified — lgd-theory."
+      - "**Mapping:** WG0 D1 — evaluator interchangeability; WG1 — verifier/pluggable attester roles (not yet defined in the CDRA draft)."
+      - "**Conflict:** none."
+      - "**Instance:** no instance attached — the term is specified (lgd-theory); no slot-swap demonstration was found in this pass."
+  - term: Entity registration spine
+    kind: definition
+    text: "a versioned register of governed entities in which each registration links cryptographically to the previous one, so the chain can be re-walked and verified (\\`verify_chain()\\` returns false on any inconsistency)."
+    origin: new
+    clause: "4, C1"
+    source_notes:
+      - "**Source sentence (#40):** \"Every agent, model, tool and dataset is registered as a versioned entity; each registration materializes a SHA-256 link over the previous link, forming a hash-chained audit trail.\""
+      - "**Mapping:** WG1 — the record remote attestation reads and writes; WG2 — the register an enforcement point consults. Complements Blanco #51 4.1.11 \"AI Agent Registry\" (catalogue fields) with the integrity property (hash chain)."
+      - "**Conflict:** none."
+      - "**Instance:** the script's hash-chained audit trail (\\`verify_chain()\\` returns false on any inconsistency) — see the §3 reference-implementation line; the tamper demo proves the check is live."
+  - term: Evidence-gated transition
+    kind: definition
+    text: "a lifecycle transition that occurs only when its pre-declared evidence list is satisfied at the gate; otherwise it is denied, a receipt is recorded, and the transition does not occur."
+    origin: new
+    clause: "4, C2"
+    source_notes:
+      - "**Source sentence (#40):** \"Six transition types are pre-declared, each with a fixed list of required evidence items. A gate attempts a transition; if any required evidence is absent, it raises a denial, records a receipt, and the transition does not occur. This is invalidity, not discouragement: the failed transition is a binary, inspectable event, not a soft warning.\""
+      - "**Mapping:** WG2 — the enforcement decision for one action, stated as a transition rule; WG1 — an attestation-gated transition."
+      - "**Conflict:** none."
+      - "**Instance:** the script's six pre-declared transition types with fixed evidence lists; a denied transition raises a denial, records a receipt, and does not occur (TEST-RUN.txt, 7 PASS)."
+  - term: Human-authorized capability expansion
+    kind: definition
+    text: "a transition that enlarges an agent's capability envelope, permitted only with a distinct human authorization in addition to any evidence."
+    origin: new
+    clause: "4, C4"
+    source_notes:
+      - "**Source sentence (#40):** \"A bright-line rule: even when evidence is present, a capability-expansion transition is denied unless a distinct human authorization flag is set. Authority is not capability; crossing a capability tier requires a human receipt.\""
+      - "**Mapping:** WG2 — \"Release authority for escalated actions, and human oversight operations generally, are addressed by the work under FG-TIDA/themes#16\" (WG2 charter line 138; #16 open, leigao-research). This term is the gate-side statement of that work."
+      - "**Conflict:** none."
+      - "**Instance:** the script's human-authorization flag — a capability-expansion transition is denied without it (one of the seven self-checks, TEST-RUN.txt)."
+  - term: Silent-failure detector
+    kind: definition
+    text: "a named, checkable predicate that fires when a deployed agent fails silently; subtypes: population drift, expired input, path deviation."
+    origin: new
+    clause: "4, C5"
+    source_notes:
+      - "**Source sentence (#40):** \"Three postmarket monitoring predicates are provided: population drift (headline accuracy stable but subgroup degraded beyond a threshold), expired input (a tool or dataset used outside its declared validity window), and path deviation (an agent completing work through workflows outside its declared envelope).\""
+      - "**Mapping:** WG1 — post-deployment attestation predicates; WG2 — monitoring predicates at the enforcement point. Subtypes map to §2 families (expired input ↔ Family E / validity window; path deviation ↔ envelope)."
+      - "**Conflict:** none. Note: \"expired input\" overlaps the validity-window term (§1, A7) — the detector is the check, the window is the property checked."
+      - "**Instance:** the script's three postmarket monitoring predicates (population drift, expired input, path deviation) — implemented and self-checked (TEST-RUN.txt)."
+  - term: Return-to-service
+    kind: definition
+    text: "a gated transition that returns a suspended agent to service, requiring fresh re-verification evidence; re-entry is non-monotonic."
+    origin: new
+    clause: "4, C6"
+    source_notes:
+      - "**Source sentence (#40):** \"Return-to-service is itself a gated transition requiring fresh reverification evidence, so re-entry is non-monotonic and must be re-earned rather than assumed.\""
+      - "**Mapping:** WG2 — reinstatement after revocation/suspension; pairs with restore condition (§1, A8)."
+      - "**Conflict:** none."
+      - "**Instance:** lgd-medai-demo run 2026-11-12 (\\`REVERIFY → RESUMED\\` — a suspended agent returned to service on fresh re-verification evidence)."
+  - term: Registry center
+    kind: definition
+    text: "the single authoritative register of roles, skills, assets and versions for a governed organization, rebuilt from source, with no parallel ledger."
+    origin: new
+    clause: "4, C7"
+    source_notes:
+      - "**Source sentence (#39):** Tier 0 runs \"an organization registry center plus an evaluation ledger (the Registry master table)\"; Tier 1 net-new list includes \"a registry center\"."
+      - "**Mapping:** WG0 D1 — the operational form of Registry (§1, A1). WG1 — the register attestation consults."
+      - "**Conflict:** none."
+      - "**Instance:** no instance attached — no independent instance; the source is the first comment on #39 (2026-10-15); the registry-center records it cites are self-attested Tier 0 records (see the #39 evidence-status note above)."
+  - term: Evidence library
+    kind: definition
+    text: "the archive of evaluation reports and raw outputs that lets an outsider clone, re-run and verify a claim."
+    origin: new
+    clause: "4, C8"
+    source_notes:
+      - "**Source sentence (#39):** Tier 1 net-new list includes \"a dedicated evidence library and report archive (new)\"."
+      - "**Mapping:** WG1/WG2 — where attestation evidence and enforcement records are kept and retrieved."
+      - "**Conflict:** none."
+      - "**Instance:** no instance attached — no independent instance; the source is the first comment on #39 (2026-10-15); the evidence-library records it cites are self-attested Tier 0 records (see the note above)."
+  - term: Certifying officer / gate officer
+    kind: definition
+    text: "the role that signs evaluation reports and issues badges, and does not run the tests it certifies."
+    origin: new
+    clause: "4, C9"
+    source_notes:
+      - "**Source sentence (#39):** \"an evaluation committee sets policy and makes major rulings but does not test; an independent evaluator runs tests from an outsider's viewpoint; a test engineer designs cases; the certifying officer signs; and a second independent reviewer spot-checks. No single role both produces and certifies.\" The certifying officer in the Tier 0 run is AG-ORG-04."
+      - "**Mapping:** WG2 — separation of the certifier from the evaluator and from the enforcement point."
+      - "**Conflict:** none."
+      - "**Instance:** no instance attached — no independent instance; the source is the first comment on #39 (2026-10-15); the Tier 0 run's certifying officer (AG-ORG-04) is a self-attested record (see the note above)."
+  - term: Appeal channel
+    kind: definition
+    text: "the governed route by which a gate decision can be challenged and reconsidered, with its own record."
+    origin: new
+    clause: "4, C10"
+    source_notes:
+      - "**Source sentence (#39):** Tier 1 net-new list includes \"a formal appeal and reconsideration channel (new)\"; Tier 2 includes \"a formal appeal and reconsideration channel at scale\"."
+      - "**Mapping:** WG2 — disputes over enforcement decisions."
+      - "**Conflict:** none."
+      - "**Instance:** no instance attached — no independent instance; the source is the first comment on #39 (2026-10-15); no appeal-channel case is cited."
+  - term: Badge
+    kind: definition
+    text: "a signed, registered, time-bounded and revocable attestation that a named asset passed a named evaluation."
+    origin: new
+    clause: "4, C11"
+    source_notes:
+      - "**Source sentence (#39):** \"Two badges are on the register: BDG-0001 for verified-agent-identity and BDG-0002 for the silent-failure-catalog toolchain, both issued 2026-10-16, valid for one year, and revocable on a new S0/S1 defect, forged evidence, or a failed gate re-test; both sit at LGD-2 full certification.\""
+      - "**Mapping:** WG1 — an attestation result in badge form; WG2 — a credential an enforcement point can check."
+      - "**Conflict:** none. Evidence note: the cited badges are self-attested Tier 0 records per the #39 evidence-status note; the term is structural."
+      - "**Instance:** no instance attached — no independent instance; the cited badges (BDG-0001, BDG-0002, issued 2026-10-16) are self-attested Tier 0 records (see the note above)."
+  - term: Change record
+    kind: definition
+    text: "a dated, rolling log entry recording a change's before-and-after state, its mapping to Registry/Evidence/Gates, and its blast radius."
+    origin: new
+    clause: "4, C12"
+    source_notes:
+      - "**Source sentence (#39):** \"Every change is logged in a rolling change-record table using dated identifiers of the form CHG-YYYYMMDD-NNN, recording before-and-after state, the three-law mapping and the blast radius.\""
+      - "**Mapping:** WG0 D1 — change history is part of definition provenance (§2, B14)."
+      - "**Conflict:** none."
+      - "**Instance:** no instance attached — no independent instance; the source is the first comment on #39 (2026-10-15); the change records it cites (CHG-YYYYMMDD-NNN) are internal logs, not independently re-run."

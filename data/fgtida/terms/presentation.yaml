@@ -1,0 +1,20 @@
+term: presentation
+slug: presentation
+entries:
+- id: presentation-w3c-vc-data-model-2-0
+  kind: provision
+  text: ""
+  origin: b-W3C VC Data Model 2.0
+  clause: "§ 2"
+  citation: |-
+    `W3C Verifiable Credentials Data Model v2.0, Recommendation (15 May 2025), § 2 <https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/#dfn-presentation>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

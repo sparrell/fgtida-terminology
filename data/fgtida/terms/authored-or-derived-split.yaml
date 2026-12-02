@@ -1,0 +1,21 @@
+term: Authored-or-derived split
+slug: authored-or-derived-split
+entries:
+- id: authored-or-derived-split-new-wg0-002
+  kind: definition
+  text: |-
+    The per-case statement of whether an expected verdict was fixed by an author or derived by construction from a frozen reference.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: lgd-theory"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

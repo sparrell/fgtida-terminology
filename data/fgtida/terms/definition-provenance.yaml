@@ -1,0 +1,21 @@
+term: Definition provenance
+slug: definition-provenance
+entries:
+- id: definition-provenance-new-wg0-002
+  kind: definition
+  text: |-
+    The principle that definitions and taxonomies are themselves authored references requiring version, definitions, and change history, with the standing of the author recorded.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: lgd-theory; confirmed: themes#21"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

@@ -1,0 +1,27 @@
+term: Return-to-service
+slug: return-to-service
+entries:
+- id: return-to-service-new-wg0-002
+  kind: definition
+  text: |-
+    a gated transition that returns a suspended agent to service, requiring fresh re-verification evidence; re-entry is non-monotonic.
+  origin: new
+  clause: "4, C6"
+  source_notes:
+  - |-
+    **Source sentence (#40):** "Return-to-service is itself a gated transition requiring fresh reverification evidence, so re-entry is non-monotonic and must be re-earned rather than assumed."
+  - |-
+    **Mapping:** WG2 — reinstatement after revocation/suspension; pairs with restore condition (§1, A8).
+  - "**Conflict:** none."
+  - |-
+    **Instance:** lgd-medai-demo run 2026-11-12 (\`REVERIFY → RESUMED\` — a suspended agent returned to service on fresh re-verification evidence).
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

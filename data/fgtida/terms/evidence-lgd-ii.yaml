@@ -1,0 +1,21 @@
+term: Evidence (LGD-II)
+slug: evidence-lgd-ii
+entries:
+- id: evidence-lgd-ii-new-wg0-002
+  kind: definition
+  text: |-
+    The law that every key act leaves evidence: each consequential transition in a governed lifecycle must produce a checkable record at the time it happens, so that later parties can evaluate against what was recorded rather than what is remembered.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: lgd-theory; demonstrated: lgd-medai-demo Act II"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

@@ -1,0 +1,24 @@
+term: typed reference
+slug: typed-reference
+entries:
+- id: typed-reference-new-wg0-044
+  kind: definition
+  text: |-
+    A reference to an authorization-relevant object that explicitly states what it binds: a category (a policy, a token class) or a single instance (one determination, one caller, one action).
+  origin: new
+  clause: "2.8"
+  source_notes:
+  - |-
+    Boundary - An untyped reference is ambiguous by construction; a category reference cannot be offered as instance evidence, and an instance reference cannot be generalized into policy.
+  - |-
+    Alignment - Consistent with the typed-reference position reflected in IETF OAuth and WIMSE discussions.
+  status: contributed
+  attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-044
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-044

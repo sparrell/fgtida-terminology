@@ -1,0 +1,169 @@
+# Reviewed import manifest: FG-TIDA-WG0-050 v0.1. Text fields are verbatim from source_file (whitespace normalized).
+contribution: FG-TIDA-WG0-050
+version: "0.1"
+date: 2026-11-25
+title: "Proposal for a new work item for “Glossary of terms and definitions for trust, identity and agentic AI”"
+source_file: fg-tida-contribution-86-0.1/chapters/01_contribution.rst
+url: https://tida-datatracker.org/doc/fg-tida-contribution-86/
+attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+bibliography:
+  - key: b-ITU-T XSTR.id-AA-dis
+    citation: "ITU-T XSTR.id-AA-dis, Agentic artificial intelligence (AI) identity management mechanisms using decentralized identity systems"
+    draft: true
+  - key: b-ITU-T X.1252
+    citation: "ITU-T X.1252, Baseline identity management terms and definitions"
+  - key: b-ITU-T D.1140/X.1261
+    citation: "ITU-T D.1140/X.1261, Policy framework including principles for digital identity infrastructure"
+  - key: b-ITU-T XSTR.trust
+    citation: "ITU-T XSTR.trust, Trust framework for telecommunication/ICTs"
+    draft: true
+  - key: b-IETF RFC 3198
+    citation: "IETF RFC 3198, Terminology for Policy-Based Management"
+entries:
+  - term: agentic AI
+    kind: definition
+    text: Artificial intelligence that autonomously or semi-autonomously plans and executes actions to achieve objectives on behalf of users or organizations within delegated constraints.
+    origin: b-ITU-T XSTR.id-AA-dis
+    citation: "[ITU-T XSTR.id-AA-dis]"
+    source_notes:
+      - "Agentic AI capabilities can be implemented in an agentic AI system. The degree of autonomy with which these capabilities are exercised may vary by task and stage of execution. Factors relevant to assessing this autonomy include how the AI acquires and accumulates knowledge during task execution and the extent to which human intervention is needed. For example, the AI may revise its plan as new information becomes available and seek human approval before carrying out selected actions."
+  - term: agentic AI system
+    kind: definition
+    text: "AI-enabled system that autonomously plans, decides, and executes actions to achieve defined objectives, potentially acting on behalf of users or organizations."
+    origin: b-ITU-T XSTR.id-AA-dis
+    citation: "[ITU-T XSTR.id-AA-dis]"
+    source_notes:
+      - "An agentic AI system may comprise one or more AI agents and supporting components that manage access to external tools and services and enforce constraints on delegated actions. Where multiple AI agents are involved, the system may use a workflow or a coordinating agent to organize their activities toward a shared objective."
+  - term: AI agent
+    kind: definition
+    text: The autonomous software entity that initiates the credential request.
+    origin: b-ITU-T XSTR.id-AA-dis
+    citation: "[ITU-T XSTR.id-AA-dis]"
+    source_notes:
+      - "While agentic AI refers to the capability of AI to autonomously plan and execute actions, an AI agent is a distinct, identifiable software entity that exhibits such capability and acts within a given environment. An AI agent may operate independently or as a component of an agentic AI system. As an entity acting on behalf of a user or organization, an AI agent may be assigned its own identity and may request and present credentials that represent the scope of its delegated authority."
+  - term: AI agent identity
+    kind: definition
+    text: "Digital identity assigned to an AI agent that enables its authentication, authorization, accountability, and traceability across systems and trust domains."
+    origin: b-ITU-T XSTR.id-AA-dis
+    citation: "[ITU-T XSTR.id-AA-dis]"
+    source_notes:
+      - "An AI agent identity is distinct from, but linked to, the identity of the user or organization on whose behalf the AI agent acts, so that the actions of the AI agent can be attributed to a responsible party. It may include identifiers, credentials, and attributes such as the provider or operator of the AI agent and the scope of its delegated authority. Since AI agents may be dynamically instantiated, modified, or decommissioned, an AI agent identity may be short-lived or task-specific and may need to be issued, updated, or revoked accordingly."
+  - term: attributable action
+    kind: definition
+    text: An AI agent’s action or assertion that is attributable to the delegating user or organization.
+    origin: new
+    citation: Proposed definition
+    source_notes:
+      - "The AI agent may be identified as the entity that performed the action or made the assertion, while the action or assertion is attributed to the user or organization on whose behalf the agent acted. Where records are used to support attribution within a delegation context, disclosure of the delegator’s identity should be limited to authorized parties with a need to know, and the records should remain unlinkable across unrelated contexts."
+  - term: authentication
+    kind: definition
+    text: "Process of verifying the identity of an entity, including an AI agent, based on credentials or cryptographic evidence"
+    origin: b-ITU-T XSTR.id-AA-dis
+    citation: "[ITU-T XSTR.id-AA-dis]"
+    source_notes:
+      - TBD
+  - term: authorization
+    kind: definition
+    text: Process of determining whether an authenticated entity is permitted to perform a specific action or access a specific resource.
+    origin: b-ITU-T XSTR.id-AA-dis
+    citation: "[ITU-T XSTR.id-AA-dis]"
+    source_notes:
+      - TBD
+  - term: credential
+    kind: definition
+    text: A set of data presented as evidence of a claimed identity and/or entitlements.
+    origin: b-ITU-T X.1252
+    citation: "[ITU-T X.1252]"
+    source_notes:
+      - TBD
+  - term: delegation
+    kind: definition
+    text: Mechanism by which a user or organization grants an AI agent the authority to act on its behalf within defined constraints.
+    origin: b-ITU-T XSTR.id-AA-dis
+    citation: "[ITU-T XSTR.id-AA-dis]"
+    source_notes:
+      - TBD
+  - term: digital identity
+    kind: definition
+    text: "Set of attributes and identifiers associated with an entity, represented in digital form, that enables the entity to be uniquely identified, authenticated, and authorized within a given context"
+    origin: b-ITU-T XSTR.id-AA-dis
+    citation: "[ITU-T XSTR.id-AA-dis]"
+    source_notes:
+      - TBD
+  - term: digital identity infrastructure
+    kind: definition
+    text: "A system that has a set of functions (e.g., issuance, administration, management and maintenance, discovery, communication exchanges, policy enforcement, authentication and assertions, security) for identification, authentication and authorization of the digital identity of an entity (e.g., identifiers, attributes, etc.)."
+    origin: b-ITU-T D.1140/X.1261
+    citation: "[ITU-T D.1140/X.1261]"
+    source_notes:
+      - TBD
+  - term: entity
+    kind: definition
+    text: Something that has separate and distinct existence and that can be identified in context
+    origin: b-ITU-T X.1252
+    citation: "[ITU-T X.1252]"
+    source_notes:
+      - TBD
+  - term: holder
+    kind: definition
+    text: "An entity that has been issued a claim by an issuer. If the claim supports zero-knowledge proofs, the holder is also the prover"
+    origin: b-ITU-T X.1252
+    citation: "[ITU-T X.1252]"
+    source_notes:
+      - TBD
+  - term: non-human holder
+    kind: definition
+    text: "holder that is not a natural person, such as an AI agent, a software application or a service."
+    origin: new
+    citation: Proposed definition
+    source_notes:
+      - TBD
+  - term: policy enforcement point
+    abbreviation: PEP
+    kind: definition
+    text: A logical entity that enforces policy decisions.
+    origin: b-IETF RFC 3198
+    citation: "[IETF RFC 3198]"
+    source_notes:
+      - "In the context of agentic AI, a PEP may be placed, for example, between an AI agent and the resources or tools that the agent accesses. In such cases, the policy decisions enforced by the PEP may be based on information about both the AI agent and the entity on whose behalf the agent acts."
+  - term: role
+    kind: definition
+    text: A set of properties or attributes that describe the capabilities or the functions performed by an entity.
+    origin: b-ITU-T X.1252
+    citation: "[ITU-T X.1252]"
+    source_notes:
+      - Each entity can have or play many roles. Capabilities may be inherent or assigned.
+  - term: role credential
+    kind: definition
+    text: Credential that contains the role assigned to an AI agent
+    origin: new
+    citation: Proposed definition
+    source_notes:
+      - "A role credential contains the role of an AI agent, while permission to act on behalf of a user or organization is provided through delegation."
+  - term: trust
+    kind: definition
+    text: "Confidence of one party or entity that another party or entity will behave as expected in accordance with agreed rules, policies, and applicable legal, contractual, and security requirements"
+    origin: b-ITU-T XSTR.trust
+    citation: "[ITU-T XSTR.trust]"
+    source_notes:
+      - "For the purposes of this definition, an entity may include, but is not limited to, a person, organization, system, service, application, network function, artificial intelligence (AI) agent, or device"
+  - term: trust framework
+    kind: definition
+    text: "a set of policies, rules, agreements, governance, and technical specifications that establishes, manages, and maintains trust among parties or entities"
+    origin: b-ITU-T XSTR.trust
+    citation: "[ITU-T XSTR.trust]"
+    source_notes:
+      - TBD
+  - term: trustworthy agentic AI system
+    kind: definition
+    text: "an agentic AI system that provides justified confidence that it will operate as intended and within authorized boundaries by satisfying applicable requirements for security, safety, privacy, reliability, transparency, accountability, robustness, and governance throughout its lifecycle"
+    origin: b-ITU-T XSTR.trust
+    citation: "[ITU-T XSTR.trust]"
+    source_notes:
+      - TBD

@@ -1,0 +1,20 @@
+term: enforcement point
+slug: enforcement-point
+entries:
+- id: enforcement-point-fg-tida-wg2-005
+  kind: provision
+  text: ""
+  origin: b-FG-TIDA-WG2-005
+  clause: Terms and definitions
+  citation: |-
+    `FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

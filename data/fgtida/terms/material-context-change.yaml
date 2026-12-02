@@ -1,0 +1,26 @@
+term: Material context change
+slug: material-context-change
+entries:
+- id: material-context-change-new-wg0-058
+  kind: definition
+  text: |-
+    a change in context, evidence or a dependency that could alter the applicability or sufficiency of a prior qualification for the specified receiving decision.
+  origin: new
+  clause: T7
+  source_notes:
+  - |-
+    **Scope and distinction.** Materiality is assessed relative to the receiving decision: its purpose, declared criteria and supported evidence, including whether its declared basis omits a relevant condition. Not every observed change invalidates a result. Conversely, a still-current timestamp does not establish continued applicability after a relevant dependency changes. Unavailable change evidence is different from evidence of no material change, and unresolved materiality remains an unresolved classification, not a finding that the change is immaterial.
+  - |-
+    **Example.** A repair is completed independently before an earlier repair instruction is executed. The executor's identity and authorization may remain unchanged while the justification for the queued operation has changed.
+  - |-
+    **Source basis.** Foundation section 1.2 and preserved source section 17.4; Requirements S3 and S10 and evaluation condition T1 (Requirements §3); general interfaces section 2's conditional-field rule. The wording is an editorial definition of the source concept. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__ `[R8] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/00_CANONICAL_REQUIREMENTS_CHALLENGES_SUFFICIENCY_HYPOTHESES_KPIS.md>`__
+  status: contributed
+  attributions:
+  - contributor: "Iván Abril Palma"
+    organization: The Integral Management Society / Tegrity.AI
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-058
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-058

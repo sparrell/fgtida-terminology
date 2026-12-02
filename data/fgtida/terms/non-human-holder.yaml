@@ -1,0 +1,29 @@
+term: non-human holder
+slug: non-human-holder
+entries:
+- id: non-human-holder-new-wg0-050
+  kind: definition
+  text: |-
+    holder that is not a natural person, such as an AI agent, a software application or a service.
+  origin: new
+  citation: Proposed definition
+  source_notes:
+  - TBD
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050

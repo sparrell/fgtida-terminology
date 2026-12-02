@@ -1,0 +1,28 @@
+term: Badge
+slug: badge
+entries:
+- id: badge-new-wg0-002
+  kind: definition
+  text: |-
+    a signed, registered, time-bounded and revocable attestation that a named asset passed a named evaluation.
+  origin: new
+  clause: "4, C11"
+  source_notes:
+  - |-
+    **Source sentence (#39):** "Two badges are on the register: BDG-0001 for verified-agent-identity and BDG-0002 for the silent-failure-catalog toolchain, both issued 2026-10-16, valid for one year, and revocable on a new S0/S1 defect, forged evidence, or a failed gate re-test; both sit at LGD-2 full certification."
+  - |-
+    **Mapping:** WG1 — an attestation result in badge form; WG2 — a credential an enforcement point can check.
+  - |-
+    **Conflict:** none. Evidence note: the cited badges are self-attested Tier 0 records per the #39 evidence-status note; the term is structural.
+  - |-
+    **Instance:** no instance attached — no independent instance; the cited badges (BDG-0001, BDG-0002, issued 2026-10-16) are self-attested Tier 0 records (see the note above).
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

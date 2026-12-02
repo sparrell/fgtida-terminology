@@ -1,0 +1,95 @@
+# Reviewed import manifest: FG-TIDA-WG0-058 v0.7. Text fields are verbatim from source_file (whitespace normalized).
+contribution: FG-TIDA-WG0-058
+version: "0.7"
+date: 2026-11-26
+title: Residual indeterminacy and related terminology for agentic systems
+source_file: fg-tida-contribution-102-0.7/chapters/01_contribution.rst
+url: https://tida-datatracker.org/doc/fg-tida-contribution-102/
+attributions:
+  - contributor: Iván Abril Palma
+    organization: The Integral Management Society / Tegrity.AI
+bibliography: []
+entries:
+  - term: Represented uncertainty
+    kind: definition
+    text: "uncertainty concerning an entity, variable, dependency or required input already identified in the decision model, whose relevant state or value is not sufficiently established."
+    origin: new
+    clause: T1
+    source_notes:
+      - "**Scope and distinction.** An identified dependency with no current observation remains inside the representation. Its unresolved value does not, by itself, make it part of the residual beyond that representation. The assessment should identify what is unresolved and why it matters to the receiving decision."
+      - "**Example.** A decision requires a named supplier's current service status. The supplier and the dependency are known, but the current status is unavailable."
+      - "**Source basis.** Foundation, preserved source sections 3.1–3.3 and reader's dictionary A, \"Inside-U uncertainty\" (U denotes the represented decision universe). The label and definition are an editorial formulation of an explicit source distinction. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__"
+  - term: Residual indeterminacy
+    kind: definition
+    text: "potentially decision-relevant state beyond the represented decision universe, whose relevant actors, conditions or relationships cannot be presumed fully identified, enumerated or assessed within that representation."
+    origin: new
+    clause: T2
+    source_notes:
+      - "**Proposed definition - EA represented-universe context:**"
+      - "**Scope and distinction.** This is the open residual relative to the declared representation, denoted R_U in the source. An accurate probability or high confidence within the model does not establish that the model covers all material dependencies. The residual is not automatically missing probability mass, and the definition does not require a universal numeric residual score. This contribution does not establish a measurement or exhaustive enumeration of R_U. Warnings of an inadequate or expiring observation frame may motivate review or bounded expansion; they do not enumerate or measure that residual. Identifying a previously omitted dependency brings that dependency and its unresolved properties into the updated representation, without establishing the size of what remains outside it."
+      - "**Example.** Separate supplier assessments are correct for the declared inputs, while an unrepresented shared upstream dependency could affect their combined use. Once that dependency is identified, unresolved questions about it are treated within the updated representation."
+      - "**Source basis.** Foundation section 1.1, preserved source sections 4.1–4.4 and reader's dictionary A. Residual indeterminacy is a source term; the definition is scoped to this specific use. Other uses, including Theme #21's observation boundary, require an explicit contextual mapping rather than assumed equivalence. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R10] <https://github.com/FG-TIDA/themes/issues/21>`__"
+      - "**Usage note - residual uncertainty.** The earlier WG0 correspondence used this expression. When retained, it should say which remainder is meant: uncertainty still unresolved inside the representation (this glossary's T1), residual indeterminacy beyond it (T2), or the limit of what a particular evaluation can establish. The companion architecture contribution, '`Ecosystem Awareness — Independent Architecture and Functional Interfaces <https://docs.google.com/document/d/1m6meRIkQr3TZQplNrpWiDHKOQV4U-3yBxY7rhG2bfGU/edit>`__', explains that last process-relative position as D in 00M; D and R_U must not be treated as the same boundary. Without that qualification, the phrase can hide the distinction the contribution is intended to preserve. No tenth, universal definition is proposed."
+  - term: Determination capacity
+    kind: definition
+    text: the technical and human resources and capabilities actually available to resolve a decision-relevant question to the required degree within the applicable constraints and useful response time.
+    origin: new
+    clause: T3
+    source_notes:
+      - "**Scope and distinction.** Capacity includes observation, retrieval, computation, verification, communication and human attention where they are needed. A named reviewer or an escalation path does not establish that the question can be resolved before the intervention is no longer useful. Knowledge, authority and available capacity are different properties."
+      - "**Example.** The required reviewer is authorized, but cannot examine the evidence within the remaining decision window. Further automated requests consume time without making that reviewer available."
+      - "**Source basis.** Foundation section 1.1, preserved source sections 3.2–3.3 and 18.2; Requirements S4 and evaluation condition T4 (Requirements §3); general interface IF-S6. The source uses the capacity concept; this definition consolidates its operational meaning. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__ `[R8] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/00_CANONICAL_REQUIREMENTS_CHALLENGES_SUFFICIENCY_HYPOTHESES_KPIS.md>`__"
+  - term: Decision sufficiency
+    kind: definition
+    text: "adequacy of the available qualified evidence and the state of material dependencies to support a specified decision under its declared criteria, scope, constraints and time."
+    origin: new
+    clause: T4
+    source_notes:
+      - "**Scope and distinction.** Sufficiency is relative to a decision and its applicable criteria. It is not a universal confidence threshold, completeness of knowledge or permission to act. A decision owner may require further evidence, restrict the decision or accept a bounded basis under the applicable rules; the terminology does not choose that policy."
+      - "**Example.** Evidence may be sufficient to continue monitoring but insufficient to authorize an irreversible action. The evidence has not become contradictory; the receiving decisions require different support."
+      - "**Source basis.** Requirements S14 requires each transition to identify what must be demonstrated, the evidence required, its sufficiency or inconclusiveness, and the decision supported. The source Requirements §2.1 and its evaluation conditions T2 and T4 (Requirements §3) provide the decision frame, handoff and time conditions. Foundation sections 1.2–1.3 and preserved source section 4.4 support the interpretation. Decision sufficiency is proposed here as an editorial label and definition, not quoted as a standalone canonical dictionary entry. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R8] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/00_CANONICAL_REQUIREMENTS_CHALLENGES_SUFFICIENCY_HYPOTHESES_KPIS.md>`__"
+  - term: Epistemic determination
+    kind: definition
+    text: "what a participant has established about a specified proposition under the declared evidence, scope and time, with its remaining limitations preserved."
+    origin: new
+    clause: T5
+    source_notes:
+      - "**Scope and distinction.** The result concerns what the assessment supports. A locally established claim may remain valid while being insufficient for a different downstream decision. Passing it between participants should preserve the scope and material qualifications on which it depends."
+      - "**Example.** An assessment establishes a component's configuration at a stated time. It does not, on that basis alone, establish that the component's later use is appropriate for every mission or dependency."
+      - "**Source basis.** Foundation, preserved source section 9, explicitly distinguishes epistemic determination from operational closure; reader's dictionary A and C and general interfaces section 2 preserve the distinction between result and determination state. This is an existing source term with edited wording. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__"
+  - term: Operational closure
+    kind: definition
+    text: "an operational disposition of what a subsystem decides to do now, such as continue, defer, restrict, contain or transfer control, under the applicable decision and authority rules."
+    origin: new
+    clause: T6
+    source_notes:
+      - "**Scope and distinction.** Operational closure concerns the disposition taken, while epistemic determination concerns what has been established. A decision to hold or escalate can coexist with an unresolved question. Recording a disposition also does not prove that the commanded action was executed or that its intended effect occurred. 'Operational closure' retains its EA source meaning: the subsystem has selected what to do for now, while the evidence question may remain open. WG0 may compare 'operational disposition' as an explanatory alias; this does not rename the corpus term or equate every WG2 verdict with an operational decision."
+      - "**Example.** A workflow is held and a reviewer is requested. The hold is an operational disposition; the evidence question can remain unresolved while the review is pending."
+      - "**Source basis.** Foundation, preserved source sections 3.3, 9 and 18.2 and reader's dictionary A. This is an existing source term. The source's bounded operating conditions remain applicable; the definition does not impose a new universal timeout or lifecycle enumeration. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__"
+  - term: Material context change
+    kind: definition
+    text: "a change in context, evidence or a dependency that could alter the applicability or sufficiency of a prior qualification for the specified receiving decision."
+    origin: new
+    clause: T7
+    source_notes:
+      - "**Scope and distinction.** Materiality is assessed relative to the receiving decision: its purpose, declared criteria and supported evidence, including whether its declared basis omits a relevant condition. Not every observed change invalidates a result. Conversely, a still-current timestamp does not establish continued applicability after a relevant dependency changes. Unavailable change evidence is different from evidence of no material change, and unresolved materiality remains an unresolved classification, not a finding that the change is immaterial."
+      - "**Example.** A repair is completed independently before an earlier repair instruction is executed. The executor's identity and authorization may remain unchanged while the justification for the queued operation has changed."
+      - "**Source basis.** Foundation section 1.2 and preserved source section 17.4; Requirements S3 and S10 and evaluation condition T1 (Requirements §3); general interfaces section 2's conditional-field rule. The wording is an editorial definition of the source concept. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__ `[R8] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/00_CANONICAL_REQUIREMENTS_CHALLENGES_SUFFICIENCY_HYPOTHESES_KPIS.md>`__"
+  - term: Decision-relevant dependency
+    kind: definition
+    text: "a relationship through which the support, applicability or outcome of a proposition or operation materially depends on another source, condition, actor or capability for the specified decision."
+    origin: new
+    clause: T8
+    source_notes:
+      - "**Scope and distinction.** A dependency can be adequately established without being indeterminate. A graph of assets potentially affected by an action and a graph of evidence dependencies can share information while answering different questions. Neither relationship grants permission to intervene in another organization's systems."
+      - "**Example.** Three assessments rely on the same observation. The number of reports does not establish that there are three independent evidence sources."
+      - "**Source basis.** Foundation sections 1.2–1.3 and reader's dictionary C; Requirements S9 and S11; general interfaces section 2's decision-scope projection and dependency fields. This is an editorial label and definition drawn from those source distinctions. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__ `[R8] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/00_CANONICAL_REQUIREMENTS_CHALLENGES_SUFFICIENCY_HYPOTHESES_KPIS.md>`__"
+  - term: Inherited indeterminacy
+    kind: definition
+    text: "unresolved qualifications carried from an upstream actor, finding or transformed output into a downstream assessment or decision, including those arising from source dependence."
+    origin: new
+    clause: T9
+    source_notes:
+      - "**Scope and distinction.** Summarizing, translating or combining a result does not remove its material unresolved qualifications. Inherited indeterminacy is not automatically the outside-representation residual in T2; it can concern a known upstream limitation that is carried through the workflow."
+      - "**Example.** A summary combines two reports whose source independence has not been established. Re-emitting the summary does not establish their independence."
+      - "**Source basis.** Foundation reader's dictionary C, \"Inherited indeterminacy\", and preserved source sections 6.1 and 17.2; general interfaces section 2's lineage and dependency rules. This is an existing source term, paraphrased for glossary review. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__"

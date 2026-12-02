@@ -1,0 +1,85 @@
+term: delegation
+slug: delegation
+entries:
+- id: delegation-new-wg0-044
+  kind: definition
+  text: |-
+    An act by which a principal confers a bounded subset of its own authority on an agent, such that the agent's subsequent actions within that bound are attributable to the principal.
+  origin: new
+  clause: "2.4"
+  source_notes:
+  - |-
+    Boundary - Delegation transfers authority, not identity; the delegate keeps its own identity and acquires none of the principal's.
+  - |-
+    Alignment - Consistent with on-behalf-of semantics in OAuth 2.0 token exchange (RFC 8693).
+  status: contributed
+  attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-044
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-044
+- id: delegation-xstr-id-aa-dis
+  kind: definition
+  text: |-
+    Mechanism by which a user or organization grants an AI agent the authority to act on its behalf within defined constraints.
+  origin: b-ITU-T XSTR.id-AA-dis
+  citation: "[ITU-T XSTR.id-AA-dis]"
+  source_notes:
+  - TBD
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050
+- id: delegation-x-1252
+  kind: definition
+  text: |-
+    An action that assigns authority, responsibility, or a function to another entity.
+  origin: b-ITU-T X.1252
+  clause: "§ 6.28"
+  citation: |-
+    `ITU-T X.1252 (Apr 2021), § 6.28 <https://www.itu.int/rec/T-REC-X.1252-202104-I/en>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: delegation-ietf-rfc-8693
+  kind: provision
+  text: ""
+  origin: b-IETF RFC 8693
+  clause: "§ 1.1"
+  citation: |-
+    `IETF RFC 8693 (Jan 2020), § 1.1 <https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

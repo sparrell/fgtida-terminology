@@ -1,0 +1,45 @@
+term: assertion
+slug: assertion
+entries:
+- id: assertion-x-1252
+  kind: definition
+  text: |-
+    A statement made by an entity without accompanying evidence of its validity.
+  origin: b-ITU-T X.1252
+  clause: "§ 6.7"
+  citation: |-
+    `ITU-T X.1252 (Apr 2021), § 6.7 <https://www.itu.int/rec/T-REC-X.1252-202104-I/en>`__
+  editor_notes:
+  - |-
+    The ITU-T entry for assertion applies to a general statement by an entity. The NIST entry concerns an authentication event in a federation. The RATS architecture assigns evidence appraisal to a distinct role.
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: assertion-nist-sp-800-63c-4
+  kind: definition
+  text: |-
+    A statement from an IdP to an RP that contains information about an authentication event for a subscriber.
+  origin: b-NIST SP 800-63C-4
+  clause: "Appendix B, Glossary, opening sentence"
+  citation: |-
+    `NIST SP 800-63C-4, final (Jul 2025), Appendix B, Glossary, opening sentence <https://pages.nist.gov/800-63-4/sp800-63c.html>`__
+  editor_notes:
+  - |-
+    The ITU-T entry for assertion applies to a general statement by an entity. The NIST entry concerns an authentication event in a federation. The RATS architecture assigns evidence appraisal to a distinct role.
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

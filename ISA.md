@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 66/73
+progress: 72/79
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-02T07:50:00Z
+updated: 2026-12-02T18:30:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -34,7 +34,7 @@ The terminology work of FG-TIDA rests on one plain-text record that people read 
 
 ### L1 · Full articulation
 
-FG-TIDA's terminology Technical Report has to choose among many candidate definitions of words like *trust*, *human* and *AI*, which come from ITU-T Recommendations, ISO/IEC, NIST, dictionaries, law and draft SG17 texts. Today they live in four contributions (WG0-045 to 048) as reStructuredText, and the group will keep adding, accepting and rejecting definitions meeting by meeting.
+FG-TIDA's terminology Technical Report has to choose among many candidate definitions of words like *trust*, *human* and *AI*, which come from ITU-T Recommendations, ISO/IEC, NIST, dictionaries, law and draft SG17 texts. They arrive as contributions: Duncan's four (WG0-045 to 048) in reStructuredText, and others' (WG0-002, 044, 050, 058, 060, 080) in their own layouts, and the group will keep adding, accepting and rejecting definitions meeting by meeting.
 
 The finished tool holds every definition once, as YAML records in git, in the formats FG-TIDA already uses (YAML for structured data, RST inline markup inside text fields). A term has many definitions. Each definition is verbatim, keeps its source notes, editor's notes and `(sic)` marks, and carries its origin (`[new]` or a bibliography key and clause), its status on the group's ladder (contributed → wg0 → fg, or rejected, withdrawn or superseded), and its attribution: contributor, organization (sFractal Consulting for Duncan), date and contribution number. Each status change records the date and the meeting or document that made it. The data files read as cleanly in a GitHub diff as on the site, and a validator refuses anything malformed before it lands.
 
@@ -136,6 +136,11 @@ Why: The four submitted contributions become the first record with zero silent d
 - [x] ISC-39: Re-running the importer on the same input produces no git diff.
 - [x] ISC-58: The 8 entries under WG0-048 "Related provisions" import with kind `provision`.
 - [x] ISC-59: Entries whose text is "(no definition)" import with kind `undefined`.
+- [x] ISC-86: Contributions by others import through one reviewed manifest each under `import/<group>/manifests/`, and every manifest entry is in the committed data: WG0-002 43, WG0-044 10, WG0-050 20, WG0-058 9, WG0-060 22, WG0-080 81 (Duncan, 2026-12-02: "add the 6 terminology contributions").
+- [x] ISC-87: Every manifest entry carries one attribution per author of its own contribution (contributor, organization, date, contribution number) and never the importer's; its status history names that contribution.
+- [x] ISC-88: A malformed manifest (missing attribution field, unknown kind) is listed by the importer and adds nothing; a valid one adds entries with stable ids (`<term>-new-wg0-NNN` for new terms).
+- [x] ISC-89: Every manifest text, source note and editor's note appears verbatim (whitespace normalized; grid-table cells read as cells) in the contribution its `source_file` names.
+- [x] ISC-91: A `provision` entry may have empty text only when it carries a citation; any other non-`undefined` entry still needs text.
 
 ### F3 · Local read-only site (phase 2)
 Why: A WG0 member finds and compares every definition of a term in seconds.
@@ -161,6 +166,7 @@ Reach: http://127.0.0.1:4000/ → searchbox "Search terms" ; /terms/<slug> → h
 - [x] ISC-72: A term inside `*emphasis*` or `**strong**` is linked like plain text (`<em><a class="termlink">…</a></em>`); ``literal`` text is never linked.
 - [x] ISC-73: A hyphen joins words: a term never links from inside a hyphenated word ("EAI" in "FG-EAI", "human" in "human-like"), and a multi-word term also matches its hyphenated form ("real-person" links to real person).
 - [x] ISC-69: A plural ending in "ies" is a mention of its "y" term ("entities" links to entity).
+- [x] ISC-90: An RST hyperlink (`` `text <url>`__ ``) in a definition, note or citation renders as a link only when the URL is http or https (otherwise as its text), and a `:ref:` role renders as its text.
 
 ### F4 · TR generator (phase 3)
 Why: The TR editor gets the clause in one step, in the group's own build format.
@@ -239,6 +245,12 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-39 | bash | import idempotent | empty diff | `bash scripts/import-idempotent.sh` | literal |  | integrity |
 | ISC-58 | bash | related provisions kind | 8 provisions | `mix test --only isc:58` | literal |  | integrity |
 | ISC-59 | bash | no-definition entries kind | all undefined | `mix test --only isc:59` | literal |  | integrity |
+| ISC-86 | bash | manifest entries all imported, per-contribution counts | 43/10/20/9/22/81 | `mix test --only isc:86` | literal |  | integrity |
+| ISC-87 | bash | manifest entries keep their own authors | pass | `mix test --only isc:87` | derived: attribution |  | integrity |
+| ISC-88 | bash | malformed manifest fails loud; valid one gets stable ids | pass | `mix test --only isc:88` | derived: fail-loud |  | liveness |
+| ISC-89 | bash | manifest text verbatim in source contribution | 0 misses | `TERMS_MANIFEST_SOURCE=../datatracker/wg0 mix test --only isc:89` | derived: verbatim |  | integrity |
+| ISC-90 | bash | RST hyperlinks http(s) only; :ref: as text | pass | `mix test --only isc:90` | derived: input-safety |  | liveness |
+| ISC-91 | bash | link-only provision needs a citation | pass | `mix test --only isc:91` | literal |  | liveness |
 | ISC-40 | screenshot | trust search shows all definitions | all visible at both widths | Interceptor at 127.0.0.1:4000 (VerifyViewport 1440, 390) | literal |  | build |
 | ISC-40 | bash | every visible trust entry rendered with labels | pass | `mix test --only isc:40` | literal |  | liveness |
 | ISC-41 | bash | cross-link longest match no self-link | pass | `mix test --only isc:41` | literal |  | liveness |
@@ -281,6 +293,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 - phase 3: built 2026-12-02 (commits 2cb21b0, 74739ab). `mix terms.report` writes RST, docx (pandoc + `priv/report/reference.docx`, built by `scripts/make-reference-docx.ts`) and pdf (pandoc HTML + headless Chrome). Render judge 1 (fresh Opus): docx FAIL (CJK mojibake, bibliography tab collisions, no page numbers, notes indented), pdf FAIL (eIDAS re-lettered, key wraps, URL breaks); misses became ISC-80..85. Judge 2: CJK, page numbers, notes and the `[new]` path PASS in both; Word still had over-indented long-key citations, [b-UNCITRAL MLIT] touching, "(m)" collision, left-aligned Bibliography; fixed (width-measured long keys, enumlev1, Heading 1 Centered, 9 pt header). Judge 3 (fresh Opus, 2026-12-02): pdf PASS, all 8 checks in both variants (CJK, bibliography columns and long keys, centred Bibliography on a new page, page numbers, flush notes, eIDAS (a)..(n), 3.2.1 [new], numbering); remaining cosmetic: "p. 4" and URL wrap in [b-CAICT-2024], synthetic italic on the Chinese title. ISC-55 closed. Word judge (fresh Opus, 2026-12-02, Word-exported PDF of the full .docx): PASS on all 7 checks (CJK, bibliography 4 cm column and long keys at the indent, centred Bibliography on a new page, 9 pt page number, flush notes, eIDAS (a)..(n), numbering 3.1.1..3.1.119). ISC-46, 80..83 closed; the [new] path passed in Word in judge 2. Cosmetic leftovers: "p. 4" and URL wrap and italic Chinese title in [b-CAICT-2024]. Phase 3 accepted.
 - acceptance: pass 2026-12-02 .harness/evidence/phase1-acceptance.txt — phase 1 (F1, F2, F0 repo checks) accepted by the builder's run of the real commands (`mix terms.import --from ../contributions`, `mix terms.validate`, `mix test`, audits, history scan); CLI work, so no browser acceptance owed. Phases 2–4 not started.
 
+- import of others' contributions: built 2026-12-02. Six WG0 terminology contributions by other authors (002, 044, 050, 058, 060, 080; 185 entries, 152 new terms, 6 existing terms extended, no existing line changed) imported through reviewed manifests. Browser pass (VerifyViewport, 1440 and 390): principal (5 entries, 3 contributions, Thales's four authors listed), assertion (two sources, editor's notes, linked citations), mandate (link-only provisions show "Text not quoted; see the linked source."), Represented uncertainty (058 notes, [R4] link); captures in the session scratchpad `shots/`.
+
 ## Harness
 
 ```yaml
@@ -321,7 +335,14 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 07:00: The harness drives the browser through the public `interceptor` CLI with a context name from `INTERCEPTOR_CONTEXT`, so the script names no private path.
 - 2026-12-02 00:35: The ISC-27 atom check runs in its own synchronous test module after a warm-up load; the first parse loads parser modules and creates their atoms, which are not from input.
 
+- 2026-12-02 18:30: Others' contributions do not share the RST layout, so each is extracted once into a reviewed manifest (`import/fgtida/manifests/<doc>.yaml`) by a one-off script, and the importer reads manifests after the RST packages so existing ids never move. A plain `terms.import --force` rebuilds everything, manifests included. The sources are kept in `../datatracker/wg0` (080 from the datatracker's text view, since its download returned 502).
+- 2026-12-02 18:30: What each manifest takes: proposed definitions with their contributor's own notes verbatim (044 Boundary/Alignment; 058 Scope, Example, Source basis, Usage note, without figures and code listings; 050 NOTE cells, "TBD" kept; 060 NOTEs and "also:" names; 002 the evidence-status column for the 28 paste-ready entries, and all labelled fields for the 15 second-tranche headings, B3–B7 as one undefined entry since it gives no definition; 080 terms, related provisions one per listed term, its two editor's notes on the entries they name, and the six "no candidate definition found" as undefined). "See …" pointers and "To be defined." import as `undefined`.
+- 2026-12-02 18:30: A sense qualifier in parentheses ("(standalone term)", "(trust sense)") moves from the term name to a verbatim source note, so the entry sits on the base term; label-like parentheses without a space ("Registry (LGD-I)") stay. 002 names no organization, so its attribution says "not stated in the contribution". Authors' email addresses are never copied.
+- 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
+
 ## Verification
+
+- ISC-86..91: `mix test` 94 pass (with TERMS_SOURCE and TERMS_MANIFEST_SOURCE); each new test seen failing under a mutation: one manifest word changed (ISC-89), the http check removed (ISC-90), the citation condition dropped (ISC-91), a manifest org swapped in data (ISC-87), the kind check disabled (ISC-88). `mix terms.validate` valid; re-import with `--force` gives no diff; hex.audit, deps.audit, sobelow --exit medium clean.
 
 - ISC-1: `git log --oneline` on `main` (hashes changed 2026-12-02 when the 4 local commits took the no-reply author)
 - ISC-34: after the key-style change, `mix terms.import --force`, `mix terms.validate` and all 52 tests pass; definition ids unchanged

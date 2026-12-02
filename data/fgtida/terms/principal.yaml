@@ -1,0 +1,105 @@
+term: principal
+slug: principal
+entries:
+- id: principal-new-wg0-044
+  kind: definition
+  text: |-
+    The party - a person, an organization, or another agent - on whose behalf an agent acts and to whom the agent's actions are ultimately attributable.
+  origin: new
+  clause: "2.5"
+  source_notes:
+  - |-
+    Boundary - Principal is a role within a delegation relationship, not a class of entity; the same agent is a principal in one relationship and a delegate in another.
+  - |-
+    Alignment - Consistent with actor terminology in current IETF agent authorization discussions.
+  status: contributed
+  attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-044
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-044
+- id: principal-new-wg0-060
+  kind: definition
+  text: |-
+    A Principal is the party on whose behalf an agent acts: it delegates a task to the agent and receives its outcome. A Principal is either a human user or another agent; in a multi-hop MAS, the Principal of a downstream agent is typically the upstream agent that delegated the sub-task to it. The Principal is distinct from the Subject who is the Legal or Natural Person accountable for an agent, although in simple deployments the two may coincide.
+  origin: new
+  clause: "2.2.13"
+  status: contributed
+  attributions:
+  - contributor: Debora Comparin
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Ward Duchamps
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Paul Sydney Orozco
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Alejandro Yonatan Arguello
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-060
+- id: principal-va-code-64-2-1600
+  kind: definition
+  text: |-
+    an individual who grants authority to an agent in a power of attorney.
+  origin: b-Va. Code 64.2-1600
+  clause: definition of Principal
+  citation: |-
+    `Code of Virginia, Uniform Power of Attorney Act, § 64.2-1600 (2012 recodification), definition of Principal <https://law.lis.virginia.gov/vacode/title64.2/chapter16/section64.2-1600/>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: principal-la-civil-code
+  kind: undefined
+  text: |-
+    See the statutory wording in the :ref:`Louisiana mandate entry <louisiana-mandate>`.
+  origin: b-La. Civil Code
+  clause: "Art. 2989, role of the principal"
+  citation: |-
+    `Louisiana Civil Code, Acts 1997 No. 261, effective 1 Jan 1998, Art. 2989, role of the principal <https://www.legis.la.gov/legis/Law.aspx?d=110025>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: principal-x-1252
+  kind: definition
+  text: An entity whose identity can be authenticated.
+  origin: b-ITU-T X.1252
+  clause: "§ 6.65"
+  citation: |-
+    `ITU-T X.1252 (Apr 2021), § 6.65 <https://www.itu.int/rec/T-REC-X.1252-202104-I/en>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

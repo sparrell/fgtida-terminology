@@ -1,0 +1,27 @@
+term: Change record
+slug: change-record
+entries:
+- id: change-record-new-wg0-002
+  kind: definition
+  text: |-
+    a dated, rolling log entry recording a change's before-and-after state, its mapping to Registry/Evidence/Gates, and its blast radius.
+  origin: new
+  clause: "4, C12"
+  source_notes:
+  - |-
+    **Source sentence (#39):** "Every change is logged in a rolling change-record table using dated identifiers of the form CHG-YYYYMMDD-NNN, recording before-and-after state, the three-law mapping and the blast radius."
+  - |-
+    **Mapping:** WG0 D1 — change history is part of definition provenance (§2, B14).
+  - "**Conflict:** none."
+  - |-
+    **Instance:** no instance attached — no independent instance; the source is the first comment on #39 (2026-10-15); the change records it cites (CHG-YYYYMMDD-NNN) are internal logs, not independently re-run.
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

@@ -1,0 +1,24 @@
+term: accountability record
+slug: accountability-record
+entries:
+- id: accountability-record-new-wg0-044
+  kind: definition
+  text: |-
+    The retained trail that links an agent's action to the identity authenticated, the authorization evidence relied on, and the delegation chain behind both, in a form sufficient for a third party to reconstruct who is answerable for the action.
+  origin: new
+  clause: "2.7"
+  source_notes:
+  - |-
+    Boundary - A record that captures actions without the authorization and delegation links is an audit log, not an accountability record; accountability is a property of the linkage, not of the volume of logs.
+  - |-
+    Alignment - No settled counterpart exists in current identity glossaries; proposed here as the composite term the other nine support.
+  status: contributed
+  attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-044
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-044

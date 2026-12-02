@@ -1,0 +1,21 @@
+term: Gate (LGD-III)
+slug: gate-lgd-iii
+entries:
+- id: gate-lgd-iii-new-wg0-002
+  kind: definition
+  text: |-
+    The law that every evolution passes a gate: transitions between lifecycle states are permitted only by predicates evaluated over evidence at the moment of transition, never by the momentum of the prior state.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: lgd-theory; demonstrated: lgd-medai-demo"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

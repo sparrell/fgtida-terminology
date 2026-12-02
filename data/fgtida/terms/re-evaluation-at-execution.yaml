@@ -1,0 +1,54 @@
+term: re-evaluation at execution
+slug: re-evaluation-at-execution
+entries:
+- id: re-evaluation-at-execution-ietf-rfc-7662
+  kind: provision
+  text: ""
+  origin: b-IETF RFC 7662
+  clause: "§ 2.2, token state"
+  citation: |-
+    `IETF RFC 7662 (Oct 2015), § 2.2, token state <https://www.rfc-editor.org/rfc/rfc7662.html#section-2.2>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: re-evaluation-at-execution-sbj-architecture-v2-0-2026
+  kind: provision
+  text: ""
+  origin: b-SBJ Architecture V2.0
+  clause: "AC-01, Authorization Invalidation Trigger Semantics"
+  citation: |-
+    `Solutions by Jewel, SBJ AI Governance Architecture V2.0 (2026), AC-01, Authorization Invalidation Trigger Semantics <https://solutionsbyjewel.com/ai-governance/architecture/#ac-01-authorization-invalidation-trigger-semantics-approved>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: re-evaluation-at-execution-new-wg0-080
+  kind: undefined
+  text: ""
+  origin: new
+  source_notes:
+  - "(standalone term)"
+  - no candidate definition found.
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

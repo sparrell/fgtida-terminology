@@ -1,0 +1,26 @@
+term: Decision-relevant dependency
+slug: decision-relevant-dependency
+entries:
+- id: decision-relevant-dependency-new-wg0-058
+  kind: definition
+  text: |-
+    a relationship through which the support, applicability or outcome of a proposition or operation materially depends on another source, condition, actor or capability for the specified decision.
+  origin: new
+  clause: T8
+  source_notes:
+  - |-
+    **Scope and distinction.** A dependency can be adequately established without being indeterminate. A graph of assets potentially affected by an action and a graph of evidence dependencies can share information while answering different questions. Neither relationship grants permission to intervene in another organization's systems.
+  - |-
+    **Example.** Three assessments rely on the same observation. The number of reports does not establish that there are three independent evidence sources.
+  - |-
+    **Source basis.** Foundation sections 1.2–1.3 and reader's dictionary C; Requirements S9 and S11; general interfaces section 2's decision-scope projection and dependency fields. This is an editorial label and definition drawn from those source distinctions. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__ `[R8] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/00_CANONICAL_REQUIREMENTS_CHALLENGES_SUFFICIENCY_HYPOTHESES_KPIS.md>`__
+  status: contributed
+  attributions:
+  - contributor: "Iván Abril Palma"
+    organization: The Integral Management Society / Tegrity.AI
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-058
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-058

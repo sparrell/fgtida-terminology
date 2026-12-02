@@ -1,0 +1,20 @@
+term: capability attenuation
+slug: capability-attenuation
+entries:
+- id: capability-attenuation-draft-thierry-cap-uris
+  kind: provision
+  text: ""
+  origin: b-draft-thierry-cap-uris
+  clause: "§ 4.6, draft"
+  citation: |-
+    `Thierry et al., draft-thierry-cap-uris-00, Internet-Draft (30 Nov 2026), § 4.6, draft <https://datatracker.ietf.org/doc/html/draft-thierry-cap-uris-00#section-4.6>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

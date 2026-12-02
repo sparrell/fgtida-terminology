@@ -1,0 +1,20 @@
+term: freshness
+slug: freshness
+entries:
+- id: freshness-ietf-rfc-9334
+  kind: provision
+  text: ""
+  origin: b-IETF RFC 9334
+  clause: "§ 10"
+  citation: |-
+    `IETF RFC 9334 (Jan 2023), § 10 <https://www.rfc-editor.org/rfc/rfc9334.html#section-10>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

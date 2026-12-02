@@ -1,0 +1,30 @@
+term: agentic AI system
+slug: agentic-ai-system
+entries:
+- id: agentic-ai-system-xstr-id-aa-dis
+  kind: definition
+  text: |-
+    AI-enabled system that autonomously plans, decides, and executes actions to achieve defined objectives, potentially acting on behalf of users or organizations.
+  origin: b-ITU-T XSTR.id-AA-dis
+  citation: "[ITU-T XSTR.id-AA-dis]"
+  source_notes:
+  - |-
+    An agentic AI system may comprise one or more AI agents and supporting components that manage access to external tools and services and enforce constraints on delegated actions. Where multiple AI agents are involved, the system may use a workflow or a coordinating agent to organize their activities toward a shared objective.
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050

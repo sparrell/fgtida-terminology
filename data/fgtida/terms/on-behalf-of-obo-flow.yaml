@@ -1,0 +1,21 @@
+term: on-behalf-of (OBO) flow
+slug: on-behalf-of-obo-flow
+entries:
+- id: on-behalf-of-obo-flow-microsoft-obo
+  kind: definition
+  text: |-
+    The on-behalf-of (OBO) flow describes the scenario of a web API using an identity other than its own to call another web API.
+  origin: b-Microsoft OBO
+  clause: opening sentence
+  citation: |-
+    `Microsoft Learn, OAuth 2.0 On-Behalf-Of flow (updated 4 Jan 2025), opening sentence <https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

@@ -1,0 +1,27 @@
+term: Registry center
+slug: registry-center
+entries:
+- id: registry-center-new-wg0-002
+  kind: definition
+  text: |-
+    the single authoritative register of roles, skills, assets and versions for a governed organization, rebuilt from source, with no parallel ledger.
+  origin: new
+  clause: "4, C7"
+  source_notes:
+  - |-
+    **Source sentence (#39):** Tier 0 runs "an organization registry center plus an evaluation ledger (the Registry master table)"; Tier 1 net-new list includes "a registry center".
+  - |-
+    **Mapping:** WG0 D1 — the operational form of Registry (§1, A1). WG1 — the register attestation consults.
+  - "**Conflict:** none."
+  - |-
+    **Instance:** no instance attached — no independent instance; the source is the first comment on #39 (2026-10-15); the registry-center records it cites are self-attested Tier 0 records (see the #39 evidence-status note above).
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

@@ -1,0 +1,92 @@
+# Reviewed import manifest: FG-TIDA-WG0-044 v0.2. Text fields are verbatim from source_file (whitespace normalized).
+contribution: FG-TIDA-WG0-044
+version: "0.2"
+date: 2026-11-27
+title: Baseline Terminology for Trusted AI Agent Identity
+source_file: fg-tida-contribution-65-0.2/chapters/01_contribution.rst
+url: https://tida-datatracker.org/doc/fg-tida-contribution-65/
+attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+bibliography: []
+entries:
+  - term: agent identity
+    kind: definition
+    text: "The set of attributes that uniquely distinguish one software agent from all others within a stated scope, independent of any act the agent performs."
+    origin: new
+    clause: "2.1"
+    source_notes:
+      - Boundary - Identity states which agent; it confers no permission and proves nothing by itself.
+      - Alignment - Consistent with identity terminology in ITU-T X.1252 and the identity management framework of ISO/IEC 24760; applicable to workload-identity work in IETF WIMSE.
+  - term: authentication
+    kind: definition
+    text: "The act of verifying a claimed identity at a point in time, producing a result bound to that act and to that time."
+    origin: new
+    clause: "2.2"
+    source_notes:
+      - "Boundary - A successful authentication establishes who presented, never what they may do; an authentication artifact accepted as authorization is the conflation this baseline exists to prevent."
+      - Alignment - Consistent with usage in NIST SP 800-63-4 and RFC 4949.
+  - term: authorization
+    kind: definition
+    text: "A determination, made by an authority, that a specified subject may perform a specified action on a specified resource under specified conditions."
+    origin: new
+    clause: "2.3"
+    source_notes:
+      - "Boundary - Authorization is a decision, not an identity and not a credential; a credential is only evidence offered toward the decision."
+      - Alignment - Consistent with the authorization framework usage of OAuth 2.0 (RFC 6749).
+  - term: delegation
+    kind: definition
+    text: "An act by which a principal confers a bounded subset of its own authority on an agent, such that the agent's subsequent actions within that bound are attributable to the principal."
+    origin: new
+    clause: "2.4"
+    source_notes:
+      - "Boundary - Delegation transfers authority, not identity; the delegate keeps its own identity and acquires none of the principal's."
+      - Alignment - Consistent with on-behalf-of semantics in OAuth 2.0 token exchange (RFC 8693).
+  - term: principal
+    kind: definition
+    text: "The party - a person, an organization, or another agent - on whose behalf an agent acts and to whom the agent's actions are ultimately attributable."
+    origin: new
+    clause: "2.5"
+    source_notes:
+      - "Boundary - Principal is a role within a delegation relationship, not a class of entity; the same agent is a principal in one relationship and a delegate in another."
+      - Alignment - Consistent with actor terminology in current IETF agent authorization discussions.
+  - term: authorization evidence
+    kind: definition
+    text: "The verifiable record produced by an authorization determination, bound to the specific subject instance and to the single determination event it records."
+    origin: new
+    clause: "2.6"
+    source_notes:
+      - "Boundary - Evidence is the record of a decision, not the decision itself and not the credential presented before it; a statement about a class of agents is policy, not evidence."
+      - Alignment - Extends the evidence-binding position reflected in IETF WIMSE discussions of agent authorization.
+  - term: accountability record
+    kind: definition
+    text: "The retained trail that links an agent's action to the identity authenticated, the authorization evidence relied on, and the delegation chain behind both, in a form sufficient for a third party to reconstruct who is answerable for the action."
+    origin: new
+    clause: "2.7"
+    source_notes:
+      - "Boundary - A record that captures actions without the authorization and delegation links is an audit log, not an accountability record; accountability is a property of the linkage, not of the volume of logs."
+      - Alignment - No settled counterpart exists in current identity glossaries; proposed here as the composite term the other nine support.
+  - term: typed reference
+    kind: definition
+    text: "A reference to an authorization-relevant object that explicitly states what it binds: a category (a policy, a token class) or a single instance (one determination, one caller, one action)."
+    origin: new
+    clause: "2.8"
+    source_notes:
+      - "Boundary - An untyped reference is ambiguous by construction; a category reference cannot be offered as instance evidence, and an instance reference cannot be generalized into policy."
+      - Alignment - Consistent with the typed-reference position reflected in IETF OAuth and WIMSE discussions.
+  - term: upstream authority
+    kind: definition
+    text: "Any authority above a given determination in its dependency chain, whose grant, policy, or delegation the determination relies on, expressible as an explicit attribute of that determination."
+    origin: new
+    clause: "2.9"
+    source_notes:
+      - "Boundary - Upstream authority concerns dependency, not rank; an authority that cannot be named in the record cannot be audited after the fact."
+      - Alignment - Extends the boundary-attribute position raised in IETF WIMSE AIMS discussions.
+  - term: evidence freshness
+    kind: definition
+    text: "The property that authorization evidence carries the time at which its underlying facts were observed, so that a relying party can judge whether the determination still stands at the time of reliance."
+    origin: new
+    clause: "2.10"
+    source_notes:
+      - "Boundary - Freshness concerns the observation time of the facts, not the expiry time of the token; a valid token can carry stale evidence."
+      - Alignment - Consistent with the observation-time position raised in IETF WIMSE discussions of authorization evidence.

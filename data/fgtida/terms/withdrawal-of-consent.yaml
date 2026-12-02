@@ -1,0 +1,38 @@
+term: withdrawal of consent
+slug: withdrawal-of-consent
+entries:
+- id: withdrawal-of-consent-eu-psd2
+  kind: provision
+  text: ""
+  origin: b-EU PSD2
+  clause: "Art. 64(3), full provision"
+  citation: |-
+    `Directive (EU) 2015/2366, consolidated text (8 Apr 2024), Art. 64(3), full provision <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02015L2366-20240408>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: withdrawal-of-consent-eu-psd2-art-64-3-second-sentence
+  kind: definition
+  text: |-
+    Consent to execute a series of payment transactions may also be withdrawn, in which case any future payment transaction shall be considered to be unauthorised.
+  origin: b-EU PSD2
+  clause: "Art. 64(3), second sentence"
+  citation: |-
+    `Directive (EU) 2015/2366, consolidated text (8 Apr 2024), Art. 64(3), second sentence <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02015L2366-20240408>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

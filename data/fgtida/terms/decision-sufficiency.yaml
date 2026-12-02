@@ -1,0 +1,26 @@
+term: Decision sufficiency
+slug: decision-sufficiency
+entries:
+- id: decision-sufficiency-new-wg0-058
+  kind: definition
+  text: |-
+    adequacy of the available qualified evidence and the state of material dependencies to support a specified decision under its declared criteria, scope, constraints and time.
+  origin: new
+  clause: T4
+  source_notes:
+  - |-
+    **Scope and distinction.** Sufficiency is relative to a decision and its applicable criteria. It is not a universal confidence threshold, completeness of knowledge or permission to act. A decision owner may require further evidence, restrict the decision or accept a bounded basis under the applicable rules; the terminology does not choose that policy.
+  - |-
+    **Example.** Evidence may be sufficient to continue monitoring but insufficient to authorize an irreversible action. The evidence has not become contradictory; the receiving decisions require different support.
+  - |-
+    **Source basis.** Requirements S14 requires each transition to identify what must be demonstrated, the evidence required, its sufficiency or inconclusiveness, and the decision supported. The source Requirements §2.1 and its evaluation conditions T2 and T4 (Requirements §3) provide the decision frame, handoff and time conditions. Foundation sections 1.2–1.3 and preserved source section 4.4 support the interpretation. Decision sufficiency is proposed here as an editorial label and definition, not quoted as a standalone canonical dictionary entry. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R8] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/00_CANONICAL_REQUIREMENTS_CHALLENGES_SUFFICIENCY_HYPOTHESES_KPIS.md>`__
+  status: contributed
+  attributions:
+  - contributor: "Iván Abril Palma"
+    organization: The Integral Management Society / Tegrity.AI
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-058
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-058

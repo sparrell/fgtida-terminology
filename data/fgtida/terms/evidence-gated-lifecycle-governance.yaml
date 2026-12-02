@@ -1,0 +1,22 @@
+term: Evidence-gated lifecycle governance
+slug: evidence-gated-lifecycle-governance
+entries:
+- id: evidence-gated-lifecycle-governance-new-wg0-002
+  kind: definition
+  text: |-
+    Governance in which each lifecycle transition is permitted by evidence checked at a gate.
+  origin: new
+  clause: "3"
+  source_notes:
+  - |-
+    specified: lgd-theory; demonstrated: lgd-medai-demo DENIED → GATE_PASSED → PAUSE → ROLLBACK → REVERIFY → RESUMED
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

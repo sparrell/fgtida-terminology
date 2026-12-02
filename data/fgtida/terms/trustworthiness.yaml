@@ -178,3 +178,21 @@ entries:
   - status: contributed
     date: "2026-11-23"
     by: FG-TIDA-WG0-047
+- id: trustworthiness-new-wg0-002
+  kind: definition
+  text: |-
+    A property of an agent, established by evidence that a verifier can examine, that the agent will behave within agreed expectations. In a verification regime the assessable target is trustworthiness, not trust.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "working definition proposed: themes#51 comment, 2026-10-24"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

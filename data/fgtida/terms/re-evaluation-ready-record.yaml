@@ -1,0 +1,21 @@
+term: Re-evaluation-ready record
+slug: re-evaluation-ready-record
+entries:
+- id: re-evaluation-ready-record-new-wg0-002
+  kind: definition
+  text: |-
+    A decision record that carries the inputs the original decision was based on, not only its outcome, so that a later re-evaluation evaluates against the authored reference rather than from memory.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: themes#33; demonstrated: lgd-medai-demo"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

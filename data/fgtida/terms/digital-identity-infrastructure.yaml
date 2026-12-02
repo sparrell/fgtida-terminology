@@ -1,0 +1,29 @@
+term: digital identity infrastructure
+slug: digital-identity-infrastructure
+entries:
+- id: digital-identity-infrastructure-d-1140-x-1261
+  kind: definition
+  text: |-
+    A system that has a set of functions (e.g., issuance, administration, management and maintenance, discovery, communication exchanges, policy enforcement, authentication and assertions, security) for identification, authentication and authorization of the digital identity of an entity (e.g., identifiers, attributes, etc.).
+  origin: b-ITU-T D.1140/X.1261
+  citation: "[ITU-T D.1140/X.1261]"
+  source_notes:
+  - TBD
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050

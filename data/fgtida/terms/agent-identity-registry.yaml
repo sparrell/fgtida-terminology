@@ -1,0 +1,21 @@
+term: Agent Identity Registry
+slug: agent-identity-registry
+entries:
+- id: agent-identity-registry-new-wg0-002
+  kind: definition
+  text: |-
+    A maintained, versioned record of agents and their accountable operators that exist within a trust lifecycle — establishing who is on the books before any trust decision is evaluated.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "proposed: themes#51 comment, 2026-11-05; cf. themes#39"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

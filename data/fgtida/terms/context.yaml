@@ -1,0 +1,31 @@
+term: context
+slug: context
+entries:
+- id: context-a2a
+  kind: definition
+  text: |-
+    A Context is a set of multiple related tasks and message objects, logically grouped to provide continuity across a series of interactions [b-A2A]. A Context is anchored by a context ID. This creates a hierarchical layer: one context may comprise several tasks, each task can span multiple request-response exchanges that need not occur in a single connection or session.
+  origin: b-A2A
+  clause: "2.1.3"
+  status: contributed
+  attributions:
+  - contributor: Debora Comparin
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Ward Duchamps
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Paul Sydney Orozco
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Alejandro Yonatan Arguello
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-060

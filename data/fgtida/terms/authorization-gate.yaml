@@ -1,0 +1,22 @@
+term: Authorization Gate
+slug: authorization-gate
+entries:
+- id: authorization-gate-new-wg0-002
+  kind: definition
+  text: |-
+    A decision point that admits or denies an agent action based on required evidence meeting a minimum grade, and emits an evidence-graded verdict that records the grade it rests on.
+  origin: new
+  clause: "3"
+  source_notes:
+  - |-
+    proposed: themes#51 comment, 2026-11-05; verdict shape per themes#43
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

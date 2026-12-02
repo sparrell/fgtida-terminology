@@ -1,0 +1,31 @@
+term: agent server
+slug: agent-server
+entries:
+- id: agent-server-new-wg0-060
+  kind: definition
+  text: |-
+    An Agent Server is the agent that receives and fulfills requests from an Agent Client. In the identity handshake, the Agent Server acts as the Verifier Agent: it declares its identity requirements, issues an identity challenge to the Agent Client, and validates the returned proof before performing any task.
+  origin: new
+  clause: "2.2.4"
+  status: contributed
+  attributions:
+  - contributor: Debora Comparin
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Ward Duchamps
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Paul Sydney Orozco
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Alejandro Yonatan Arguello
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-060

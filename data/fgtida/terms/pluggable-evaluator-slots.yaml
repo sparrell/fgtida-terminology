@@ -1,0 +1,26 @@
+term: Pluggable evaluator slots
+slug: pluggable-evaluator-slots
+entries:
+- id: pluggable-evaluator-slots-new-wg0-002
+  kind: definition
+  text: |-
+    Evaluators as pluggable components under a stable lifecycle frame; a planted judge is exactly a slot swap under frozen conditions, making evaluator diversity a property of the frame rather than a workaround.
+  origin: new
+  clause: "4, B18"
+  source_notes:
+  - "**Evidence:** specified — lgd-theory."
+  - |-
+    **Mapping:** WG0 D1 — evaluator interchangeability; WG1 — verifier/pluggable attester roles (not yet defined in the CDRA draft).
+  - "**Conflict:** none."
+  - |-
+    **Instance:** no instance attached — the term is specified (lgd-theory); no slot-swap demonstration was found in this pass.
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

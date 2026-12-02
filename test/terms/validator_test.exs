@@ -79,6 +79,21 @@ defmodule FgtidaTerminology.Terms.ValidatorTest do
     assert Enum.any?(messages(dir), &(&1 =~ "missing contribution"))
   end
 
+  @tag isc: 91
+  test "ISC-91 a provision may omit its text only when it carries a citation" do
+    prov = swap(term_text(), "  kind: definition\n", "  kind: provision\n")
+    no_text = swap(prov, "  text: A relationship between entities.\n", "  text: \"\"\n")
+
+    with_cit =
+      swap(no_text, "  clause: \"6.81\"\n", "  clause: \"6.81\"\n  citation: \"X.1252, 6.81\"\n")
+
+    assert messages(group_dir(term: with_cit)) == []
+    assert Enum.any?(messages(group_dir(term: no_text)), &(&1 =~ "text is required"))
+
+    defn = swap(with_cit, "  kind: provision\n", "  kind: definition\n")
+    assert Enum.any?(messages(group_dir(term: defn)), &(&1 =~ "text is required"))
+  end
+
   @tag isc: 19
   test "ISC-19 a status history entry missing its document fails" do
     dir = group_dir(term: swap(term_text(), "    by: FG-TIDA-WG0-047\n", ""))
@@ -168,7 +183,13 @@ defmodule FgtidaTerminology.Terms.ValidatorTest do
                &(not FgtidaTerminology.Terms.Importer.editor_note?(&1))
              )
 
-      assert Enum.all?(e["editor_notes"] || [], &FgtidaTerminology.Terms.Importer.editor_note?/1)
+      # RST imports classify by the note marker; a manifest classifies by the source's own
+      # "Editor's notes" heading, so its notes carry no marker (manifest_import_test.exs)
+      if Enum.any?(e["attributions"], &(&1["organization"] == "sFractal Consulting")),
+        do:
+          assert(
+            Enum.all?(e["editor_notes"] || [], &FgtidaTerminology.Terms.Importer.editor_note?/1)
+          )
     end
   end
 

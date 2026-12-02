@@ -1,0 +1,21 @@
+term: Eligibility state machine
+slug: eligibility-state-machine
+entries:
+- id: eligibility-state-machine-new-wg0-002
+  kind: definition
+  text: |-
+    The formal object in which eligibility is a first-class variable: a state set (active / restricted / suspended / retired), transitions triggered by evidence events, a gate predicate on each transition, and a restore condition attached to every downgrade.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "runnable: lgd-medai-demo"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

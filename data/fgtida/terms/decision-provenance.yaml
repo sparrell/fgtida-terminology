@@ -1,0 +1,21 @@
+term: Decision provenance
+slug: decision-provenance
+entries:
+- id: decision-provenance-new-wg0-002
+  kind: definition
+  text: |-
+    The record of what a governed decision was based on: the inputs evaluated, the reference (policy, specification, prior decision) it was evaluated against, and the standing of whoever made it. Decision provenance is what makes a past decision re-evaluable rather than merely reconstructable.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: themes#33"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

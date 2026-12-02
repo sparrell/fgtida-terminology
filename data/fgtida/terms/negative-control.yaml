@@ -1,0 +1,21 @@
+term: Negative control
+slug: negative-control
+entries:
+- id: negative-control-new-wg0-002
+  kind: definition
+  text: |-
+    Proof that a check can detect a real break. Every catalog fixing recipe requires one; a fix without a negative control is itself a silent-failure suspect.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "runnable: silent-failure-catalog"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

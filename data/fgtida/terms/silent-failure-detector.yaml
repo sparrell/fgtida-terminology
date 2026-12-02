@@ -1,0 +1,28 @@
+term: Silent-failure detector
+slug: silent-failure-detector
+entries:
+- id: silent-failure-detector-new-wg0-002
+  kind: definition
+  text: |-
+    a named, checkable predicate that fires when a deployed agent fails silently; subtypes: population drift, expired input, path deviation.
+  origin: new
+  clause: "4, C5"
+  source_notes:
+  - |-
+    **Source sentence (#40):** "Three postmarket monitoring predicates are provided: population drift (headline accuracy stable but subgroup degraded beyond a threshold), expired input (a tool or dataset used outside its declared validity window), and path deviation (an agent completing work through workflows outside its declared envelope)."
+  - |-
+    **Mapping:** WG1 — post-deployment attestation predicates; WG2 — monitoring predicates at the enforcement point. Subtypes map to §2 families (expired input ↔ Family E / validity window; path deviation ↔ envelope).
+  - |-
+    **Conflict:** none. Note: "expired input" overlaps the validity-window term (§1, A7) — the detector is the check, the window is the property checked.
+  - |-
+    **Instance:** the script's three postmarket monitoring predicates (population drift, expired input, path deviation) — implemented and self-checked (TEST-RUN.txt).
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

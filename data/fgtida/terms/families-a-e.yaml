@@ -1,0 +1,25 @@
+term: "Families A–E"
+slug: families-a-e
+entries:
+- id: families-a-e-new-wg0-002
+  kind: undefined
+  text: ""
+  origin: new
+  clause: "4, B3–B7"
+  source_notes:
+  - "**Evidence:** runnable — silent-failure-catalog."
+  - |-
+    **Mapping:** WG2 — Family C (wrong evidence) and Family D (drifting oracle) are the failure modes of enforcement-point evidence; WG2's "suppressed decision" language (charter line 300) sits in Family A/B territory.
+  - "**Conflict:** none."
+  - |-
+    **Instance:** the catalog files per family — A: SF-001–SF-004; B: SF-005–SF-007; C: SF-008–SF-010; D: SF-011–SF-012; E: SF-013–SF-015 (catalog HEAD \`ee919b9\`).
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

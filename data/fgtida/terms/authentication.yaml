@@ -1,0 +1,50 @@
+term: authentication
+slug: authentication
+entries:
+- id: authentication-new-wg0-044
+  kind: definition
+  text: |-
+    The act of verifying a claimed identity at a point in time, producing a result bound to that act and to that time.
+  origin: new
+  clause: "2.2"
+  source_notes:
+  - |-
+    Boundary - A successful authentication establishes who presented, never what they may do; an authentication artifact accepted as authorization is the conflation this baseline exists to prevent.
+  - |-
+    Alignment - Consistent with usage in NIST SP 800-63-4 and RFC 4949.
+  status: contributed
+  attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-044
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-044
+- id: authentication-xstr-id-aa-dis
+  kind: definition
+  text: |-
+    Process of verifying the identity of an entity, including an AI agent, based on credentials or cryptographic evidence
+  origin: b-ITU-T XSTR.id-AA-dis
+  citation: "[ITU-T XSTR.id-AA-dis]"
+  source_notes:
+  - TBD
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050

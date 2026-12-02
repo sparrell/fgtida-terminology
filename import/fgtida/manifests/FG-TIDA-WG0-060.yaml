@@ -1,0 +1,141 @@
+# Reviewed import manifest: FG-TIDA-WG0-060 v0.6. Text fields are verbatim from source_file (whitespace normalized).
+contribution: FG-TIDA-WG0-060
+version: "0.6"
+date: 2026-11-26
+title: "Proposed terms and definitions for agentic AI: agents, parties, tasks and roles"
+source_file: fg-tida-contribution-108-0.6/chapters/02_terms.rst
+url: https://tida-datatracker.org/doc/fg-tida-contribution-108/
+attributions:
+  - contributor: Debora Comparin
+    organization: Thales
+  - contributor: Ward Duchamps
+    organization: Thales
+  - contributor: Paul Sydney Orozco
+    organization: Thales
+  - contributor: Alejandro Yonatan Arguello
+    organization: Thales
+bibliography:
+  - key: b-X.dpidm-aAI
+    citation: "ITU-T SG17, Question 10/17, work item X.dpidm-aAI, *Terminology and design guidelines for agentic AI identity management*, under study (study period 2025–2028)"
+    url: https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=23767
+    draft: true
+  - key: b-A2A
+    citation: "A2A Project, *A2A protocol specification v1.0.0*, Linux Foundation, 2025"
+    url: https://a2a-protocol.org/v1.0.0/specification/
+entries:
+  - term: AI agent
+    kind: definition
+    text: "An Agentic AI or AI Agent or Agent is an autonomous software entity that interprets goals, formulates intent, and executes actions—often by invoking external tools, APIs, or other agents—to achieve outcomes on behalf of users. Its behavior is driven by model-based reasoning, typically relying on Large Language Models (LLMs) or other Foundation Models (FMs) to analyze context, generate plans, and adapt its actions dynamically [b-X.dpidm-aAI]. Crucially, because of this model-based reasoning, AI agents are inherently non-deterministic. Unlike traditional static software clients, they autonomously select execution paths and invoke tools that may not be fully anticipated by the user at the time of the request. Furthermore, these entities increasingly operate within Multi-Agent Systems (MAS), where an initial agent may autonomously spawn or delegate sub-tasks to a swarm of downstream agents, acting as a composite and highly dynamic execution chain."
+    origin: b-X.dpidm-aAI
+    clause: 2.1.1
+    source_notes:
+      - "(also: **agentic AI**, **agent**)"
+  - term: task
+    kind: definition
+    text: "A Task is the unit of work that an Agent Client asks an Agent Server to carry out on behalf of its Principal. A Task is stateful, has a stable identifier (in A2A, the ``task_id``) and a lifecycle that the Agent Server tracks as task state, for example submitted, working, authentication required, and completed or failed [b-A2A]. A task may be long-running: the Agent Server may work asynchronously, stream partial results, or pause and resume after the Agent Client has gone offline. The task, rather than any single connection or request, is therefore the unit to which the Agent Server’s identity requirements and the Agent Client’s proofs are bound."
+    origin: b-A2A
+    clause: 2.1.2
+  - term: context
+    kind: definition
+    text: "A Context is a set of multiple related tasks and message objects, logically grouped to provide continuity across a series of interactions [b-A2A]. A Context is anchored by a context ID. This creates a hierarchical layer: one context may comprise several tasks, each task can span multiple request-response exchanges that need not occur in a single connection or session."
+    origin: b-A2A
+    clause: 2.1.3
+  - term: action
+    kind: definition
+    text: "An Action is a predefined operation that an Agent uses to interact with external systems. Agents may connect to structured or unstructured data sources, or interact with API servers to perform transactional operations (e.g., through open banking APIs). In multi-agent settings, an Agent may delegate parts of a Job to another Agent, which can in turn delegate further—forming chains of collaboration, e.g., through Agent-to-Agent (A2A) protocols."
+    origin: new
+    clause: 2.2.1
+  - term: agent client
+    kind: definition
+    text: "An Agent Client is the agent that initiates an interaction by sending a request to another agent to have a task carried out on its behalf. In the identity handshake defined by this paper, the Agent Client acts as the Holder Agent: it holds an identity credential, and when challenged it constructs and presents a verifiable proof of that identity before its request is fulfilled."
+    origin: new
+    clause: 2.2.2
+    source_notes:
+      - "NOTE – Within a single interaction, agents take on two complementary roles. A single agent may act as a client in one interaction and as a server in another; in a multi-hop MAS, an intermediate agent is typically the server for an upstream caller and the client toward a downstream agent."
+  - term: agent instance
+    kind: definition
+    text: The Agent Instance is the running instantiation of the agent.
+    origin: new
+    clause: 2.2.3
+  - term: agent server
+    kind: definition
+    text: "An Agent Server is the agent that receives and fulfills requests from an Agent Client. In the identity handshake, the Agent Server acts as the Verifier Agent: it declares its identity requirements, issues an identity challenge to the Agent Client, and validates the returned proof before performing any task."
+    origin: new
+    clause: 2.2.4
+  - term: attester
+    kind: undefined
+    text: ""
+    origin: new
+    clause: 2.2.5
+  - term: controller
+    kind: undefined
+    text: ""
+    origin: new
+    clause: 2.2.6
+    source_notes:
+      - "(also: **owner**)"
+  - term: creator
+    kind: definition
+    text: "The Creator of an Agent is the individual, organization or third party agent that designs and authors the original agent codebase. The Creator advertises the Purpose of the Agent which is defined as the specialization of the agent. The Creator also makes design decisions about the agent’s integrations: Can the User choose which LLM to use, or is it predefined? Which Actions, or tools, are accessible for the Agent? What type of memory is assigned to the Agent? Etc. The Creator may develop an Agent entirely from scratch or derive it by forking an existing codebase. In either case, the resulting code is stored in a persistent Repository that contains the Agent’s code, configuration, SBOM, and associated metadata. Often, but not always, the Creator relies on a framework that facilitates the assembly and delivery of the new agent. Some noteworthy examples include LangChain, CrewAI, Dify, n8n, Gumloop, ElizaOS, and Neuro® AI Multi-Agent Accelerator, and more frameworks are likely on the horizon."
+    origin: new
+    clause: 2.2.7
+  - term: deployer
+    kind: definition
+    text: "The Deployer is the entity, usually a platform operator, responsible for instantiating an agent from its repository representation into a running system."
+    origin: new
+    clause: 2.2.8
+  - term: holder agent
+    kind: undefined
+    text: See agent client (2.2.2).
+    origin: new
+    clause: 2.2.9
+  - term: intent
+    kind: definition
+    text: "Following receipt of the Job, the Agent Instance relies on a Large Language Model (LLM) and/or other Foundation Model (FM) to iteratively derive a plan of actions, or an intent, for completing the Job. Actions may include the usage of external systems or tools (see below). The Agent may also draw on memory. Short-term memory can be used to provide additional context to a particular Job, e.g., cache prompt input or store previous interactions. Long-term memory can be used to learn User preferences, and optimize the plan of actions across multiple Jobs, e.g., ingest data via RAG. The Job, Intent and Purpose must remain aligned. For example, if an Agent’s Purpose is to provide personalized financial advice, then a suitable Job might be: “Based on my current and projected income, propose a financial plan and negotiate a mortgage with my bank so I can purchase this property.” The Intent might be: “Retrieve current income data from the user profile, analyze affordability based on market rates, compare mortgage offers from approved lenders, generate a repayment schedule, and prepare the negotiation messages needed to engage with the bank’s API.”."
+    origin: new
+    clause: 2.2.10
+  - term: job
+    kind: undefined
+    text: See user (2.2.18).
+    origin: new
+    clause: 2.2.11
+  - term: long-term memory
+    kind: undefined
+    text: See intent (2.2.10).
+    origin: new
+    clause: 2.2.12
+  - term: principal
+    kind: definition
+    text: "A Principal is the party on whose behalf an agent acts: it delegates a task to the agent and receives its outcome. A Principal is either a human user or another agent; in a multi-hop MAS, the Principal of a downstream agent is typically the upstream agent that delegated the sub-task to it. The Principal is distinct from the Subject who is the Legal or Natural Person accountable for an agent, although in simple deployments the two may coincide."
+    origin: new
+    clause: 2.2.13
+  - term: purpose
+    kind: undefined
+    text: See creator (2.2.7).
+    origin: new
+    clause: 2.2.14
+  - term: repository
+    kind: undefined
+    text: See creator (2.2.7).
+    origin: new
+    clause: 2.2.15
+  - term: short-term memory
+    kind: undefined
+    text: See intent (2.2.10).
+    origin: new
+    clause: 2.2.16
+  - term: subject
+    kind: undefined
+    text: See principal (2.2.13).
+    origin: new
+    clause: 2.2.17
+  - term: user
+    kind: definition
+    text: "The User, either a single User or multiple Users in case of a multi-tenant Agent Instance, instructs the Agent with a defined Job; a task or objective to be fulfilled."
+    origin: new
+    clause: 2.2.18
+  - term: verifier agent
+    kind: undefined
+    text: See agent server (2.2.4).
+    origin: new
+    clause: 2.2.19

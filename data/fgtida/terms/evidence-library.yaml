@@ -1,0 +1,27 @@
+term: Evidence library
+slug: evidence-library
+entries:
+- id: evidence-library-new-wg0-002
+  kind: definition
+  text: |-
+    the archive of evaluation reports and raw outputs that lets an outsider clone, re-run and verify a claim.
+  origin: new
+  clause: "4, C8"
+  source_notes:
+  - |-
+    **Source sentence (#39):** Tier 1 net-new list includes "a dedicated evidence library and report archive (new)".
+  - |-
+    **Mapping:** WG1/WG2 — where attestation evidence and enforcement records are kept and retrieved.
+  - "**Conflict:** none."
+  - |-
+    **Instance:** no instance attached — no independent instance; the source is the first comment on #39 (2026-10-15); the evidence-library records it cites are self-attested Tier 0 records (see the note above).
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

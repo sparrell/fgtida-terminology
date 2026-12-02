@@ -1,0 +1,27 @@
+term: Evidence-gated transition
+slug: evidence-gated-transition
+entries:
+- id: evidence-gated-transition-new-wg0-002
+  kind: definition
+  text: |-
+    a lifecycle transition that occurs only when its pre-declared evidence list is satisfied at the gate; otherwise it is denied, a receipt is recorded, and the transition does not occur.
+  origin: new
+  clause: "4, C2"
+  source_notes:
+  - |-
+    **Source sentence (#40):** "Six transition types are pre-declared, each with a fixed list of required evidence items. A gate attempts a transition; if any required evidence is absent, it raises a denial, records a receipt, and the transition does not occur. This is invalidity, not discouragement: the failed transition is a binary, inspectable event, not a soft warning."
+  - |-
+    **Mapping:** WG2 — the enforcement decision for one action, stated as a transition rule; WG1 — an attestation-gated transition.
+  - "**Conflict:** none."
+  - |-
+    **Instance:** the script's six pre-declared transition types with fixed evidence lists; a denied transition raises a denial, records a receipt, and does not occur (TEST-RUN.txt, 7 PASS).
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

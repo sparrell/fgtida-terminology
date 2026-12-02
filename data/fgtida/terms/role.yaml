@@ -1,0 +1,30 @@
+term: role
+slug: role
+entries:
+- id: role-x-1252
+  kind: definition
+  text: |-
+    A set of properties or attributes that describe the capabilities or the functions performed by an entity.
+  origin: b-ITU-T X.1252
+  citation: "[ITU-T X.1252]"
+  source_notes:
+  - |-
+    Each entity can have or play many roles. Capabilities may be inherent or assigned.
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050

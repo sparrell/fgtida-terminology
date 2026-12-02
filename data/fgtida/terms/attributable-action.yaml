@@ -1,0 +1,30 @@
+term: attributable action
+slug: attributable-action
+entries:
+- id: attributable-action-new-wg0-050
+  kind: definition
+  text: |-
+    An AI agent’s action or assertion that is attributable to the delegating user or organization.
+  origin: new
+  citation: Proposed definition
+  source_notes:
+  - |-
+    The AI agent may be identified as the entity that performed the action or made the assertion, while the action or assertion is attributed to the user or organization on whose behalf the agent acted. Where records are used to support attribution within a delegation context, disclosure of the delegator’s identity should be limited to authorized parties with a need to know, and the records should remain unlinkable across unrelated contexts.
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050

@@ -1,0 +1,26 @@
+term: Inherited indeterminacy
+slug: inherited-indeterminacy
+entries:
+- id: inherited-indeterminacy-new-wg0-058
+  kind: definition
+  text: |-
+    unresolved qualifications carried from an upstream actor, finding or transformed output into a downstream assessment or decision, including those arising from source dependence.
+  origin: new
+  clause: T9
+  source_notes:
+  - |-
+    **Scope and distinction.** Summarizing, translating or combining a result does not remove its material unresolved qualifications. Inherited indeterminacy is not automatically the outside-representation residual in T2; it can concern a known upstream limitation that is carried through the workflow.
+  - |-
+    **Example.** A summary combines two reports whose source independence has not been established. Re-emitting the summary does not establish their independence.
+  - |-
+    **Source basis.** Foundation reader's dictionary C, "Inherited indeterminacy", and preserved source sections 6.1 and 17.2; general interfaces section 2's lineage and dependency rules. This is an existing source term, paraphrased for glossary review. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__
+  status: contributed
+  attributions:
+  - contributor: "Iván Abril Palma"
+    organization: The Integral Management Society / Tegrity.AI
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-058
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-058

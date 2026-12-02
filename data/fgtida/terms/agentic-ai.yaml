@@ -1,0 +1,30 @@
+term: agentic AI
+slug: agentic-ai
+entries:
+- id: agentic-ai-xstr-id-aa-dis
+  kind: definition
+  text: |-
+    Artificial intelligence that autonomously or semi-autonomously plans and executes actions to achieve objectives on behalf of users or organizations within delegated constraints.
+  origin: b-ITU-T XSTR.id-AA-dis
+  citation: "[ITU-T XSTR.id-AA-dis]"
+  source_notes:
+  - |-
+    Agentic AI capabilities can be implemented in an agentic AI system. The degree of autonomy with which these capabilities are exercised may vary by task and stage of execution. Factors relevant to assessing this autonomy include how the AI acquires and accumulates knowledge during task execution and the extent to which human intervention is needed. For example, the AI may revise its plan as new information becomes available and seek human approval before carrying out selected actions.
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050

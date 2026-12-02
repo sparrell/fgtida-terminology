@@ -1,0 +1,21 @@
+term: Non-monotonic eligibility re-evaluation
+slug: non-monotonic-eligibility-re-evaluation
+entries:
+- id: non-monotonic-eligibility-re-evaluation-new-wg0-002
+  kind: definition
+  text: |-
+    Eligibility as a first-class variable that can be downgraded and reinstated under governed transitions when evidence changes after deployment.
+  origin: new
+  clause: "3"
+  source_notes:
+  - "specified: lgd-theory; themes#33"
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

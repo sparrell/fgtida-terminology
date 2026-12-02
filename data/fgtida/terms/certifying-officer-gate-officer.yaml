@@ -1,0 +1,27 @@
+term: Certifying officer / gate officer
+slug: certifying-officer-gate-officer
+entries:
+- id: certifying-officer-gate-officer-new-wg0-002
+  kind: definition
+  text: |-
+    the role that signs evaluation reports and issues badges, and does not run the tests it certifies.
+  origin: new
+  clause: "4, C9"
+  source_notes:
+  - |-
+    **Source sentence (#39):** "an evaluation committee sets policy and makes major rulings but does not test; an independent evaluator runs tests from an outsider's viewpoint; a test engineer designs cases; the certifying officer signs; and a second independent reviewer spot-checks. No single role both produces and certifies." The certifying officer in the Tier 0 run is AG-ORG-04.
+  - |-
+    **Mapping:** WG2 — separation of the certifier from the evaluator and from the enforcement point.
+  - "**Conflict:** none."
+  - |-
+    **Instance:** no instance attached — no independent instance; the source is the first comment on #39 (2026-10-15); the Tier 0 run's certifying officer (AG-ORG-04) is a self-attested record (see the note above).
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

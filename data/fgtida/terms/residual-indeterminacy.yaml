@@ -1,0 +1,29 @@
+term: Residual indeterminacy
+slug: residual-indeterminacy
+entries:
+- id: residual-indeterminacy-new-wg0-058
+  kind: definition
+  text: |-
+    potentially decision-relevant state beyond the represented decision universe, whose relevant actors, conditions or relationships cannot be presumed fully identified, enumerated or assessed within that representation.
+  origin: new
+  clause: T2
+  source_notes:
+  - "**Proposed definition - EA represented-universe context:**"
+  - |-
+    **Scope and distinction.** This is the open residual relative to the declared representation, denoted R_U in the source. An accurate probability or high confidence within the model does not establish that the model covers all material dependencies. The residual is not automatically missing probability mass, and the definition does not require a universal numeric residual score. This contribution does not establish a measurement or exhaustive enumeration of R_U. Warnings of an inadequate or expiring observation frame may motivate review or bounded expansion; they do not enumerate or measure that residual. Identifying a previously omitted dependency brings that dependency and its unresolved properties into the updated representation, without establishing the size of what remains outside it.
+  - |-
+    **Example.** Separate supplier assessments are correct for the declared inputs, while an unrepresented shared upstream dependency could affect their combined use. Once that dependency is identified, unresolved questions about it are treated within the updated representation.
+  - |-
+    **Source basis.** Foundation section 1.1, preserved source sections 4.1–4.4 and reader's dictionary A. Residual indeterminacy is a source term; the definition is scoped to this specific use. Other uses, including Theme #21's observation boundary, require an explicit contextual mapping rather than assumed equivalence. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R10] <https://github.com/FG-TIDA/themes/issues/21>`__
+  - |-
+    **Usage note - residual uncertainty.** The earlier WG0 correspondence used this expression. When retained, it should say which remainder is meant: uncertainty still unresolved inside the representation (this glossary's T1), residual indeterminacy beyond it (T2), or the limit of what a particular evaluation can establish. The companion architecture contribution, '`Ecosystem Awareness — Independent Architecture and Functional Interfaces <https://docs.google.com/document/d/1m6meRIkQr3TZQplNrpWiDHKOQV4U-3yBxY7rhG2bfGU/edit>`__', explains that last process-relative position as D in 00M; D and R_U must not be treated as the same boundary. Without that qualification, the phrase can hide the distinction the contribution is intended to preserve. No tenth, universal definition is proposed.
+  status: contributed
+  attributions:
+  - contributor: "Iván Abril Palma"
+    organization: The Integral Management Society / Tegrity.AI
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-058
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-058

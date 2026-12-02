@@ -1,0 +1,22 @@
+term: Evidence Record
+slug: evidence-record
+entries:
+- id: evidence-record-new-wg0-002
+  kind: definition
+  text: |-
+    A structured, integrity-protected assertion about an agent's state or behavior, classified by a grading scale to inform verifier decisions independently of the resulting authorization.
+  origin: new
+  clause: "3"
+  source_notes:
+  - |-
+    proposed: themes#51 comment, 2026-11-05; grade defined by themes#42
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

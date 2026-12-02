@@ -1,0 +1,21 @@
+term: attenuation
+slug: attenuation
+entries:
+- id: attenuation-ucan-1-0
+  kind: definition
+  text: |-
+    Attenuation is the process of constraining the capabilities in a delegation chain.
+  origin: b-UCAN 1.0
+  clause: "Attenuation, opening sentence"
+  citation: |-
+    `UCAN Working Group, UCAN Specification v1.0.0, revision 8072f3f (22 Oct 2026), Attenuation, opening sentence <https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md#attenuation>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

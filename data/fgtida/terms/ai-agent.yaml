@@ -1,0 +1,60 @@
+term: AI agent
+slug: ai-agent
+entries:
+- id: ai-agent-xstr-id-aa-dis
+  kind: definition
+  text: |-
+    The autonomous software entity that initiates the credential request.
+  origin: b-ITU-T XSTR.id-AA-dis
+  citation: "[ITU-T XSTR.id-AA-dis]"
+  source_notes:
+  - |-
+    While agentic AI refers to the capability of AI to autonomously plan and execute actions, an AI agent is a distinct, identifiable software entity that exhibits such capability and acts within a given environment. An AI agent may operate independently or as a component of an agentic AI system. As an entity acting on behalf of a user or organization, an AI agent may be assigned its own identity and may request and present credentials that represent the scope of its delegated authority.
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050
+- id: ai-agent-x-dpidm-aai
+  kind: definition
+  text: |-
+    An Agentic AI or AI Agent or Agent is an autonomous software entity that interprets goals, formulates intent, and executes actions—often by invoking external tools, APIs, or other agents—to achieve outcomes on behalf of users. Its behavior is driven by model-based reasoning, typically relying on Large Language Models (LLMs) or other Foundation Models (FMs) to analyze context, generate plans, and adapt its actions dynamically [b-X.dpidm-aAI]. Crucially, because of this model-based reasoning, AI agents are inherently non-deterministic. Unlike traditional static software clients, they autonomously select execution paths and invoke tools that may not be fully anticipated by the user at the time of the request. Furthermore, these entities increasingly operate within Multi-Agent Systems (MAS), where an initial agent may autonomously spawn or delegate sub-tasks to a swarm of downstream agents, acting as a composite and highly dynamic execution chain.
+  origin: b-X.dpidm-aAI
+  clause: "2.1.1"
+  source_notes:
+  - "(also: **agentic AI**, **agent**)"
+  status: contributed
+  attributions:
+  - contributor: Debora Comparin
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Ward Duchamps
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Paul Sydney Orozco
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  - contributor: Alejandro Yonatan Arguello
+    organization: Thales
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-060
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-060

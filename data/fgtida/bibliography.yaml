@@ -3,6 +3,15 @@
     1 U.S.C. § 8 (Born-Alive Infants Protection Act, Pub. L. 107–207, 2002)
   publisher: United States
   url: "https://www.law.cornell.edu/uscode/text/1/8"
+- key: b-A2A
+  citation: |-
+    A2A Project, *A2A protocol specification v1.0.0*, Linux Foundation, 2025
+  url: "https://a2a-protocol.org/v1.0.0/specification/"
+- key: b-AP2 Glossary
+  citation: |-
+    Agent Payments Protocol, Glossary, revision b4587ac (28 Apr 2026)
+  publisher: Agent Payments Protocol
+  url: "https://github.com/google-agentic-commerce/AP2/blob/b4587ac1d055888a73b4b21750973cffba961793/docs/glossary.md"
 - key: b-CAICT-2024
   citation: |-
     China Academy of Information and Communications Technology (CAICT), *具身智能发展报告* (Embodied Intelligence Development Report), 2024, p. 4
@@ -12,18 +21,42 @@
     CNSSI 4009-2022, *Committee on National Security Systems (CNSS) Glossary*
   publisher: CNSS
   url: "https://csrc.nist.gov/glossary"
+- key: b-draft-thierry-cap-uris
+  citation: |-
+    Thierry et al., draft-thierry-cap-uris-00, Internet-Draft (30 Nov 2026)
+  publisher: IETF
+  url: "https://datatracker.ietf.org/doc/html/draft-thierry-cap-uris-00"
+  draft: true
 - key: b-eIDAS
   citation: |-
     eIDAS: Regulation (EU) No 910/2014, as amended by Regulation (EU) 2024/1183
   publisher: European Union
+- key: b-EU 260/2012
+  citation: |-
+    Regulation (EU) No 260/2012, original Official Journal text (30 Mar 2012)
+  publisher: EU
+  url: "https://eur-lex.europa.eu/eli/reg/2012/260/oj/eng"
 - key: b-EU AI Act
   citation: "EU Artificial Intelligence Act, Regulation (EU) 2024/1689"
   publisher: European Union
   url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
+- key: b-EU PSD2
+  citation: "Directive (EU) 2015/2366, consolidated text (8 Apr 2024)"
+  publisher: EU
+  url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02015L2366-20240408"
+- key: b-FG-TIDA Theme 32
+  citation: |-
+    Cyril Gorlla, FG-TIDA Theme #32 comment, original post (4 Oct 2026)
+  publisher: FG-TIDA
+  url: "https://github.com/FG-TIDA/themes/issues/32#issuecomment-5984034864"
 - key: b-FG-TIDA ToR
   citation: "FG-TIDA, *Terms of Reference*"
   publisher: ITU-T
   url: "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx"
+- key: b-FG-TIDA-WG2-005
+  citation: "FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026)"
+  publisher: FG-TIDA
+  url: "https://tida-datatracker.org/doc/fg-tida-contribution-61/"
 - key: b-FGEAI-I-099
   citation: |-
     ITU-T Focus Group on Embodied AI for Multimedia Technologies, FGEAI-I-099, draft Technical Report on terminology
@@ -56,6 +89,32 @@
 - key: b-IEEE-USA
   citation: IEEE-USA Artificial Intelligence Policy Committee
   url: "https://ieeeusa.org/?p=968"
+- key: b-IETF RFC 3198
+  citation: "IETF RFC 3198, Terminology for Policy-Based Management"
+- key: b-IETF RFC 5280
+  citation: IETF RFC 5280 (May 2008)
+  publisher: IETF
+  url: "https://www.rfc-editor.org/rfc/rfc5280.html"
+- key: b-IETF RFC 6749
+  citation: IETF RFC 6749 (Oct 2012)
+  publisher: IETF
+  url: "https://www.rfc-editor.org/rfc/rfc6749.html"
+- key: b-IETF RFC 7009
+  citation: IETF RFC 7009 (Aug 2013)
+  publisher: IETF
+  url: "https://www.rfc-editor.org/rfc/rfc7009.html"
+- key: b-IETF RFC 7662
+  citation: IETF RFC 7662 (Oct 2015)
+  publisher: IETF
+  url: "https://www.rfc-editor.org/rfc/rfc7662.html"
+- key: b-IETF RFC 8693
+  citation: IETF RFC 8693 (Jan 2020)
+  publisher: IETF
+  url: "https://www.rfc-editor.org/rfc/rfc8693.html"
+- key: b-IETF RFC 9334
+  citation: IETF RFC 9334 (Jan 2023)
+  publisher: IETF
+  url: "https://www.rfc-editor.org/rfc/rfc9334.html"
 - key: b-ISO 23164
   citation: "ISO/TS 23164:2025"
   publisher: ISO
@@ -70,6 +129,10 @@
   url: "https://www.iso.org/obp/ui/#iso:std:iso:25237:ed-1:v1:en"
 - key: "b-ISO 8373:2021"
   citation: "ISO 8373:2021, *Robotics — Vocabulary*"
+- key: b-ISO/IEC 17000
+  citation: "ISO/IEC 17000:2020, second edition (May 2020)"
+  publisher: ISO
+  url: "https://www.iso.org/standard/73029.html"
 - key: b-ISO/IEC 22989
   citation: |-
     ISO/IEC 22989:2022, *Information technology — Artificial intelligence — Artificial intelligence concepts and terminology*
@@ -83,9 +146,16 @@
   citation: |-
     ISO/IEC TR 24028:2020, *Information technology — Artificial intelligence — Overview of trustworthiness in artificial intelligence*
   publisher: ISO
+- key: b-ISO/IEC 24760-1
+  citation: "ISO/IEC 24760-1:2025, third edition (16 Sep 2025)"
+  publisher: ISO
+  url: "https://www.iso.org/standard/24760-1"
 - key: b-ISO/IEC 5723
   citation: "ISO/IEC TS 5723:2022, *Trustworthiness — Vocabulary*"
   publisher: ISO
+- key: b-ITU-T D.1140/X.1261
+  citation: |-
+    ITU-T D.1140/X.1261, Policy framework including principles for digital identity infrastructure
 - key: b-ITU-T F.748.14
   citation: Recommendation ITU-T F.748.14 (03/2022)
   publisher: ITU-T
@@ -170,6 +240,10 @@
     Draft ITU-T XSTR.atcp (proposed as X.atcp), SG17 TD 331-WP4 Rev.2 (06/2026)
   publisher: ITU-T
   draft: true
+- key: b-ITU-T XSTR.id-AA-dis
+  citation: |-
+    ITU-T XSTR.id-AA-dis, Agentic artificial intelligence (AI) identity management mechanisms using decentralized identity systems
+  draft: true
 - key: b-ITU-T XSTR.ltf-AAI
   citation: "Draft ITU-T TR XSTR.ltf-AAI, SG17 TD 302-WP4 (05/2026)"
   publisher: ITU-T
@@ -223,11 +297,21 @@
 - key: b-ITU-T Y.4500.3
   citation: Recommendation ITU-T Y.4500.3 (01/2023)
   publisher: ITU-T
+- key: b-La. Civil Code
+  citation: |-
+    Louisiana Civil Code, Acts 1997 No. 261, effective 1 Jan 1998
+  publisher: US
+  url: "https://www.legis.la.gov/legis/Law.aspx?d=110025"
 - key: b-Merriam-Webster
   citation: |-
     "Human being." *Merriam-Webster.com Dictionary*, Merriam-Webster. Accessed 22 Nov. 2026
   publisher: Merriam-Webster
   url: "https://www.merriam-webster.com/dictionary/human%20being"
+- key: b-Microsoft OBO
+  citation: |-
+    Microsoft Learn, OAuth 2.0 On-Behalf-Of flow (updated 4 Jan 2025)
+  publisher: Microsoft
+  url: "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow"
 - key: b-NIST
   citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
   missing: true
@@ -253,6 +337,26 @@
   citation: "NIST SP 800-161r1-upd1, as given in the NIST CSRC Glossary"
   publisher: NIST
   url: "https://csrc.nist.gov/glossary"
+- key: b-NIST SP 800-162
+  citation: "NIST SP 800-162 (Jan 2014, updated 2 Aug 2019)"
+  publisher: NIST
+  url: "https://doi.org/10.6028/NIST.SP.800-162"
+- key: b-NIST SP 800-207
+  citation: NIST SP 800-207 (Aug 2020)
+  publisher: NIST
+  url: "https://doi.org/10.6028/NIST.SP.800-207"
+- key: b-NIST SP 800-53r5
+  citation: "NIST SP 800-53 Rev. 5 (Sep 2020, updated 10 Dec 2020)"
+  publisher: NIST
+  url: "https://doi.org/10.6028/NIST.SP.800-53r5"
+- key: b-NIST SP 800-63-4
+  citation: "NIST SP 800-63-4, final (Jul 2025)"
+  publisher: NIST
+  url: "https://pages.nist.gov/800-63-4/sp800-63.html"
+- key: b-NIST SP 800-63C-4
+  citation: "NIST SP 800-63C-4, final (Jul 2025)"
+  publisher: NIST
+  url: "https://pages.nist.gov/800-63-4/sp800-63c.html"
 - key: b-NIST SP 800-95
   citation: "NIST SP 800-95, as given in the NIST CSRC Glossary"
   publisher: NIST
@@ -268,6 +372,11 @@
 - key: b-NVIDIA
   citation: "NVIDIA, *What Is Physical AI?* (glossary)"
   url: "https://www.nvidia.com/en-us/glossary/generative-physical-ai/"
+- key: b-OAuth 2.0 Simplified
+  citation: |-
+    Aaron Parecki, OAuth 2.0 Simplified, Defining Scopes (updated 16 Dec 2021)
+  publisher: Aaron Parecki
+  url: "https://www.oauth.com/oauth2-servers/scope/defining-scopes/"
 - key: b-OECD
   citation: |-
     OECD, *Recommendation of the Council on Artificial Intelligence*, OECD/LEGAL/0449 (2019, amended 2024)
@@ -279,14 +388,44 @@
   citation: "OMG Commons Ontology Library, Organizations module"
   publisher: OMG
   url: "https://www.omg.org/spec/Commons/Organizations/"
+- key: b-SBJ Architecture V1.0
+  citation: |-
+    Solutions by Jewel, SBJ AI Governance Architecture V1.0 (2026)
+  publisher: Solutions by Jewel
+  url: "https://solutionsbyjewel.com/sbj-ai-governance-architecture-v1"
+- key: b-SBJ Architecture V2.0
+  citation: |-
+    Solutions by Jewel, SBJ AI Governance Architecture V2.0 (2026)
+  publisher: Solutions by Jewel
+  url: "https://solutionsbyjewel.com/ai-governance/architecture/"
+- key: b-SBJ Decision Record V2.0
+  citation: |-
+    Solutions by Jewel, SBJ AI Governance Decision Record V2.0 (2026)
+  publisher: Solutions by Jewel
+  url: "https://solutionsbyjewel.com/ai-governance/decision-record/"
 - key: b-Stanford-HAI
   citation: |-
     Stanford Institute for Human-Centered Artificial Intelligence (HAI), *AI Definitions*
   url: "https://hai.stanford.edu/ai-definitions/what-is-artificial-intelligence-ai"
+- key: b-UCAN 1.0
+  citation: |-
+    UCAN Working Group, UCAN Specification v1.0.0, revision 8072f3f (22 Oct 2026)
+  publisher: UCAN Working Group
+  url: "https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md#attenuation"
 - key: b-UDHR
   citation: "*Universal Declaration of Human Rights* (1948)"
   publisher: United Nations
   url: "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+- key: b-UK FCA Personal AI agents
+  citation: |-
+    UK FCA, Personal AI agents, published and last updated 30 Nov 2026
+  publisher: UK FCA
+  url: "https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents"
+- key: b-UK OfDIA Delegated authority
+  citation: |-
+    UK Office for Digital Identities and Attributes and DSIT, Delegated authority guidance (25 Nov 2024)
+  publisher: UK
+  url: "https://www.gov.uk/guidance/delegated-authority-guidance"
 - key: b-UNCITRAL MLAC
   citation: |-
     United Nations Commission on International Trade Law (UNCITRAL), *Model Law on Automated Contracting* (2024)
@@ -300,3 +439,27 @@
   citation: |-
     UNESCO, *Recommendation on the Ethics of Artificial Intelligence* (2021)
   url: "https://unesdoc.unesco.org/ark:/48223/pf0000381137"
+- key: b-Va. Code 64.2-1600
+  citation: |-
+    Code of Virginia, Uniform Power of Attorney Act, § 64.2-1600 (2012 recodification)
+  publisher: US
+  url: "https://law.lis.virginia.gov/vacode/title64.2/chapter16/section64.2-1600/"
+- key: b-W3C Bitstring Status List
+  citation: "W3C Bitstring Status List v1.0, Recommendation (15 May 2025)"
+  publisher: W3C
+  url: "https://www.w3.org/TR/2025/REC-vc-bitstring-status-list-20250515/"
+- key: b-W3C VC Data Model 2.0
+  citation: |-
+    W3C Verifiable Credentials Data Model v2.0, Recommendation (15 May 2025)
+  publisher: W3C
+  url: "https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/"
+- key: b-Wex authority
+  citation: |-
+    Cornell Legal Information Institute, Wex, authority (reviewed Jun 2021)
+  publisher: Cornell LII
+  url: "https://www.law.cornell.edu/wex/authority"
+- key: b-X.dpidm-aAI
+  citation: |-
+    ITU-T SG17, Question 10/17, work item X.dpidm-aAI, *Terminology and design guidelines for agentic AI identity management*, under study (study period 2025–2028)
+  url: "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=23767"
+  draft: true

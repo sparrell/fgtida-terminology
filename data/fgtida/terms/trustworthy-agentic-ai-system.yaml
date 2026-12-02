@@ -17,3 +17,29 @@ entries:
   - status: contributed
     date: "2026-11-23"
     by: FG-TIDA-WG0-047
+- id: trustworthy-agentic-ai-system-xstr-trust
+  kind: definition
+  text: |-
+    an agentic AI system that provides justified confidence that it will operate as intended and within authorized boundaries by satisfying applicable requirements for security, safety, privacy, reliability, transparency, accountability, robustness, and governance throughout its lifecycle
+  origin: b-ITU-T XSTR.trust
+  citation: "[ITU-T XSTR.trust]"
+  source_notes:
+  - TBD
+  status: contributed
+  attributions:
+  - contributor: Heung Youl Youm
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Sungchae Park
+    organization: Soonchunhyang University
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  - contributor: Daeun Hyeon
+    organization: RaonSecure
+    date: "2026-11-25"
+    contribution: FG-TIDA-WG0-050
+  status_history:
+  - status: contributed
+    date: "2026-11-25"
+    by: FG-TIDA-WG0-050

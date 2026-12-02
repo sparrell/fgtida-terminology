@@ -1,0 +1,56 @@
+term: mandate
+slug: mandate
+entries:
+- id: mandate-la-civil-code
+  kind: definition
+  text: |-
+    a contract by which a person, the principal, confers authority on another person, the mandatary, to transact one or more affairs for the principal.
+  origin: b-La. Civil Code
+  clause: "Art. 2989, defining phrase"
+  citation: |-
+    `Louisiana Civil Code, Acts 1997 No. 261, effective 1 Jan 1998, Art. 2989, defining phrase <https://www.legis.la.gov/legis/Law.aspx?d=110025>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: mandate-eu-260-2012
+  kind: provision
+  text: ""
+  origin: b-EU 260/2012
+  clause: Art. 2(21)
+  citation: |-
+    `Regulation (EU) No 260/2012, original Official Journal text (30 Mar 2012), Art. 2(21) <https://eur-lex.europa.eu/eli/reg/2012/260/oj/eng>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080
+- id: mandate-uk-fca-personal-ai-agents
+  kind: provision
+  text: ""
+  origin: b-UK FCA Personal AI agents
+  clause: |-
+    Checking the agent has a clear mandate to act and the consumer has consented
+  citation: |-
+    `UK FCA, Personal AI agents, published and last updated 30 Nov 2026, Checking the agent has a clear mandate to act and the consumer has consented <https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents#lf-chapter-id-financial-services-firms-good-practice>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

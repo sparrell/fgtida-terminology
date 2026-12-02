@@ -1,0 +1,26 @@
+term: Self-testing linter
+slug: self-testing-linter
+entries:
+- id: self-testing-linter-new-wg0-002
+  kind: definition
+  text: |-
+    A linter that scans a project's own gates for silent-failure patterns and verifies its own detection ability on a seeded corpus (\`gate-lint.py --selftest\`).
+  origin: new
+  clause: "4, B10"
+  source_notes:
+  - "**Evidence:** runnable — \\`gate-lint.py --selftest\\`."
+  - |-
+    **Mapping:** WG1/WG2 — tooling term; probably too implementation-specific for D1 main entries — offered as a candidate, flagged as droppable.
+  - "**Conflict:** none."
+  - |-
+    **Instance:** `\`tools/gate-lint.py\` <https://github.com/zhaoxinghua09-cell/silent-failure-catalog/blob/ee919b9/tools/gate-lint.py>`__ in the catalog (HEAD \`ee919b9\`); \`--selftest\` is the command the definition cites.
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

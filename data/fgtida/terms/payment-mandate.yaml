@@ -1,0 +1,21 @@
+term: payment mandate
+slug: payment-mandate
+entries:
+- id: payment-mandate-ap2-glossary
+  kind: definition
+  text: |-
+    A Mandate used for authorizing the payment for a particular checkout.
+  origin: b-AP2 Glossary
+  clause: "Glossary, Payment Mandate"
+  citation: |-
+    `Agent Payments Protocol, Glossary, revision b4587ac (28 Apr 2026), Glossary, Payment Mandate <https://github.com/google-agentic-commerce/AP2/blob/b4587ac1d055888a73b4b21750973cffba961793/docs/glossary.md>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

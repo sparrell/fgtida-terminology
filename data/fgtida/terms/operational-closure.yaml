@@ -1,0 +1,26 @@
+term: Operational closure
+slug: operational-closure
+entries:
+- id: operational-closure-new-wg0-058
+  kind: definition
+  text: |-
+    an operational disposition of what a subsystem decides to do now, such as continue, defer, restrict, contain or transfer control, under the applicable decision and authority rules.
+  origin: new
+  clause: T6
+  source_notes:
+  - |-
+    **Scope and distinction.** Operational closure concerns the disposition taken, while epistemic determination concerns what has been established. A decision to hold or escalate can coexist with an unresolved question. Recording a disposition also does not prove that the commanded action was executed or that its intended effect occurred. 'Operational closure' retains its EA source meaning: the subsystem has selected what to do for now, while the evidence question may remain open. WG0 may compare 'operational disposition' as an explanatory alias; this does not rename the corpus term or equate every WG2 verdict with an operational decision.
+  - |-
+    **Example.** A workflow is held and a reviewer is requested. The hold is an operational disposition; the evidence question can remain unresolved while the review is pending.
+  - |-
+    **Source basis.** Foundation, preserved source sections 3.3, 9 and 18.2 and reader's dictionary A. This is an existing source term. The source's bounded operating conditions remain applicable; the definition does not impose a new universal timeout or lifecycle enumeration. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__
+  status: contributed
+  attributions:
+  - contributor: "Iván Abril Palma"
+    organization: The Integral Management Society / Tegrity.AI
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-058
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-058

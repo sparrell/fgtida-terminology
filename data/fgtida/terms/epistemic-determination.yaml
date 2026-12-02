@@ -1,0 +1,26 @@
+term: Epistemic determination
+slug: epistemic-determination
+entries:
+- id: epistemic-determination-new-wg0-058
+  kind: definition
+  text: |-
+    what a participant has established about a specified proposition under the declared evidence, scope and time, with its remaining limitations preserved.
+  origin: new
+  clause: T5
+  source_notes:
+  - |-
+    **Scope and distinction.** The result concerns what the assessment supports. A locally established claim may remain valid while being insufficient for a different downstream decision. Passing it between participants should preserve the scope and material qualifications on which it depends.
+  - |-
+    **Example.** An assessment establishes a component's configuration at a stated time. It does not, on that basis alone, establish that the component's later use is appropriate for every mission or dependency.
+  - |-
+    **Source basis.** Foundation, preserved source section 9, explicitly distinguishes epistemic determination from operational closure; reader's dictionary A and C and general interfaces section 2 preserve the distinction between result and determination state. This is an existing source term with edited wording. `[R4] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/01_FOUNDATIONAL_THEORY_v0.5_INTEGRATED.md>`__ `[R5] <https://github.com/dakleyer/structural-awareness-contributions/blob/51fc686f45b6ef10c53b69f4c26d0e381b007ff8/research/ecosystem-awareness/baseline/04_GENERAL_FUNCTIONAL_INTERFACES_AGENTIC_SECURITY_v0.5_INTEGRATED.md>`__
+  status: contributed
+  attributions:
+  - contributor: "Iván Abril Palma"
+    organization: The Integral Management Society / Tegrity.AI
+    date: "2026-11-26"
+    contribution: FG-TIDA-WG0-058
+  status_history:
+  - status: contributed
+    date: "2026-11-26"
+    by: FG-TIDA-WG0-058

@@ -1,0 +1,27 @@
+term: Entity registration spine
+slug: entity-registration-spine
+entries:
+- id: entity-registration-spine-new-wg0-002
+  kind: definition
+  text: |-
+    a versioned register of governed entities in which each registration links cryptographically to the previous one, so the chain can be re-walked and verified (\`verify_chain()\` returns false on any inconsistency).
+  origin: new
+  clause: "4, C1"
+  source_notes:
+  - |-
+    **Source sentence (#40):** "Every agent, model, tool and dataset is registered as a versioned entity; each registration materializes a SHA-256 link over the previous link, forming a hash-chained audit trail."
+  - |-
+    **Mapping:** WG1 — the record remote attestation reads and writes; WG2 — the register an enforcement point consults. Complements Blanco #51 4.1.11 "AI Agent Registry" (catalogue fields) with the integrity property (hash chain).
+  - "**Conflict:** none."
+  - |-
+    **Instance:** the script's hash-chained audit trail (\`verify_chain()\` returns false on any inconsistency) — see the §3 reference-implementation line; the tamper demo proves the check is live.
+  status: contributed
+  attributions:
+  - contributor: Xinghua Zhao (Steven Zhao)
+    organization: not stated in the contribution
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-002
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-002

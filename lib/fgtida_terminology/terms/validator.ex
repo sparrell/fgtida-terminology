@@ -159,8 +159,11 @@ defmodule FgtidaTerminology.Terms.Validator do
     [
       unless(str?(id), do: err(path, "an entry has no id")),
       unless(e["kind"] in @kinds, do: at.("kind must be one of #{Enum.join(@kinds, ", ")}")),
-      unless(is_binary(e["text"]) and (e["kind"] == "undefined" or str?(e["text"])),
-        do: at.("text is required")
+      unless(
+        is_binary(e["text"]) and
+          (e["kind"] == "undefined" or str?(e["text"]) or
+             (e["kind"] == "provision" and str?(e["citation"]))),
+        do: at.("text is required (a provision may omit it only when it has a citation)")
       ),
       unless(str?(e["origin"]) and (e["origin"] == "new" or e["origin"] in keys),
         do: at.("origin #{inspect(e["origin"])} is neither new nor a bibliography key")

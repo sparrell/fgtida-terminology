@@ -1,0 +1,21 @@
+term: time limits
+slug: time-limits
+entries:
+- id: time-limits-uk-fca-personal-ai-agents
+  kind: provision
+  text: ""
+  origin: b-UK FCA Personal AI agents
+  clause: |-
+    Checking the agent has a clear mandate to act and the consumer has consented
+  citation: |-
+    `UK FCA, Personal AI agents, published and last updated 30 Nov 2026, Checking the agent has a clear mandate to act and the consumer has consented <https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents#lf-chapter-id-financial-services-firms-good-practice>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

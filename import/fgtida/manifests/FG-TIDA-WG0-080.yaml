@@ -1,0 +1,677 @@
+# Reviewed import manifest: FG-TIDA-WG0-080 v0.3. Text fields are verbatim from source_file (whitespace normalized).
+contribution: FG-TIDA-WG0-080
+version: "0.3"
+date: 2026-12-01
+title: "Candidate terms: authority and delegation"
+source_file: fg-tida-contribution-142-0.3.rst
+url: https://tida-datatracker.org/doc/fg-tida-contribution-142/
+attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+bibliography:
+  - key: b-IETF RFC 8693
+    citation: IETF RFC 8693 (Jan 2020)
+    url: https://www.rfc-editor.org/rfc/rfc8693.html
+    publisher: IETF
+  - key: b-ITU-T X.1252
+    citation: ITU-T X.1252 (Apr 2021)
+    url: https://www.itu.int/rec/T-REC-X.1252-202104-I/en
+    publisher: ITU-T
+  - key: b-NIST SP 800-63C-4
+    citation: "NIST SP 800-63C-4, final (Jul 2025)"
+    url: https://pages.nist.gov/800-63-4/sp800-63c.html
+    publisher: NIST
+  - key: b-UCAN 1.0
+    citation: "UCAN Working Group, UCAN Specification v1.0.0, revision 8072f3f (22 Oct 2026)"
+    url: "https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md#attenuation"
+    publisher: UCAN Working Group
+  - key: b-ISO/IEC 17000
+    citation: "ISO/IEC 17000:2020, second edition (May 2020)"
+    url: https://www.iso.org/standard/73029.html
+    publisher: ISO
+  - key: b-ISO/IEC 24760-1
+    citation: "ISO/IEC 24760-1:2025, third edition (16 Sep 2025)"
+    url: https://www.iso.org/standard/24760-1
+    publisher: ISO
+  - key: b-Wex authority
+    citation: "Cornell Legal Information Institute, Wex, authority (reviewed Jun 2021)"
+    url: https://www.law.cornell.edu/wex/authority
+    publisher: Cornell LII
+  - key: b-SBJ Architecture V1.0
+    citation: "Solutions by Jewel, SBJ AI Governance Architecture V1.0 (2026)"
+    url: https://solutionsbyjewel.com/sbj-ai-governance-architecture-v1
+    publisher: Solutions by Jewel
+  - key: b-NIST SP 800-53r5
+    citation: "NIST SP 800-53 Rev. 5 (Sep 2020, updated 10 Dec 2020)"
+    url: https://doi.org/10.6028/NIST.SP.800-53r5
+    publisher: NIST
+  - key: b-IETF RFC 6749
+    citation: IETF RFC 6749 (Oct 2012)
+    url: https://www.rfc-editor.org/rfc/rfc6749.html
+    publisher: IETF
+  - key: b-IETF RFC 5280
+    citation: IETF RFC 5280 (May 2008)
+    url: https://www.rfc-editor.org/rfc/rfc5280.html
+    publisher: IETF
+  - key: b-W3C VC Data Model 2.0
+    citation: "W3C Verifiable Credentials Data Model v2.0, Recommendation (15 May 2025)"
+    url: https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/
+    publisher: W3C
+  - key: b-FG-TIDA Theme 32
+    citation: "Cyril Gorlla, FG-TIDA Theme #32 comment, original post (4 Oct 2026)"
+    url: "https://github.com/FG-TIDA/themes/issues/32#issuecomment-5984034864"
+    publisher: FG-TIDA
+  - key: b-FG-TIDA-WG2-005
+    citation: "FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026)"
+    url: https://tida-datatracker.org/doc/fg-tida-contribution-61/
+    publisher: FG-TIDA
+  - key: b-SBJ Decision Record V2.0
+    citation: "Solutions by Jewel, SBJ AI Governance Decision Record V2.0 (2026)"
+    url: https://solutionsbyjewel.com/ai-governance/decision-record/
+    publisher: Solutions by Jewel
+  - key: b-UK OfDIA Delegated authority
+    citation: "UK Office for Digital Identities and Attributes and DSIT, Delegated authority guidance (25 Nov 2024)"
+    url: https://www.gov.uk/guidance/delegated-authority-guidance
+    publisher: UK
+  - key: b-IETF RFC 9334
+    citation: IETF RFC 9334 (Jan 2023)
+    url: https://www.rfc-editor.org/rfc/rfc9334.html
+    publisher: IETF
+  - key: b-NIST SP 800-160v1r1
+    citation: NIST SP 800-160 Vol. 1 Rev. 1 (Nov 2022)
+    url: https://doi.org/10.6028/NIST.SP.800-160v1r1
+    publisher: NIST
+  - key: b-NIST SP 800-63-4
+    citation: "NIST SP 800-63-4, final (Jul 2025)"
+    url: https://pages.nist.gov/800-63-4/sp800-63.html
+    publisher: NIST
+  - key: b-La. Civil Code
+    citation: "Louisiana Civil Code, Acts 1997 No. 261, effective 1 Jan 1998"
+    url: https://www.legis.la.gov/legis/Law.aspx?d=110025
+    publisher: US
+  - key: b-Microsoft OBO
+    citation: "Microsoft Learn, OAuth 2.0 On-Behalf-Of flow (updated 4 Jan 2025)"
+    url: https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow
+    publisher: Microsoft
+  - key: b-AP2 Glossary
+    citation: "Agent Payments Protocol, Glossary, revision b4587ac (28 Apr 2026)"
+    url: https://github.com/google-agentic-commerce/AP2/blob/b4587ac1d055888a73b4b21750973cffba961793/docs/glossary.md
+    publisher: Agent Payments Protocol
+  - key: b-NIST SP 800-207
+    citation: NIST SP 800-207 (Aug 2020)
+    url: https://doi.org/10.6028/NIST.SP.800-207
+    publisher: NIST
+  - key: b-Va. Code 64.2-1600
+    citation: "Code of Virginia, Uniform Power of Attorney Act, § 64.2-1600 (2012 recodification)"
+    url: https://law.lis.virginia.gov/vacode/title64.2/chapter16/section64.2-1600/
+    publisher: US
+  - key: b-W3C Bitstring Status List
+    citation: "W3C Bitstring Status List v1.0, Recommendation (15 May 2025)"
+    url: https://www.w3.org/TR/2025/REC-vc-bitstring-status-list-20250515/
+    publisher: W3C
+  - key: b-OAuth 2.0 Simplified
+    citation: "Aaron Parecki, OAuth 2.0 Simplified, Defining Scopes (updated 16 Dec 2021)"
+    url: https://www.oauth.com/oauth2-servers/scope/defining-scopes/
+    publisher: Aaron Parecki
+  - key: b-IETF RFC 7009
+    citation: IETF RFC 7009 (Aug 2013)
+    url: https://www.rfc-editor.org/rfc/rfc7009.html
+    publisher: IETF
+  - key: b-draft-thierry-cap-uris
+    citation: "Thierry et al., draft-thierry-cap-uris-00, Internet-Draft (30 Nov 2026)"
+    url: https://datatracker.ietf.org/doc/html/draft-thierry-cap-uris-00
+    publisher: IETF
+    draft: true
+  - key: b-EU AI Act
+    citation: "Regulation (EU) 2024/1689, original Official Journal text (12 Jul 2024)"
+    url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng
+    publisher: EU
+  - key: b-EU 260/2012
+    citation: "Regulation (EU) No 260/2012, original Official Journal text (30 Mar 2012)"
+    url: https://eur-lex.europa.eu/eli/reg/2012/260/oj/eng
+    publisher: EU
+  - key: b-UK FCA Personal AI agents
+    citation: "UK FCA, Personal AI agents, published and last updated 30 Nov 2026"
+    url: https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents
+    publisher: UK FCA
+  - key: b-NIST SP 800-162
+    citation: "NIST SP 800-162 (Jan 2014, updated 2 Aug 2019)"
+    url: https://doi.org/10.6028/NIST.SP.800-162
+    publisher: NIST
+  - key: b-IETF RFC 7662
+    citation: IETF RFC 7662 (Oct 2015)
+    url: https://www.rfc-editor.org/rfc/rfc7662.html
+    publisher: IETF
+  - key: b-SBJ Architecture V2.0
+    citation: "Solutions by Jewel, SBJ AI Governance Architecture V2.0 (2026)"
+    url: https://solutionsbyjewel.com/ai-governance/architecture/
+    publisher: Solutions by Jewel
+  - key: b-EU PSD2
+    citation: "Directive (EU) 2015/2366, consolidated text (8 Apr 2024)"
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02015L2366-20240408
+    publisher: EU
+entries:
+  - term: act (Actor) claim
+    kind: definition
+    text: provides a means within a JWT to express that delegation has occurred and identify the acting party to whom authority has been delegated.
+    origin: b-IETF RFC 8693
+    clause: "§ 4.1, defining predicate"
+    citation: "`IETF RFC 8693 (Jan 2020), § 4.1, defining predicate <https://www.rfc-editor.org/rfc/rfc8693.html>`__"
+  - term: assertion
+    kind: definition
+    text: A statement made by an entity without accompanying evidence of its validity.
+    origin: b-ITU-T X.1252
+    clause: § 6.7
+    citation: "`ITU-T X.1252 (Apr 2021), § 6.7 <https://www.itu.int/rec/T-REC-X.1252-202104-I/en>`__"
+    editor_notes:
+      - The ITU-T entry for assertion applies to a general statement by an entity. The NIST entry concerns an authentication event in a federation. The RATS architecture assigns evidence appraisal to a distinct role.
+  - term: assertion
+    kind: definition
+    text: A statement from an IdP to an RP that contains information about an authentication event for a subscriber.
+    origin: b-NIST SP 800-63C-4
+    clause: "Appendix B, Glossary, opening sentence"
+    citation: "`NIST SP 800-63C-4, final (Jul 2025), Appendix B, Glossary, opening sentence <https://pages.nist.gov/800-63-4/sp800-63c.html>`__"
+    editor_notes:
+      - The ITU-T entry for assertion applies to a general statement by an entity. The NIST entry concerns an authentication event in a federation. The RATS architecture assigns evidence appraisal to a distinct role.
+  - term: attenuation
+    kind: definition
+    text: Attenuation is the process of constraining the capabilities in a delegation chain.
+    origin: b-UCAN 1.0
+    clause: "Attenuation, opening sentence"
+    citation: "`UCAN Working Group, UCAN Specification v1.0.0, revision 8072f3f (22 Oct 2026), Attenuation, opening sentence <https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md#attenuation>`__"
+  - term: attestation
+    kind: definition
+    text: "issue of a statement, based on a decision (7.2), that fulfilment of specified requirements (5.1) has been demonstrated"
+    origin: b-ISO/IEC 17000
+    clause: § 7.3
+    citation: "`ISO/IEC 17000:2020, second edition (May 2020), § 7.3 <https://www.iso.org/standard/73029.html>`__"
+  - term: attribute
+    kind: definition
+    text: characteristic or property of an entity (3.1.1)
+    origin: b-ISO/IEC 24760-1
+    clause: § 3.1.3
+    citation: "`ISO/IEC 24760-1:2025, third edition (16 Sep 2025), § 3.1.3 <https://www.iso.org/standard/24760-1>`__"
+  - term: authority
+    kind: definition
+    text: "Authority is the official permission or right to act, often on behalf of another."
+    origin: b-Wex authority
+    clause: opening sentence
+    citation: "`Cornell Legal Information Institute, Wex, authority (reviewed Jun 2021), opening sentence <https://www.law.cornell.edu/wex/authority>`__"
+  - term: Authority Envelope
+    kind: definition
+    text: The bounded set of conditions within which an AI system or agent is authorized to act.
+    origin: b-SBJ Architecture V1.0
+    clause: Authority Architecture
+    citation: "`Solutions by Jewel, SBJ AI Governance Architecture V1.0 (2026), Authority Architecture <https://solutionsbyjewel.com/sbj-ai-governance-architecture-v1>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: authorization
+    kind: definition
+    text: "Access privileges granted to a user, program, or process or the act of granting those privileges."
+    origin: b-NIST SP 800-53r5
+    clause: "Appendix A, Glossary"
+    citation: "`NIST SP 800-53 Rev. 5 (Sep 2020, updated 10 Dec 2020), Appendix A, Glossary <https://doi.org/10.6028/NIST.SP.800-53r5>`__"
+  - term: authorization grant
+    kind: definition
+    text: "An authorization grant is a credential representing the resource owner's authorization (to access its protected resources) used by the client to obtain an access token."
+    origin: b-IETF RFC 6749
+    clause: "§ 1.3, opening sentence"
+    citation: "`IETF RFC 6749 (Oct 2012), § 1.3, opening sentence <https://www.rfc-editor.org/rfc/rfc6749.html>`__"
+  - term: certificate validity period
+    kind: definition
+    text: The certificate validity period is the time interval during which the CA warrants that it will maintain information about the status of the certificate.
+    origin: b-IETF RFC 5280
+    clause: "§ 4.1.2.5, opening sentence"
+    citation: "`IETF RFC 5280 (May 2008), § 4.1.2.5, opening sentence <https://www.rfc-editor.org/rfc/rfc5280.html>`__"
+  - term: claim
+    kind: definition
+    text: An assertion made about a subject.
+    origin: b-W3C VC Data Model 2.0
+    clause: § 2
+    citation: "`W3C Verifiable Credentials Data Model v2.0, Recommendation (15 May 2025), § 2 <https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/>`__"
+  - term: collision
+    kind: definition
+    text: two or more obligations in one reference that the same action cannot all satisfy as drafted.
+    origin: b-FG-TIDA Theme 32
+    clause: "Theme #6, task 3 terminology"
+    citation: "`Cyril Gorlla, FG-TIDA Theme #32 comment, original post (4 Oct 2026), Theme #6, task 3 terminology <https://github.com/FG-TIDA/themes/issues/32#issuecomment-5984034864>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: Continuous Authorization
+    kind: definition
+    text: "The continuing governance of whether authority remains valid as relevant system, environment, evidence, operational, or risk conditions change."
+    origin: b-SBJ Architecture V1.0
+    clause: Authority Architecture
+    citation: "`Solutions by Jewel, SBJ AI Governance Architecture V1.0 (2026), Authority Architecture <https://solutionsbyjewel.com/sbj-ai-governance-architecture-v1>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: credential
+    kind: definition
+    text: A set of one or more claims made by an issuer.
+    origin: b-W3C VC Data Model 2.0
+    clause: "§ 2, opening sentence"
+    citation: "`W3C Verifiable Credentials Data Model v2.0, Recommendation (15 May 2025), § 2, opening sentence <https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/>`__"
+  - term: decision record
+    kind: definition
+    text: "The record the enforcement point leaves for one decision: the outcome, what was consulted, which version of it, and the operation contract applied (FG-TIDA/themes#60, part C)."
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: decision record
+    kind: definition
+    text: "A structured governance artifact for documenting material AI governance decisions so they remain attributable, evidence-supported, reconstructable, reviewable, and scalable."
+    origin: b-SBJ Decision Record V2.0
+    clause: public description
+    citation: "`Solutions by Jewel, SBJ AI Governance Decision Record V2.0 (2026), public description <https://solutionsbyjewel.com/ai-governance/decision-record/>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: delegated authority
+    kind: definition
+    text: The most common type of authority is ‘delegated authority’. This is when a subject nominates a representative to do things for them.
+    origin: b-UK OfDIA Delegated authority
+    clause: § 2.1.a
+    citation: "`UK Office for Digital Identities and Attributes and DSIT, Delegated authority guidance (25 Nov 2024), § 2.1.a <https://www.gov.uk/guidance/delegated-authority-guidance>`__"
+  - term: delegation
+    kind: definition
+    text: "An action that assigns authority, responsibility, or a function to another entity."
+    origin: b-ITU-T X.1252
+    clause: § 6.28
+    citation: "`ITU-T X.1252 (Apr 2021), § 6.28 <https://www.itu.int/rec/T-REC-X.1252-202104-I/en>`__"
+  - term: Derived Authorization
+    kind: definition
+    text: "Newly scoped authority issued as the result of an event, state, decision, validation, remediation, or authorized transition. Derived Authorization does not automatically transfer, revive, or expand previous authority."
+    origin: b-SBJ Architecture V1.0
+    clause: Authority Architecture
+    citation: "`Solutions by Jewel, SBJ AI Governance Architecture V1.0 (2026), Authority Architecture <https://solutionsbyjewel.com/sbj-ai-governance-architecture-v1>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: evidence
+    kind: definition
+    text: "A set of Claims generated by an Attester to be appraised by a Verifier. Evidence may include configuration data, measurements, telemetry, or inferences."
+    origin: b-IETF RFC 9334
+    clause: § 4.2
+    citation: "`IETF RFC 9334 (Jan 2023), § 4.2 <https://www.rfc-editor.org/rfc/rfc9334.html>`__"
+    editor_notes:
+      - The ITU-T entry for assertion applies to a general statement by an entity. The NIST entry concerns an authentication event in a federation. The RATS architecture assigns evidence appraisal to a distinct role.
+  - term: evidence
+    kind: definition
+    text: Grounds for belief or disbelief; data on which to base proof or to establish truth or falsehood.
+    origin: b-NIST SP 800-160v1r1
+    clause: "Appendix B, Glossary"
+    citation: "`NIST SP 800-160 Vol. 1 Rev. 1 (Nov 2022), Appendix B, Glossary <https://doi.org/10.6028/NIST.SP.800-160v1r1>`__"
+  - term: execution instance
+    kind: definition
+    text: "A uniquely identified, time-bound traversal of a process or workflow."
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: Execution Instance Identity
+    kind: definition
+    text: "A governance identity associated with the particular execution instance involved in a governed action, supporting traceability across system, version, environment, and execution context."
+    origin: b-SBJ Architecture V1.0
+    clause: Authority Architecture
+    citation: "`Solutions by Jewel, SBJ AI Governance Architecture V1.0 (2026), Authority Architecture <https://solutionsbyjewel.com/sbj-ai-governance-architecture-v1>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: federation
+    kind: definition
+    text: A process that allows for the conveyance of identity and authentication information across a set of networked systems.
+    origin: b-NIST SP 800-63-4
+    clause: "Appendix B, Glossary"
+    citation: "`NIST SP 800-63-4, final (Jul 2025), Appendix B, Glossary <https://pages.nist.gov/800-63-4/sp800-63.html>`__"
+  - term: identity assertion
+    kind: definition
+    text: statement by an identity information authority (3.3.3) used by a relying party (3.3.7) for authentication (3.3.1)
+    origin: b-ISO/IEC 24760-1
+    clause: § 3.3.8
+    citation: "`ISO/IEC 24760-1:2025, third edition (16 Sep 2025), § 3.3.8 <https://www.iso.org/standard/24760-1>`__"
+  - term: Independent Termination Authority
+    kind: definition
+    text: "A designated authority capable of pausing, stopping, restricting, or terminating execution independently of the executing system's own decision process."
+    origin: b-SBJ Architecture V1.0
+    clause: Authority Architecture
+    citation: "`Solutions by Jewel, SBJ AI Governance Architecture V1.0 (2026), Authority Architecture <https://solutionsbyjewel.com/sbj-ai-governance-architecture-v1>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: least privilege
+    kind: definition
+    text: The bounded scope of resources an agent is authorized to access.
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: mandate
+    kind: definition
+    text: "a contract by which a person, the principal, confers authority on another person, the mandatary, to transact one or more affairs for the principal."
+    origin: b-La. Civil Code
+    clause: "Art. 2989, defining phrase"
+    citation: "`Louisiana Civil Code, Acts 1997 No. 261, effective 1 Jan 1998, Art. 2989, defining phrase <https://www.legis.la.gov/legis/Law.aspx?d=110025>`__"
+  - term: on-behalf-of (OBO) flow
+    kind: definition
+    text: The on-behalf-of (OBO) flow describes the scenario of a web API using an identity other than its own to call another web API.
+    origin: b-Microsoft OBO
+    clause: opening sentence
+    citation: "`Microsoft Learn, OAuth 2.0 On-Behalf-Of flow (updated 4 Jan 2025), opening sentence <https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow>`__"
+  - term: payment mandate
+    kind: definition
+    text: A Mandate used for authorizing the payment for a particular checkout.
+    origin: b-AP2 Glossary
+    clause: "Glossary, Payment Mandate"
+    citation: "`Agent Payments Protocol, Glossary, revision b4587ac (28 Apr 2026), Glossary, Payment Mandate <https://github.com/google-agentic-commerce/AP2/blob/b4587ac1d055888a73b4b21750973cffba961793/docs/glossary.md>`__"
+  - term: policy enforcement point
+    kind: definition
+    text: "This system is responsible for enabling, monitoring, and eventually terminating connections between a subject and an enterprise resource."
+    origin: b-NIST SP 800-207
+    clause: "§ 3, opening sentence"
+    citation: "`NIST SP 800-207 (Aug 2020), § 3, opening sentence <https://doi.org/10.6028/NIST.SP.800-207>`__"
+  - term: principal
+    kind: definition
+    text: an individual who grants authority to an agent in a power of attorney.
+    origin: b-Va. Code 64.2-1600
+    clause: definition of Principal
+    citation: "`Code of Virginia, Uniform Power of Attorney Act, § 64.2-1600 (2012 recodification), definition of Principal <https://law.lis.virginia.gov/vacode/title64.2/chapter16/section64.2-1600/>`__"
+  - term: principal
+    kind: undefined
+    text: "See the statutory wording in the :ref:`Louisiana mandate entry <louisiana-mandate>`."
+    origin: b-La. Civil Code
+    clause: "Art. 2989, role of the principal"
+    citation: "`Louisiana Civil Code, Acts 1997 No. 261, effective 1 Jan 1998, Art. 2989, role of the principal <https://www.legis.la.gov/legis/Law.aspx?d=110025>`__"
+  - term: principal
+    kind: definition
+    text: An entity whose identity can be authenticated.
+    origin: b-ITU-T X.1252
+    clause: § 6.65
+    citation: "`ITU-T X.1252 (Apr 2021), § 6.65 <https://www.itu.int/rec/T-REC-X.1252-202104-I/en>`__"
+  - term: revocation
+    kind: definition
+    text: Used to cancel the validity of a verifiable credential. This status is not reversible.
+    origin: b-W3C Bitstring Status List
+    clause: "§ 2.1, BitstringStatusListEntry, statusPurpose"
+    citation: "`W3C Bitstring Status List v1.0, Recommendation (15 May 2025), § 2.1, BitstringStatusListEntry, statusPurpose <https://www.w3.org/TR/2025/REC-vc-bitstring-status-list-20250515/>`__"
+    source_notes:
+      - (credential status sense)
+  - term: scope
+    kind: definition
+    text: Scope is a mechanism to let an application request limited access to a user’s data.
+    origin: b-OAuth 2.0 Simplified
+    clause: opening sentence
+    citation: "`Aaron Parecki, OAuth 2.0 Simplified, Defining Scopes (updated 16 Dec 2021), opening sentence <https://www.oauth.com/oauth2-servers/scope/defining-scopes/>`__"
+  - term: scope
+    kind: definition
+    text: "The value of the scope parameter is expressed as a list of space-delimited, case-sensitive strings."
+    origin: b-IETF RFC 6749
+    clause: "§ 3.3, Access Token Scope"
+    citation: "`IETF RFC 6749 (Oct 2012), § 3.3, Access Token Scope <https://www.rfc-editor.org/rfc/rfc6749.html>`__"
+  - term: Transition Authorization
+    kind: definition
+    text: "Governance of whether and under what approved conditions a system may cross a governed environment, lifecycle, privilege, capability, autonomy, or consequence boundary."
+    origin: b-SBJ Architecture V1.0
+    clause: Authority Architecture
+    citation: "`Solutions by Jewel, SBJ AI Governance Architecture V1.0 (2026), Authority Architecture <https://solutionsbyjewel.com/sbj-ai-governance-architecture-v1>`__"
+    editor_notes:
+      - "The terms from Theme #32 and WG2-005 reflect the cited contributors’ usage. The Solutions by Jewel architecture entries reproduce public language from V1.0, as linked from the V2.0 page."
+  - term: attestation
+    kind: provision
+    text: ""
+    origin: b-NIST SP 800-63-4
+    clause: "Appendix B, Glossary"
+    citation: "`NIST SP 800-63-4, final (Jul 2025), Appendix B, Glossary <https://pages.nist.gov/800-63-4/sp800-63.html#def>`__"
+  - term: Attestation Result
+    kind: provision
+    text: ""
+    origin: b-IETF RFC 9334
+    clause: "§§ 4.2, 8.2–8.3"
+    citation: "`IETF RFC 9334 (Jan 2023), §§ 4.2, 8.2–8.3 <https://www.rfc-editor.org/rfc/rfc9334.html#section-4.2>`__"
+  - term: Endorsement
+    kind: provision
+    text: ""
+    origin: b-IETF RFC 9334
+    clause: "§§ 4.2, 8.2–8.3"
+    citation: "`IETF RFC 9334 (Jan 2023), §§ 4.2, 8.2–8.3 <https://www.rfc-editor.org/rfc/rfc9334.html#section-4.2>`__"
+  - term: attested absence
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA Theme 32
+    clause: "Theme #6, task 3 terminology"
+    citation: "`Cyril Gorlla, FG-TIDA Theme #32 comment, original post (4 Oct 2026), Theme #6, task 3 terminology <https://github.com/FG-TIDA/themes/issues/32#issuecomment-5984034864>`__"
+  - term: conformance verdict
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA Theme 32
+    clause: "Theme #6, task 3 terminology"
+    citation: "`Cyril Gorlla, FG-TIDA Theme #32 comment, original post (4 Oct 2026), Theme #6, task 3 terminology <https://github.com/FG-TIDA/themes/issues/32#issuecomment-5984034864>`__"
+  - term: reference
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA Theme 32
+    clause: "Theme #6, task 3 terminology"
+    citation: "`Cyril Gorlla, FG-TIDA Theme #32 comment, original post (4 Oct 2026), Theme #6, task 3 terminology <https://github.com/FG-TIDA/themes/issues/32#issuecomment-5984034864>`__"
+    source_notes:
+      - (policy set)
+  - term: authorization grant revocation and token invalidation
+    kind: provision
+    text: ""
+    origin: b-IETF RFC 7009
+    clause: § 2.1
+    citation: "`IETF RFC 7009 (Aug 2013), § 2.1 <https://www.rfc-editor.org/rfc/rfc7009.html#section-2.1>`__"
+  - term: capability attenuation
+    kind: provision
+    text: ""
+    origin: b-draft-thierry-cap-uris
+    clause: "§ 4.6, draft"
+    citation: "`Thierry et al., draft-thierry-cap-uris-00, Internet-Draft (30 Nov 2026), § 4.6, draft <https://datatracker.ietf.org/doc/html/draft-thierry-cap-uris-00#section-4.6>`__"
+  - term: decision record
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+  - term: enforcement point
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+  - term: least agency
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+  - term: least privilege
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+  - term: operation
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+  - term: operation contract
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+  - term: verifier
+    kind: provision
+    text: ""
+    origin: b-FG-TIDA-WG2-005
+    clause: Terms and definitions
+    citation: "`FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026), Terms and definitions <https://tida-datatracker.org/doc/fg-tida-contribution-61/>`__"
+  - term: delegation
+    kind: provision
+    text: ""
+    origin: b-IETF RFC 8693
+    clause: § 1.1
+    citation: "`IETF RFC 8693 (Jan 2020), § 1.1 <https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1>`__"
+  - term: impersonation
+    kind: provision
+    text: ""
+    origin: b-IETF RFC 8693
+    clause: § 1.1
+    citation: "`IETF RFC 8693 (Jan 2020), § 1.1 <https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1>`__"
+  - term: acting on behalf of
+    kind: provision
+    text: ""
+    origin: b-IETF RFC 8693
+    clause: § 1.1
+    citation: "`IETF RFC 8693 (Jan 2020), § 1.1 <https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1>`__"
+  - term: deployer
+    kind: provision
+    text: ""
+    origin: b-EU AI Act
+    clause: Art. 3(4)
+    citation: "`Regulation (EU) 2024/1689, original Official Journal text (12 Jul 2024), Art. 3(4) <https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_3>`__"
+  - term: freshness
+    kind: provision
+    text: ""
+    origin: b-IETF RFC 9334
+    clause: § 10
+    citation: "`IETF RFC 9334 (Jan 2023), § 10 <https://www.rfc-editor.org/rfc/rfc9334.html#section-10>`__"
+  - term: identity
+    kind: provision
+    text: ""
+    origin: b-ISO/IEC 24760-1
+    clause: § 3.1.2
+    citation: "`ISO/IEC 24760-1:2025, third edition (16 Sep 2025), § 3.1.2 <https://www.iso.org/standard/24760-1>`__"
+  - term: mandate
+    kind: provision
+    text: ""
+    origin: b-EU 260/2012
+    clause: Art. 2(21)
+    citation: "`Regulation (EU) No 260/2012, original Official Journal text (30 Mar 2012), Art. 2(21) <https://eur-lex.europa.eu/eli/reg/2012/260/oj/eng>`__"
+  - term: mandate
+    kind: provision
+    text: ""
+    origin: b-UK FCA Personal AI agents
+    clause: Checking the agent has a clear mandate to act and the consumer has consented
+    citation: "`UK FCA, Personal AI agents, published and last updated 30 Nov 2026, Checking the agent has a clear mandate to act and the consumer has consented <https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents#lf-chapter-id-financial-services-firms-good-practice>`__"
+  - term: scope of consent
+    kind: provision
+    text: ""
+    origin: b-UK FCA Personal AI agents
+    clause: Checking the agent has a clear mandate to act and the consumer has consented
+    citation: "`UK FCA, Personal AI agents, published and last updated 30 Nov 2026, Checking the agent has a clear mandate to act and the consumer has consented <https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents#lf-chapter-id-financial-services-firms-good-practice>`__"
+  - term: time limits
+    kind: provision
+    text: ""
+    origin: b-UK FCA Personal AI agents
+    clause: Checking the agent has a clear mandate to act and the consumer has consented
+    citation: "`UK FCA, Personal AI agents, published and last updated 30 Nov 2026, Checking the agent has a clear mandate to act and the consumer has consented <https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents#lf-chapter-id-financial-services-firms-good-practice>`__"
+  - term: policy enforcement point
+    kind: provision
+    text: ""
+    origin: b-NIST SP 800-162
+    clause: "§ 2.4.3, Access Control Mechanism Distribution in Enterprise ABAC"
+    citation: "`NIST SP 800-162 (Jan 2014, updated 2 Aug 2019), § 2.4.3, Access Control Mechanism Distribution in Enterprise ABAC <https://doi.org/10.6028/NIST.SP.800-162>`__"
+  - term: presentation
+    kind: provision
+    text: ""
+    origin: b-W3C VC Data Model 2.0
+    clause: § 2
+    citation: "`W3C Verifiable Credentials Data Model v2.0, Recommendation (15 May 2025), § 2 <https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/#dfn-presentation>`__"
+  - term: provider
+    kind: provision
+    text: ""
+    origin: b-EU AI Act
+    clause: Art. 3(3)
+    citation: "`Regulation (EU) 2024/1689, original Official Journal text (12 Jul 2024), Art. 3(3) <https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_3>`__"
+  - term: re-evaluation at execution
+    kind: provision
+    text: ""
+    origin: b-IETF RFC 7662
+    clause: "§ 2.2, token state"
+    citation: "`IETF RFC 7662 (Oct 2015), § 2.2, token state <https://www.rfc-editor.org/rfc/rfc7662.html#section-2.2>`__"
+  - term: re-evaluation at execution
+    kind: provision
+    text: ""
+    origin: b-SBJ Architecture V2.0
+    clause: "AC-01, Authorization Invalidation Trigger Semantics"
+    citation: "`Solutions by Jewel, SBJ AI Governance Architecture V2.0 (2026), AC-01, Authorization Invalidation Trigger Semantics <https://solutionsbyjewel.com/ai-governance/architecture/#ac-01-authorization-invalidation-trigger-semantics-approved>`__"
+  - term: scope claim
+    kind: provision
+    text: ""
+    origin: b-IETF RFC 8693
+    clause: § 4.2
+    citation: "`IETF RFC 8693 (Jan 2020), § 4.2 <https://www.rfc-editor.org/rfc/rfc8693.html#section-4.2>`__"
+  - term: standing
+    kind: provision
+    text: ""
+    origin: b-UK OfDIA Delegated authority
+    clause: "§§ 2–3, types of authority and how to check"
+    citation: "`UK Office for Digital Identities and Attributes and DSIT, Delegated authority guidance (25 Nov 2024), §§ 2–3, types of authority and how to check <https://www.gov.uk/guidance/delegated-authority-guidance#different-types-of-authority>`__"
+  - term: validity period
+    kind: provision
+    text: ""
+    origin: b-W3C VC Data Model 2.0
+    clause: § 4.9
+    citation: "`W3C Verifiable Credentials Data Model v2.0, Recommendation (15 May 2025), § 4.9 <https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/#validity-period>`__"
+  - term: withdrawal of consent
+    kind: provision
+    text: ""
+    origin: b-EU PSD2
+    clause: "Art. 64(3), full provision"
+    citation: "`Directive (EU) 2015/2366, consolidated text (8 Apr 2024), Art. 64(3), full provision <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02015L2366-20240408>`__"
+  - term: token invalidation
+    kind: definition
+    text: "The invalidation takes place immediately, and the token cannot be used again after the revocation."
+    origin: b-IETF RFC 7009
+    clause: "§ 2.1, excerpt"
+    citation: "`IETF RFC 7009 (Aug 2013), § 2.1, excerpt <https://www.rfc-editor.org/rfc/rfc7009.html>`__"
+  - term: withdrawal of consent
+    kind: definition
+    text: "Consent to execute a series of payment transactions may also be withdrawn, in which case any future payment transaction shall be considered to be unauthorised."
+    origin: b-EU PSD2
+    clause: "Art. 64(3), second sentence"
+    citation: "`Directive (EU) 2015/2366, consolidated text (8 Apr 2024), Art. 64(3), second sentence <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02015L2366-20240408>`__"
+  - term: grant
+    kind: undefined
+    text: ""
+    origin: new
+    source_notes:
+      - (general sense; see authorization grant)
+      - no candidate definition found.
+  - term: invalidation
+    kind: undefined
+    text: ""
+    origin: new
+    source_notes:
+      - (general authority sense)
+      - no candidate definition found.
+  - term: re-evaluation at execution
+    kind: undefined
+    text: ""
+    origin: new
+    source_notes:
+      - (standalone term)
+      - no candidate definition found.
+  - term: standing
+    kind: undefined
+    text: ""
+    origin: new
+    source_notes:
+      - (who may decide a change)
+      - no candidate definition found.
+  - term: validity window
+    kind: undefined
+    text: ""
+    origin: new
+    source_notes:
+      - (standalone term)
+      - no candidate definition found.
+  - term: withdrawal
+    kind: undefined
+    text: ""
+    origin: new
+    source_notes:
+      - (general authority sense)
+      - no candidate definition found.

@@ -61,8 +61,19 @@ defmodule FgtidaTerminology.Terms.ImporterTest do
   defp committed_terms,
     do: Path.wildcard("data/fgtida/terms/*.yaml") |> Enum.map(&elem(YamlSafe.load_file(&1), 1))
 
-  defp entries, do: for(t <- committed_terms(), e <- t["entries"], do: e)
-  defp docs_of(e), do: Enum.map(e["attributions"], & &1["contribution"])
+  # The RST-imported entries (Duncan's four contributions); manifest entries are
+  # checked in manifest_import_test.exs.
+  @rst_docs ~w(FG-TIDA-WG0-045 FG-TIDA-WG0-046 FG-TIDA-WG0-047 FG-TIDA-WG0-048)
+  defp entries,
+    do:
+      for(
+        t <- committed_terms(),
+        e <- t["entries"],
+        Enum.any?(docs_of(e), &(&1 in @rst_docs)),
+        do: e
+      )
+
+  defp docs_of(e), do: Enum.map(e["attributions"], & &1["contribution"]) |> Enum.uniq()
   defp entries_of(doc), do: Enum.filter(entries(), &(doc in docs_of(&1)))
 
   defp bib,

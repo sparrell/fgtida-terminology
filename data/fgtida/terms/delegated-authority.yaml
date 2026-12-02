@@ -1,0 +1,21 @@
+term: delegated authority
+slug: delegated-authority
+entries:
+- id: delegated-authority-uk-ofdia-delegated-authority
+  kind: definition
+  text: |-
+    The most common type of authority is ‘delegated authority’. This is when a subject nominates a representative to do things for them.
+  origin: b-UK OfDIA Delegated authority
+  clause: "§ 2.1.a"
+  citation: |-
+    `UK Office for Digital Identities and Attributes and DSIT, Delegated authority guidance (25 Nov 2024), § 2.1.a <https://www.gov.uk/guidance/delegated-authority-guidance>`__
+  status: contributed
+  attributions:
+  - contributor: Jewel Darlington
+    organization: Solutions by Jewel
+    date: "2026-12-01"
+    contribution: FG-TIDA-WG0-080
+  status_history:
+  - status: contributed
+    date: "2026-12-01"
+    by: FG-TIDA-WG0-080

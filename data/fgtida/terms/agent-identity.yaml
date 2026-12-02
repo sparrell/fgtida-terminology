@@ -1,0 +1,24 @@
+term: agent identity
+slug: agent-identity
+entries:
+- id: agent-identity-new-wg0-044
+  kind: definition
+  text: |-
+    The set of attributes that uniquely distinguish one software agent from all others within a stated scope, independent of any act the agent performs.
+  origin: new
+  clause: "2.1"
+  source_notes:
+  - |-
+    Boundary - Identity states which agent; it confers no permission and proves nothing by itself.
+  - |-
+    Alignment - Consistent with identity terminology in ITU-T X.1252 and the identity management framework of ISO/IEC 24760; applicable to workload-identity work in IETF WIMSE.
+  status: contributed
+  attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-044
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-044

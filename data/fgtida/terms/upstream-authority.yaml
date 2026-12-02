@@ -1,0 +1,24 @@
+term: upstream authority
+slug: upstream-authority
+entries:
+- id: upstream-authority-new-wg0-044
+  kind: definition
+  text: |-
+    Any authority above a given determination in its dependency chain, whose grant, policy, or delegation the determination relies on, expressible as an explicit attribute of that determination.
+  origin: new
+  clause: "2.9"
+  source_notes:
+  - |-
+    Boundary - Upstream authority concerns dependency, not rank; an authority that cannot be named in the record cannot be audited after the fact.
+  - |-
+    Alignment - Extends the boundary-attribute position raised in IETF WIMSE AIMS discussions.
+  status: contributed
+  attributions:
+  - contributor: Jiahui Miao
+    organization: vertciti (VERTCITY LLC)
+    date: "2026-11-27"
+    contribution: FG-TIDA-WG0-044
+  status_history:
+  - status: contributed
+    date: "2026-11-27"
+    by: FG-TIDA-WG0-044

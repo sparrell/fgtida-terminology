@@ -18,7 +18,12 @@ defmodule FgtidaTerminologyWeb.PagesTest do
         assert has_element?(view, "article##{e.id}"), "missing #{e.id}"
         assert has_element?(view, "article##{e.id} .entry-status", e.status)
         assert has_element?(view, "article##{e.id} .origin")
-        assert has_element?(view, "article##{e.id} .attribution", "sFractal Consulting")
+
+        assert has_element?(
+                 view,
+                 "article##{e.id} .attribution",
+                 hd(e.attributions)["contributor"]
+               )
       end
 
       # the exact term comes first
