@@ -35,6 +35,23 @@ defmodule FgtidaTerminologyWeb.RenderTest do
              ~s(href="/terms/entity#entity-1">entities</a>)
   end
 
+  @tag isc: 72
+  test "ISC-72 terms inside emphasis link; literals never do", %{c: c} do
+    r = fn t, self ->
+      Rst.render(t, catalog: c, self: self, see: %{}) |> Phoenix.HTML.safe_to_string()
+    end
+
+    assert r.("Compare *trust anchor* here.", "entity") =~
+             ~s(<em><a class="termlink" href="/terms/trust-anchor">trust anchor</a></em>)
+
+    assert r.("A **trust** rule.", "entity") =~
+             ~s(<strong><a class="termlink" href="/terms/trust#trust-1">trust</a></strong>)
+
+    # never a self-link inside emphasis either
+    refute r.("See *entity* here.", "entity") =~ "termlink"
+    assert r.("Use ``trust`` as is.", "entity") == "Use <code>trust</code> as is."
+  end
+
   @tag isc: 68
   test "ISC-68 an editor's note shows one label, not two" do
     alias FgtidaTerminologyWeb.TermComponents, as: T

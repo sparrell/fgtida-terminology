@@ -104,17 +104,15 @@
 
 /* This file is for your main application CSS */
 
-/* Term cross-links and bibliography references inside definitions: visible as links. */
-.definition a.termlink,
-.definition a.bibref,
-.notes a.bibref,
-.citation a.bibref {
+/* Term cross-links and bibliography references: visible as links wherever they appear. */
+a.termlink,
+a.bibref {
   color: var(--color-primary);
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 3px;
 }
-.definition a.termlink:hover,
-.definition a.bibref:hover {
+a.termlink:hover,
+a.bibref:hover {
   text-decoration-style: solid;
 }

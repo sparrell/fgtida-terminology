@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 63/70
+progress: 65/72
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-02T07:50:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -157,6 +157,8 @@ Reach: http://127.0.0.1:4000/ → searchbox "Search terms" ; /terms/<slug> → h
 - [x] ISC-67: An inline key a contribution cites without listing it imports as a bibliography entry marked `missing: true` and is reported by the importer, and the site labels it "citation missing"; no citation text is invented.
 - [x] ISC-68: A note that starts "[Editor's Note]" or "Editor's note" (either apostrophe, any case) imports into `editor_notes`, never `source_notes`, and the site shows it with one "Editor's note:" label, never two.
 - [x] ISC-70: Defined terms are cross-linked inside source notes and editor's notes by the same rules as definitions (longest match, no self-link, `see` override); citations stay plain text (Duncan, 2026-12-02: "link terms in notes too").
+- [x] ISC-71: Every term link and citation link looks like a link wherever it appears (definition, note, editor's note, citation): primary colour with a dotted underline, at 1440 and 390.
+- [x] ISC-72: A term inside `*emphasis*` or `**strong**` is linked like plain text (`<em><a class="termlink">…</a></em>`); ``literal`` text is never linked.
 - [x] ISC-69: A plural ending in "ies" is a mention of its "y" term ("entities" links to entity).
 
 ### F4 · TR generator (phase 3)
@@ -248,6 +250,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 - phase 2: built 2026-12-02 (commit d8d1c8b); acceptance pending a fresh-agent browser pass (Opus, audit mode, brief = Duncan's words, the prompt file, the URL, the return shape).
 - acceptance: fail 2026-12-02 (first pass; captures in the session scratchpad `acceptance/`). Differences and disposition: 4 inline `[b-...]` keys with no bibliography entry, and the validator did not check inline keys (fixed: ISC-66, 67; the citations are missing from WG0-047 itself, so they are flagged, not invented); NOTE text not cross-linked (Duncan: link them, ISC-70); "entities" not linked (ISC-69); `[Editor's Note]` filed as source notes (ISC-68); raw RST in the badge tooltip and a cut-off clause badge (fixed: plain-text tooltip, full clause in the title); committed dev/test `secret_key_base` values (kept: Phoenix's generated dev/test values, prod reads `runtime.exs`; noted for the public-repo scan). The harness rerun failed on a wedged reused Interceptor tab; it now opens a fresh tab and reports Interceptor's error (harness run 2026-12-02T07-46-14, all steps ok). Commits 3828d67, e549ff9 and the ISC-70 commit.
+- acceptance: fail 2026-12-02 (second pass; captures in the session scratchpad `acceptance2/`). Differences: note links were in the HTML but unstyled (fixed: ISC-71, links styled in every context; VerifyViewport probe shows note and definition links both primary colour, dotted, at 1440 and 390; `.harness/evidence/notes-robot-390.png`); terms inside `*emphasis*` not linked (fixed: ISC-72, mutation-checked). `literal` text stays unlinked by decision.
 - acceptance: pass 2026-12-02 .harness/evidence/phase1-acceptance.txt — phase 1 (F1, F2, F0 repo checks) accepted by the builder's run of the real commands (`mix terms.import --from ../contributions`, `mix terms.validate`, `mix test`, audits, history scan); CLI work, so no browser acceptance owed. Phases 2–4 not started.
 
 ## Harness

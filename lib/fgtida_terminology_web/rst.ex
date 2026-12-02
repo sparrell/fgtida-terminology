@@ -37,7 +37,7 @@ defmodule FgtidaTerminologyWeb.Rst do
 
   defp segment("**" <> rest = s, c, ctx) do
     if String.ends_with?(rest, "**") and byte_size(rest) > 2,
-      do: ["<strong>", esc(String.slice(rest, 0..-3//1)), "</strong>"],
+      do: ["<strong>", link_text(String.slice(rest, 0..-3//1), c, ctx), "</strong>"],
       else: link_text(s, c, ctx)
   end
 
@@ -58,7 +58,7 @@ defmodule FgtidaTerminologyWeb.Rst do
 
   defp segment("*" <> rest = s, c, ctx) do
     if String.ends_with?(rest, "*") and byte_size(rest) > 1,
-      do: ["<em>", esc(String.slice(rest, 0..-2//1)), "</em>"],
+      do: ["<em>", link_text(String.slice(rest, 0..-2//1), c, ctx), "</em>"],
       else: link_text(s, c, ctx)
   end
 
