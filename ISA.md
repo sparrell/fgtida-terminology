@@ -147,6 +147,12 @@ Reach: http://127.0.0.1:4000/ → searchbox "Search terms" ; /terms/<slug> → h
 - [x] ISC-43: Anti: the local server binds 127.0.0.1 only.
 - [x] ISC-53: Responses carry a strict Content-Security-Policy with no inline script.
 - [ ] ISC-44: The harness runs end to end: launch, ready, a search driven through the F3 `Reach:` entry, evidence captured, teardown.
+- [ ] ISC-60: Search filters (status, source, contributor, contribution) combine with the query, and the URL carries them so a search can be shared.
+- [ ] ISC-61: `/terms/<slug>` lists every non-hidden entry with origin, status badge and attribution, and holds hidden entries (rejected, withdrawn, superseded) in a collapsed section.
+- [ ] ISC-62: Every `[b-...]` inside a definition and every origin badge links to its entry on `/bibliography`.
+- [ ] ISC-63: A term mention links to the definition when its term has one visible definition, to the term page when it has several, and to the `see` override's target when one is set.
+- [ ] ISC-64: Anti: the search input is capped at 200 characters and matched as plain text, never as a regex, path or command.
+- [ ] ISC-65: Anti: a bibliography URL renders as a link only when it is http or https.
 
 ### F4 · TR generator (phase 3)
 Why: The TR editor gets the clause in one step, in the group's own build format.

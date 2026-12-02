@@ -1,0 +1,98 @@
+defmodule FgtidaTerminologyWeb.TermComponents do
+  @moduledoc "Function components shared by the search and term pages."
+  use Phoenix.Component
+
+  alias FgtidaTerminology.Catalog
+  alias FgtidaTerminologyWeb.Rst
+
+  attr :entry, :map, required: true
+  attr :catalog, :map, required: true
+  attr :self, :string, required: true, doc: "slug of the term the entry belongs to"
+
+  def entry_card(assigns) do
+    e = assigns.entry
+    bib = e.origin && assigns.catalog.bib[e.origin]
+    assigns = assign(assigns, bib: bib, draft?: (bib && bib.draft?) || String.contains?(e.text, "[DRAFT]"))
+
+    ~H"""
+    <article id={@entry.id} class="entry card bg-base-100 border border-base-300 scroll-mt-20">
+      <div class="card-body p-4 gap-2 [&_p]:grow-0">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <.origin_badge entry={@entry} bib={@bib} />
+          <span :if={@entry.clause} class="badge badge-ghost badge-sm" title="Clause">{clause_label(@entry.clause)}</span>
+          <span :if={@draft?} class="badge badge-warning badge-sm">draft source</span>
+          <span :if={@entry.kind != "definition"} class="badge badge-outline badge-sm">{kind_label(@entry.kind)}</span>
+          <span class={["badge badge-sm entry-status", status_class(@entry.status)]}>{@entry.status}</span>
+        </div>
+
+        <p :if={@entry.text != ""} class="definition whitespace-pre-line leading-relaxed">{Rst.render(@entry.text, catalog: @catalog, self: @self, see: @entry.see)}</p>
+        <p :if={@entry.text == ""} class="italic opacity-70">No definition given in the source.</p>
+
+        <ul :if={@entry.source_notes != []} class="notes text-sm space-y-1 opacity-90">
+          <li :for={n <- @entry.source_notes} class="whitespace-pre-line">{Rst.plain(n, catalog: @catalog)}</li>
+        </ul>
+        <ul :if={@entry.editor_notes != []} class="notes text-sm space-y-1 border-l-2 border-info pl-2">
+          <li :for={n <- @entry.editor_notes} class="whitespace-pre-line"><span class="font-semibold">Editor's note:</span> {Rst.plain(n, catalog: @catalog)}</li>
+        </ul>
+
+        <p :if={@entry.citation} class="citation text-xs opacity-70">Source: {Rst.plain(@entry.citation, catalog: @catalog)}</p>
+
+        <p :for={a <- @entry.attributions} class="attribution text-xs opacity-80">
+          {attribution(a)}
+        </p>
+        <a href={"/terms/#{@self}##{@entry.id}"} class="text-xs link link-hover opacity-50 w-fit">#{@entry.id}</a>
+      </div>
+    </article>
+    """
+  end
+
+  attr :entry, :map, required: true
+  attr :bib, :map, default: nil
+
+  defp origin_badge(assigns) do
+    ~H"""
+    <a :if={@bib} href={"/bibliography##{@bib.anchor}"} class="badge badge-primary badge-sm origin" title={@bib.citation}>
+      [{@bib.key}]
+    </a>
+    <span :if={!@bib && @entry.origin in [nil, "new"]} class="badge badge-accent badge-sm origin">[new]</span>
+    <span :if={!@bib && @entry.origin not in [nil, "new"]} class="badge badge-sm origin">[{@entry.origin}]</span>
+    """
+  end
+
+  def attribution(a) when is_map(a) do
+    [a["contributor"], a["organization"], a["contribution"]]
+    |> Enum.reject(&(&1 in [nil, ""]))
+    |> Enum.join(", ")
+    |> then(fn s -> if a["date"], do: "#{s} (#{a["date"]})", else: s end)
+  end
+
+  def attribution(_), do: ""
+
+  defp clause_label(c) do
+    if String.length(c) <= 12, do: "clause #{c}", else: String.slice(c, 0, 40) <> "…"
+  end
+
+  defp kind_label("provision"), do: "related provision"
+  defp kind_label("undefined"), do: "no definition"
+  defp kind_label(k), do: k
+
+  defp status_class("fg"), do: "badge-success"
+  defp status_class("wg0"), do: "badge-info"
+  defp status_class("contributed"), do: "badge-neutral"
+  defp status_class(_), do: "badge-error"
+
+  @doc "The term heading line: display form plus abbreviation."
+  attr :term, :map, required: true
+  attr :link, :boolean, default: true
+
+  def term_title(assigns) do
+    ~H"""
+    <a :if={@link} href={"/terms/#{@term.slug}"} class="link link-hover">{@term.term}</a><span :if={!@link}>{@term.term}</span><span
+      :if={@term.abbreviation}
+      class="opacity-60 font-normal"
+    > ({@term.abbreviation})</span>
+    """
+  end
+
+  def visible_count(t), do: length(Catalog.visible(t.entries))
+end

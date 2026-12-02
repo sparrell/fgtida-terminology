@@ -35,38 +35,28 @@ defmodule FgtidaTerminologyWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <header class="navbar px-4 sm:px-6 lg:px-8">
-      <div class="flex-1">
-        <a href="/" class="flex-1 flex w-fit items-center gap-2">
-          <img src={~p"/images/logo.svg"} width="36" />
-          <span class="text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</span>
-        </a>
+    <header class="navbar border-b border-base-300 px-4 sm:px-6 lg:px-8 gap-2">
+      <div class="flex-1 min-w-0">
+        <a href="/" class="block truncate font-semibold text-base sm:text-lg">FG-TIDA Terminology</a>
       </div>
-      <div class="flex-none">
-        <ul class="flex px-1 space-x-4 items-center">
-          <li>
-            <a href="https://phoenixframework.org/" class="btn btn-ghost">Website</a>
-          </li>
-          <li>
-            <a href="https://github.com/phoenixframework/phoenix" class="btn btn-ghost">GitHub</a>
-          </li>
-          <li>
-            <.theme_toggle />
-          </li>
-          <li>
-            <a href="https://phoenix.hexdocs.pm/overview.html" class="btn btn-primary">
-              Get Started <span aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+      <nav class="flex-none flex items-center gap-0 sm:gap-3">
+        <a href="/" class="btn btn-ghost btn-sm px-2">Search</a>
+        <a href="/bibliography" class="btn btn-ghost btn-sm px-2">Bibliography</a>
+        <div class="hidden sm:block"><.theme_toggle /></div>
+      </nav>
     </header>
 
-    <main class="px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl space-y-4">
+    <main class="px-4 py-6 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl space-y-6">
         {render_slot(@inner_block)}
       </div>
     </main>
+
+    <footer class="px-4 pb-8 sm:px-6 lg:px-8 text-xs opacity-60">
+      <div class="mx-auto max-w-4xl">
+        Read-only view of the git-tracked YAML in <code>data/</code>. Candidate definitions only; the FG decides.
+      </div>
+    </footer>
 
     <.flash_group flash={@flash} />
     """

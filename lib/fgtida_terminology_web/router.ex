@@ -20,7 +20,9 @@ defmodule FgtidaTerminologyWeb.Router do
   scope "/", FgtidaTerminologyWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", SearchLive
+    get "/terms/:slug", TermController, :show
+    get "/bibliography", TermController, :bibliography
   end
 
   # Other scopes may use custom stacks.
