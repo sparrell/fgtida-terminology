@@ -55,7 +55,9 @@ async function main() {
   const doctor = run("mix", ["terms.validate"]);
   if (!record("doctor", doctor.status === 0, "mix terms.validate exit " + doctor.status)) return false;
 
-  const open = ic("open", `${BASE}/`);
+  // always a fresh tab: a reused tab can be left wedged by an earlier run (2026-12-02: every
+  // read on a reused tab timed out while a new tab answered in 0.1 s)
+  const open = ic("open", `${BASE}/`, "--no-reuse");
   if (!record("open", open.status === 0, (open.stderr || "opened").trim().split("\n").pop()!)) return false;
   ic("wait-stable");
 
@@ -69,15 +71,22 @@ async function main() {
 
   // read until the live result arrives
   let text = "";
+  let lastErr = "";
   for (let i = 0; i < 20; i++) {
     await Bun.sleep(500);
-    text = ic("text").stdout ?? "";
+    const r = ic("text");
+    text = r.stdout ?? "";
+    lastErr = (r.stderr ?? "").trim().split("\n")[0] ?? "";
     if (/\d+ entries in \d+ terms/.test(text)) break;
   }
   writeFileSync(join(evidenceDir, "harness-search-text.txt"), text);
 
   const count = text.match(/(\d+) entries in (\d+) terms/);
-  record("live result", !!count, count ? count[0] : "no result count after typing");
+  record(
+    "live result",
+    !!count,
+    count ? count[0] : `no result count after typing${lastErr ? `; interceptor: ${lastErr}` : ""}`,
+  );
   const firstHeading = text.split("\n").map((l) => l.trim()).find((l, i, a) => /entries in \d+ terms/.test(a[i - 1] ?? "") || false);
   const trustFirst = /entries in \d+ terms[\s\S]*?\n\s*trust\s*\n/.test(text);
   record("exact term first", trustFirst, trustFirst ? 'first heading is "trust"' : `first line after count: ${firstHeading ?? "?"}`);

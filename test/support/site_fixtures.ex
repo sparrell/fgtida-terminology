@@ -7,12 +7,18 @@ defmodule FgtidaTerminology.SiteFixtures do
     status = Keyword.get(opts, :status, "contributed")
     see = Keyword.get(opts, :see, "")
 
+    notes =
+      case Keyword.get(opts, :notes) do
+        nil -> ""
+        {src, ed} -> "  source_notes:\n  - #{inspect(src)}\n  editor_notes:\n  - #{inspect(ed)}\n"
+      end
+
     """
     - id: #{id}
       kind: definition
       text: #{inspect(text)}
       origin: b-ITU-T X.1252
-    #{see}  status: #{status}
+    #{see}#{notes}  status: #{status}
       attributions:
       - contributor: Duncan Sparrell
         organization: sFractal Consulting
@@ -59,7 +65,9 @@ defmodule FgtidaTerminology.SiteFixtures do
         entry(
           "entity-1",
           "Something that has a separate existence and can be relied on; see trust.",
-          see: "  see:\n    trust: trust-anchor-2\n"
+          see: "  see:\n    trust: trust-anchor-2\n",
+          notes:
+            {"NOTE – A trust anchor is one kind of entity.", "[Editor’s Note] Compare trust."}
         )
 
     group_dir(

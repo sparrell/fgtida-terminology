@@ -133,6 +133,18 @@ defmodule FgtidaTerminologyWeb.PagesTest do
       end
     end
 
+    @tag isc: 70
+    test "ISC-70 notes cross-link terms by the definition rules", %{conn: conn} do
+      doc = conn |> get(~p"/terms/entity") |> html_response(200) |> LazyHTML.from_document()
+      notes = LazyHTML.query(doc, "article#entity-1 .notes") |> LazyHTML.to_html()
+      # longest match; a term with several definitions links to its term page
+      assert notes =~ ~s(<a class="termlink" href="/terms/trust-anchor">trust anchor</a>)
+      # no self-link: "entity" in its own term's note stays plain
+      refute notes =~ ~s(href="/terms/entity)
+      # the see override applies inside an editor's note too
+      assert notes =~ ~s(href="/terms/trust-anchor#trust-anchor-2">trust</a>)
+    end
+
     @tag isc: 65
     test "ISC-65 only http(s) bibliography URLs become links", %{conn: conn} do
       html = conn |> get(~p"/bibliography") |> html_response(200)

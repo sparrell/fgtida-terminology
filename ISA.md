@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 58/65
+progress: 63/70
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-02T07:10:00Z
+updated: 2026-12-02T07:50:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -153,10 +153,11 @@ Reach: http://127.0.0.1:4000/ → searchbox "Search terms" ; /terms/<slug> → h
 - [x] ISC-63: A term mention links to the definition when its term has one visible definition, to the term page when it has several, and to the `see` override's target when one is set.
 - [x] ISC-64: Anti: the search input is capped at 200 characters and matched as plain text, never as a regex, path or command.
 - [x] ISC-65: Anti: a bibliography URL renders as a link only when it is http or https.
-- [ ] ISC-66: `mix terms.validate` fails on an inline `[b-...]` key, in a definition or a note, that has no bibliography entry.
-- [ ] ISC-67: An inline key a contribution cites without listing it imports as a bibliography entry marked `missing: true` and is reported by the importer, and the site labels it "citation missing"; no citation text is invented.
-- [ ] ISC-68: A note that starts "[Editor's Note]" or "Editor's note" (either apostrophe, any case) imports into `editor_notes`, never `source_notes`, and the site shows it with one "Editor's note:" label, never two.
-- [ ] ISC-69: A plural ending in "ies" is a mention of its "y" term ("entities" links to entity).
+- [x] ISC-66: `mix terms.validate` fails on an inline `[b-...]` key, in a definition or a note, that has no bibliography entry.
+- [x] ISC-67: An inline key a contribution cites without listing it imports as a bibliography entry marked `missing: true` and is reported by the importer, and the site labels it "citation missing"; no citation text is invented.
+- [x] ISC-68: A note that starts "[Editor's Note]" or "Editor's note" (either apostrophe, any case) imports into `editor_notes`, never `source_notes`, and the site shows it with one "Editor's note:" label, never two.
+- [x] ISC-70: Defined terms are cross-linked inside source notes and editor's notes by the same rules as definitions (longest match, no self-link, `see` override); citations stay plain text (Duncan, 2026-12-02: "link terms in notes too").
+- [x] ISC-69: A plural ending in "ies" is a mention of its "y" term ("entities" links to entity).
 
 ### F4 · TR generator (phase 3)
 Why: The TR editor gets the clause in one step, in the group's own build format.
@@ -246,6 +247,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 ## Status
 
 - phase 2: built 2026-12-02 (commit d8d1c8b); acceptance pending a fresh-agent browser pass (Opus, audit mode, brief = Duncan's words, the prompt file, the URL, the return shape).
+- acceptance: fail 2026-12-02 (first pass; captures in the session scratchpad `acceptance/`). Differences and disposition: 4 inline `[b-...]` keys with no bibliography entry, and the validator did not check inline keys (fixed: ISC-66, 67; the citations are missing from WG0-047 itself, so they are flagged, not invented); NOTE text not cross-linked (Duncan: link them, ISC-70); "entities" not linked (ISC-69); `[Editor's Note]` filed as source notes (ISC-68); raw RST in the badge tooltip and a cut-off clause badge (fixed: plain-text tooltip, full clause in the title); committed dev/test `secret_key_base` values (kept: Phoenix's generated dev/test values, prod reads `runtime.exs`; noted for the public-repo scan). The harness rerun failed on a wedged reused Interceptor tab; it now opens a fresh tab and reports Interceptor's error (harness run 2026-12-02T07-46-14, all steps ok). Commits 3828d67, e549ff9 and the ISC-70 commit.
 - acceptance: pass 2026-12-02 .harness/evidence/phase1-acceptance.txt — phase 1 (F1, F2, F0 repo checks) accepted by the builder's run of the real commands (`mix terms.import --from ../contributions`, `mix terms.validate`, `mix test`, audits, history scan); CLI work, so no browser acceptance owed. Phases 2–4 not started.
 
 ## Harness

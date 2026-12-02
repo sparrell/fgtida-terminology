@@ -43,7 +43,7 @@ defmodule FgtidaTerminologyWeb.TermComponents do
 
         <ul :if={@entry.source_notes != []} class="notes text-sm space-y-1 opacity-90">
           <li :for={n <- @entry.source_notes} class="whitespace-pre-line">
-            {Rst.plain(n, catalog: @catalog)}
+            {Rst.render(n, catalog: @catalog, self: @self, see: @entry.see)}
           </li>
         </ul>
         <ul
@@ -51,8 +51,10 @@ defmodule FgtidaTerminologyWeb.TermComponents do
           class="notes text-sm space-y-1 border-l-2 border-info pl-2"
         >
           <li :for={n <- @entry.editor_notes} class="whitespace-pre-line">
-            <span class="font-semibold">Editor's note:</span> {Rst.plain(strip_editor_marker(n),
-              catalog: @catalog
+            <span class="font-semibold">Editor's note:</span> {Rst.render(strip_editor_marker(n),
+              catalog: @catalog,
+              self: @self,
+              see: @entry.see
             )}
           </li>
         </ul>
