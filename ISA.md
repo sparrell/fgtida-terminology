@@ -165,22 +165,22 @@ Reach: http://127.0.0.1:4000/ → searchbox "Search terms" ; /terms/<slug> → h
 ### F4 · TR generator (phase 3)
 Why: The TR editor gets the clause in one step, in the group's own build format.
 
-- [ ] ISC-45: `mix terms.report --group fgtida --status fg` writes RST chapters (definitions, references) in the style of WG0-045..048.
-- [ ] ISC-54: Anti: report output carries no cover block, no editor name.
+- [x] ISC-45: `mix terms.report --group fgtida --status fg` writes RST chapters (definitions, references) in the style of WG0-045..048.
+- [x] ISC-54: Anti: report output carries no cover block, no editor name.
 - [ ] ISC-46: The `--format docx` output renders like clause 3 of a real ITU TR (probe: rendered page images judged against a real TR).
 - [ ] ISC-55: The `--format pdf` output renders like clause 3 of a real ITU TR (probe: rendered page images judged against a real TR).
-- [ ] ISC-74: A definition with a bibliography origin is listed under "3.1 Terms defined elsewhere" with its `[b-...]` key; a `new` one under "3.2 Terms defined in this Technical Report" marked `[new]`; each is numbered 3.1.n or 3.2.n, sorted by term.
-- [ ] ISC-75: The bibliography lists exactly the keys the reported entries cite (origins and inline keys in text and notes), in ITU order: ITU-T Recommendations by series and number, then ISO and ISO/IEC by number, then the rest alphabetically.
-- [ ] ISC-76: Only `definition` entries at the requested statuses reach the report; the default status is the top of the group's ladder; asking for a hidden status (rejected, withdrawn, superseded) is refused.
-- [ ] ISC-77: Every reported definition's text, source notes and editor's notes appear verbatim, and a `citation missing` source is printed as "citation missing", never filled in.
-- [ ] ISC-78: Anti: a selection with no definitions exits non-zero with the reason, never writes an empty clause silently.
-- [ ] ISC-79: pandoc reads the generated RST with `--fail-if-warnings`.
+- [x] ISC-74: A definition with a bibliography origin is listed under "3.1 Terms defined elsewhere" with its `[b-...]` key; a `new` one under "3.2 Terms defined in this Technical Report" marked `[new]`; each is numbered 3.1.n or 3.2.n, sorted by term.
+- [x] ISC-75: The bibliography lists exactly the keys the reported entries cite (origins and inline keys in text and notes), in ITU order: ITU-T Recommendations by series and number, then ISO and ISO/IEC by number, then the rest alphabetically.
+- [x] ISC-76: Only `definition` entries at the requested statuses reach the report; the default status is the top of the group's ladder; asking for a hidden status (rejected, withdrawn, superseded) is refused.
+- [x] ISC-77: Every reported definition's text, source notes and editor's notes appear verbatim, and a `citation missing` source is printed as "citation missing", never filled in.
+- [x] ISC-78: Anti: a selection with no definitions exits non-zero with the reason, never writes an empty clause silently.
+- [x] ISC-79: pandoc reads the generated RST with `--fail-if-warnings`.
 - [ ] ISC-80: Chinese text (3.1.22, [b-CAICT-2024]) renders as the source characters in the Word-rendered .docx and in the .pdf (judge miss, 2026-12-02: mojibake in docx).
 - [ ] ISC-81: No bibliography key collides with its citation in either output: a key wider than the 4 cm key column puts its citation on the next line at the indent, and a key never wraps (judge miss: "[b-UNCITRAL MLIT]UNCITRAL").
 - [ ] ISC-82: Both outputs carry a centred page number "– N –" at the top of every page, and notes are flush-left 12 pt, as in the ITU template (judge miss).
 - [ ] ISC-83: A lettered list quoted inside a definition keeps its source labels "(a)", "(b)" in both outputs (judge miss: PDF re-lettered eIDAS as "a.").
-- [ ] ISC-84: `terms.report` lists on stderr every bibliography key it prints as "citation missing", with the entries that cite it.
-- [ ] ISC-85: Definitions of the same term are ordered by their origin key in ITU order, the same order as the bibliography.
+- [x] ISC-84: `terms.report` lists on stderr every bibliography key it prints as "citation missing", with the entries that cite it.
+- [x] ISC-85: Definitions of the same term are ordered by their origin key in ITU order, the same order as the bibliography.
 
 ### F5 · Public site and web editing (phase 4, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
@@ -278,6 +278,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 - acceptance: fail 2026-12-02 (second pass; captures in the session scratchpad `acceptance2/`). Differences: note links were in the HTML but unstyled (fixed: ISC-71, links styled in every context; VerifyViewport probe shows note and definition links both primary colour, dotted, at 1440 and 390; `.harness/evidence/notes-robot-390.png`); terms inside `*emphasis*` not linked (fixed: ISC-72, mutation-checked). `literal` text stays unlinked by decision.
 - acceptance: fail 2026-12-02 (third pass; captures in the session scratchpad `acceptance3/`; its link checker found 0 faults over 530 blocks and 538 links). Differences: "EAI" linked inside "FG-EAI", and "real-person" linked "person" (fixed: ISC-73, a hyphen joins words, mutation-checked; live: "FG-EAI" plain, "real-person" links to real person). Its checker rerun now reports 19 mentions, every one inside a hyphenated compound ("human-like", "robot-human"), which ISC-73 leaves unlinked on purpose.
 - acceptance: pass 2026-12-02 (fourth pass, fresh Opus agent, brief = Duncan's words + the prompt file + the URL + the return shape) — captures in the session scratchpad `acceptance4/` (robot, trust, search, search-note, bib at 1440 and 390). Independent checker: 199 text blocks on 87 term pages, 200 term links, 0 faults; note links styled and clickable; search, filters and bibliography anchors hold. Unverifiable on today's data (covered by tests only): `see` override, hidden-status section. Noted, not required: bibliography "Cited by" counts origins and definition text, not notes. Phase 2 accepted.
+- phase 3: built 2026-12-02 (commits 2cb21b0, 74739ab). `mix terms.report` writes RST, docx (pandoc + `priv/report/reference.docx`, built by `scripts/make-reference-docx.ts`) and pdf (pandoc HTML + headless Chrome). Render judge 1 (fresh Opus): docx FAIL (CJK mojibake, bibliography tab collisions, no page numbers, notes indented), pdf FAIL (eIDAS re-lettered, key wraps, URL breaks); misses became ISC-80..85. Judge 2: CJK, page numbers, notes and the `[new]` path PASS in both; Word still had over-indented long-key citations, [b-UNCITRAL MLIT] touching, "(m)" collision, left-aligned Bibliography; fixed (width-measured long keys, enumlev1, Heading 1 Centered, 9 pt header). Judge 3 runs on the pdf. The Word re-render of those fixes is owed: Word was not driven while Duncan was using the machine.
 - acceptance: pass 2026-12-02 .harness/evidence/phase1-acceptance.txt — phase 1 (F1, F2, F0 repo checks) accepted by the builder's run of the real commands (`mix terms.import --from ../contributions`, `mix terms.validate`, `mix test`, audits, history scan); CLI work, so no browser acceptance owed. Phases 2–4 not started.
 
 ## Harness
@@ -337,6 +338,8 @@ teardown: kill the mix phx.server it launched
 - ISC-40: Interceptor test profile, typed "trust" into searchbox "Search terms": URL patched to `?q=trust`, 89 entries in 61 terms, "trust" first with 14 definitions; captures `.harness/evidence/search-trust-{1440,390}.png`, `term-trust-anchor-390.png`, `bibliography-1440.png`; `mix test --only isc:40` pass
 - ISC-41..42, 60..65: `test/site/render_test.exs` and `test/site/pages_test.exs` pass (64 tests total); each seen failing under a one-line mutation of the code it guards (scratch mutate.ts run 2026-12-02), and the plural rule seen failing without `(?:e?s)?`
 - ISC-44: `bun scripts/harness-pass.ts` exit 0: launch, ready, doctor, open, searchbox ref, type, live result, exact term first, attribution, teardown; evidence `.harness/evidence/harness-*.json`
+- ISC-45, 54, 74..79, 84, 85: `test/report/report_test.exs` (13 tests) pass, 87 total; mutations seen failing: kind filter removed (ISC-76), missing citation filled (ISC-77), same-term order by string (ISC-85). Full run on committed data: 119 definitions at `contributed`, 77 sources, 4 reported "citation missing" ([b-ITU-T X.arch-design], [b-ITU-T Y.2702], [b-NIST], [b-OIX-TFIS]); `--status fg` exits 1 "no definitions at status fg".
+- Phase 3 code map: `lib/fgtida_terminology/report.ex`, `lib/fgtida_terminology/report/render.ex`, `lib/mix/tasks/terms.report.ex`, `priv/report/{itu.lua,itu-print.css,reference.docx}`, `scripts/make-reference-docx.ts`.
 - Phase 2 code map: `lib/fgtida_terminology/{catalog,search}.ex`, `lib/fgtida_terminology_web/{rst.ex,live/search_live.ex,controllers/term_controller.ex,controllers/term_html.ex,components/term_components.ex,components/layouts.ex}`, `assets/css/app.css`; commit d8d1c8b; audits and history scan (181 versions, 0 hits) clean after it
 
 ## Not yet specified
