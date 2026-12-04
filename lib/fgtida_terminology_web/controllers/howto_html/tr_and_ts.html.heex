@@ -1,0 +1,78 @@
+<Layouts.app flash={@flash}>
+  <.howto_page page={@page}>
+    <p>
+      The site produces two documents from the same data. They answer different questions.
+    </p>
+    <div class="overflow-x-auto">
+      <table
+        id="tr-ts"
+        class="table table-fixed w-full text-xs sm:text-base [&_td]:px-1 [&_th]:px-1 sm:[&_td]:px-4 sm:[&_th]:px-4 [&_td]:align-top [&_th]:align-top"
+      >
+        <thead>
+          <tr>
+            <th></th>
+            <th>
+              <span class="sm:hidden">TR</span><span class="hidden sm:inline">Technical Report (TR)</span>
+            </th>
+            <th>
+              <span class="sm:hidden">TS</span><span class="hidden sm:inline">Technical Specification (TS)</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>What it is</th>
+            <td>An analysis: every candidate definition, from anywhere.</td>
+            <td>The glossary FG-TIDA adopts for its own use.</td>
+          </tr>
+          <tr>
+            <th>Which entries</th>
+            <td>All definitions at the chosen status, often several per term.</td>
+            <td id="ts-status">
+              Only definitions WG0 has approved: status <strong>wg0</strong>
+              or <strong>fg</strong>.
+              Contributed and maintainer-approved entries are left out.
+            </td>
+          </tr>
+          <tr>
+            <th>Several definitions of one term</th>
+            <td>All listed, side by side.</td>
+            <td id="ts-several">
+              All approved ones are listed, with an editor's note that the Focus Group has not yet
+              chosen between them.
+            </td>
+          </tr>
+          <tr>
+            <th>Terms with no approved definition</th>
+            <td>Not listed.</td>
+            <td id="ts-tbd">
+              The required terms (the ones in the group's name: trust, identity, human, agentic AI)
+              are always listed; until a definition is approved they read <strong>TBD</strong>.
+            </td>
+          </tr>
+          <tr>
+            <th>Layout</th>
+            <td>The terms clause and bibliography, to drop into a document.</td>
+            <td>
+              A whole document in the FG-TIDA specification template: front matter, then Scope,
+              References, Abbreviations and acronyms, Definitions and Bibliography.
+            </td>
+          </tr>
+          <tr>
+            <th>How to make it</th>
+            <td><code>mix terms.report</code></td>
+            <td id="ts-cmd">
+              <code>mix terms.spec</code> (add <code>--format docx,pdf</code> for Word and PDF)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A definition reaches the TS only by moving up the ladder described in <a
+        href="/howto/proposing-terms"
+        class="link"
+      >how to propose a new or changed term</a>.
+    </p>
+  </.howto_page>
+</Layouts.app>

@@ -16,3 +16,10 @@ hidden:
 key_prefix: b-
 output_path: output/fgtida
 tr_editor:
+ts:
+  title: Glossary for trust and identity for humans and agentic AI
+  required_terms:
+    - trust
+    - identity
+    - human
+    - agentic-ai

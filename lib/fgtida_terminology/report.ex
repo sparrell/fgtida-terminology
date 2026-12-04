@@ -45,7 +45,7 @@ defmodule FgtidaTerminology.Report do
               {:ok,
                %{
                  definitions: definitions_rst(entries, clause),
-                 references: references_rst(keys, bib),
+                 references: bibliography_rst(keys, bib),
                  count: length(entries),
                  keys: keys,
                  statuses: statuses,
@@ -211,7 +211,8 @@ defmodule FgtidaTerminology.Report do
     end)
   end
 
-  defp references_rst(keys, bib) do
+  @doc "The Bibliography chapter for these keys (used by the TR and the TS)."
+  def bibliography_rst(keys, bib) do
     [
       ".. _chapter-references:\n\n",
       heading("Bibliography", "="),

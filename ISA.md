@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 164/165
+progress: 173/174
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-04T21:30:00Z
+updated: 2026-12-04T22:05:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -302,6 +302,20 @@ Reach: http://127.0.0.1:4000/propose → heading "Propose a definition" (signed 
 - [x] ISC-164: `/howto/proposing-terms` describes the process as built (the site and GitHub routes, maintainer-approved on merge, `mix terms.approve_merged`), keeps the proposed-method notice, and says WG0 is asked to agree once it works (Duncan, 2026-12-04).
 - [ ] ISC-165: At 1440 and 390 px `/propose` has no sideways scroll and the header title is not clipped.
 
+### F14 · Technical Specification (TS) output, the glossary (phase 4, local; plan F7)
+Why: Beside the TR, which collects every candidate definition, FG-TIDA needs the glossary it adopts for its own use: only what WG0 has approved, in the FG-TIDA spec-template layout with the ITU TS clauses of FGEAI's TS-Term-glossary (018).
+Reach: `mix terms.spec` → `output/fgtida/ts/`; http://127.0.0.1:4000/howto/tr-and-ts
+
+- [x] ISC-166: `/howto/tr-and-ts` explains the difference: the TR holds every candidate definition from anywhere; the TS holds only definitions at wg0 or fg ("approved" means wg0, Duncan 2026-12-04), keeps several approved definitions of one term with a flag, and lists the required terms as TBD until one is approved; it names `mix terms.spec`.
+- [x] ISC-167: The TS includes only `definition` entries at status wg0 or fg; contributed and maintainer-approved entries never appear.
+- [x] ISC-168: The TS is a spec-template `src/doc` set: `index.rst` front matter (title, Abstract, History, Authors without contact column, Keywords, a Note that it is informative, a numbered toctree) and chapters in order Scope, References, Abbreviations and acronyms, Definitions (4.1 terms defined elsewhere, 4.2 terms defined here, entries numbered 4.1.n and 4.2.n), Bibliography.
+- [x] ISC-169: Every slug in group.yaml `ts.required_terms` appears in clause 4; one with no approved definition reads "TBD."; a required slug with no term file is an error.
+- [x] ISC-170: A term with several approved definitions lists each one, followed by an editor's note saying the FG has not yet chosen between them (Duncan, 2026-12-04).
+- [x] ISC-171: Clause 3 lists the abbreviation of each term in the TS and no other.
+- [x] ISC-172: The bibliography lists exactly the keys the TS entries cite, in ITU order.
+- [x] ISC-173: `mix terms.spec` writes the set to `output/fgtida/ts/` and, with `--format docx,pdf`, `ts.docx` and `ts.pdf`; with no approved definitions it still writes the TS (required terms TBD) and says 0 approved.
+- [x] ISC-174: No email address appears in any TS output file.
+
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
 
@@ -470,6 +484,15 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-163 | bash | approve_merged flips only listed merged entries, idempotent | pass | `mix test --only isc:163` | literal |  | integrity |
 | ISC-164 | bash | proposing how-to describes the built process | pass | `mix test --only isc:164` | literal |  | liveness |
 | ISC-165 | bash | propose fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /propose` | literal |  | liveness |
+| ISC-166 | bash | how-to explains TR vs TS | pass | `mix test --only isc:166` | literal |  | liveness |
+| ISC-167 | bash | only wg0/fg definitions | pass | `mix test --only isc:167` | literal |  | integrity |
+| ISC-168 | bash | spec-template layout, ITU TS clauses, numbering | pass | `mix test --only isc:168` | literal |  | integrity |
+| ISC-169 | bash | required terms present, TBD when unapproved | pass | `mix test --only isc:169` | literal |  | integrity |
+| ISC-170 | bash | several approved definitions flagged | pass | `mix test --only isc:170` | literal |  | integrity |
+| ISC-171 | bash | abbreviations only of TS terms | pass | `mix test --only isc:171` | literal |  | integrity |
+| ISC-172 | bash | bibliography = cited keys | pass | `mix test --only isc:172` | literal |  | integrity |
+| ISC-173 | bash | mix terms.spec writes rst/docx/pdf; empty still writes | pass | `mix test --only isc:173` | literal |  | liveness |
+| ISC-174 | bash | no email address in TS output | pass | `mix test --only isc:174` | literal |  | integrity |
 
 ## Status
 
@@ -509,6 +532,8 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-04 21:40: Plan F7 is ISA F14. Duncan: approved means wg0 (so wg0 and fg); several approved definitions of one term are all listed, flagged; terms required by the ToR stay as TBD. Format: the FG-TIDA spec-template (RST/Sphinx, web and PDF) carrying the ITU TS clauses of FGEAI TS-Term-glossary 018. Required terms seeded with the FG's name terms (trust, identity, human, agentic AI), as FG-EAI kept its name terms AI and EAI; Duncan can edit `ts.required_terms`. Authors table has no contact column, so no address lands in the output.
 
 - 2026-12-04 21:25: Plan F2 is ISA F13. A site proposal is one new entry written with `TermYaml`, which re-encodes all 235 committed term files byte for byte, so nothing else in the file moves. The pull request is opened with the `gh` CLI under whoever runs the site (locally, Duncan); the GitHub App named in the plan replaces it when the site goes public. Merging is the maintainer approval: `mix terms.approve_merged` records it in the data from the merged pull requests, because the merge date is not known when the pull request is opened.
 
@@ -552,6 +577,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- F14 (plan F7, v0.10.0) 2026-12-04: tests first (module missing), then ISC-166..174 pass twice; mutation: letting maintainer-approved into the TS fails ISC-167, restored passes. The first fixture picked an `undefined` trust entry; fixture corrected to real definitions, code unchanged. Full suite 167 pass, warnings-as-errors clean, terms.validate valid, sobelow 0. Real run `mix terms.spec --format docx,pdf`: 0 approved at wg0, fg; TBD trust, identity, human, agentic AI; wrote index.rst, 5 chapters, ts.docx, ts.pdf. Sample with 4 entries moved up: PDF page 1 read back with clauses 1-4 numbered, AI in clause 3 on one line (print CSS padded), 4.1.1 agentic AI TBD, both trust definitions then the editor's note. /howto/tr-and-ts: probe-layout passes 1440 and 390; captures read at both (on a phone the table first overflowed, then its headers overlapped; fixed with a fixed-width table and short TR/TS headers).
 
 - F13 (plan F2, v0.9.0) 2026-12-04: tests ran first (7 failed, module missing), then 158..164 pass twice; mutation: dropping the still-contributed guard in approve_merged fails ISC-163, restored passes. All 235 term files round-trip byte for byte through TermYaml. Full suite 158 pass, warnings-as-errors clean, terms.validate valid, sobelow 0, deps.audit clean. Real flow in the Interceptor test profile: signed in by emailed code, submitted a labelled test term on /propose, page showed "Proposal sent" with https://github.com/sparrell/fgtida-terminology/pull/1; gh shows base main, head site-proposal/kvx-verification-term-site-20261204-73254352, label site-proposal, one new file with a contributed entry attributed Duncan Sparrell / sFractal Consulting, body carries the contributor and the entries marker. PR #1 closed unmerged; its branch is left on GitHub. Real `mix terms.approve_merged` against GitHub: "nothing to approve" (no merged proposals). ISC-165 open: /propose at 1440 signed in captured clean (capture interceptor-capture-20261204-212121-95406.png); the 390 px signed-in view was not captured (probe-layout and VerifyViewport run signed out and hit /signin; window resize did not apply).
 

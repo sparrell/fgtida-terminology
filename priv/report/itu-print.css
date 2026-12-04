@@ -28,3 +28,6 @@ h1.centered { text-align: center; break-before: page; margin-top: 0; }
 a { color: #0000ff; text-decoration: underline; overflow-wrap: anywhere; }
 h1 a, h2 a { color: #000; text-decoration: none; }
 strong { font-weight: bold; }
+
+/* Abbreviation lists (TS clause 3): key column, then the expansion, as an ITU tab stop. */
+table td { padding: 0 2.5em 0.2em 0; vertical-align: top; }

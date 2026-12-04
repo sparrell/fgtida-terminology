@@ -43,6 +43,13 @@ defmodule FgtidaTerminologyWeb.HowtoHTML do
       title: "How the search filters work",
       summary: "Filtering by standards body and by the FG-TIDA work products that use a term.",
       status: "in use"
+    },
+    %{
+      slug: "tr-and-ts",
+      template: :tr_and_ts,
+      title: "The two documents: Technical Report and Technical Specification",
+      summary: "What goes into the TR and what goes into the TS glossary, and how to make each.",
+      status: "in use"
     }
   ]
 
