@@ -11,6 +11,9 @@ defmodule FgtidaTerminologyWeb.Layouts do
   # and other static content.
   embed_templates "layouts/*"
 
+  @doc "The site version, read from mix.exs at build time."
+  def site_version, do: Application.spec(:fgtida_terminology, :vsn) |> to_string()
+
   @doc """
   Renders your app layout.
 
@@ -37,11 +40,17 @@ defmodule FgtidaTerminologyWeb.Layouts do
     ~H"""
     <header class="navbar border-b border-base-300 px-4 sm:px-6 lg:px-8 gap-2">
       <div class="flex-1 min-w-0">
-        <a href="/" class="block truncate font-semibold text-base sm:text-lg">FG-TIDA Terminology</a>
+        <a href="/" class="block truncate font-semibold text-base sm:text-lg">
+          <span id="title-short" class="sm:hidden">FG-TIDA</span><span
+            id="title-full"
+            class="hidden sm:inline"
+          >FG-TIDA Terminology</span>
+        </a>
       </div>
       <nav class="flex-none flex items-center gap-0 sm:gap-3">
         <a href="/" class="btn btn-ghost btn-sm px-2">Search</a>
         <a href="/bibliography" class="btn btn-ghost btn-sm px-2">Bibliography</a>
+        <a href="/howto" class="btn btn-ghost btn-sm px-2">How-to</a>
         <div class="hidden sm:block"><.theme_toggle /></div>
       </nav>
     </header>
@@ -55,6 +64,7 @@ defmodule FgtidaTerminologyWeb.Layouts do
     <footer class="px-4 pb-8 sm:px-6 lg:px-8 text-xs opacity-60">
       <div class="mx-auto max-w-4xl">
         Read-only view of the git-tracked YAML in <code>data/</code>. Candidate definitions only; the FG decides.
+        · <a id="site-version" href="/howto/versioning" class="link">v{site_version()}</a>
       </div>
     </footer>
 

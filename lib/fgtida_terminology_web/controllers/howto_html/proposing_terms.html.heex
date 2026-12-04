@@ -1,0 +1,42 @@
+<Layouts.app flash={@flash}>
+  <.howto_page page={@page}>
+    <div id="proposed-banner" class="alert alert-warning">
+      This is a proposed method. WG0 has not agreed to it yet.
+    </div>
+    <p>
+      Terms and definitions move through four states. The site shows which state each one is in.
+    </p>
+    <ol id="states" class="list-decimal pl-6 space-y-2">
+      <li><strong>contributed</strong>: someone has proposed a new term or a change.</li>
+      <li>
+        <strong>maintainer-approved</strong>: a maintainer has accepted it. When WG0 agrees to this
+        process, it also authorizes the maintainers to take this step.
+      </li>
+      <li>
+        <strong>wg0</strong>: at its next meeting, WG0 reviews everything the maintainers accepted
+        and raises each item to this state. Nothing is fully approved before then.
+      </li>
+      <li><strong>fg</strong>: approved by the whole Focus Group.</li>
+    </ol>
+    <h2 class="text-xl font-semibold">Two ways in, one path</h2>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>From GitHub: open a pull request against this repository.</li>
+      <li>
+        From the website (planned): an <a href="/howto/access" class="link">authorized user</a>
+        proposes the change on the site, and the site opens the pull request for them.
+      </li>
+      <li>
+        Either way, every change is a pull request, and maintainers review them all the same way.
+        Merging a pull request makes its items maintainer-approved.
+      </li>
+      <li>
+        When the WG0 meeting raises items to wg0, that change is also recorded in the repository and
+        shown on the site.
+      </li>
+      <li>
+        A pull request opened by the website shows the site, not the person, as its author. So the
+        contributor's name and organization are recorded in the change itself, and never lost.
+      </li>
+    </ul>
+  </.howto_page>
+</Layouts.app>

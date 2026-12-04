@@ -23,6 +23,8 @@ defmodule FgtidaTerminologyWeb.Router do
     live "/", SearchLive
     get "/terms/:slug", TermController, :show
     get "/bibliography", TermController, :bibliography
+    get "/howto", HowtoController, :index
+    get "/howto/:slug", HowtoController, :show
   end
 
   # Other scopes may use custom stacks.

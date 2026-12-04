@@ -4,16 +4,16 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 72/79
+progress: 97/100
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-02T18:30:00Z
+updated: 2026-12-04T07:05:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
 principal_stated_goal_locked: 2026-12-01T23:32:33Z
 context_sufficient: true
 interview_invoked: false
-absence_review: skipped — phase 1 is local data tooling and the principal reviews L3/L2 before any build; rerun before phase 4 (public editing)
+absence_review: skipped — phase 1 is local data tooling and the principal reviews L3/L2 before any build; rerun before phase 5 (public editing)
 source_prompt: ../kvx/prompts/terminology-website.md
 ---
 
@@ -55,7 +55,7 @@ Duncan demos it at a WG0 meeting: he types "trust" and the screen shows fourteen
 ## Out of Scope
 
 - No database in phases 1–3; git-tracked YAML is the source of truth.
-- No public deploy, no web editing and no sign-in before phase 4, and phase 4 only on Duncan's word.
+- No public deploy, no web editing and no sign-in before phase 5, and phase 5 only on Duncan's word.
 - No FG-EAI data in phases 1–3. The multi-group model is built, and FG-EAI's ladder and cover-page wrapper are added when it joins.
 - No Python authored anywhere (running CUTEspecs/Sphinx as an existing tool is fine), and no npm.
 - No TR editor named anywhere; the field exists and stays empty until the group appoints one.
@@ -188,11 +188,25 @@ Why: The TR editor gets the clause in one step, in the group's own build format.
 - [x] ISC-84: `terms.report` lists on stderr every bibliography key it prints as "citation missing", with the entries that cite it.
 - [x] ISC-85: Definitions of the same term are ordered by their origin key in ITU order, the same order as the bibliography.
 
-### F5 · Public site and web editing (phase 4, on Duncan's word)
+### F6 · How-to section and site version (phase 4; plan F1 and F4)
+Why: Each feature's how-to page is written first and becomes its requirement; anyone can see which version of the site they are reading and what the number means.
+Reach: http://127.0.0.1:4000/howto → heading "How-to" ; /howto/versioning → heading "How the site is versioned"
+
+- [x] ISC-92: `/howto` lists every how-to page with a link to `/howto/<slug>`, and states the rule that a feature's how-to page is written before the feature.
+- [x] ISC-93: The header on every page links to `/howto`.
+- [x] ISC-94: `/howto/versioning` says the version is A.B.C under Semantic Versioning: A only for an incompatible change and 0 for now, B for new terms or features, C for bug fixes; it links to https://semver.org/.
+- [x] ISC-95: Every page's footer shows the site version read from `mix.exs` as "v<version>", linked to `/howto/versioning`.
+- [x] ISC-96: `mix.exs` carries a version of the form 0.B.C.
+- [x] ISC-97: `/howto/proposing-terms` is labelled a proposed method that WG0 has not agreed, gives the states contributed → maintainer-approved → wg0 → fg, says merging a pull request makes it maintainer-approved, and links "authorized user" to the access page.
+- [x] ISC-99: `/howto/access` is labelled a proposed method and says reading is open to everyone, proposing to anyone on the WG0 mailing list, approval by maintainers then the WG0 meeting, and that the sign-in method is still open.
+- [x] ISC-100: At 390 px the header title is not cut off on any page: below the `sm` breakpoint it reads "FG-TIDA" and the full name shows from `sm` up (acceptance miss, 2026-12-04: "FG-TIDA Termin…").
+- [x] ISC-98: Anti: an unknown `/howto/<slug>` returns 404, and a slug is matched only against the fixed page list, never used as a path.
+
+### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
 
-- [ ] ISC-47: Before phase 4 ships, `docs/threat-model.md` holds a STRIDE model of the editor flow.
-- [ ] ISC-56: Before phase 4 ships, the OWASP ASVS checks pass (L1 for reading, L2 for editing).
+- [ ] ISC-47: Before phase 5 ships, `docs/threat-model.md` holds a STRIDE model of the editor flow.
+- [ ] ISC-56: Before phase 5 ships, the OWASP ASVS checks pass (L1 for reading, L2 for editing).
 
 ## Test Strategy
 
@@ -280,10 +294,22 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-83 | eval | quoted list labels kept | judge pass | 3.1.87 eIDAS page in both outputs | derived: verbatim |  | build |
 | ISC-84 | bash | missing citations reported | pass | `mix test --only isc:84` | derived: fail-loud |  | liveness |
 | ISC-85 | bash | same-term order matches bibliography order | pass | `mix test --only isc:85` | literal |  | integrity |
-| ISC-47 | manual | STRIDE threat model written before phase 4 | file reviewed | review docs/threat-model.md before any public deploy | literal |  | build |
-| ISC-56 | manual | ASVS checks before phase 4 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
+| ISC-47 | manual | STRIDE threat model written before phase 5 | file reviewed | review docs/threat-model.md before any public deploy | literal |  | build |
+| ISC-56 | manual | ASVS checks before phase 5 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
+| ISC-92 | bash | howto index lists pages and the how-to-first rule | pass | `mix test --only isc:92` | literal |  | liveness |
+| ISC-93 | bash | header links to howto on every page | pass | `mix test --only isc:93` | literal |  | liveness |
+| ISC-94 | bash | versioning page states SemVer rules and links semver.org | pass | `mix test --only isc:94` | literal |  | liveness |
+| ISC-95 | bash | footer shows mix.exs version linked to versioning | pass | `mix test --only isc:95` | literal |  | liveness |
+| ISC-96 | bash | version is 0.B.C | match | `rg -q 'version: "0\.[0-9]+\.[0-9]+"' mix.exs` | literal |  | liveness |
+| ISC-97 | bash | proposing page labelled proposed, lists the four states | pass | `mix test --only isc:97` | literal |  | liveness |
+| ISC-99 | bash | access page proposed, lists read/propose/approve and open sign-in | pass | `mix test --only isc:99` | literal |  | liveness |
+| ISC-100 | bash | short header title below sm | pass | `mix test --only isc:100` | literal |  | liveness |
+| ISC-98 | bash | unknown howto slug is 404 | pass | `mix test --only isc:98` | literal |  | integrity |
 
 ## Status
+
+- phase 4 (plan F1, F4 → ISA F6): built 2026-12-04, v0.2.0.
+- acceptance: fail 2026-12-04 (first pass, fresh Opus, Interceptor VerifyViewport at 1440 and 390; captures `scratchpad/shots/`). Differences and disposition: F3 access how-to missing (fixed: ISC-99, /howto/access as a proposed page with sign-in marked undecided); header title cut to "FG-TIDA Termin…" at 390 by the new How-to link (fixed: ISC-100, "FG-TIDA" below sm; probe: title not clipped, no sideways scroll on 6 pages at 1440 and 390); proposing page dropped merge→maintainer-approved, the wg0 record, the authorized-user definition and the GitHub-App reason (fixed, ISC-97 tightened); /howto intro implied pages for Search and Bibliography (now "for every feature built from now on"); versioning page named mix.exs (removed).
 
 - phase 2: built 2026-12-02 (commit d8d1c8b); acceptance pending a fresh-agent browser pass (Opus, audit mode, brief = Duncan's words, the prompt file, the URL, the return shape).
 - acceptance: fail 2026-12-02 (first pass; captures in the session scratchpad `acceptance/`). Differences and disposition: 4 inline `[b-...]` keys with no bibliography entry, and the validator did not check inline keys (fixed: ISC-66, 67; the citations are missing from WG0-047 itself, so they are flagged, not invented); NOTE text not cross-linked (Duncan: link them, ISC-70); "entities" not linked (ISC-69); `[Editor's Note]` filed as source notes (ISC-68); raw RST in the badge tooltip and a cut-off clause badge (fixed: plain-text tooltip, full clause in the title); committed dev/test `secret_key_base` values (kept: Phoenix's generated dev/test values, prod reads `runtime.exs`; noted for the public-repo scan). The harness rerun failed on a wedged reused Interceptor tab; it now opens a fresh tab and reports Interceptor's error (harness run 2026-12-02T07-46-14, all steps ok). Commits 3828d67, e549ff9 and the ISC-70 commit.
@@ -319,6 +345,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-01 23:32: An identical definition (same source, clause and text) submitted in two contributions is stored once with both attributions, which is why attribution is a list (ISC-18, ISC-36).
 - 2026-12-01 23:32: Phoenix is generated in phase 1 with `--no-ecto --no-mailer` so the repo shape is fixed early; there is no database.
 - 2026-12-01 23:32: Absence review skipped for phase 1 (local data tooling only; the principal checks direction at Restate). It runs before phase 4.
+- 2026-12-04 07:00: Phases renumbered (Duncan): phase 4 is now the new features of the feature plan (`../terminology-plan.html`), built locally; the public site and web editing move to phase 5. Every "phase 4" above that meant public now reads phase 5; the 2026-12-01 line keeps its original wording.
+- 2026-12-04 07:00: Phase 4 starts with plan F1 (how-to section) and F4 (versioning), as ISA F6. How-to pages are HEEx templates matched against a fixed slug list, so no Markdown dependency is added. The version comes from `mix.exs`; this release moves it 0.1.0 → 0.2.0, because new features bump B (Duncan, 2026-12-04: B for new terms or features, C for bug fixes, A stays 0). The F3 (access) how-to waits for the sign-in decision; F2's page ships as the proposal WG0 would agree to.
 - 2026-12-01 23:32: The GitHub private repo, its settings (secret scanning, push protection, Dependabot, branch protection, SHA-pinned Actions) and the Scorecard run wait for Duncan's yes on the repo name, so they are fog until then.
 - 2026-12-02 00:10: The inline citation keys rule covers ITU-T Recommendations and ISO standards; 30 key-map rows cover the 39 other citations (NIST, CNSS, SG17 drafts, EU, UN, IEEE, OMG, US law, dictionary). Key-map citation text is taken only from the contributions' own bibliography chapters. Duncan to review `import/fgtida/keymap.yaml` before the data goes to WG0.
 - 2026-12-02 00:10: No definition is submitted identically in two contributions in the current data, so ISC-52 is proven on a fixture, not on real data.
@@ -341,6 +369,10 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- ISC-97, 99, 100 (2026-12-04): new assertions seen failing first (5/8), then `mix test` 102 pass. VerifyViewport probe on /, /bibliography and the four how-to pages: title "FG-TIDA Terminology" at 1440 and "FG-TIDA" at 390, not clipped, no sideways scroll, footer v0.2.0; captures `scratchpad/acc2/`.
+
+- ISC-92..98 (2026-12-04): `mix test` 100 pass (6 new in `test/site/howto_test.exs`); mutation: pointing the header link and the footer version link elsewhere fails ISC-93 and ISC-95 (4/6), restored 6/6. sobelow --exit medium, hex.audit, deps.audit clean; `scan-history.ts` 416 versions, 0 hits. Live on 127.0.0.1:4000: footer reads v0.2.0 on /, /bibliography, /terms/trust and the three how-to pages. Gotcha: bumping `version` in mix.exs does not rewrite the dev `.app` file, so the running site showed v0.1.0 until `MIX_ENV=dev mix compile --force` and a server restart. Plain `chrome --headless --window-size=390,…` lays out wider than 390 and clips; Interceptor VerifyViewport sets the width properly, so phone checks use it.
 
 - ISC-86..91: `mix test` 94 pass (with TERMS_SOURCE and TERMS_MANIFEST_SOURCE); each new test seen failing under a mutation: one manifest word changed (ISC-89), the http check removed (ISC-90), the citation condition dropped (ISC-91), a manifest org swapped in data (ISC-87), the kind check disabled (ISC-88). `mix terms.validate` valid; re-import with `--force` gives no diff; hex.audit, deps.audit, sobelow --exit medium clean.
 
@@ -367,7 +399,7 @@ teardown: kill the mix phx.server it launched
 
 - fog: GitHub repo settings and CI criteria. They resolve once Duncan approves creating `sparrell/fgtida-terminology`.
 - fog: Word styles for FG-TIDA. They depend on whether FG-TIDA has a reference .docx; until then the output uses pandoc's default style and is marked unstyled.
-- fog: phase 4 criteria (OAuth allowlist, GitHub App edits, rate limits, HSTS). They resolve when Duncan calls phase 4.
+- fog: phase 5 criteria (OAuth allowlist, GitHub App edits, rate limits, HSTS). They resolve when Duncan calls phase 5.
 
 ## Articulation Log
 

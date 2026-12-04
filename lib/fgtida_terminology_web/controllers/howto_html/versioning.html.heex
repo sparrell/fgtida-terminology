@@ -1,0 +1,28 @@
+<Layouts.app flash={@flash}>
+  <.howto_page page={@page}>
+    <p>
+      This site is versioned as <strong>A.B.C</strong>, following <a
+        href="https://semver.org/"
+        class="link"
+        target="_blank"
+        rel="noopener"
+      >Semantic Versioning</a>.
+      The current version is shown at the bottom of every page.
+    </p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li id="semver-a">
+        <strong>A</strong>
+        (major) goes up only when a new version is incompatible with the previous one.
+        It is <strong>0</strong>
+        for now, while the site is still being built.
+      </li>
+      <li id="semver-b">
+        <strong>B</strong> (minor) goes up when new terms or new features are added.
+      </li>
+      <li id="semver-c">
+        <strong>C</strong> (patch) goes up for bug fixes.
+      </li>
+    </ul>
+    <p>When B goes up, C goes back to 0.</p>
+  </.howto_page>
+</Layouts.app>

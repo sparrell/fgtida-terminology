@@ -1,0 +1,23 @@
+<Layouts.app flash={@flash}>
+  <.howto_page page={@page}>
+    <div id="proposed-banner" class="alert alert-warning">
+      This is a proposed method. WG0 has not agreed to it yet.
+    </div>
+    <ul id="access-rules" class="list-disc pl-6 space-y-2">
+      <li><strong>Reading</strong>: open to everyone, with no sign-in.</li>
+      <li>
+        <strong>Proposing changes</strong>: anyone on the WG0 mailing list. These are the
+        "authorized users" in <a href="/howto/proposing-terms" class="link">How to propose a new or changed term</a>.
+      </li>
+      <li>
+        <strong>Approving</strong>: a maintainer moves a change to maintainer-approved, and only
+        the WG0 meeting moves it to wg0. Nothing is fully approved before that meeting.
+      </li>
+    </ul>
+    <p id="sign-in-open">
+      How people sign in is not decided yet. The options are an ITU TIES account, an access code
+      emailed to addresses on the WG0 list, or a GitHub account. This page will say which once it
+      is chosen, before the feature is built.
+    </p>
+  </.howto_page>
+</Layouts.app>
