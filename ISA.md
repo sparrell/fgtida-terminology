@@ -73,7 +73,7 @@ Duncan demos it at a WG0 meeting: he types "trust" and the screen shows fourteen
 - Data: YAML records under `data/<group>/terms/<slug>.yaml` and `data/<group>/bibliography.yaml`, with RST inline markup inside text fields, matching FG-TIDA spec-template conventions.
 - YAML parsed without creating atoms from input, with size and depth limits.
 - MIT license; README carries the FG-TIDA participation/IPR note from spec-template.
-- Local git from the first minute. A private GitHub repo `sparrell/fgtida-terminology` is created only after Duncan says yes to the name. It goes public only on a separate yes.
+- Local git from the first minute. A private GitHub repo `sparrell/fgtida-terminology` is created only after Duncan says yes to the name. It goes public only on a separate yes. Duncan gave that yes on 2026-12-04 ("go ahead with repo can be public"); public since then, after a clean history scan.
 - Organization for Duncan is sFractal Consulting, never CDP.
 
 ## Features
