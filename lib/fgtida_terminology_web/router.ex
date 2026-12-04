@@ -27,6 +27,7 @@ defmodule FgtidaTerminologyWeb.Router do
     get "/howto", HowtoController, :index
     get "/about", AboutController, :show
     get "/about/cits", AboutController, :cits
+    get "/caits", AboutController, :caits
     get "/howto/:slug", HowtoController, :show
   end
 

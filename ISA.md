@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 144/144
+progress: 149/149
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-04T20:30:00Z
+updated: 2026-12-04T21:10:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -266,6 +266,16 @@ Reach: http://127.0.0.1:4000/search → selects "Standards body" and "Used in" ;
 - [x] ISC-143: `/howto/filters` is listed on `/howto` and says where each filter's data comes from (the bibliography's publisher; the latest baseline of each work product, document level), how to add a work product and how to refresh the usage list.
 - [x] ISC-144: At 1440 and 390 px `/search` with its six filters has no sideways scroll and the header title is not clipped.
 
+### F11 · CAITS page (phase 4; plan F6)
+Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
+Reach: http://127.0.0.1:4000/caits → heading "CAITS: the Collaboration on AI Trust Standards"
+
+- [x] ISC-145: `/caits` says CAITS, the Collaboration on AI Trust Standards, is a proposed work item that does not exist yet and has not been approved, and that this page is published ahead of that approval (Duncan, 2026-12-04: "implement on site and generate the webpage without approval"). It claims nothing about CAITS beyond what About and `/about/cits` already say.
+- [x] ISC-146: `/caits` lists every standards body recorded as a publisher for the entries' sources, each with its number of entries in the default view and a link to `/search?body=<body>`, plus the number of `[new]` entries and of entries whose source records no publisher; the counts add up to every entry in the default view, and they are computed from the data on each request.
+- [x] ISC-147: `/caits` lists every scanned FG-TIDA work product with the number of terms it uses, each linking to `/search?used_in=<id>`.
+- [x] ISC-148: `/caits` is linked from the home page's feature list, from About's "wider picture" section and from `/about/cits`; it links to `/about/cits` and to the CITS site.
+- [x] ISC-149: At 1440 and 390 px `/caits` has no sideways scroll and the header title is not clipped.
+
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
 
@@ -413,6 +423,11 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-142 | bash | validator refuses dangling usage | non-zero exit | `mix test --only isc:142` | derived: fail-loud |  | liveness |
 | ISC-143 | bash | filters how-to listed and complete | pass | `mix test --only isc:143` | literal |  | liveness |
 | ISC-144 | bash | search fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /search` | literal |  | liveness |
+| ISC-145 | bash | CAITS labelled proposed, published ahead of approval, no new claims | pass | `mix test --only isc:145` | literal |  | integrity |
+| ISC-146 | bash | bodies with counts and body-filter links, counts add up | pass | `mix test --only isc:146` | literal |  | integrity |
+| ISC-147 | bash | work products with term counts and used-in links | pass | `mix test --only isc:147` | literal |  | liveness |
+| ISC-148 | bash | CAITS linked from home, About, CITS; links CITS | pass | `mix test --only isc:148` | literal |  | liveness |
+| ISC-149 | bash | CAITS fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /caits` | literal |  | liveness |
 
 ## Status
 
@@ -453,6 +468,8 @@ teardown: kill the mix phx.server it launched
 
 ## Decisions
 
+- 2026-12-04 20:05: Plan F6 is ISA F11 (Duncan: "f6 you can implement on site and generate the webpage without approval"; build order F6, then F2+F3). The page is `/caits`, generated from the catalog on each request: standards bodies from the bibliography's publishers (linked to the F10 body filter) and FG-TIDA work products from `usage.yaml` (linked to Used in). It repeats only what About and `/about/cits` already say about CAITS, adds no ToR claims, and explains itself, so it gets no how-to page (as with About). Version 0.6.0 → 0.7.0. Also decided: F2 is built and documented first and taken to WG0 for agreement afterwards; F3's editor list is hand-kept names and emails (Duncan now, FG-TIDA management once public, eventually everyone) and lives outside git, because ISC-8 bars email addresses from tracked files.
+
 - 2026-12-04 19:45: Plan F9 is ISA F10 (Duncan: "build F9 with source and usage filters"). Body comes from the bibliography's `publisher`, matched as recorded; publishers spelled two ways (EU / European Union, US / United States) stay two options until the data is fixed. Usage is FG-TIDA work products only, document level only, and only the most recent baseline or current text of each (Duncan, 2026-12-04). Most work products have no repo yet, so `work_products.yaml` is a short hand-kept list naming a repo or a file per work product, and `usage.yaml` is generated by `mix terms.usage` and committed, so the site never fetches at request time. First entry: the WG2 charter repo `fg-tida-wg2/wg2-ibea-charter`, read from its default branch (no tags yet). Version 0.5.0 → 0.6.0.
 
 - 2026-12-04 15:10: Plan F8 (home page) is ISA F9. Logo: FG-TIDA's own, from the TIDA datatracker (Duncan). The landing page takes `/`; search moves to `/search`, and `/?q=…` redirects there so shared links survive. The TR and TS are not served by the site yet, so the home page says so rather than linking them. A home page explains itself, so it gets no how-to page (as with About). Version 0.4.0 → 0.5.0.
@@ -489,6 +506,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- F11 (plan F6, v0.7.0) 2026-12-04: ISC-145..148 seen failing (0 of 4), then passing; mutation: dropping the `- new` from the no-publisher count failed ISC-146, restored passes. `mix test` 144 pass after `mix bom`; warnings-as-errors compile clean; sobelow exit 0; `mix terms.validate` valid. Live on v0.7.0: VerifyViewport at 1440 and 390 shows the proposed-work-item notice, the body table and the work products; rows read from the live page: [new] 90, no publisher 35, all entries 315 (matches the search page's default view), WG2 charter uses 26 terms. Following the IETF link from `/caits` gives `/search?body=IETF` 200 with 16 entries, the same as the IETF row. probe-layout passes /caits, /, /about and /about/cits at both widths (ISC-149). Wording fixed after the capture: "table and list below", not "tables".
 
 - F10 (plan F9, v0.6.0) 2026-12-04: how-to written first (ISC-143 passed before code); ISC-135..142 seen failing (8 of 9), then all 9 pass; `mix test` 140 pass after `mix bom` (ISC-130 failed on the version bump until the BOMs were rebuilt); warnings-as-errors compile clean; sobelow exit 0; four BOMs valid; `mix terms.validate` valid. Real scan: `mix terms.usage` read `fg-tida-wg2/wg2-ibea-charter@7a5738f` `src/doc` (one file, index.rst, the charter text) and found 26 terms. Browser: VerifyViewport at 1440 and 390 on `/search?used_in=wg2-charter&body=ITU-T` shows both selects set and 3 entries in 3 terms; probe-layout passes /search, the filtered search and /howto/filters at both widths (ISC-144). History scan reports 3 hits, all in the CycloneDX schemas vendored by F8 (a3b2df8): two example placeholders and the JSF schema author's public address; ISC-8 has been red since F8, not from this change.
 

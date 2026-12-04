@@ -1,0 +1,94 @@
+<Layouts.app flash={@flash}>
+  <p class="text-sm"><a href="/about" class="link">← About</a></p>
+  <h1 class="text-3xl font-bold">CAITS: the Collaboration on AI Trust Standards</h1>
+
+  <div
+    id="proposed"
+    class="rounded border border-warning bg-base-200 p-3 text-sm leading-relaxed"
+  >
+    CAITS is a <strong>proposed work item</strong>. It does not exist yet and has not been
+    approved; it is to go to the Dispatch Committee. This page is published ahead of that
+    approval, to show what the terminology part of CAITS would start from.
+  </div>
+
+  <section id="what" class="space-y-3 leading-relaxed">
+    <h2 class="text-xl font-semibold">What CAITS would be</h2>
+    <p>
+      An AI equivalent of <a
+        href="https://www.itu.int/en/ITU-T/extcoop/cits/Pages/default.aspx"
+        class="link"
+        target="_blank"
+        rel="noopener"
+      >CITS</a>, the Collaboration on Intelligent Transport Systems Communication Standards:
+      a forum where the standards bodies working on AI trust coordinate their work.
+      <a href="/about/cits" class="link">CITS seen from CAITS</a>
+      describes the model and what CAITS could take from it.
+    </p>
+    <p>
+      This site would be the terminology part of CAITS: the terms and definitions from the
+      standards in its domain, each with its source. The table and list below are worked out from the
+      record each time the page is opened.
+    </p>
+  </section>
+
+  <section id="bodies" class="space-y-3">
+    <h2 class="text-xl font-semibold">Standards bodies in the record</h2>
+    <p class="text-sm opacity-80">
+      Entries in the default view, by the body that published their source as recorded in the <a
+        href="/bibliography"
+        class="link"
+      >bibliography</a>. Each body links to its entries.
+    </p>
+    <div class="overflow-x-auto">
+      <table class="table table-sm w-full">
+        <thead>
+          <tr>
+            <th>Standards body</th><th class="text-right">Entries</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            :for={b <- @summary.bodies}
+            id={"body-" <> FgtidaTerminology.Terms.Store.slugify(b.body)}
+          >
+            <td>
+              <a href={"/search?" <> URI.encode_query(%{"body" => b.body})} class="link">{b.body}</a>
+            </td>
+            <td class="count text-right">{b.count}</td>
+          </tr>
+          <tr id="body-new">
+            <td>New in FG-TIDA contributions <code>[new]</code></td>
+            <td class="count text-right">{@summary.new}</td>
+          </tr>
+          <tr id="body-none">
+            <td>Source with no publisher recorded</td>
+            <td class="count text-right">{@summary.none}</td>
+          </tr>
+          <tr id="body-total" class="font-semibold">
+            <td>All entries</td>
+            <td class="count text-right">{@summary.total}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="work-products" class="space-y-3">
+    <h2 class="text-xl font-semibold">FG-TIDA work products</h2>
+    <p class="text-sm opacity-80">
+      The terms each work product uses, read from its most recent baseline. See <a
+        href="/howto/filters"
+        class="link"
+      >how the search filters work</a>.
+    </p>
+    <p :if={@summary.work_products == []} class="opacity-70">
+      No work product has been read yet.
+    </p>
+    <ul :if={@summary.work_products != []} class="list-disc pl-6 space-y-1">
+      <li :for={wp <- @summary.work_products} id={"wp-" <> wp.id}>
+        <a href={"/search?used_in=" <> URI.encode_www_form(wp.id)} class="link">{wp.title}</a>:
+        uses <span class="count">{wp.count}</span> terms
+      </li>
+    </ul>
+  </section>
+</Layouts.app>
