@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Propose or change a term or definition
+    url: https://github.com/sparrell/fgtida-terminology/blob/main/CONTRIBUTING.md#3-adding-or-changing-terms-and-definitions
+    about: Terms go through the website (preferred) or a pull request on data/fgtida/terms, not an issue.
+  - name: Contribute to FG-TIDA's work in general
+    url: https://fg-tida.github.io/.github/#existing
+    about: The FG-TIDA contribution guide.

@@ -301,7 +301,12 @@ Reach: http://127.0.0.1:4000/propose → heading "Propose a definition" (signed 
 - [x] ISC-163: `mix terms.approve_merged` moves each entry listed in a merged `site-proposal` pull request from contributed to maintainer-approved, with a status-history entry dated the merge day naming the pull request; it touches no other entry, a second run changes nothing, and closed-unmerged pull requests are left alone.
 - [x] ISC-164: `/howto/proposing-terms` describes the process as built (the site and GitHub routes, maintainer-approved on merge, `mix terms.approve_merged`), keeps the proposed-method notice, and says WG0 is asked to agree once it works (Duncan, 2026-12-04).
 - [ ] ISC-165: At 1440 and 390 px `/propose` has no sideways scroll and the header title is not clipped.
-- [x] ISC-175: README "Contributing" has three kinds (Duncan, 2026-12-04): 1 FG-TIDA/WG work in general (the participation/IPR text, saying terminology does not go this way), 2 the site and tools (issues and pull requests here), 3 terms, with 3b the website (preferred, linked to the proposing how-to) and 3a a hand-made pull request on `data/fgtida/terms/` that must be kept consistent with the other YAML files by hand.
+- [ ] ISC-175: `CONTRIBUTING.md` has three kinds (Duncan, 2026-12-04): 1 FG-TIDA/WG work in general (the participation/IPR text, saying terminology does not go this way), 2 the site and tools (issues and pull requests here), 3 terms, with 3b the website (preferred: sign in to the FG-TIDA Terminology website with your email address and a one-time code, linked to the proposing how-to) and 3a a hand-made pull request on `data/fgtida/terms/` that must be kept consistent with the other YAML files by hand. The README keeps only a short Contributing section linking to it.
+- [ ] ISC-176: README (the repo's home page) opens with the FG-TIDA logo, a one-line pitch and the status, then two screenshots of the site, a Features list (every term and candidate definition, search and filters, term pages, bibliography, usage, proposing, TR and TS output, SBOM/AIBOM), links to every how-to page (their GitHub source until the site is public), a status and roadmap, and short sections each linking to CONTRIBUTING.md, CODE_OF_CONDUCT.md, BUILDING.md, SECURITY.md and LICENSE; every relative link resolves to a tracked file.
+- [ ] ISC-177: `CODE_OF_CONDUCT.md` is the Contributor Covenant 2.1 text, unchanged except the contact method: a private report to the maintainer (@sparrell) through the repository's private reporting, which is switched on.
+- [ ] ISC-178: `BUILDING.md` holds the commands, requirements, data layout and security checks that used to be in the README.
+- [ ] ISC-179: Issue templates (site or tools; term question pointing to the website route) and a pull-request template exist; repository topics are set; GitHub's community profile reports no missing item it checks.
+- [ ] ISC-180: Open until the site moves to FG-TIDA: the conduct contact changes from Duncan to the FG-TIDA chairs, editors and maintainers (Duncan, 2026-12-04), tracked as a GitHub issue labelled `handover`.
 
 ### F14 · Technical Specification (TS) output, the glossary (phase 4, local; plan F7)
 Why: Beside the TR, which collects every candidate definition, FG-TIDA needs the glossary it adopts for its own use: only what WG0 has approved, in the FG-TIDA spec-template layout with the ITU TS clauses of FGEAI's TS-Term-glossary (018).
@@ -494,7 +499,12 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-172 | bash | bibliography = cited keys | pass | `mix test --only isc:172` | literal |  | integrity |
 | ISC-173 | bash | mix terms.spec writes rst/docx/pdf; empty still writes | pass | `mix test --only isc:173` | literal |  | liveness |
 | ISC-174 | bash | no email address in TS output | pass | `mix test --only isc:174` | literal |  | integrity |
-| ISC-175 | bash | README contributing has 3 kinds, 3a/3b | pass | `mix test --only isc:175` | literal |  | liveness |
+| ISC-175 | bash | CONTRIBUTING has 3 kinds, 3a/3b; README section short | pass | `mix test --only isc:175` | literal |  | liveness |
+| ISC-176 | bash | README sections, logo, screenshots, how-tos, links resolve | pass | `mix test --only isc:176` | literal |  | liveness |
+| ISC-177 | bash | CoC is Covenant 2.1, private contact | pass | `mix test --only isc:177` + `gh api repos/sparrell/fgtida-terminology/private-vulnerability-reporting` | literal |  | liveness |
+| ISC-178 | bash | BUILDING holds what left the README | pass | `mix test --only isc:178` | literal |  | liveness |
+| ISC-179 | bash | templates; community profile complete | pass | `mix test --only isc:179` + `gh api repos/sparrell/fgtida-terminology/community/profile` | literal |  | liveness |
+| ISC-180 | bash | handover issue open | open | `gh issue view 2 --repo sparrell/fgtida-terminology` | literal |  | liveness |
 
 ## Status
 
