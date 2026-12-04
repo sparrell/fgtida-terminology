@@ -11,6 +11,7 @@ defmodule FgtidaTerminologyWeb.Router do
     plug :put_root_layout, html: {FgtidaTerminologyWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers, %{"content-security-policy" => @csp}
+    plug FgtidaTerminologyWeb.CurrentEditor
   end
 
   pipeline :api do
@@ -28,6 +29,10 @@ defmodule FgtidaTerminologyWeb.Router do
     get "/about", AboutController, :show
     get "/about/cits", AboutController, :cits
     get "/caits", AboutController, :caits
+    get "/signin", SigninController, :new
+    post "/signin", SigninController, :request
+    post "/signin/code", SigninController, :verify
+    delete "/signout", SigninController, :delete
     get "/howto/:slug", HowtoController, :show
   end
 
@@ -49,6 +54,11 @@ defmodule FgtidaTerminologyWeb.Router do
       pipe_through :browser
 
       live_dashboard "/dashboard", metrics: FgtidaTerminologyWeb.Telemetry
+    end
+
+    # Local mail, dev only: the sign-in code email lands here instead of being sent.
+    scope "/dev" do
+      forward "/mailbox", Plug.Swoosh.MailboxPreview
     end
   end
 end

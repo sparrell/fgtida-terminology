@@ -531,6 +531,72 @@
       "version": "0.10.0"
     },
     {
+      "bom-ref": "otp:component:ranch:hex:81561024",
+      "cpe": "cpe:2.3:a:ninenines:ranch:2.4.0:*:*:*:*:*:*:*",
+      "description": "Socket acceptor pool for TCP protocols.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ninenines/ranch"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "64d98b8c61d39b7b9a2e2cf92ae659b8623a69766f415ae13dc726864ec04ab9"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/ranch-2.4.0.tar"
+        },
+        {
+          "comment": "function reference",
+          "type": "other",
+          "url": "https://ninenines.eu/docs/en/ranch/2.4/manual/"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/ninenines/ranch"
+        },
+        {
+          "comment": "homepage",
+          "type": "website",
+          "url": "https://hex.pm/packages/ranch/2.4.0"
+        },
+        {
+          "comment": "sponsor",
+          "type": "other",
+          "url": "https://github.com/sponsors/essen"
+        },
+        {
+          "comment": "user guide",
+          "type": "other",
+          "url": "https://ninenines.eu/docs/en/ranch/2.4/guide/"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "64d98b8c61d39b7b9a2e2cf92ae659b8623a69766f415ae13dc726864ec04ab9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "ISC"
+          }
+        }
+      ],
+      "name": "ranch",
+      "purl": "pkg:hex/ranch@2.4.0?checksum=sha256:64d98b8c61d39b7b9a2e2cf92ae659b8623a69766f415ae13dc726864ec04ab9&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Franch-2.4.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fninenines%2Franch",
+      "scope": "required",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
       "bom-ref": "otp:component:elixir:otp:62794086",
       "cpe": "cpe:2.3:a:elixir-lang:elixir:1.20.5:*:*:*:*:*:*:*",
       "description": "elixir",
@@ -917,6 +983,57 @@
       "version": "1.2.0"
     },
     {
+      "bom-ref": "otp:component:swoosh:hex:74225029",
+      "cpe": "cpe:2.3:a:swoosh:swoosh:1.30.0:*:*:*:*:*:*:*",
+      "description": "Compose, deliver and test your emails easily in Elixir. Supports SMTP,\nSendgrid, Mandrill, Postmark, Mailgun and many more out of the box.\nPreview your emails in the browser. Test your email sending code.\n",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/swoosh/swoosh"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d1b553f5264ae39fb299e0da12e01e33aaba49c2509757065ca3aef06e659b0c"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/swoosh-1.30.0.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://github.com/swoosh/swoosh/blob/main/CHANGELOG.md"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/swoosh/swoosh"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1b553f5264ae39fb299e0da12e01e33aaba49c2509757065ca3aef06e659b0c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "swoosh",
+      "purl": "pkg:hex/swoosh@1.30.0?checksum=sha256:d1b553f5264ae39fb299e0da12e01e33aaba49c2509757065ca3aef06e659b0c&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fswoosh-1.30.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fswoosh%2Fswoosh",
+      "scope": "required",
+      "type": "library",
+      "version": "1.30.0"
+    },
+    {
       "bom-ref": "otp:component:yaml_elixir:hex:51247833",
       "cpe": "cpe:2.3:a:kamillelonek:yaml_elixir:2.13.0:*:*:*:*:*:*:*",
       "description": "YAML parser for Elixir based on native Erlang implementation.\n",
@@ -1007,6 +1124,62 @@
       "scope": "required",
       "type": "library",
       "version": "1.1.0"
+    },
+    {
+      "bom-ref": "otp:component:gen_smtp:hex:6471275",
+      "cpe": "cpe:2.3:a:gen-smtp:gen_smtp:1.3.0:*:*:*:*:*:*:*",
+      "description": "The extensible Erlang SMTP client and server library.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/gen-smtp/gen_smtp"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0b73fbf069864ecbce02fe653b16d3f35fd889d0fdd4e14527675565c39d84e6"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/gen_smtp-1.3.0.tar"
+        },
+        {
+          "comment": "docs",
+          "type": "documentation",
+          "url": "https://gen-smtp.hexdocs.pm/1.3.0/"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/gen-smtp/gen_smtp"
+        },
+        {
+          "comment": "homepage",
+          "type": "website",
+          "url": "https://hex.pm/packages/gen_smtp/1.3.0"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b73fbf069864ecbce02fe653b16d3f35fd889d0fdd4e14527675565c39d84e6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "name": "gen_smtp",
+      "purl": "pkg:hex/gen_smtp@1.3.0?checksum=sha256:0b73fbf069864ecbce02fe653b16d3f35fd889d0fdd4e14527675565c39d84e6&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fgen_smtp-1.3.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fgen-smtp%2Fgen_smtp",
+      "scope": "required",
+      "type": "library",
+      "version": "1.3.0"
     },
     {
       "bom-ref": "otp:component:crypto:otp:110435755",
@@ -1315,6 +1488,45 @@
       "version": "8.1.2"
     },
     {
+      "bom-ref": "otp:component:asn1:otp:118884608",
+      "cpe": "cpe:2.3:a:erlang:asn1:5.5.2:*:*:*:*:*:*:*",
+      "description": "The Erlang ASN1 compiler version 5.5.2",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/asn1"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "asn1",
+      "purl": "pkg:otp/asn1@5.5.2?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/asn1",
+      "scope": "required",
+      "type": "library",
+      "version": "5.5.2"
+    },
+    {
       "bom-ref": "otp:component:websock_adapter:hex:120639749",
       "cpe": "cpe:2.3:a:phoenixframework:websock_adapter:0.7.2:*:*:*:*:*:*:*",
       "description": "A set of WebSock adapters for common web servers",
@@ -1446,6 +1658,45 @@
       "version": "1.21.9"
     },
     {
+      "bom-ref": "otp:component:xmerl:otp:47379603",
+      "cpe": "cpe:2.3:a:erlang:xmerl:2.2.1:*:*:*:*:*:*:*",
+      "description": "XML parser",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/xmerl"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "xmerl",
+      "purl": "pkg:otp/xmerl@2.2.1?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/xmerl",
+      "scope": "required",
+      "type": "library",
+      "version": "2.2.1"
+    },
+    {
       "bom-ref": "otp:component:telemetry:hex:23514697",
       "cpe": "cpe:2.3:a:beam-telemetry:telemetry:1.4.3:*:*:*:*:*:*:*",
       "description": "Dynamic dispatching library for metrics and instrumentations",
@@ -1539,6 +1790,67 @@
       "scope": "required",
       "type": "library",
       "version": "10.0.8"
+    },
+    {
+      "bom-ref": "otp:component:idna:hex:85476818",
+      "cpe": "cpe:2.3:a:benoitc:idna:8.0.0:*:*:*:*:*:*:*",
+      "description": "A pure Erlang IDNA implementation",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/benoitc/erlang-idna"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e0c5ce7846f14515af66142a55b8097d5f46d10df9235e781f168bef5622bcf9"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/idna-8.0.0.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://github.com/benoitc/erlang-idna/blob/master/CHANGELOG"
+        },
+        {
+          "comment": "docs",
+          "type": "documentation",
+          "url": "https://idna.hexdocs.pm/8.0.0/"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/benoitc/erlang-idna"
+        },
+        {
+          "comment": "homepage",
+          "type": "website",
+          "url": "https://hex.pm/packages/idna/8.0.0"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0c5ce7846f14515af66142a55b8097d5f46d10df9235e781f168bef5622bcf9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "idna",
+      "purl": "pkg:hex/idna@8.0.0?checksum=sha256:e0c5ce7846f14515af66142a55b8097d5f46d10df9235e781f168bef5622bcf9&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fidna-8.0.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fbenoitc%2Ferlang-idna",
+      "scope": "required",
+      "type": "library",
+      "version": "8.0.0"
     },
     {
       "bom-ref": "otp:component:gettext:hex:61568644",
@@ -1804,6 +2116,14 @@
       "dependsOn": [
         "otp:component:kernel:otp:92391947",
         "otp:component:stdlib:otp:73596104",
+        "otp:component:ssl:otp:98559392"
+      ],
+      "ref": "otp:component:ranch:hex:81561024"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
         "otp:component:compiler:otp:7941463"
       ],
       "ref": "otp:component:elixir:otp:62794086"
@@ -1899,10 +2219,12 @@
         "otp:component:dns_cluster:hex:7925560",
         "otp:component:bandit:hex:15941008",
         "otp:component:yaml_elixir:hex:51247833",
+        "otp:component:swoosh:hex:74225029",
+        "otp:component:gen_smtp:hex:6471275",
         "tool:tailwindcss@4.3.3",
         "tool:esbuild@0.25.4"
       ],
-      "ref": "otp:component:fgtida_terminology:otp:40727861"
+      "ref": "otp:component:fgtida_terminology:otp:29338886"
     },
     {
       "dependsOn": [
@@ -1913,6 +2235,23 @@
         "otp:component:logger:otp:75914615"
       ],
       "ref": "otp:component:telemetry_metrics:hex:37479828"
+    },
+    {
+      "dependsOn": [
+        "otp:component:bandit:hex:15941008",
+        "otp:component:gen_smtp:hex:6471275",
+        "otp:component:idna:hex:85476818",
+        "otp:component:jason:hex:102454825",
+        "otp:component:mime:hex:25825086",
+        "otp:component:plug:hex:73932474",
+        "otp:component:telemetry:hex:23514697",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615",
+        "otp:component:xmerl:otp:47379603"
+      ],
+      "ref": "otp:component:swoosh:hex:74225029"
     },
     {
       "dependsOn": [
@@ -1930,6 +2269,18 @@
         "otp:component:elixir:otp:62794086"
       ],
       "ref": "otp:component:hpax:hex:55468305"
+    },
+    {
+      "dependsOn": [
+        "otp:component:ranch:hex:81561024",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:crypto:otp:110435755",
+        "otp:component:asn1:otp:118884608",
+        "otp:component:public_key:otp:65801676",
+        "otp:component:ssl:otp:98559392"
+      ],
+      "ref": "otp:component:gen_smtp:hex:6471275"
     },
     {
       "dependsOn": [],
@@ -1990,6 +2341,10 @@
       "ref": "otp:component:stdlib:otp:73596104"
     },
     {
+      "dependsOn": [],
+      "ref": "otp:component:asn1:otp:118884608"
+    },
+    {
       "dependsOn": [
         "otp:component:bandit:hex:15941008",
         "otp:component:plug:hex:73932474",
@@ -2014,6 +2369,10 @@
       "ref": "otp:component:public_key:otp:65801676"
     },
     {
+      "dependsOn": [],
+      "ref": "otp:component:xmerl:otp:47379603"
+    },
+    {
       "dependsOn": [
         "otp:component:kernel:otp:92391947",
         "otp:component:stdlib:otp:73596104"
@@ -2023,6 +2382,13 @@
     {
       "dependsOn": [],
       "ref": "otp:component:compiler:otp:7941463"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104"
+      ],
+      "ref": "otp:component:idna:hex:85476818"
     },
     {
       "dependsOn": [
@@ -2048,14 +2414,14 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "otp:component:fgtida_terminology:otp:40727861",
+      "bom-ref": "otp:component:fgtida_terminology:otp:29338886",
       "name": "fgtida_terminology",
-      "purl": "pkg:otp/fgtida_terminology@0.7.0",
+      "purl": "pkg:otp/fgtida_terminology@0.8.0",
       "scope": "required",
       "type": "application",
-      "version": "0.7.0"
+      "version": "0.8.0"
     },
-    "timestamp": "2026-12-04T20:04:32Z",
+    "timestamp": "2026-12-04T20:13:39Z",
     "tools": {
       "components": [
         {
@@ -2070,7 +2436,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:e9039283-7963-4aa4-8955-140287fddc3d",
+  "serialNumber": "urn:uuid:61163d4e-100b-4165-b148-7367db361063",
   "specVersion": "1.6",
   "version": 1
 }

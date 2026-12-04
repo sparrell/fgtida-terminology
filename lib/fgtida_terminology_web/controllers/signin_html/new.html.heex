@@ -1,0 +1,60 @@
+<Layouts.app flash={@flash}>
+  <section id="signin" class="max-w-md space-y-4">
+    <h1 class="text-2xl font-bold">Sign in to propose changes</h1>
+    <p class="text-sm opacity-80">
+      Reading needs no sign-in. Signing in is for people on the editor list; see <a
+        href="/howto/access"
+        class="link"
+      >who can read, propose and approve</a>.
+    </p>
+
+    <.form
+      :if={@step == :email}
+      for={%{}}
+      as={:signin}
+      action="/signin"
+      id="email-form"
+      class="space-y-3"
+    >
+      <label class="form-control w-full">
+        <span class="label-text">Email address</span>
+        <input
+          type="email"
+          name="signin[email]"
+          id="signin-email"
+          required
+          maxlength="254"
+          autocomplete="email"
+          class="input input-bordered w-full"
+        />
+      </label>
+      <button type="submit" class="btn btn-primary">Email me a code</button>
+    </.form>
+
+    <div :if={@step == :code} class="space-y-3">
+      <p id="code-sent">
+        If that address is on the editor list, a 6-digit code is on its way. It works once,
+        for 10 minutes.
+      </p>
+      <.form for={%{}} as={:signin} action="/signin/code" id="code-form" class="space-y-3">
+        <input type="hidden" name="signin[email]" value={@email} />
+        <label class="form-control w-full">
+          <span class="label-text">Code</span>
+          <input
+            type="text"
+            name="signin[code]"
+            id="signin-code"
+            required
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            autocomplete="one-time-code"
+            class="input input-bordered w-full"
+          />
+        </label>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </.form>
+      <p class="text-sm"><a href="/signin" class="link">Use a different address</a></p>
+    </div>
+  </section>
+</Layouts.app>

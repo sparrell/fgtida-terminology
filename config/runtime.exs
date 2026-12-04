@@ -16,6 +16,20 @@ import Config
 #
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
+if config_env() == :prod do
+  # Sign-in codes are mailed over SMTP; every setting comes from the environment.
+  config :fgtida_terminology, FgtidaTerminology.Mailer,
+    adapter: Swoosh.Adapters.SMTP,
+    relay: System.fetch_env!("SMTP_HOST"),
+    port: String.to_integer(System.get_env("SMTP_PORT", "587")),
+    username: System.fetch_env!("SMTP_USERNAME"),
+    password: System.fetch_env!("SMTP_PASSWORD"),
+    tls: :always,
+    auth: :always
+
+  config :fgtida_terminology, :mail_from, System.fetch_env!("MAIL_FROM")
+end
+
 if System.get_env("PHX_SERVER") do
   config :fgtida_terminology, FgtidaTerminologyWeb.Endpoint, server: true
 end

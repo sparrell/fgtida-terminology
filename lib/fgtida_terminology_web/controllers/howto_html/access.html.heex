@@ -9,7 +9,7 @@
     <ul id="access-rules" class="list-disc pl-6 space-y-2">
       <li><strong>Reading</strong>: open to everyone, with no sign-in.</li>
       <li>
-        <strong>Proposing changes</strong>: anyone on the WG0 mailing list. These are the
+        <strong>Proposing changes</strong>: people on the site's editor list. These are the
         "authorized users" in <a href="/howto/proposing-terms" class="link">How to propose a new or changed term</a>.
       </li>
       <li>
@@ -17,10 +17,28 @@
         the WG0 meeting moves it to wg0. Nothing is fully approved before that meeting.
       </li>
     </ul>
-    <p id="sign-in-open">
-      How people sign in is not decided yet. The options are an ITU TIES account, an access code
-      emailed to addresses on the WG0 list, or a GitHub account. This page will say which once it
-      is chosen, before the feature is built.
+
+    <h2 id="sign-in" class="text-xl font-semibold mt-6">How to sign in</h2>
+    <p>
+      Go to <a href="/signin" class="link">Sign in</a> and enter your email address. If it is on
+      the editor list, the site emails you a 6-digit code that works once, for 10 minutes. Enter
+      the code and you are signed in. There is no password and no account to create.
     </p>
+    <p>
+      The page says the same thing whether or not your address is on the list, so it cannot be
+      used to find out who is. After 5 wrong codes, that address has to wait 15 minutes.
+    </p>
+
+    <h2 id="editor-list" class="text-xl font-semibold mt-6">Who is on the editor list</h2>
+    <p>
+      The list is kept by hand: a name, email address, organization and role for each person.
+      It is not copied from any other list, and it is not stored in the site's public
+      repository, so nobody's address is published.
+    </p>
+    <ul id="list-stages" class="list-disc pl-6 space-y-2">
+      <li><strong>Now</strong>: only the site's maintainer.</li>
+      <li><strong>Once the site is public</strong>: FG-TIDA management is added.</li>
+      <li><strong>Later</strong>: everyone who takes part in the work.</li>
+    </ul>
   </.howto_page>
 </Layouts.app>

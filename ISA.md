@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 149/149
+progress: 157/157
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-04T21:10:00Z
+updated: 2026-12-04T21:20:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -198,7 +198,7 @@ Reach: http://127.0.0.1:4000/howto → heading "How-to" ; /howto/versioning → 
 - [x] ISC-95: Every page's footer shows the site version read from `mix.exs` as "v<version>", linked to `/howto/versioning`.
 - [x] ISC-96: `mix.exs` carries a version of the form 0.B.C.
 - [x] ISC-97: `/howto/proposing-terms` is labelled a proposed method that WG0 has not agreed, gives the states contributed → maintainer-approved → wg0 → fg, says merging a pull request makes it maintainer-approved, and links "authorized user" to the access page.
-- [x] ISC-99: `/howto/access` is labelled a proposed method and says reading is open to everyone, proposing to anyone on the WG0 mailing list, approval by maintainers then the WG0 meeting, and that the sign-in method is still open.
+- [x] ISC-99: `/howto/access` is labelled a proposed method and says reading is open to everyone, proposing to people on the editor list, and approval by maintainers then the WG0 meeting (sign-in method decided 2026-12-04, see ISC-156; was "anyone on the WG0 mailing list" and "sign-in still open").
 - [x] ISC-100: At 390 px the header title is not cut off on any page: below the `sm` breakpoint it reads "FG-TIDA" and the full name shows from `sm` up (acceptance miss, 2026-12-04: "FG-TIDA Termin…").
 - [x] ISC-98: Anti: an unknown `/howto/<slug>` returns 404, and a slug is matched only against the fixed page list, never used as a path.
 
@@ -275,6 +275,19 @@ Reach: http://127.0.0.1:4000/caits → heading "CAITS: the Collaboration on AI T
 - [x] ISC-147: `/caits` lists every scanned FG-TIDA work product with the number of terms it uses, each linking to `/search?used_in=<id>`.
 - [x] ISC-148: `/caits` is linked from the home page's feature list, from About's "wider picture" section and from `/about/cits`; it links to `/about/cits` and to the CITS site.
 - [x] ISC-149: At 1440 and 390 px `/caits` has no sideways scroll and the header title is not clipped.
+
+### F12 · Sign-in for editors by emailed code (phase 4, local; plan F3)
+Why: Only people on a hand-kept list can propose or approve changes, and nobody needs a new account to do it.
+Reach: http://127.0.0.1:4000/signin → heading "Sign in to propose changes" ; /dev/mailbox → the code email (dev only)
+
+- [x] ISC-150: The editor list is a YAML file outside the repository, at the path in `FGTIDA_EDITORS_FILE` (default `~/.config/fgtida-terminology/editors.yaml`), each entry a name, email, organization and role (`maintainer` or `proposer`), kept by hand (Duncan, 2026-12-04). With no file, nobody can sign in and reading is unaffected. Anti: no editor address is in any tracked file.
+- [x] ISC-151: `/signin` takes an email address; for an address on the list (matched without regard to case) it emails a 6-digit code valid for 10 minutes. The page says the same thing whether or not the address is on the list.
+- [x] ISC-152: The right code signs the editor in, and the header then shows their name and a Sign out button; a wrong, reused or expired code fails with one message, and after 5 wrong codes that address is locked for 15 minutes.
+- [x] ISC-153: Anti: a code is kept only as a hash in memory, is single use, and never appears in a log line or a page other than the email.
+- [x] ISC-154: Sign out ends the session; a session carries only the editor's email, never their name or role, so a change to the list takes effect at the next request.
+- [x] ISC-155: In dev and test, mail goes to the local mailbox (`/dev/mailbox` in dev), so running the site locally sends nothing; production mail settings come from runtime environment variables, never from the repository.
+- [x] ISC-156: `/howto/access` says sign-in is by an emailed code to a hand-kept list, who is on it for now (the site's maintainer only), that FG-TIDA management is added once the site is public and the whole list later, and still carries the proposed-method notice.
+- [x] ISC-157: At 1440 and 390 px `/signin` has no sideways scroll and the header title is not clipped, signed in or out.
 
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
@@ -428,6 +441,14 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-147 | bash | work products with term counts and used-in links | pass | `mix test --only isc:147` | literal |  | liveness |
 | ISC-148 | bash | CAITS linked from home, About, CITS; links CITS | pass | `mix test --only isc:148` | literal |  | liveness |
 | ISC-149 | bash | CAITS fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /caits` | literal |  | liveness |
+| ISC-150 | bash | editor list outside the repo, absent file means no sign-in | pass | `mix test --only isc:150` | derived: public-safe |  | integrity |
+| ISC-151 | bash | code emailed to listed address; same page either way | pass | `mix test --only isc:151` | derived: input-safety |  | integrity |
+| ISC-152 | bash | right code signs in; wrong, reused, expired fail; lockout | pass | `mix test --only isc:152` | literal |  | integrity |
+| ISC-153 | bash | code hashed, single use, not logged | pass | `mix test --only isc:153` | derived: public-safe |  | integrity |
+| ISC-154 | bash | sign out; session holds email only | pass | `mix test --only isc:154` | literal |  | integrity |
+| ISC-155 | bash | local mailbox in dev/test; prod mail from env | pass | `mix test --only isc:155` | literal |  | integrity |
+| ISC-156 | bash | access how-to states the method and the list | pass | `mix test --only isc:156` | literal |  | liveness |
+| ISC-157 | bash | signin fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /signin` | literal |  | liveness |
 
 ## Status
 
@@ -468,6 +489,8 @@ teardown: kill the mix phx.server it launched
 
 ## Decisions
 
+- 2026-12-04 20:10: Duncan said yes to the private repo `sparrell/fgtida-terminology` (created and `main` pushed, visibility PRIVATE) and to sign-in by emailed code. Plan F3 is ISA F12, built first; plan F2 (proposals as pull requests) follows as ISA F13. Mail goes through Swoosh: the Local adapter in dev and test, so nothing is sent while the site runs locally; production SMTP settings are runtime environment variables, set only when the site goes public. Codes are kept in an ETS table as SHA-256 hashes; the editor list is re-read on each request, so editing it needs no restart.
+
 - 2026-12-04 20:05: Plan F6 is ISA F11 (Duncan: "f6 you can implement on site and generate the webpage without approval"; build order F6, then F2+F3). The page is `/caits`, generated from the catalog on each request: standards bodies from the bibliography's publishers (linked to the F10 body filter) and FG-TIDA work products from `usage.yaml` (linked to Used in). It repeats only what About and `/about/cits` already say about CAITS, adds no ToR claims, and explains itself, so it gets no how-to page (as with About). Version 0.6.0 → 0.7.0. Also decided: F2 is built and documented first and taken to WG0 for agreement afterwards; F3's editor list is hand-kept names and emails (Duncan now, FG-TIDA management once public, eventually everyone) and lives outside git, because ISC-8 bars email addresses from tracked files.
 
 - 2026-12-04 19:45: Plan F9 is ISA F10 (Duncan: "build F9 with source and usage filters"). Body comes from the bibliography's `publisher`, matched as recorded; publishers spelled two ways (EU / European Union, US / United States) stay two options until the data is fixed. Usage is FG-TIDA work products only, document level only, and only the most recent baseline or current text of each (Duncan, 2026-12-04). Most work products have no repo yet, so `work_products.yaml` is a short hand-kept list naming a repo or a file per work product, and `usage.yaml` is generated by `mix terms.usage` and committed, so the site never fetches at request time. First entry: the WG2 charter repo `fg-tida-wg2/wg2-ibea-charter`, read from its default branch (no tags yet). Version 0.5.0 → 0.6.0.
@@ -506,6 +529,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- F12 (plan F3, v0.8.0) 2026-12-04: the tests could not compile before the code (modules missing), then ISC-150..156 pass; the lockout test found a real bug (after a lock ended the wrong-code count stayed at 5, so the next mistake re-locked at once), fixed by clearing the count when the lock expires; run 3 times, stable. Swoosh 1.30 and gen_smtp 1.3 added; `mix bom` regenerated (ISC-113 failed until it was); `mix test` 151 pass; warnings-as-errors compile clean; hex.audit and deps.audit clean; sobelow exit 0. Test addresses are built at runtime so no literal address is tracked (ISC-8). Real flow in the Interceptor test profile on v0.8.0: typed the editor address on /signin, the page said the code is on its way, the code email was in /dev/mailbox (to the editor, right subject), typed the code, landed signed in with "Signed in as Duncan Sparrell" and Sign out on every page (capture `scratchpad/Interceptor/interceptor-capture-20261204-211419-91701.png`), clicked Sign out and the bar was gone. The server log holds no 6-digit number. probe-layout passes /signin and /howto/access at 1440 and 390 (ISC-157). The editor file `~/.config/fgtida-terminology/editors.yaml` (mode 600, outside the repo) holds Duncan with a placeholder address until he supplies the real one.
 
 - F11 (plan F6, v0.7.0) 2026-12-04: ISC-145..148 seen failing (0 of 4), then passing; mutation: dropping the `- new` from the no-publisher count failed ISC-146, restored passes. `mix test` 144 pass after `mix bom`; warnings-as-errors compile clean; sobelow exit 0; `mix terms.validate` valid. Live on v0.7.0: VerifyViewport at 1440 and 390 shows the proposed-work-item notice, the body table and the work products; rows read from the live page: [new] 90, no publisher 35, all entries 315 (matches the search page's default view), WG2 charter uses 26 terms. Following the IETF link from `/caits` gives `/search?body=IETF` 200 with 16 entries, the same as the IETF row. probe-layout passes /caits, /, /about and /about/cits at both widths (ISC-149). Wording fixed after the capture: "table and list below", not "tables".
 

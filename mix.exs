@@ -4,7 +4,7 @@ defmodule FgtidaTerminology.MixProject do
   def project do
     [
       app: :fgtida_terminology,
-      version: "0.7.0",
+      version: "0.8.0",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -69,6 +69,8 @@ defmodule FgtidaTerminology.MixProject do
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
       {:yaml_elixir, "~> 2.11"},
+      {:swoosh, "~> 1.30"},
+      {:gen_smtp, "~> 1.3"},
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:sobelow, "~> 0.14", only: [:dev, :test], runtime: false},
       {:sbom, "~> 0.8", only: :dev, runtime: false}

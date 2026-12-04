@@ -12,6 +12,7 @@ defmodule FgtidaTerminology.Application do
       {DNSCluster,
        query: Application.get_env(:fgtida_terminology, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: FgtidaTerminology.PubSub},
+      FgtidaTerminology.Auth.Codes,
       # Start a worker by calling: FgtidaTerminology.Worker.start_link(arg)
       # {FgtidaTerminology.Worker, arg},
       # Start to serve requests, typically the last entry

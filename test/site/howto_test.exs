@@ -74,10 +74,10 @@ defmodule FgtidaTerminologyWeb.HowtoTest do
     assert LazyHTML.query(d, "#proposed-banner") |> LazyHTML.text() =~ "WG0 has not agreed"
     t = LazyHTML.query(d, "#access-rules") |> LazyHTML.text()
     assert t =~ "everyone"
-    assert t =~ "WG0 mailing list"
+    assert t =~ "editor list"
     assert t =~ "maintainer"
     assert t =~ "WG0 meeting"
-    assert LazyHTML.query(d, "#sign-in-open") |> LazyHTML.text() =~ "not decided"
+    refute LazyHTML.text(d) =~ "not decided"
   end
 
   @tag isc: 100
@@ -92,5 +92,24 @@ defmodule FgtidaTerminologyWeb.HowtoTest do
       assert LazyHTML.text(full) == "FG-TIDA Terminology"
       assert LazyHTML.attribute(full, "class") |> hd() =~ "hidden sm:inline"
     end
+  end
+
+  @tag isc: 156
+  test "ISC-156 the access page states the sign-in method and the stages of the list", %{
+    conn: conn
+  } do
+    d = doc(conn, ~p"/howto/access")
+    assert LazyHTML.query(d, "#proposed-banner") |> LazyHTML.text() =~ "WG0 has not agreed"
+    t = d |> LazyHTML.text() |> String.replace(~r/\s+/, " ")
+    assert t =~ "6-digit code"
+    assert t =~ "10 minutes"
+    assert t =~ "kept by hand"
+    assert t =~ "not stored in the site's public repository"
+    stages = LazyHTML.query(d, "#list-stages") |> LazyHTML.text() |> String.replace(~r/\s+/, " ")
+    assert stages =~ "only the site's maintainer"
+    assert stages =~ "FG-TIDA management"
+    assert stages =~ "everyone"
+    assert "/signin" in (LazyHTML.query(d, "a") |> LazyHTML.attribute("href"))
+    refute t =~ "@"
   end
 end

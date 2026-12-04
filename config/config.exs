@@ -7,6 +7,14 @@
 # General application configuration
 import Config
 
+# Sign-in codes are mailed through Swoosh. Dev and test use local adapters (config/dev.exs,
+# config/test.exs); production SMTP settings are read from the environment in runtime.exs.
+config :fgtida_terminology, FgtidaTerminology.Mailer, adapter: Swoosh.Adapters.Local
+config :swoosh, :api_client, false
+
+# Sign-in codes and addresses never reach the logs.
+config :phoenix, :filter_parameters, ["password", "code", "email"]
+
 config :fgtida_terminology,
   generators: [timestamp_type: :utc_datetime]
 

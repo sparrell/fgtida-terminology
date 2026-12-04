@@ -1,5 +1,9 @@
 import Config
 
+# Mail stays on this machine: open /dev/mailbox to read it.
+config :fgtida_terminology, FgtidaTerminology.Mailer, adapter: Swoosh.Adapters.Local
+config :swoosh, local: true
+
 # For development, we disable any cache and enable
 # debugging and code reloading.
 #
