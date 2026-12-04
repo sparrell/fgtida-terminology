@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 106/109
+progress: 107/110
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-04T07:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -213,6 +213,7 @@ Reach: http://127.0.0.1:4000/about → heading "About this site"
 - [x] ISC-105: Every page's footer links to `/about`; the header links to it from `sm` up; at 390 px the header title is not clipped and nothing scrolls sideways.
 - [x] ISC-107: `/about/cits` describes CITS from a CAISS point of view, using only facts from the CITS page and the FG-TIDA ToR (full name, purpose, ITU-T hosting, who takes part, the Global ITS Communication Standards Database), quotes the ToR sentence naming CITS, links back to the CITS site, its ToR and its standards database, and is linked from `/about`.
 - [x] ISC-108: `/about` links each how-to page by name, not only the index.
+- [x] ISC-110: `/about` has a software supply chain section (plan F10) that names the SBOM and the AIBOM, says the site is built with AI help (LifeOS, Claude Code, and the Claude models Opus, Sonnet and Haiku) and that a person reviews and approves every change, and says both lists are still to be published, with no link to either until it exists (Duncan, 2026-12-04: "add the About paragraph").
 - [x] ISC-109: Anti: the app compiles with no warnings (`MIX_ENV=test mix compile --force --warnings-as-errors`), so a duplicated route or clause fails the check (acceptance miss, 2026-12-04: `/about/cits` route and `cits/2` each defined twice while all tests passed).
 - [x] ISC-106: Anti: the words "Open Telecom Platform" appear on no page except inside `/about`'s OTP history paragraph.
 
@@ -325,6 +326,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-105 | bash | about linked from footer and sm header | pass | `mix test --only isc:105` | literal |  | liveness |
 | ISC-107 | bash | CITS page sourced facts and links | pass | `mix test --only isc:107` | literal |  | liveness |
 | ISC-108 | bash | about links each how-to page | pass | `mix test --only isc:108` | literal |  | liveness |
+| ISC-110 | bash | about supply chain section, SBOM and AIBOM | pass | `mix test --only isc:110` | literal |  | liveness |
 | ISC-109 | bash | compiles with no warnings | exit 0 | `MIX_ENV=test mix compile --force --warnings-as-errors` | literal |  | integrity |
 | ISC-106 | bash | Open Telecom Platform only in OTP history | pass | `mix test --only isc:106` | literal |  | integrity |
 | ISC-98 | bash | unknown howto slug is 404 | pass | `mix test --only isc:98` | literal |  | integrity |

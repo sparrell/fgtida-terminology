@@ -109,4 +109,19 @@ defmodule FgtidaTerminologyWeb.AboutTest do
     links = doc(conn, ~p"/about") |> hrefs("#how-it-works a")
     for p <- FgtidaTerminologyWeb.HowtoHTML.pages(), do: assert("/howto/#{p.slug}" in links)
   end
+
+  @tag isc: 110
+  test "ISC-110 about has a supply chain section naming the SBOM, AIBOM and the AI used",
+       %{conn: conn} do
+    d = doc(conn, ~p"/about")
+    sc = text(d, "#supply-chain")
+
+    for w <- ["SBOM", "AIBOM", "LifeOS", "Claude Code", "Opus", "Sonnet", "Haiku", "reviews"],
+        do: assert(sc =~ w, "missing #{w}")
+
+    assert sc =~ "not published yet"
+
+    refute Enum.any?(hrefs(d, "#supply-chain a"), &(&1 =~ ~r/bom/i)),
+           "links a BOM that does not exist"
+  end
 end
