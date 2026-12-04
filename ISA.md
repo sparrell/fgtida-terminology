@@ -6,7 +6,7 @@ project: FGTIDA
 phase: building
 progress: 105/108
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-04T07:05:00Z
+updated: 2026-12-04T07:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -207,7 +207,7 @@ Why: A visitor learns how the site works, what it is built on and why, and where
 Reach: http://127.0.0.1:4000/about → heading "About this site"
 
 - [x] ISC-101: `/about` explains how the site works and links to `/howto`.
-- [x] ISC-102: `/about` says the site is built on Erlang, Elixir, OTP and Phoenix, gives OTP's official name (Open Telecom Platform) once, in its history paragraph, calls it One Tough Platform after Duncan's Elixir conference talk (reference marked still to add), says why the name fits, and outside that paragraph writes "One Tough Platform", never bare "OTP" except as "(OTP)" after the name.
+- [x] ISC-102: `/about` says the site is built on Erlang, Elixir, OTP and Phoenix, gives OTP's official name (Open Telecom Platform) once, in its history paragraph, calls it One Tough Platform after a conference talk Duncan gave a long time ago (venue not stated, because the dictation was unclear; reference marked still to add), says why the name fits, and outside that paragraph writes "One Tough Platform", never bare "OTP" except as "(OTP)" after the name.
 - [x] ISC-103: `/about` says why the stack was chosen, security included, and that nobody needs to know Elixir, Erlang/OTP or Phoenix to change the site because they can ask their AI.
 - [x] ISC-104: `/about` links the CITS site and names CAISS (Collaboration on AI Systems Standards) as a proposed work item for the Dispatch Committee that does not exist yet.
 - [x] ISC-105: Every page's footer links to `/about`; the header links to it from `sm` up; at 390 px the header title is not clipped and nothing scrolls sideways.
@@ -397,7 +397,7 @@ teardown: kill the mix phx.server it launched
 
 ## Verification
 
-- ISC-102, 104, 107, 108 (2026-12-04): new assertions seen failing (4 failed), then `mix test` 110 pass. CITS facts from the CITS page and the FG-TIDA ToR page, both read 2026-12-04.
+- ISC-102, 104, 107, 108 (2026-12-04): new assertions seen failing (4 failed), then `mix test` 110 pass. Code: `about_html/show.html.heex` (how-to links, One Tough Platform throughout, `#name-fits`, "ITU-T hosts", link to /about/cits) and `about_html/cits.html.heex`; commit e348c79. Second fresh acceptance pass (2026-12-04, captures `scratchpad/f5acc2/`): fail on one claim, "an Elixir conference", which came from my reading of the dictated "electric conferences" and is in no source; now "a conference talk a long time ago". "ITU-T hosts" is now "ITU-T's external cooperation includes", matching the CITS page. `mix test` 110 pass; the live /about carries the new wording and the CITS link. CITS facts from the CITS page and the FG-TIDA ToR page, both read 2026-12-04.
 
 - ISC-101..106 (2026-12-04): 6 new tests seen failing first (0/6), then `mix test` 108 pass; mutation: "Open Telecom Platform" added outside the history paragraph fails ISC-106, restored passes. VerifyViewport probe on /, /about, /howto, /bibliography: header not clipped, no sideways scroll at 1440 and 390, About in the header at 1440 only; footer v0.3.0. Captures `scratchpad/about/`. Gotcha (sharper): a running `mix phx.server` rewrites the dev `.app` from the mix.exs it loaded at start, so after a version bump stop the server, `MIX_ENV=dev mix compile --force`, then start it.
 
