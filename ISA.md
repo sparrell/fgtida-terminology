@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 105/108
+progress: 106/109
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-04T07:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -213,6 +213,7 @@ Reach: http://127.0.0.1:4000/about → heading "About this site"
 - [x] ISC-105: Every page's footer links to `/about`; the header links to it from `sm` up; at 390 px the header title is not clipped and nothing scrolls sideways.
 - [x] ISC-107: `/about/cits` describes CITS from a CAISS point of view, using only facts from the CITS page and the FG-TIDA ToR (full name, purpose, ITU-T hosting, who takes part, the Global ITS Communication Standards Database), quotes the ToR sentence naming CITS, links back to the CITS site, its ToR and its standards database, and is linked from `/about`.
 - [x] ISC-108: `/about` links each how-to page by name, not only the index.
+- [x] ISC-109: Anti: the app compiles with no warnings (`MIX_ENV=test mix compile --force --warnings-as-errors`), so a duplicated route or clause fails the check (acceptance miss, 2026-12-04: `/about/cits` route and `cits/2` each defined twice while all tests passed).
 - [x] ISC-106: Anti: the words "Open Telecom Platform" appear on no page except inside `/about`'s OTP history paragraph.
 
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
@@ -324,6 +325,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-105 | bash | about linked from footer and sm header | pass | `mix test --only isc:105` | literal |  | liveness |
 | ISC-107 | bash | CITS page sourced facts and links | pass | `mix test --only isc:107` | literal |  | liveness |
 | ISC-108 | bash | about links each how-to page | pass | `mix test --only isc:108` | literal |  | liveness |
+| ISC-109 | bash | compiles with no warnings | exit 0 | `MIX_ENV=test mix compile --force --warnings-as-errors` | literal |  | integrity |
 | ISC-106 | bash | Open Telecom Platform only in OTP history | pass | `mix test --only isc:106` | literal |  | integrity |
 | ISC-98 | bash | unknown howto slug is 404 | pass | `mix test --only isc:98` | literal |  | integrity |
 
@@ -397,7 +399,8 @@ teardown: kill the mix phx.server it launched
 
 ## Verification
 
-- ISC-102, 104, 107, 108 (2026-12-04): new assertions seen failing (4 failed), then `mix test` 110 pass. Code: `about_html/show.html.heex` (how-to links, One Tough Platform throughout, `#name-fits`, "ITU-T hosts", link to /about/cits) and `about_html/cits.html.heex`; commit e348c79. Second fresh acceptance pass (2026-12-04, captures `scratchpad/f5acc2/`): fail on one claim, "an Elixir conference", which came from my reading of the dictated "electric conferences" and is in no source; now "a conference talk a long time ago". "ITU-T hosts" is now "ITU-T's external cooperation includes", matching the CITS page. `mix test` 110 pass; the live /about carries the new wording and the CITS link. CITS facts from the CITS page and the FG-TIDA ToR page, both read 2026-12-04.
+- ISC-102, 104, 107, 108 (2026-12-04): new assertions seen failing (4 failed), then `mix test` 110 pass. Code: `about_html/show.html.heex` (how-to links, One Tough Platform throughout, `#name-fits`, "ITU-T hosts", link to /about/cits) and `about_html/cits.html.heex`; commit e348c79. Second fresh acceptance pass (2026-12-04, captures `scratchpad/f5acc2/`): fail on one claim, "an Elixir conference", which came from my reading of the dictated "electric conferences" and is in no source; now "a conference talk a long time ago". "ITU-T hosts" is now "ITU-T's external cooperation includes", matching the CITS page. `mix test` 110 pass; the live /about carries the new wording and the CITS link.
+- acceptance: pass 2026-12-04 (third pass, fresh Opus, VerifyViewport 1440 and 390, links clicked, every CITS and ToR statement matched to the two ITU pages; captures `scratchpad/about_*`). Its one code finding, the `/about/cits` route and `cits/2` each defined twice, became ISC-109: `MIX_ENV=test mix compile --force --warnings-as-errors` exited 1 before the fix and 0 after; `mix test` 110 pass. Also applied: process isolation now "makes it hard for a fault … to corrupt another", and CITS is spelled out the same way on both pages. Open for Duncan: the `#name-fits` reason ("keep running, recover by themselves") is mine, not his; the talk reference is still to add. Plan F5 accepted. CITS facts from the CITS page and the FG-TIDA ToR page, both read 2026-12-04.
 
 - ISC-101..106 (2026-12-04): 6 new tests seen failing first (0/6), then `mix test` 108 pass; mutation: "Open Telecom Platform" added outside the history paragraph fails ISC-106, restored passes. VerifyViewport probe on /, /about, /howto, /bibliography: header not clipped, no sideways scroll at 1440 and 390, About in the header at 1440 only; footer v0.3.0. Captures `scratchpad/about/`. Gotcha (sharper): a running `mix phx.server` rewrites the dev `.app` from the mix.exs it loaded at start, so after a version bump stop the server, `MIX_ENV=dev mix compile --force`, then start it.
 
