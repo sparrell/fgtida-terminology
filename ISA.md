@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 107/110
+progress: 118/119
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-04T07:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -209,13 +209,27 @@ Reach: http://127.0.0.1:4000/about → heading "About this site"
 - [x] ISC-101: `/about` explains how the site works and links to `/howto`.
 - [x] ISC-102: `/about` says the site is built on Erlang, Elixir, OTP and Phoenix, gives OTP's official name (Open Telecom Platform) once, in its history paragraph, calls it One Tough Platform after a conference talk Duncan gave a long time ago (venue not stated, because the dictation was unclear; reference marked still to add), says why the name fits, and outside that paragraph writes "One Tough Platform", never bare "OTP" except as "(OTP)" after the name.
 - [x] ISC-103: `/about` says why the stack was chosen, security included, and that nobody needs to know Elixir, Erlang/OTP or Phoenix to change the site because they can ask their AI.
-- [x] ISC-104: `/about` links the CITS site and names CAISS (Collaboration on AI Systems Standards) as a proposed work item for the Dispatch Committee that does not exist yet.
+- [x] ISC-104: `/about` links the CITS site and names CAITS (Collaboration on AI Trust Standards; was CAISS until 2026-12-04) as a proposed work item for the Dispatch Committee that does not exist yet.
 - [x] ISC-105: Every page's footer links to `/about`; the header links to it from `sm` up; at 390 px the header title is not clipped and nothing scrolls sideways.
-- [x] ISC-107: `/about/cits` describes CITS from a CAISS point of view, using only facts from the CITS page and the FG-TIDA ToR (full name, purpose, ITU-T hosting, who takes part, the Global ITS Communication Standards Database), quotes the ToR sentence naming CITS, links back to the CITS site, its ToR and its standards database, and is linked from `/about`.
+- [x] ISC-107: `/about/cits` describes CITS from a CAITS point of view, using only facts from the CITS page and the FG-TIDA ToR (full name, purpose, ITU-T hosting, who takes part, the Global ITS Communication Standards Database), quotes the ToR sentence naming CITS, links back to the CITS site, its ToR and its standards database, and is linked from `/about`.
 - [x] ISC-108: `/about` links each how-to page by name, not only the index.
-- [x] ISC-110: `/about` has a software supply chain section (plan F10) that names the SBOM and the AIBOM, says the site is built with AI help (LifeOS, Claude Code, and the Claude models Opus, Sonnet and Haiku) and that Duncan Sparrell directs the work (no claim of a review step the record does not show), ties the lists to the group's own trust and identity questions, says how a reader will check them (SBOM in CycloneDX, linked from the footer and each release; AIBOM format still open), and says neither list is published yet, with no link to either until it exists (Duncan, 2026-12-04: "add the About paragraph").
+- [x] ISC-110: `/about` has a software supply chain section (plan F10) that says the site is built with AI help (LifeOS, Claude Code, and the Claude models Opus, Sonnet and Haiku) and that Duncan Sparrell directs the work (no claim of a review step the record does not show), ties the lists to trust and identity, and links the SBOM and AIBOM files and the supply-chain how-to (ISC-116) (Duncan, 2026-12-04: "add the About paragraph"; links only on About, never the footer).
 - [x] ISC-109: Anti: the app compiles with no warnings (`MIX_ENV=test mix compile --force --warnings-as-errors`), so a duplicated route or clause fails the check (acceptance miss, 2026-12-04: `/about/cits` route and `cits/2` each defined twice while all tests passed).
 - [x] ISC-106: Anti: the words "Open Telecom Platform" appear on no page except inside `/about`'s OTP history paragraph.
+
+### F8 · Software and AI bills of materials (phase 4; plan F10)
+Why: A reader can see what the site is built from, software and AI alike, and check it, which is the group's own question asked of itself.
+Reach: http://127.0.0.1:4000/about#supply-chain → links to the four BOM files
+
+- [x] ISC-111: `/howto/supply-chain` exists, is listed on `/howto`, and explains the SBOM and the AIBOM, both formats (CycloneDX 1.6; SPDX 2.3 for the SBOM and SPDX 3.0.1 with its AI profile for the AIBOM), that `mix bom` regenerates them, and how a reader checks them.
+- [x] ISC-112: `mix bom` writes `priv/static/bom/sbom.cdx.json`, `sbom.spdx.json`, `aibom.cdx.json` and `aibom.spdx.json`, and each is served at `/bom/<file>` with a JSON content type.
+- [x] ISC-113: Both SBOM files list every package in `mix.lock` that the production build uses, each with its locked version, so a stale SBOM fails the test.
+- [x] ISC-114: Each of the four files validates against its format's official JSON schema (vendored under `test/fixtures/schemas/`): `bun scripts/validate-boms.ts` exits 0.
+- [x] ISC-115: Both AIBOM files come from one source, `data/aibom.yaml`, and name the LifeOS harness, Claude Code, and the models claude-opus-5-5, claude-sonnet-5-5 and claude-haiku-5-5 (supplier Anthropic), each with what it did, taken from the session record (Opus: building and acceptance checks; Sonnet: some build turns; Haiku: reading source web pages).
+- [x] ISC-116: `/about#supply-chain` links all four files and `/howto/supply-chain`, says what each file is, and no longer says the lists are unpublished.
+- [x] ISC-117: Anti: no BOM link appears outside `/about` and the how-to page (Duncan, 2026-12-04: "just needed in about not on every webpage").
+- [x] ISC-118: Anti: "CAISS" appears on no page; the collaboration is CAITS, the Collaboration on AI Trust Standards (Duncan, 2026-12-04, pending Arnaud).
+- [ ] ISC-119: Every commit from F8 on carries a `Co-Authored-By` trailer naming the model that made it, so git records the AI part (plan F10, use case 051).
 
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
@@ -327,6 +341,15 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-107 | bash | CITS page sourced facts and links | pass | `mix test --only isc:107` | literal |  | liveness |
 | ISC-108 | bash | about links each how-to page | pass | `mix test --only isc:108` | literal |  | liveness |
 | ISC-110 | bash | about supply chain section, SBOM and AIBOM | pass | `mix test --only isc:110` | literal |  | liveness |
+| ISC-111 | bash | supply-chain how-to | pass | `mix test --only isc:111` | literal |  | liveness |
+| ISC-112 | bash | mix bom writes and serves four files | pass | `mix test --only isc:112` | literal |  | liveness |
+| ISC-113 | bash | SBOMs match mix.lock prod deps | pass | `mix test --only isc:113` | literal |  | integrity |
+| ISC-114 | bash | four BOMs schema-valid | exit 0 | `bun scripts/validate-boms.ts` | literal |  | integrity |
+| ISC-115 | bash | AIBOM names harness, tool, three models | pass | `mix test --only isc:115` | literal |  | liveness |
+| ISC-116 | bash | about links four files and how-to | pass | `mix test --only isc:116` | literal |  | liveness |
+| ISC-117 | bash | no BOM links outside about and how-to | pass | `mix test --only isc:117` | literal |  | integrity |
+| ISC-118 | bash | no CAISS on any page | pass | `mix test --only isc:118` | literal |  | integrity |
+| ISC-119 | bash | F8 commits carry Co-Authored-By | 0 missing | `bun scripts/check-trailers.ts` | literal |  | integrity |
 | ISC-109 | bash | compiles with no warnings | exit 0 | `MIX_ENV=test mix compile --force --warnings-as-errors` | literal |  | integrity |
 | ISC-106 | bash | Open Telecom Platform only in OTP history | pass | `mix test --only isc:106` | literal |  | integrity |
 | ISC-98 | bash | unknown howto slug is 404 | pass | `mix test --only isc:98` | literal |  | integrity |
@@ -370,6 +393,8 @@ teardown: kill the mix phx.server it launched
 
 ## Decisions
 
+- 2026-12-04 09:40: Plan F10 is ISA F8. Duncan: CAISS becomes CAITS, the Collaboration on AI Trust Standards, for now (Arnaud has not replied; issue #42 stays open). Both formats for each list: CycloneDX 1.6 for both; SPDX 2.3 for the SBOM (widest tool support) and SPDX 3.0.1 for the AIBOM, because only SPDX 3 has an AI profile. BOM links live on About and its how-to only, not the footer. The SBOM covers the production Hex packages from the `sbom` package's CycloneDX output; the SPDX SBOM is converted from it by `mix bom`. Schemas are vendored so the check runs offline. Version 0.3.0 → 0.4.0.
+
 - 2026-12-01 23:32: Inline citations in WG0-047/048 get derived keys from the primary source (e.g. `ITU-T X.1252 (04/2021), 6.9` → key `b-ITU-T X.1252`, edition `04/2021`, clause `6.9`), and the full inline citation is kept on the definition so nothing is lost. Citations the rule cannot key (NIST chains, dictionaries, law) go through a reviewed key map `import/keymap.yaml`, never a guess.
 - 2026-12-01 23:32: An identical definition (same source, clause and text) submitted in two contributions is stored once with both attributions, which is why attribution is a list (ISC-18, ISC-36).
 - 2026-12-01 23:32: Phoenix is generated in phase 1 with `--no-ecto --no-mailer` so the repo shape is fixed early; there is no database.
@@ -400,6 +425,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- F8 / plan F10 (2026-12-04): `mix bom` writes the four files; `bun scripts/validate-boms.ts` reports all four valid against the vendored CycloneDX 1.6, SPDX 2.3 and SPDX 3.0.1 schemas (ISC-114). The validator caught a real defect: the `sbom` package wrote yamerl's license as id "BSD 2-Clause", not an SPDX id; `mix bom` now moves such values to a license name. Tests for ISC-104, 107, 113, 116, 118 seen failing before the code; ISC-111, 112, 115 were written after their how-to and files (how-to first), so each was mutation-checked instead: dropping a package from the SPDX SBOM failed ISC-113, removing an AIBOM model failed ISC-115, moving a BOM file failed ISC-112, and removing `creationInfo` from the SPDX AIBOM made the validator exit 1 (ISC-114); files restored and revalidated. The first ISC-113 version used `Mix.Dep.Converger`, which changes the working directory and broke 4 async data tests; it now walks `mix.lock`. `mix test` 118 pass; warnings-as-errors compile exit 0; sobelow exit 0; deps.audit clean; scan-history 0 hits. `mix hex.audit` flagged yaml_elixir 2.12.2 (EEF-CVE-2026-140436, alias expansion, published before this run and present without F8's changes); updated to 2.13.0, the fixed version per OSV, then hex.audit clean, SBOM regenerated and revalidated. Live: /about, /howto/supply-chain and /bom/* serve 200 (JSON) at v0.4.0 after a server restart.
 
 - ISC-110 (2026-12-04): test seen failing (1 failed), then `mix test` 111 pass; `MIX_ENV=test mix compile --force --warnings-as-errors` exit 0; commit e734353 (`about_html/show.html.heex`, new `#supply-chain` section). Acceptance fail 2026-12-04 (fresh Opus, captures `scratchpad/f10acc/`): "A person reviews and approves every change" was my wording with no record behind it; also missing how a reader checks the lists and the tie to trust and identity. Fixed: now "The work is directed by Duncan Sparrell (sFractal Consulting)", a CycloneDX/footer/release line, a trust-and-identity paragraph, "Neither is published yet". Test tightened and seen failing, then `mix test` 111 pass, warnings-as-errors compile exit 0.
 - acceptance: pass 2026-12-04 (F10 About note; second fresh Opus pass, Interceptor and VerifyViewport at 1440 and 390; captures `scratchpad/about-1440-full.png`, `scratchpad/vv-about-1440.png`, `scratchpad/vv-about-390.png`). Its warnings applied after the pass, wording only: the footer and release placement is now "the plan is to", the group-speaking sentence no longer claims what the group asks, and a reader is told how to check (compare the SBOM with the published source). Re-verified: `mix test` 111 pass, compile exit 0, no sideways scroll at 1440 or 390.

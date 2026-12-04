@@ -41,12 +41,12 @@ defmodule FgtidaTerminologyWeb.AboutTest do
   end
 
   @tag isc: 104
-  test "ISC-104 about links CITS and names CAISS as a proposed work item", %{conn: conn} do
+  test "ISC-104 about links CITS and names CAITS as a proposed work item", %{conn: conn} do
     d = doc(conn, ~p"/about")
     assert "https://www.itu.int/en/ITU-T/extcoop/cits/Pages/default.aspx" in hrefs(d, "#wider a")
     w = text(d, "#wider")
-    assert w =~ "Collaboration on AI Systems Standards"
-    assert w =~ "CAISS"
+    assert w =~ "Collaboration on AI Trust Standards"
+    assert w =~ "CAITS"
     assert w =~ "Dispatch Committee"
     assert w =~ "proposed"
     refute w =~ "ITU runs"
@@ -88,7 +88,7 @@ defmodule FgtidaTerminologyWeb.AboutTest do
     t = text(d, "main")
     assert t =~ "Collaboration on Intelligent Transport Systems Communication Standards"
     assert t =~ "Global ITS Communication Standards Database"
-    assert t =~ "CAISS"
+    assert t =~ "CAITS"
 
     assert text(d, "#tor-quote") =~
              "The Focus Group will explore transforming into a Collaboration platform on Trust Management (e.g. similar to CITS)."
@@ -125,15 +125,132 @@ defmodule FgtidaTerminologyWeb.AboutTest do
           "Sonnet",
           "Haiku",
           "Duncan Sparrell",
-          "CycloneDX",
           "identity"
         ],
         do: assert(sc =~ w, "missing #{w}")
 
-    assert sc =~ "Neither is published yet"
     refute sc =~ "reviews and approves every change", "unsupported process claim"
+  end
 
-    refute Enum.any?(hrefs(d, "#supply-chain a"), &(&1 =~ ~r/bom/i)),
-           "links a BOM that does not exist"
+  @bom ~w(sbom.cdx.json sbom.spdx.json aibom.cdx.json aibom.spdx.json)
+  defp bom(file), do: Path.join("priv/static/bom", file) |> File.read!() |> Jason.decode!()
+
+  @tag isc: 111
+  test "ISC-111 the supply-chain how-to explains both lists, both formats and how to check",
+       %{conn: conn} do
+    d = doc(conn, ~p"/howto/supply-chain")
+    t = text(d, "main")
+
+    for w <- ["SBOM", "AIBOM", "CycloneDX 1.6", "SPDX 2.3", "SPDX 3.0.1", "mix bom", "mix.lock"],
+        do: assert(t =~ w, "missing #{w}")
+
+    assert text(d, "#how-to-check") != ""
+    assert "/howto/supply-chain" in hrefs(doc(conn, ~p"/howto"), "main a")
+  end
+
+  @tag isc: 112
+  test "ISC-112 the four BOM files exist and are served as JSON", %{conn: conn} do
+    for f <- @bom do
+      c = get(conn, "/bom/#{f}")
+      assert c.status == 200, f
+      assert [ct | _] = get_resp_header(c, "content-type")
+      assert ct =~ "json", f
+      assert is_map(Jason.decode!(c.resp_body))
+    end
+  end
+
+  @tag isc: 113
+  test "ISC-113 both SBOMs list every production package in mix.lock at its locked version" do
+    {lock, _} = Code.eval_file("mix.lock")
+
+    # Production packages: top-level deps not limited to dev/test, plus everything
+    # they need (non-optional), walked through mix.lock. No Mix.Dep calls, which
+    # change the working directory under other async tests.
+    top =
+      for d <- Mix.Project.config()[:deps],
+          opts = if(is_list(elem(d, tuple_size(d) - 1)), do: elem(d, tuple_size(d) - 1), else: []),
+          only = List.wrap(opts[:only]),
+          only == [] or :prod in only,
+          do: elem(d, 0)
+
+    needs = fn app ->
+      case lock[app] do
+        {:hex, _, _, _, _, ds, _, _} -> for {n, _, o} <- ds, !o[:optional], do: n
+        _ -> []
+      end
+    end
+
+    prod =
+      Stream.iterate({top, MapSet.new()}, fn {[h | t], seen} ->
+        if h in seen, do: {t, seen}, else: {needs.(h) ++ t, MapSet.put(seen, h)}
+      end)
+      |> Enum.find(fn {todo, _} -> todo == [] end)
+      |> elem(1)
+
+    want =
+      for {name, {:hex, pkg, version, _, _, _, _, _}} <- lock,
+          name in prod,
+          into: %{},
+          do: {to_string(pkg), version}
+
+    assert map_size(want) > 10
+    cdx = for c <- bom("sbom.cdx.json")["components"], into: %{}, do: {c["name"], c["version"]}
+
+    spdx =
+      for p <- bom("sbom.spdx.json")["packages"], into: %{}, do: {p["name"], p["versionInfo"]}
+
+    for {pkg, v} <- want do
+      assert cdx[pkg] == v, "CycloneDX SBOM: #{pkg} #{inspect(cdx[pkg])} != lock #{v}"
+      assert spdx[pkg] == v, "SPDX SBOM: #{pkg} #{inspect(spdx[pkg])} != lock #{v}"
+    end
+  end
+
+  @tag isc: 115
+  test "ISC-115 both AIBOMs name the harness, the tool and the three models with their roles" do
+    cdx = bom("aibom.cdx.json")["components"]
+    spdx = bom("aibom.spdx.json")["@graph"]
+
+    for v <- ~w(8.761.0 2.1.336 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5) do
+      c = Enum.find(cdx, &(&1["version"] == v))
+      assert c && c["description"] != "", "CycloneDX AIBOM missing #{v}"
+      p = Enum.find(spdx, &(&1["software_packageVersion"] == v))
+      assert p && p["description"] != "", "SPDX AIBOM missing #{v}"
+    end
+
+    models = Enum.filter(cdx, &(&1["type"] == "machine-learning-model"))
+    assert length(models) == 3
+    assert Enum.all?(models, &(&1["supplier"]["name"] == "Anthropic"))
+    assert Enum.count(spdx, &(&1["type"] == "ai_AIPackage")) == 3
+  end
+
+  @tag isc: 116
+  test "ISC-116 about links the four files and the how-to, and says they are published",
+       %{conn: conn} do
+    d = doc(conn, ~p"/about")
+    links = hrefs(d, "#supply-chain a")
+    for f <- @bom, do: assert("/bom/#{f}" in links, "missing #{f}")
+    assert "/howto/supply-chain" in links
+    sc = text(d, "#supply-chain")
+    refute sc =~ "not published", "still says unpublished"
+    for w <- ["CycloneDX", "SPDX"], do: assert(sc =~ w)
+  end
+
+  @tag isc: 117
+  test "ISC-117 no BOM link outside about and the supply-chain how-to", %{conn: conn} do
+    for path <- ["/", "/bibliography", "/howto", "/howto/versioning", "/about/cits"] do
+      d = doc(conn, path)
+      refute Enum.any?(hrefs(d, "a"), &(&1 =~ ~r{^/bom/})), "BOM link on #{path}"
+    end
+
+    refute Enum.any?(hrefs(doc(conn, ~p"/about"), "footer a"), &(&1 =~ ~r{^/bom/}))
+  end
+
+  @tag isc: 118
+  test "ISC-118 CAISS appears on no page", %{conn: conn} do
+    pages =
+      ["/", "/about", "/about/cits", "/howto"] ++
+        Enum.map(FgtidaTerminologyWeb.HowtoHTML.pages(), &"/howto/#{&1.slug}")
+
+    for p <- pages, do: refute(html(conn, p) =~ "CAISS", "CAISS on #{p}")
   end
 end

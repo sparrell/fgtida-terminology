@@ -28,6 +28,14 @@ defmodule FgtidaTerminologyWeb.HowtoHTML do
       title: "Who can read, propose and approve",
       summary: "Who may read the site, propose changes and approve them. Not yet agreed by WG0.",
       status: "proposed"
+    },
+    %{
+      slug: "supply-chain",
+      template: :supply_chain,
+      title: "What the site is built from: the SBOM and AIBOM",
+      summary:
+        "The software and the AI the site is built with, in CycloneDX and SPDX, and how to check them.",
+      status: "in use"
     }
   ]
 

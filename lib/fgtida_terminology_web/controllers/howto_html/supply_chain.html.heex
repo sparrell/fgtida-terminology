@@ -1,0 +1,61 @@
+<Layouts.app flash={@flash}>
+  <.howto_page page={@page}>
+    <p>
+      The site publishes two lists of what it is built from. Both are linked from the <a
+        href="/about#supply-chain"
+        class="link"
+      >About page</a>.
+    </p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li id="what-sbom">
+        <strong>SBOM</strong>
+        (software bill of materials): every software package the running site uses, with its
+        version, where it comes from, its checksum and its declared license.
+      </li>
+      <li id="what-aibom">
+        <strong>AIBOM</strong>
+        (AI bill of materials): the AI used to build and maintain the site (the harness, the tool
+        and each model) and what each one did.
+      </li>
+    </ul>
+
+    <h2 class="text-xl font-semibold">Two formats for each</h2>
+    <p id="formats">
+      Each list is published in both of the common formats, so it can be read by either family
+      of tools:
+    </p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>
+        <strong>CycloneDX 1.6</strong>
+        for both lists. Models are listed with the CycloneDX type <code>machine-learning-model</code>.
+      </li>
+      <li>
+        <strong>SPDX 2.3</strong>
+        for the SBOM, the version most SPDX tools read, and <strong>SPDX 3.0.1</strong>
+        for the AIBOM, because only SPDX 3 has a profile for AI.
+      </li>
+    </ul>
+
+    <h2 class="text-xl font-semibold">How they are made</h2>
+    <p id="regenerate">
+      One command, <code>mix bom</code>, writes all four files. The software list comes from the
+      project's locked dependencies, through the Erlang Ecosystem Foundation's <code>sbom</code>
+      tool. The AI list comes from one file, <code>data/aibom.yaml</code>, which is updated when
+      the AI in use changes. Each file is checked against its format's official schema before it
+      is published.
+    </p>
+
+    <h2 class="text-xl font-semibold">How to check them</h2>
+    <ul id="how-to-check" class="list-disc pl-6 space-y-2">
+      <li>Open any of the files with a CycloneDX or SPDX tool, or read them as plain JSON.</li>
+      <li>
+        Compare the SBOM with the project's lock file, <code>mix.lock</code>: each package and
+        version should match.
+      </li>
+      <li>
+        Compare the AIBOM with the commits: from version 0.4.0 on, each commit made with AI names
+        the model in a <code>Co-Authored-By</code> line.
+      </li>
+    </ul>
+  </.howto_page>
+</Layouts.app>

@@ -85,16 +85,29 @@
       Sonnet and Haiku. The work is directed by Duncan Sparrell (sFractal Consulting).
     </p>
     <p>
-      Both parts belong to its supply chain, so the site will publish two lists: a software bill of
-      materials (SBOM), naming the software packages it is built from and their versions, and an AI
-      bill of materials (AIBOM), naming the AI used to build and maintain it and what each did.
+      Both parts belong to its supply chain, so the site publishes two lists, each in the two
+      common formats:
     </p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>
+        <strong>SBOM</strong>
+        (software bill of materials), every software package the site uses, with its version:
+        <a href="/bom/sbom.cdx.json" class="link">CycloneDX</a>
+        · <a href="/bom/sbom.spdx.json" class="link">SPDX</a>
+      </li>
+      <li>
+        <strong>AIBOM</strong>
+        (AI bill of materials), the AI used to build and maintain the site and what each did:
+        <a href="/bom/aibom.cdx.json" class="link">CycloneDX</a>
+        · <a href="/bom/aibom.spdx.json" class="link">SPDX</a>
+      </li>
+    </ul>
     <p>
       For a site about trust and identity for humans and agentic AI, the lists answer a fitting
-      question: who, or what, made each part? The plan is to publish the SBOM in the CycloneDX
-      format and link it from the page footer and from each release, so a reader can compare it
-      with the published source code. The AIBOM format is still to be chosen. Neither is published yet; this section will
-      link them once they are.
+      question: who, or what, made each part? How they are made and how to check them is in <a
+        href="/howto/supply-chain"
+        class="link"
+      >the supply-chain how-to</a>.
     </p>
   </section>
 
@@ -108,13 +121,13 @@
         rel="noopener"
       >CITS</a>, the Collaboration on Intelligent Transport Systems Communication Standards, a forum where the standards
       bodies of that field coordinate their work. The FG-TIDA Terms of Reference name CITS as a
-      model. <a href="/about/cits" class="link">CITS seen from CAISS</a>
-      explains what CAISS could take from it.
+      model. <a href="/about/cits" class="link">CITS seen from CAITS</a>
+      explains what CAITS could take from it.
     </p>
     <p>
-      A new work item is proposed for an AI equivalent: <strong>CAISS</strong>, the Collaboration
-      on AI Systems Standards. It is to go to the Dispatch Committee and does not exist yet; this
-      page will link to it once it does. This site would then be the terminology part of CAISS,
+      A new work item is proposed for an AI equivalent: <strong>CAITS</strong>, the Collaboration
+      on AI Trust Standards. It is to go to the Dispatch Committee and does not exist yet; this
+      page will link to it once it does. This site would then be the terminology part of CAITS,
       holding the terms from the standards in its domain.
     </p>
   </section>

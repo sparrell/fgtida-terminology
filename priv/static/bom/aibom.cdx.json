@@ -1,0 +1,121 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "ai:lifeos",
+      "description": "The AI harness the work ran in. It holds the project's ideal-state criteria, routes work to models, and checks each change against those criteria before it is called done.",
+      "name": "LifeOS",
+      "properties": [
+        {
+          "name": "fgtida:aibom:kind",
+          "value": "harness"
+        }
+      ],
+      "type": "application",
+      "version": "8.761.0"
+    },
+    {
+      "bom-ref": "ai:claude-code",
+      "description": "The command-line tool that ran the models, edited the files and ran the tests.",
+      "name": "Claude Code",
+      "properties": [
+        {
+          "name": "fgtida:aibom:kind",
+          "value": "tool"
+        }
+      ],
+      "supplier": {
+        "name": "Anthropic"
+      },
+      "type": "application",
+      "version": "2.1.336"
+    },
+    {
+      "bom-ref": "ai:claude-opus-5-5",
+      "description": "Wrote most of the code and text, and ran the acceptance checks as separate, fresh agents that had not built the work.",
+      "name": "Claude Opus 5.5",
+      "properties": [
+        {
+          "name": "fgtida:aibom:kind",
+          "value": "model"
+        }
+      ],
+      "supplier": {
+        "name": "Anthropic"
+      },
+      "type": "machine-learning-model",
+      "version": "claude-opus-5-5"
+    },
+    {
+      "bom-ref": "ai:claude-sonnet-5-5",
+      "description": "Answered some turns of the building sessions.",
+      "name": "Claude Sonnet 5.5",
+      "properties": [
+        {
+          "name": "fgtida:aibom:kind",
+          "value": "model"
+        }
+      ],
+      "supplier": {
+        "name": "Anthropic"
+      },
+      "type": "machine-learning-model",
+      "version": "claude-sonnet-5-5"
+    },
+    {
+      "bom-ref": "ai:claude-haiku-5-5",
+      "description": "Read public web pages for facts used on the site.",
+      "name": "Claude Haiku 5.5",
+      "properties": [
+        {
+          "name": "fgtida:aibom:kind",
+          "value": "model"
+        }
+      ],
+      "supplier": {
+        "name": "Anthropic"
+      },
+      "type": "machine-learning-model",
+      "version": "claude-haiku-5-5"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "ai:lifeos",
+        "ai:claude-code",
+        "ai:claude-opus-5-5",
+        "ai:claude-sonnet-5-5",
+        "ai:claude-haiku-5-5"
+      ],
+      "ref": "site:fgtida_terminology"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      {
+        "name": "Duncan Sparrell"
+      }
+    ],
+    "component": {
+      "bom-ref": "site:fgtida_terminology",
+      "description": "FG-TIDA Terminology site",
+      "name": "fgtida_terminology",
+      "type": "application",
+      "version": "0.4.0"
+    },
+    "properties": [
+      {
+        "name": "fgtida:aibom:directed-by",
+        "value": "Duncan Sparrell (sFractal Consulting)"
+      }
+    ],
+    "supplier": {
+      "name": "sFractal Consulting"
+    },
+    "timestamp": "2026-12-04T00:00:00Z"
+  },
+  "serialNumber": "urn:uuid:6e789aab-2efe-4640-8d84-baafe0b49c69",
+  "specVersion": "1.6",
+  "version": 1
+}

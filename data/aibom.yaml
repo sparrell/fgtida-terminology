@@ -1,0 +1,45 @@
+# The AI used to build and maintain this site: the one source for both AIBOM
+# files (priv/static/bom/aibom.cdx.json and aibom.spdx.json), written by `mix bom`.
+# Each entry says what it did. Facts come from the session record of the work,
+# not from memory; update this file when the AI in use changes.
+recorded: "2026-12-04T00:00:00Z"
+directed_by:
+  name: Duncan Sparrell
+  organization: sFractal Consulting
+components:
+  - id: lifeos
+    kind: harness
+    name: LifeOS
+    version: "8.761.0"
+    role: >-
+      The AI harness the work ran in. It holds the project's ideal-state
+      criteria, routes work to models, and checks each change against those
+      criteria before it is called done.
+  - id: claude-code
+    kind: tool
+    name: Claude Code
+    version: "2.1.336"
+    supplier: Anthropic
+    role: >-
+      The command-line tool that ran the models, edited the files and ran the
+      tests.
+  - id: claude-opus-5-5
+    kind: model
+    name: Claude Opus 5.5
+    version: claude-opus-5-5
+    supplier: Anthropic
+    role: >-
+      Wrote most of the code and text, and ran the acceptance checks as
+      separate, fresh agents that had not built the work.
+  - id: claude-sonnet-5-5
+    kind: model
+    name: Claude Sonnet 5.5
+    version: claude-sonnet-5-5
+    supplier: Anthropic
+    role: Answered some turns of the building sessions.
+  - id: claude-haiku-5-5
+    kind: model
+    name: Claude Haiku 5.5
+    version: claude-haiku-5-5
+    supplier: Anthropic
+    role: Read public web pages for facts used on the site.

@@ -1,0 +1,2201 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "otp:component:dns_cluster:hex:7925560",
+      "cpe": "cpe:2.3:a:phoenixframework:dns_cluster:0.2.0:*:*:*:*:*:*:*",
+      "description": "Simple DNS clustering for distributed Elixir nodes",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/dns_cluster"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "ba6f1893411c69c01b9e8e8f772062535a4cf70f3f35bcc964a324078d8c8240"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/dns_cluster-0.2.0.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/dns_cluster"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba6f1893411c69c01b9e8e8f772062535a4cf70f3f35bcc964a324078d8c8240"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "dns_cluster",
+      "purl": "pkg:hex/dns_cluster@0.2.0?checksum=sha256:ba6f1893411c69c01b9e8e8f772062535a4cf70f3f35bcc964a324078d8c8240&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fdns_cluster-0.2.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fdns_cluster",
+      "scope": "required",
+      "type": "library",
+      "version": "0.2.0"
+    },
+    {
+      "bom-ref": "otp:component:telemetry_poller:hex:23626768",
+      "cpe": "cpe:2.3:a:beam-telemetry:telemetry_poller:1.3.0:*:*:*:*:*:*:*",
+      "description": "Periodically collect measurements and dispatch them as Telemetry events.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/beam-telemetry/telemetry_poller"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "51f18bed7128544a50f75897db9974436ea9bfba560420b646af27a9a9b35211"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/telemetry_poller-1.3.0.tar"
+        },
+        {
+          "comment": "docs",
+          "type": "documentation",
+          "url": "https://telemetry-poller.hexdocs.pm/1.3.0/"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/beam-telemetry/telemetry_poller"
+        },
+        {
+          "comment": "homepage",
+          "type": "website",
+          "url": "https://hex.pm/packages/telemetry_poller/1.3.0"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51f18bed7128544a50f75897db9974436ea9bfba560420b646af27a9a9b35211"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "telemetry_poller",
+      "purl": "pkg:hex/telemetry_poller@1.3.0?checksum=sha256:51f18bed7128544a50f75897db9974436ea9bfba560420b646af27a9a9b35211&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Ftelemetry_poller-1.3.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fbeam-telemetry%2Ftelemetry_poller",
+      "scope": "required",
+      "type": "library",
+      "version": "1.3.0"
+    },
+    {
+      "bom-ref": "otp:component:eex:otp:129852926",
+      "cpe": "cpe:2.3:a:elixir-lang:eex:1.20.5:*:*:*:*:*:*:*",
+      "description": "eex",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/elixir-lang/elixir.git#lib/eex"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/elixir-lang/elixir/archive/refs/tags/v1.20.5.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-lang/elixir"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://elixir-lang.org"
+        }
+      ],
+      "group": "elixir.stdlib",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "eex",
+      "purl": "pkg:otp/eex@1.20.5?download_url=https:%2F%2Fgithub.com%2Felixir-lang%2Felixir%2Farchive%2Frefs%2Ftags%2Fv1.20.5.zip&repository_url=https:%2F%2Fgithub.com%2Felixir-lang%2Felixir&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Felixir-lang%2Felixir.git#lib/eex",
+      "scope": "required",
+      "type": "library",
+      "version": "1.20.5"
+    },
+    {
+      "bom-ref": "otp:component:websock:hex:3898161",
+      "cpe": "cpe:2.3:a:phoenixframework:websock:0.5.3:*:*:*:*:*:*:*",
+      "description": "A specification for WebSocket connections",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/websock"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6105453d7fac22c712ad66fab1d45abdf049868f253cf719b625151460b8b453"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/websock-0.5.3.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/websock"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6105453d7fac22c712ad66fab1d45abdf049868f253cf719b625151460b8b453"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "websock",
+      "purl": "pkg:hex/websock@0.5.3?checksum=sha256:6105453d7fac22c712ad66fab1d45abdf049868f253cf719b625151460b8b453&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fwebsock-0.5.3.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fwebsock",
+      "scope": "required",
+      "type": "library",
+      "version": "0.5.3"
+    },
+    {
+      "bom-ref": "otp:component:daisyui:github:60701555",
+      "group": "saadeghi",
+      "name": "daisyui",
+      "purl": "pkg:github/saadeghi/daisyui@22ecff57f2c391b80a75617325748cf4d13fdf47?download_url=https:%2F%2Fgithub.com%2Fsaadeghi%2Fdaisyui%2Farchive%2F22ecff57f2c391b80a75617325748cf4d13fdf47.tar.gz&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Fsaadeghi%2Fdaisyui.git",
+      "scope": "required",
+      "type": "library",
+      "version": "22ecff57f2c391b80a75617325748cf4d13fdf47"
+    },
+    {
+      "bom-ref": "otp:component:phoenix_live_dashboard:hex:55828976",
+      "cpe": "cpe:2.3:a:phoenixframework:phoenix_live_dashboard:0.8.7:*:*:*:*:*:*:*",
+      "description": "Real-time performance dashboard for Phoenix",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_live_dashboard"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3a8625cab39ec261d48a13b7468dc619c0ede099601b084e343968309bd4d7d7"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/phoenix_live_dashboard-0.8.7.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_live_dashboard"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a8625cab39ec261d48a13b7468dc619c0ede099601b084e343968309bd4d7d7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "phoenix_live_dashboard",
+      "purl": "pkg:hex/phoenix_live_dashboard@0.8.7?checksum=sha256:3a8625cab39ec261d48a13b7468dc619c0ede099601b084e343968309bd4d7d7&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix_live_dashboard-0.8.7.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix_live_dashboard",
+      "scope": "required",
+      "type": "library",
+      "version": "0.8.7"
+    },
+    {
+      "bom-ref": "otp:component:cc_precompiler:hex:79881853",
+      "cpe": "cpe:2.3:a:cocoa-xu:cc_precompiler:0.1.11:*:*:*:*:*:*:*",
+      "description": "NIF library Precompiler that uses C/C++ (cross-)compiler.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/cocoa-xu/cc_precompiler"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3427232caf0835f94680e5bcf082408a70b48ad68a5f5c0b02a3bea9f3a075b9"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/cc_precompiler-0.1.11.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://github.com/cocoa-xu/cc_precompiler/blob/v0.1.11/CHANGELOG.md"
+        },
+        {
+          "comment": "docs",
+          "type": "documentation",
+          "url": "https://cc-precompiler.hexdocs.pm/0.1.11/"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/cocoa-xu/cc_precompiler"
+        },
+        {
+          "comment": "homepage",
+          "type": "website",
+          "url": "https://hex.pm/packages/cc_precompiler/0.1.11"
+        },
+        {
+          "comment": "precompilation guide",
+          "type": "other",
+          "url": "https://github.com/cocoa-xu/cc_precompiler/blob/v0.1.11/PRECOMPILATION_GUIDE.md"
+        },
+        {
+          "comment": "readme",
+          "type": "other",
+          "url": "https://github.com/cocoa-xu/cc_precompiler/blob/v0.1.11/README.md"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3427232caf0835f94680e5bcf082408a70b48ad68a5f5c0b02a3bea9f3a075b9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "cc_precompiler",
+      "purl": "pkg:hex/cc_precompiler@0.1.11?checksum=sha256:3427232caf0835f94680e5bcf082408a70b48ad68a5f5c0b02a3bea9f3a075b9&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fcc_precompiler-0.1.11.tar&vcs_url=https:%2F%2Fgithub.com%2Fcocoa-xu%2Fcc_precompiler",
+      "scope": "required",
+      "type": "library",
+      "version": "0.1.11"
+    },
+    {
+      "bom-ref": "otp:component:tailwind:hex:114449058",
+      "cpe": "cpe:2.3:a:phoenixframework:tailwind:0.5.2:*:*:*:*:*:*:*",
+      "description": "Mix tasks for installing and invoking tailwind",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/tailwind"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e0e5fd9799fb9231b97e52ce074d9ff509043d1946713a71fbc608e81eff7e66"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/tailwind-0.5.2.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/tailwind"
+        },
+        {
+          "comment": "tailwind",
+          "type": "other",
+          "url": "https://tailwindcss.com"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0e5fd9799fb9231b97e52ce074d9ff509043d1946713a71fbc608e81eff7e66"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "tailwind",
+      "purl": "pkg:hex/tailwind@0.5.2?checksum=sha256:e0e5fd9799fb9231b97e52ce074d9ff509043d1946713a71fbc608e81eff7e66&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Ftailwind-0.5.2.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Ftailwind",
+      "scope": "required",
+      "type": "library",
+      "version": "0.5.2"
+    },
+    {
+      "bom-ref": "otp:component:ssl:otp:98559392",
+      "cpe": "cpe:2.3:a:erlang:ssl:11.7.9:*:*:*:*:*:*:*",
+      "description": "Erlang/OTP SSL application",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/ssl"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "ssl",
+      "purl": "pkg:otp/ssl@11.7.9?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/ssl",
+      "scope": "required",
+      "type": "library",
+      "version": "11.7.9"
+    },
+    {
+      "bom-ref": "otp:component:plug:hex:73932474",
+      "cpe": "cpe:2.3:a:elixir-plug:plug:1.20.4:*:*:*:*:*:*:*",
+      "description": "Compose web applications with functions",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/elixir-plug/plug"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "96ee42c0b8b35bcb14e3e65afb85abe9bb7745a8576e8c602802bbb01e5acf72"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/plug-1.20.4.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://github.com/elixir-plug/plug/blob/main/CHANGELOG.md"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-plug/plug"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "96ee42c0b8b35bcb14e3e65afb85abe9bb7745a8576e8c602802bbb01e5acf72"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "plug",
+      "purl": "pkg:hex/plug@1.20.4?checksum=sha256:96ee42c0b8b35bcb14e3e65afb85abe9bb7745a8576e8c602802bbb01e5acf72&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fplug-1.20.4.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-plug%2Fplug",
+      "scope": "required",
+      "type": "library",
+      "version": "1.20.4"
+    },
+    {
+      "bom-ref": "otp:component:logger:otp:75914615",
+      "cpe": "cpe:2.3:a:elixir-lang:logger:1.20.5:*:*:*:*:*:*:*",
+      "description": "logger",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/elixir-lang/elixir.git#lib/logger"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/elixir-lang/elixir/archive/refs/tags/v1.20.5.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-lang/elixir"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://elixir-lang.org"
+        }
+      ],
+      "group": "elixir.stdlib",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "logger",
+      "purl": "pkg:otp/logger@1.20.5?download_url=https:%2F%2Fgithub.com%2Felixir-lang%2Felixir%2Farchive%2Frefs%2Ftags%2Fv1.20.5.zip&repository_url=https:%2F%2Fgithub.com%2Felixir-lang%2Felixir&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Felixir-lang%2Felixir.git#lib/logger",
+      "scope": "required",
+      "type": "library",
+      "version": "1.20.5"
+    },
+    {
+      "bom-ref": "otp:component:phoenix_html:hex:19175624",
+      "cpe": "cpe:2.3:a:phoenixframework:phoenix_html:4.4.0:*:*:*:*:*:*:*",
+      "description": "Phoenix view functions for working with HTML templates",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_html"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "94832038da7ab8f86d4c0d36f7797a269fd06fe611f25c69f55108c075505228"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/phoenix_html-4.4.0.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://hexdocs.pm/phoenix_html/changelog.html"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_html"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94832038da7ab8f86d4c0d36f7797a269fd06fe611f25c69f55108c075505228"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "phoenix_html",
+      "purl": "pkg:hex/phoenix_html@4.4.0?checksum=sha256:94832038da7ab8f86d4c0d36f7797a269fd06fe611f25c69f55108c075505228&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix_html-4.4.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix_html",
+      "scope": "required",
+      "type": "library",
+      "version": "4.4.0"
+    },
+    {
+      "bom-ref": "otp:component:yamerl:hex:60235696",
+      "cpe": "cpe:2.3:a:yakaz:yamerl:0.10.0:*:*:*:*:*:*:*",
+      "description": "YAML 1.2 and JSON parser in pure Erlang",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/yakaz/yamerl"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "346adb2963f1051dc837a2364e4acf6eb7d80097c0f53cbdc3046ec8ec4b4e6e"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/yamerl-0.10.0.tar"
+        },
+        {
+          "comment": "docs",
+          "type": "documentation",
+          "url": "https://yamerl.hexdocs.pm/0.10.0/"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/yakaz/yamerl"
+        },
+        {
+          "comment": "homepage",
+          "type": "website",
+          "url": "https://hex.pm/packages/yamerl/0.10.0"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "346adb2963f1051dc837a2364e4acf6eb7d80097c0f53cbdc3046ec8ec4b4e6e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "name": "BSD 2-Clause"
+          }
+        }
+      ],
+      "name": "yamerl",
+      "purl": "pkg:hex/yamerl@0.10.0?checksum=sha256:346adb2963f1051dc837a2364e4acf6eb7d80097c0f53cbdc3046ec8ec4b4e6e&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fyamerl-0.10.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fyakaz%2Fyamerl",
+      "scope": "required",
+      "type": "library",
+      "version": "0.10.0"
+    },
+    {
+      "bom-ref": "otp:component:elixir:otp:62794086",
+      "cpe": "cpe:2.3:a:elixir-lang:elixir:1.20.5:*:*:*:*:*:*:*",
+      "description": "elixir",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/elixir-lang/elixir.git#lib/elixir"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/elixir-lang/elixir/archive/refs/tags/v1.20.5.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-lang/elixir"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://elixir-lang.org"
+        }
+      ],
+      "group": "elixir.stdlib",
+      "licenses": [
+        {
+          "acknowledgement": "declared",
+          "expression": "Apache-2.0 AND LicenseRef-scancode-unicode"
+        }
+      ],
+      "name": "elixir",
+      "purl": "pkg:otp/elixir@1.20.5?download_url=https:%2F%2Fgithub.com%2Felixir-lang%2Felixir%2Farchive%2Frefs%2Ftags%2Fv1.20.5.zip&repository_url=https:%2F%2Fgithub.com%2Felixir-lang%2Felixir&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Felixir-lang%2Felixir.git#lib/elixir",
+      "scope": "required",
+      "type": "library",
+      "version": "1.20.5"
+    },
+    {
+      "bom-ref": "otp:component:phoenix_live_view:hex:15243484",
+      "cpe": "cpe:2.3:a:phoenixframework:phoenix_live_view:1.2.15:*:*:*:*:*:*:*",
+      "description": "Rich, real-time user experiences with server-rendered HTML\n",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_live_view"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "06de7d327a964c81e93a4d64f67088852bf3512f30c04af563101feaac1deaf1"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/phoenix_live_view-1.2.15.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://phoenix-live-view.hexdocs.pm/changelog.html"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_live_view"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "06de7d327a964c81e93a4d64f67088852bf3512f30c04af563101feaac1deaf1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "phoenix_live_view",
+      "purl": "pkg:hex/phoenix_live_view@1.2.15?checksum=sha256:06de7d327a964c81e93a4d64f67088852bf3512f30c04af563101feaac1deaf1&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix_live_view-1.2.15.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix_live_view",
+      "scope": "required",
+      "type": "library",
+      "version": "1.2.15"
+    },
+    {
+      "bom-ref": "otp:component:phoenix:hex:74954488",
+      "cpe": "cpe:2.3:a:phoenixframework:phoenix:1.8.17:*:*:*:*:*:*:*",
+      "description": "Peace of mind from prototype to production",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "21fd4d6a33c6af4e86b95156a49815a59140c2ba4ef8cf19565dbb7be881633e"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/phoenix-1.8.17.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://phoenix.hexdocs.pm/changelog.html"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "21fd4d6a33c6af4e86b95156a49815a59140c2ba4ef8cf19565dbb7be881633e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "phoenix",
+      "purl": "pkg:hex/phoenix@1.8.17?checksum=sha256:21fd4d6a33c6af4e86b95156a49815a59140c2ba4ef8cf19565dbb7be881633e&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix-1.8.17.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix",
+      "scope": "required",
+      "type": "library",
+      "version": "1.8.17"
+    },
+    {
+      "bom-ref": "otp:component:kernel:otp:92391947",
+      "cpe": "cpe:2.3:a:erlang:kernel:11.0.4:*:*:*:*:*:*:*",
+      "description": "ERTS  CXC 138 10",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/kernel"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "kernel",
+      "purl": "pkg:otp/kernel@11.0.4?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/kernel",
+      "scope": "required",
+      "type": "library",
+      "version": "11.0.4"
+    },
+    {
+      "bom-ref": "otp:component:esbuild:hex:70584613",
+      "cpe": "cpe:2.3:a:phoenixframework:esbuild:0.10.1:*:*:*:*:*:*:*",
+      "description": "Mix tasks for installing and invoking esbuild",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/esbuild"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "890f251330052dcacafa40c409769e7c42e3876fb0ae450707bde831be7b34ea"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/esbuild-0.10.1.tar"
+        },
+        {
+          "comment": "esbuild",
+          "type": "other",
+          "url": "https://esbuild.github.io"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/esbuild"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "890f251330052dcacafa40c409769e7c42e3876fb0ae450707bde831be7b34ea"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "esbuild",
+      "purl": "pkg:hex/esbuild@0.10.1?checksum=sha256:890f251330052dcacafa40c409769e7c42e3876fb0ae450707bde831be7b34ea&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fesbuild-0.10.1.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fesbuild",
+      "scope": "required",
+      "type": "library",
+      "version": "0.10.1"
+    },
+    {
+      "bom-ref": "otp:component:expo:hex:7969589",
+      "cpe": "cpe:2.3:a:elixir-gettext:expo:1.1.1:*:*:*:*:*:*:*",
+      "description": "Low-level Gettext file handling (.po/.pot/.mo file writer and parser)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/elixir-gettext/expo"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5fb308b9cb359ae200b7e23d37c76978673aa1b06e2b3075d814ce12c5811640"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/expo-1.1.1.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://github.com/elixir-gettext/expo/blob/main/CHANGELOG.md"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-gettext/expo"
+        },
+        {
+          "comment": "issues",
+          "type": "issue-tracker",
+          "url": "https://github.com/elixir-gettext/expo/issues"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5fb308b9cb359ae200b7e23d37c76978673aa1b06e2b3075d814ce12c5811640"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "expo",
+      "purl": "pkg:hex/expo@1.1.1?checksum=sha256:5fb308b9cb359ae200b7e23d37c76978673aa1b06e2b3075d814ce12c5811640&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fexpo-1.1.1.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-gettext%2Fexpo",
+      "scope": "required",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "bom-ref": "otp:component:elixir_make:hex:17116915",
+      "cpe": "cpe:2.3:a:elixir-lang:elixir_make:0.10.1:*:*:*:*:*:*:*",
+      "description": "A Make compiler for Mix",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/elixir-lang/elixir_make"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "ce1eaa234bc87f0279718e793fd6f8ad35b4e8ee8d412329e3879eee8d40adba"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/elixir_make-0.10.1.tar"
+        },
+        {
+          "comment": "docs",
+          "type": "documentation",
+          "url": "https://elixir-make.hexdocs.pm/0.10.1/"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-lang/elixir_make"
+        },
+        {
+          "comment": "homepage",
+          "type": "website",
+          "url": "https://hex.pm/packages/elixir_make/0.10.1"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce1eaa234bc87f0279718e793fd6f8ad35b4e8ee8d412329e3879eee8d40adba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "elixir_make",
+      "purl": "pkg:hex/elixir_make@0.10.1?checksum=sha256:ce1eaa234bc87f0279718e793fd6f8ad35b4e8ee8d412329e3879eee8d40adba&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Felixir_make-0.10.1.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-lang%2Felixir_make",
+      "scope": "required",
+      "type": "library",
+      "version": "0.10.1"
+    },
+    {
+      "bom-ref": "otp:component:heroicons:github:82475738",
+      "group": "tailwindlabs",
+      "name": "heroicons",
+      "purl": "pkg:github/tailwindlabs/heroicons@0435d4ca364a608cc75e2f8683d374e55abbae26?download_url=https:%2F%2Fgithub.com%2Ftailwindlabs%2Fheroicons%2Farchive%2F0435d4ca364a608cc75e2f8683d374e55abbae26.tar.gz&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ftailwindlabs%2Fheroicons.git",
+      "scope": "required",
+      "type": "library",
+      "version": "0435d4ca364a608cc75e2f8683d374e55abbae26"
+    },
+    {
+      "bom-ref": "otp:component:phoenix_template:hex:7685138",
+      "cpe": "cpe:2.3:a:phoenixframework:phoenix_template:1.1.0:*:*:*:*:*:*:*",
+      "description": "Template rendering for Phoenix",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_template"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "eba70070de79b2c3501ef205a74a69f98ab352f3785aa15da9ed161f9fe0fd5d"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/phoenix_template-1.1.0.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_template"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eba70070de79b2c3501ef205a74a69f98ab352f3785aa15da9ed161f9fe0fd5d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "phoenix_template",
+      "purl": "pkg:hex/phoenix_template@1.1.0?checksum=sha256:eba70070de79b2c3501ef205a74a69f98ab352f3785aa15da9ed161f9fe0fd5d&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix_template-1.1.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix_template",
+      "scope": "required",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "otp:component:fine:hex:119597386",
+      "cpe": "cpe:2.3:a:elixir-nx:fine:0.2.0:*:*:*:*:*:*:*",
+      "description": "C++ library enabling more ergonomic NIFs, tailored to Elixir",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/elixir-nx/fine"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6f69a9e8dadbfd017b27f611b000362870683ae65f28aec904f36ec4c5058db5"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/fine-0.2.0.tar"
+        },
+        {
+          "comment": "docs",
+          "type": "documentation",
+          "url": "https://fine.hexdocs.pm/0.2.0/"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-nx/fine"
+        },
+        {
+          "comment": "homepage",
+          "type": "website",
+          "url": "https://hex.pm/packages/fine/0.2.0"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6f69a9e8dadbfd017b27f611b000362870683ae65f28aec904f36ec4c5058db5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "fine",
+      "purl": "pkg:hex/fine@0.2.0?checksum=sha256:6f69a9e8dadbfd017b27f611b000362870683ae65f28aec904f36ec4c5058db5&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Ffine-0.2.0.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-nx%2Ffine",
+      "scope": "required",
+      "type": "library",
+      "version": "0.2.0"
+    },
+    {
+      "bom-ref": "otp:component:telemetry_metrics:hex:37479828",
+      "cpe": "cpe:2.3:a:beam-telemetry:telemetry_metrics:1.2.0:*:*:*:*:*:*:*",
+      "description": "Provides a common interface for defining metrics based on Telemetry events.\n",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/beam-telemetry/telemetry_metrics"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "71dde12fc29b58b9c77ec17ec319109e5ca848d010fc1965ed4463bba1837c07"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/telemetry_metrics-1.2.0.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/beam-telemetry/telemetry_metrics"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "71dde12fc29b58b9c77ec17ec319109e5ca848d010fc1965ed4463bba1837c07"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "telemetry_metrics",
+      "purl": "pkg:hex/telemetry_metrics@1.2.0?checksum=sha256:71dde12fc29b58b9c77ec17ec319109e5ca848d010fc1965ed4463bba1837c07&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Ftelemetry_metrics-1.2.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fbeam-telemetry%2Ftelemetry_metrics",
+      "scope": "required",
+      "type": "library",
+      "version": "1.2.0"
+    },
+    {
+      "bom-ref": "otp:component:yaml_elixir:hex:51247833",
+      "cpe": "cpe:2.3:a:kamillelonek:yaml_elixir:2.13.0:*:*:*:*:*:*:*",
+      "description": "YAML parser for Elixir based on native Erlang implementation.\n",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/KamilLelonek/yaml-elixir"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "43baada644fc8123a77d63b46adebe60071c30d954a9c175d6f9c7a0c1db2868"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/yaml_elixir-2.13.0.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/KamilLelonek/yaml-elixir"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "43baada644fc8123a77d63b46adebe60071c30d954a9c175d6f9c7a0c1db2868"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "yaml_elixir",
+      "purl": "pkg:hex/yaml_elixir@2.13.0?checksum=sha256:43baada644fc8123a77d63b46adebe60071c30d954a9c175d6f9c7a0c1db2868&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fyaml_elixir-2.13.0.tar&vcs_url=https:%2F%2Fgithub.com%2FKamilLelonek%2Fyaml-elixir",
+      "scope": "required",
+      "type": "library",
+      "version": "2.13.0"
+    },
+    {
+      "bom-ref": "otp:component:hpax:hex:55468305",
+      "cpe": "cpe:2.3:a:elixir-mint:hpax:1.1.0:*:*:*:*:*:*:*",
+      "description": "Implementation of the HPACK protocol (RFC 7541) for Elixir",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/elixir-mint/hpax"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0b8d0f05832f55571d65ac720f79bf8994138ffbb133209dc4685eae0ad456a8"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/hpax-1.1.0.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-mint/hpax"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b8d0f05832f55571d65ac720f79bf8994138ffbb133209dc4685eae0ad456a8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "hpax",
+      "purl": "pkg:hex/hpax@1.1.0?checksum=sha256:0b8d0f05832f55571d65ac720f79bf8994138ffbb133209dc4685eae0ad456a8&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fhpax-1.1.0.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-mint%2Fhpax",
+      "scope": "required",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "otp:component:crypto:otp:110435755",
+      "cpe": "cpe:2.3:a:erlang:crypto:5.10.1:*:*:*:*:*:*:*",
+      "description": "CRYPTO",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/crypto"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "crypto",
+      "purl": "pkg:otp/crypto@5.10.1?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/crypto",
+      "scope": "required",
+      "type": "library",
+      "version": "5.10.1"
+    },
+    {
+      "bom-ref": "otp:component:bandit:hex:15941008",
+      "cpe": "cpe:2.3:a:mtrudel:bandit:1.15.0:*:*:*:*:*:*:*",
+      "description": "A pure-Elixir HTTP server built for Plug & WebSock apps",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mtrudel/bandit"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e3b29c4a5107f4bf7dfaa263c50b9b97ddcc132622197c110e2e10a921641c44"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/bandit-1.15.0.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://bandit.hexdocs.pm/changelog.html"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/mtrudel/bandit"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3b29c4a5107f4bf7dfaa263c50b9b97ddcc132622197c110e2e10a921641c44"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "bandit",
+      "purl": "pkg:hex/bandit@1.15.0?checksum=sha256:e3b29c4a5107f4bf7dfaa263c50b9b97ddcc132622197c110e2e10a921641c44&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fbandit-1.15.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fmtrudel%2Fbandit",
+      "scope": "required",
+      "type": "library",
+      "version": "1.15.0"
+    },
+    {
+      "bom-ref": "otp:component:plug_crypto:hex:104705603",
+      "cpe": "cpe:2.3:a:elixir-plug:plug_crypto:2.2.1:*:*:*:*:*:*:*",
+      "description": "Crypto-related functionality for the web",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/elixir-plug/plug_crypto"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4417ccbd8f85e627321cd07d2ab9c4b621f1fd883b9905af241f9b4b780b94b6"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/plug_crypto-2.2.1.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-plug/plug_crypto"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4417ccbd8f85e627321cd07d2ab9c4b621f1fd883b9905af241f9b4b780b94b6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "plug_crypto",
+      "purl": "pkg:hex/plug_crypto@2.2.1?checksum=sha256:4417ccbd8f85e627321cd07d2ab9c4b621f1fd883b9905af241f9b4b780b94b6&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fplug_crypto-2.2.1.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-plug%2Fplug_crypto",
+      "scope": "required",
+      "type": "library",
+      "version": "2.2.1"
+    },
+    {
+      "bom-ref": "otp:component:runtime_tools:otp:94855964",
+      "cpe": "cpe:2.3:a:erlang:runtime_tools:2.5:*:*:*:*:*:*:*",
+      "description": "RUNTIME_TOOLS",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/runtime_tools"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "runtime_tools",
+      "purl": "pkg:otp/runtime_tools@2.5?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/runtime_tools",
+      "scope": "required",
+      "type": "library",
+      "version": "2.5"
+    },
+    {
+      "bom-ref": "otp:component:jason:hex:102454825",
+      "cpe": "cpe:2.3:a:michalmuskala:jason:1.4.5:*:*:*:*:*:*:*",
+      "description": "A blazing fast JSON parser and generator in pure Elixir.\n",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/michalmuskala/jason"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b0c823996102bcd0239b3c2444eb00409b72f6a140c1950bc8b457d836b30684"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/jason-1.4.5.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/michalmuskala/jason"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b0c823996102bcd0239b3c2444eb00409b72f6a140c1950bc8b457d836b30684"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "jason",
+      "purl": "pkg:hex/jason@1.4.5?checksum=sha256:b0c823996102bcd0239b3c2444eb00409b72f6a140c1950bc8b457d836b30684&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fjason-1.4.5.tar&vcs_url=https:%2F%2Fgithub.com%2Fmichalmuskala%2Fjason",
+      "scope": "required",
+      "type": "library",
+      "version": "1.4.5"
+    },
+    {
+      "bom-ref": "otp:component:phoenix_pubsub:hex:11491982",
+      "cpe": "cpe:2.3:a:phoenixframework:phoenix_pubsub:2.4.1:*:*:*:*:*:*:*",
+      "description": "Distributed PubSub and Presence platform",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_pubsub"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "352fba7a87bf61395b6e97da66944ad9b1bfe5459e5981039f60d68270bd9700"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/phoenix_pubsub-2.4.1.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/phoenix_pubsub"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "352fba7a87bf61395b6e97da66944ad9b1bfe5459e5981039f60d68270bd9700"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "phoenix_pubsub",
+      "purl": "pkg:hex/phoenix_pubsub@2.4.1?checksum=sha256:352fba7a87bf61395b6e97da66944ad9b1bfe5459e5981039f60d68270bd9700&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix_pubsub-2.4.1.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix_pubsub",
+      "scope": "required",
+      "type": "library",
+      "version": "2.4.1"
+    },
+    {
+      "bom-ref": "otp:component:stdlib:otp:73596104",
+      "cpe": "cpe:2.3:a:erlang:stdlib:8.1.2:*:*:*:*:*:*:*",
+      "description": "ERTS  CXC 138 10",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/stdlib"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "stdlib",
+      "purl": "pkg:otp/stdlib@8.1.2?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/stdlib",
+      "scope": "required",
+      "type": "library",
+      "version": "8.1.2"
+    },
+    {
+      "bom-ref": "otp:component:websock_adapter:hex:120639749",
+      "cpe": "cpe:2.3:a:phoenixframework:websock_adapter:0.7.2:*:*:*:*:*:*:*",
+      "description": "A set of WebSock adapters for common web servers",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/websock_adapter"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "f9e80710008783864177c81e9d8418d05769ce10a26e9e538f5ed72e283f7358"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/websock_adapter-0.7.2.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/phoenixframework/websock_adapter"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f9e80710008783864177c81e9d8418d05769ce10a26e9e538f5ed72e283f7358"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "websock_adapter",
+      "purl": "pkg:hex/websock_adapter@0.7.2?checksum=sha256:f9e80710008783864177c81e9d8418d05769ce10a26e9e538f5ed72e283f7358&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fwebsock_adapter-0.7.2.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fwebsock_adapter",
+      "scope": "required",
+      "type": "library",
+      "version": "0.7.2"
+    },
+    {
+      "bom-ref": "otp:component:mime:hex:25825086",
+      "cpe": "cpe:2.3:a:elixir-plug:mime:2.0.7:*:*:*:*:*:*:*",
+      "description": "A MIME type module for Elixir",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/elixir-plug/mime"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/mime-2.0.7.tar"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-plug/mime"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "mime",
+      "purl": "pkg:hex/mime@2.0.7?checksum=sha256:6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fmime-2.0.7.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-plug%2Fmime",
+      "scope": "required",
+      "type": "library",
+      "version": "2.0.7"
+    },
+    {
+      "bom-ref": "otp:component:public_key:otp:65801676",
+      "cpe": "cpe:2.3:a:erlang:public_key:1.21.9:*:*:*:*:*:*:*",
+      "description": "Public key infrastructure",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/public_key"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "public_key",
+      "purl": "pkg:otp/public_key@1.21.9?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/public_key",
+      "scope": "required",
+      "type": "library",
+      "version": "1.21.9"
+    },
+    {
+      "bom-ref": "otp:component:telemetry:hex:23514697",
+      "cpe": "cpe:2.3:a:beam-telemetry:telemetry:1.4.3:*:*:*:*:*:*:*",
+      "description": "Dynamic dispatching library for metrics and instrumentations",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/beam-telemetry/telemetry"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "17a63581cf2e832a238287f5fe6811e8ca1f333249f1376ad653164a3c4770d4"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/telemetry-1.4.3.tar"
+        },
+        {
+          "comment": "docs",
+          "type": "documentation",
+          "url": "https://telemetry.hexdocs.pm/1.4.3/"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/beam-telemetry/telemetry"
+        },
+        {
+          "comment": "homepage",
+          "type": "website",
+          "url": "https://hex.pm/packages/telemetry/1.4.3"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "17a63581cf2e832a238287f5fe6811e8ca1f333249f1376ad653164a3c4770d4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "telemetry",
+      "purl": "pkg:hex/telemetry@1.4.3?checksum=sha256:17a63581cf2e832a238287f5fe6811e8ca1f333249f1376ad653164a3c4770d4&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Ftelemetry-1.4.3.tar&vcs_url=https:%2F%2Fgithub.com%2Fbeam-telemetry%2Ftelemetry",
+      "scope": "required",
+      "type": "library",
+      "version": "1.4.3"
+    },
+    {
+      "bom-ref": "otp:component:compiler:otp:7941463",
+      "cpe": "cpe:2.3:a:erlang:compiler:10.0.8:*:*:*:*:*:*:*",
+      "description": "ERTS  CXC 138 10",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/compiler"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "compiler",
+      "purl": "pkg:otp/compiler@10.0.8?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/compiler",
+      "scope": "required",
+      "type": "library",
+      "version": "10.0.8"
+    },
+    {
+      "bom-ref": "otp:component:gettext:hex:61568644",
+      "cpe": "cpe:2.3:a:elixir-gettext:gettext:1.0.2:*:*:*:*:*:*:*",
+      "description": "Internationalization and localization through gettext",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/elixir-gettext/gettext"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "eab805501886802071ad290714515c8c4a17196ea76e5afc9d06ca85fb1bfeb3"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/gettext-1.0.2.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://github.com/elixir-gettext/gettext/blob/main/CHANGELOG.md"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/elixir-gettext/gettext"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eab805501886802071ad290714515c8c4a17196ea76e5afc9d06ca85fb1bfeb3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "gettext",
+      "purl": "pkg:hex/gettext@1.0.2?checksum=sha256:eab805501886802071ad290714515c8c4a17196ea76e5afc9d06ca85fb1bfeb3&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fgettext-1.0.2.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-gettext%2Fgettext",
+      "scope": "required",
+      "type": "library",
+      "version": "1.0.2"
+    },
+    {
+      "bom-ref": "otp:component:thousand_island:hex:109548088",
+      "cpe": "cpe:2.3:a:mtrudel:thousand_island:1.6.0:*:*:*:*:*:*:*",
+      "description": "A simple & modern pure Elixir socket server",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mtrudel/thousand_island"
+        },
+        {
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4d4720470f091fc21a1311777c2ac66916c43621bffc068590c9f9bb3cd057a3"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://repo.hex.pm/tarballs/thousand_island-1.6.0.tar"
+        },
+        {
+          "comment": "changelog",
+          "type": "documentation",
+          "url": "https://thousand-island.hexdocs.pm/changelog.html"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/mtrudel/thousand_island"
+        }
+      ],
+      "group": "hexpm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4d4720470f091fc21a1311777c2ac66916c43621bffc068590c9f9bb3cd057a3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "thousand_island",
+      "purl": "pkg:hex/thousand_island@1.6.0?checksum=sha256:4d4720470f091fc21a1311777c2ac66916c43621bffc068590c9f9bb3cd057a3&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fthousand_island-1.6.0.tar&vcs_url=https:%2F%2Fgithub.com%2Fmtrudel%2Fthousand_island",
+      "scope": "required",
+      "type": "library",
+      "version": "1.6.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:dns_cluster:hex:7925560"
+    },
+    {
+      "dependsOn": [
+        "otp:component:telemetry:hex:23514697",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104"
+      ],
+      "ref": "otp:component:telemetry_poller:hex:23626768"
+    },
+    {
+      "ref": "otp:component:eex:otp:129852926"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086"
+      ],
+      "ref": "otp:component:websock:hex:3898161"
+    },
+    {
+      "ref": "otp:component:daisyui:github:60701555"
+    },
+    {
+      "dependsOn": [
+        "otp:component:mime:hex:25825086",
+        "otp:component:phoenix_live_view:hex:15243484",
+        "otp:component:telemetry_metrics:hex:37479828",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:phoenix_live_dashboard:hex:55828976"
+    },
+    {
+      "dependsOn": [
+        "otp:component:elixir_make:hex:17116915"
+      ],
+      "ref": "otp:component:cc_precompiler:hex:79881853"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:tailwind:hex:114449058"
+    },
+    {
+      "ref": "otp:component:ssl:otp:98559392"
+    },
+    {
+      "dependsOn": [
+        "otp:component:mime:hex:25825086",
+        "otp:component:plug_crypto:hex:104705603",
+        "otp:component:telemetry:hex:23514697",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615",
+        "otp:component:eex:otp:129852926"
+      ],
+      "ref": "otp:component:plug:hex:73932474"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086"
+      ],
+      "ref": "otp:component:logger:otp:75914615"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:eex:otp:129852926",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:phoenix_html:hex:19175624"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104"
+      ],
+      "ref": "otp:component:yamerl:hex:60235696"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:compiler:otp:7941463"
+      ],
+      "ref": "otp:component:elixir:otp:62794086"
+    },
+    {
+      "dependsOn": [
+        "otp:component:jason:hex:102454825",
+        "otp:component:phoenix:hex:74954488",
+        "otp:component:phoenix_html:hex:19175624",
+        "otp:component:phoenix_template:hex:7685138",
+        "otp:component:plug:hex:73932474",
+        "otp:component:telemetry:hex:23514697",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:phoenix_live_view:hex:15243484"
+    },
+    {
+      "dependsOn": [
+        "otp:component:bandit:hex:15941008",
+        "otp:component:jason:hex:102454825",
+        "otp:component:phoenix_pubsub:hex:11491982",
+        "otp:component:phoenix_template:hex:7685138",
+        "otp:component:plug:hex:73932474",
+        "otp:component:plug_crypto:hex:104705603",
+        "otp:component:telemetry:hex:23514697",
+        "otp:component:websock_adapter:hex:120639749",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615",
+        "otp:component:eex:otp:129852926",
+        "otp:component:crypto:otp:110435755",
+        "otp:component:public_key:otp:65801676"
+      ],
+      "ref": "otp:component:phoenix:hex:74954488"
+    },
+    {
+      "ref": "otp:component:kernel:otp:92391947"
+    },
+    {
+      "dependsOn": [
+        "otp:component:jason:hex:102454825",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:esbuild:hex:70584613"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086"
+      ],
+      "ref": "otp:component:expo:hex:7969589"
+    },
+    {
+      "ref": "otp:component:elixir_make:hex:17116915"
+    },
+    {
+      "ref": "otp:component:heroicons:github:82475738"
+    },
+    {
+      "dependsOn": [
+        "otp:component:phoenix_html:hex:19175624",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:eex:otp:129852926"
+      ],
+      "ref": "otp:component:phoenix_template:hex:7685138"
+    },
+    {
+      "dependsOn": [
+        "otp:component:logger:otp:75914615",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:phoenix_live_view:hex:15243484",
+        "otp:component:runtime_tools:otp:94855964",
+        "otp:component:phoenix:hex:74954488",
+        "otp:component:phoenix_html:hex:19175624",
+        "otp:component:phoenix_live_dashboard:hex:55828976",
+        "otp:component:esbuild:hex:70584613",
+        "otp:component:tailwind:hex:114449058",
+        "otp:component:heroicons:github:82475738",
+        "otp:component:daisyui:github:60701555",
+        "otp:component:telemetry_metrics:hex:37479828",
+        "otp:component:telemetry_poller:hex:23626768",
+        "otp:component:gettext:hex:61568644",
+        "otp:component:jason:hex:102454825",
+        "otp:component:dns_cluster:hex:7925560",
+        "otp:component:bandit:hex:15941008",
+        "otp:component:yaml_elixir:hex:51247833"
+      ],
+      "ref": "otp:component:fgtida_terminology:otp:81497877"
+    },
+    {
+      "ref": "otp:component:fine:hex:119597386"
+    },
+    {
+      "dependsOn": [
+        "otp:component:telemetry:hex:23514697",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:telemetry_metrics:hex:37479828"
+    },
+    {
+      "dependsOn": [
+        "otp:component:yamerl:hex:60235696",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086"
+      ],
+      "ref": "otp:component:yaml_elixir:hex:51247833"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086"
+      ],
+      "ref": "otp:component:hpax:hex:55468305"
+    },
+    {
+      "ref": "otp:component:crypto:otp:110435755"
+    },
+    {
+      "dependsOn": [
+        "otp:component:hpax:hex:55468305",
+        "otp:component:plug:hex:73932474",
+        "otp:component:telemetry:hex:23514697",
+        "otp:component:thousand_island:hex:109548088",
+        "otp:component:websock:hex:3898161",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:bandit:hex:15941008"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:crypto:otp:110435755"
+      ],
+      "ref": "otp:component:plug_crypto:hex:104705603"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104"
+      ],
+      "ref": "otp:component:runtime_tools:otp:94855964"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086"
+      ],
+      "ref": "otp:component:jason:hex:102454825"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615",
+        "otp:component:crypto:otp:110435755"
+      ],
+      "ref": "otp:component:phoenix_pubsub:hex:11491982"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947"
+      ],
+      "ref": "otp:component:stdlib:otp:73596104"
+    },
+    {
+      "dependsOn": [
+        "otp:component:bandit:hex:15941008",
+        "otp:component:plug:hex:73932474",
+        "otp:component:websock:hex:3898161",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086"
+      ],
+      "ref": "otp:component:websock_adapter:hex:120639749"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:mime:hex:25825086"
+    },
+    {
+      "ref": "otp:component:public_key:otp:65801676"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104"
+      ],
+      "ref": "otp:component:telemetry:hex:23514697"
+    },
+    {
+      "ref": "otp:component:compiler:otp:7941463"
+    },
+    {
+      "dependsOn": [
+        "otp:component:expo:hex:7969589",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615"
+      ],
+      "ref": "otp:component:gettext:hex:61568644"
+    },
+    {
+      "dependsOn": [
+        "otp:component:telemetry:hex:23514697",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104",
+        "otp:component:elixir:otp:62794086",
+        "otp:component:logger:otp:75914615",
+        "otp:component:ssl:otp:98559392"
+      ],
+      "ref": "otp:component:thousand_island:hex:109548088"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "otp:component:fgtida_terminology:otp:81497877",
+      "name": "fgtida_terminology",
+      "purl": "pkg:otp/fgtida_terminology@0.4.0",
+      "scope": "required",
+      "type": "application",
+      "version": "0.4.0"
+    },
+    "timestamp": "2026-12-04T09:39:15Z",
+    "tools": {
+      "components": [
+        {
+          "name": "Mix SBoM",
+          "scope": "excluded",
+          "supplier": {
+            "name": "Erlang Ecosystem Foundation"
+          },
+          "type": "application",
+          "version": "0.12.1"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:003b51c4-8892-469a-b4cf-8cd907cbd1b4",
+  "specVersion": "1.6",
+  "version": 1
+}

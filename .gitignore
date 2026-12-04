@@ -37,3 +37,6 @@ npm-debug.log
 
 /.harness/
 /output/
+
+# Validator dependencies (scripts/package.json)
+/scripts/node_modules/
