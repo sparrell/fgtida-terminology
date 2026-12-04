@@ -2,7 +2,7 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
     "comment": "Converted from the CycloneDX SBOM sbom.cdx.json by mix bom.",
-    "created": "2026-12-04T14:59:02Z",
+    "created": "2026-12-04T15:06:07Z",
     "creators": [
       "Tool: mix-bom",
       "Organization: sFractal Consulting",
@@ -10,7 +10,7 @@
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/fgtida_terminology-0.4.0-8e91bd7aae9a",
+  "documentNamespace": "https://spdx.org/spdxdocs/fgtida_terminology-0.4.0-04e8c654c0ec",
   "name": "fgtida_terminology-0.4.0",
   "packages": [
     {
@@ -160,30 +160,6 @@
       "licenseDeclared": "MIT",
       "name": "phoenix_live_dashboard",
       "versionInfo": "0.8.7"
-    },
-    {
-      "SPDXID": "SPDXRef-Package-cc-precompiler-0.1.11",
-      "checksums": [
-        {
-          "algorithm": "SHA256",
-          "checksumValue": "3427232caf0835f94680e5bcf082408a70b48ad68a5f5c0b02a3bea9f3a075b9"
-        }
-      ],
-      "copyrightText": "NOASSERTION",
-      "description": "NIF library Precompiler that uses C/C++ (cross-)compiler.",
-      "downloadLocation": "https://repo.hex.pm/tarballs/cc_precompiler-0.1.11.tar",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:hex/cc_precompiler@0.1.11?checksum=sha256:3427232caf0835f94680e5bcf082408a70b48ad68a5f5c0b02a3bea9f3a075b9&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fcc_precompiler-0.1.11.tar&vcs_url=https:%2F%2Fgithub.com%2Fcocoa-xu%2Fcc_precompiler",
-          "referenceType": "purl"
-        }
-      ],
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
-      "name": "cc_precompiler",
-      "versionInfo": "0.1.11"
     },
     {
       "SPDXID": "SPDXRef-Package-tailwind-0.5.2",
@@ -450,30 +426,6 @@
       "versionInfo": "1.1.1"
     },
     {
-      "SPDXID": "SPDXRef-Package-elixir-make-0.10.1",
-      "checksums": [
-        {
-          "algorithm": "SHA256",
-          "checksumValue": "ce1eaa234bc87f0279718e793fd6f8ad35b4e8ee8d412329e3879eee8d40adba"
-        }
-      ],
-      "copyrightText": "NOASSERTION",
-      "description": "A Make compiler for Mix",
-      "downloadLocation": "https://repo.hex.pm/tarballs/elixir_make-0.10.1.tar",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:hex/elixir_make@0.10.1?checksum=sha256:ce1eaa234bc87f0279718e793fd6f8ad35b4e8ee8d412329e3879eee8d40adba&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Felixir_make-0.10.1.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-lang%2Felixir_make",
-          "referenceType": "purl"
-        }
-      ],
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
-      "name": "elixir_make",
-      "versionInfo": "0.10.1"
-    },
-    {
       "SPDXID": "SPDXRef-Package-heroicons-0435d4ca364a608cc75e2f8683d374e55abbae26",
       "copyrightText": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
@@ -513,30 +465,6 @@
       "licenseDeclared": "MIT",
       "name": "phoenix_template",
       "versionInfo": "1.1.0"
-    },
-    {
-      "SPDXID": "SPDXRef-Package-fine-0.2.0",
-      "checksums": [
-        {
-          "algorithm": "SHA256",
-          "checksumValue": "6f69a9e8dadbfd017b27f611b000362870683ae65f28aec904f36ec4c5058db5"
-        }
-      ],
-      "copyrightText": "NOASSERTION",
-      "description": "C++ library enabling more ergonomic NIFs, tailored to Elixir",
-      "downloadLocation": "https://repo.hex.pm/tarballs/fine-0.2.0.tar",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:hex/fine@0.2.0?checksum=sha256:6f69a9e8dadbfd017b27f611b000362870683ae65f28aec904f36ec4c5058db5&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Ffine-0.2.0.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-nx%2Ffine",
-          "referenceType": "purl"
-        }
-      ],
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "Apache-2.0",
-      "name": "fine",
-      "versionInfo": "0.2.0"
     },
     {
       "SPDXID": "SPDXRef-Package-telemetry-metrics-1.2.0",
@@ -915,6 +843,24 @@
       "licenseDeclared": "MIT",
       "name": "thousand_island",
       "versionInfo": "1.6.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-topbar-3.0.0",
+      "copyrightText": "NOASSERTION",
+      "description": "Vendored JavaScript, assets/vendor/topbar.js",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/topbar@3.0.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "topbar",
+      "versionInfo": "3.0.0"
     }
   ],
   "relationships": [
@@ -1007,11 +953,6 @@
       "relatedSpdxElement": "SPDXRef-Package-logger-1.20.5",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Package-phoenix-live-dashboard-0.8.7"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-elixir-make-0.10.1",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-cc-precompiler-0.1.11"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-kernel-11.0.4",

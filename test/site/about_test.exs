@@ -276,4 +276,30 @@ defmodule FgtidaTerminologyWeb.AboutTest do
     for w <- ["where the package publishes them", "build time", "Hex package", "AI profile"],
         do: assert(t =~ w, "missing #{w}")
   end
+
+  @tag isc: 127
+  test "ISC-127 no dev/test-only Hex package in either SBOM; build wrappers excluded" do
+    {lock, _} = Code.eval_file("mix.lock")
+    hex = for {_, {:hex, pkg, _, _, _, _, _, _}} <- lock, do: to_string(pkg)
+
+    for name <- ~w(cc_precompiler elixir_make fine lazy_html sobelow sbom),
+        name in hex do
+      refute Enum.any?(bom("sbom.cdx.json")["components"], &(&1["name"] == name)), name
+      refute Enum.any?(bom("sbom.spdx.json")["packages"], &(&1["name"] == name)), name
+    end
+
+    for name <- ~w(esbuild tailwind) do
+      c = Enum.find(bom("sbom.cdx.json")["components"], &(&1["name"] == name))
+      assert c["scope"] == "excluded", name
+    end
+  end
+
+  @tag isc: 128
+  test "ISC-128 both SBOMs list the vendored topbar from its own header" do
+    c = Enum.find(bom("sbom.cdx.json")["components"], &(&1["name"] == "topbar"))
+    assert c["version"] == "3.0.0"
+    assert [%{"license" => %{"id" => "MIT"}}] = c["licenses"]
+    p = Enum.find(bom("sbom.spdx.json")["packages"], &(&1["name"] == "topbar"))
+    assert p["versionInfo"] == "3.0.0" and p["licenseDeclared"] == "MIT"
+  end
 end

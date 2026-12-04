@@ -7,9 +7,14 @@ defmodule Mix.Tasks.Bom do
     * `priv/static/bom/sbom.cdx.json`   – software, CycloneDX 1.6 (from the `sbom` package)
     * `priv/static/bom/sbom.spdx.json`  – software, SPDX 2.3 (converted from the CycloneDX file)
     * `priv/static/bom/aibom.cdx.json`  – AI, CycloneDX 1.6
-    * `priv/static/bom/aibom.spdx.json` – AI, SPDX 3.0.1 with the AI profile
+    * `priv/static/bom/aibom.spdx.json` – AI, SPDX 3.0.1 (AI package type; the full AI profile is not claimed)
 
-  The SBOM covers what the production build uses. Both AIBOM files come from
+  The SBOM covers what the production build uses: Hex packages reached from the
+  top-level deps that are not limited to dev or test (walked through mix.lock,
+  because the sbom tool lets test-only transitive packages through), Erlang and
+  Elixir's own applications, and the vendored JavaScript in `assets/vendor`.
+  Build-only wrappers are marked with scope `excluded`. All four files are checked
+  against their schemas (`scripts/validate-boms.ts`); the task fails if any is invalid. Both AIBOM files come from
   `data/aibom.yaml`. See `/howto/supply-chain`.
 
       mix bom
@@ -36,7 +41,15 @@ defmodule Mix.Tasks.Bom do
       cdx_path
     ])
 
-    cdx = cdx_path |> File.read!() |> Jason.decode!() |> fix_license_ids()
+    cdx =
+      cdx_path
+      |> File.read!()
+      |> Jason.decode!()
+      |> fix_license_ids()
+      |> keep_prod_only(prod_hex_packages())
+      |> mark_build_only(~w(esbuild tailwind))
+      |> add_vendored(vendored_js())
+
     write!("sbom.cdx.json", cdx)
     write!("sbom.spdx.json", spdx_sbom(cdx))
 
@@ -44,7 +57,108 @@ defmodule Mix.Tasks.Bom do
     version = Mix.Project.config()[:version]
     write!("aibom.cdx.json", cdx_aibom(ai, version))
     write!("aibom.spdx.json", spdx_aibom(ai, version))
+
+    case System.cmd("bun", ["scripts/validate-boms.ts"], stderr_to_stdout: true) do
+      {out, 0} ->
+        Mix.shell().info(
+          out
+          |> String.split("\n")
+          |> Enum.filter(&(&1 =~ ~r/^valid/))
+          |> Enum.join("\n")
+        )
+
+      {out, _} ->
+        Mix.raise("mix bom: a BOM file failed its schema check; do not publish it.\n" <> out)
+    end
   end
+
+  # Hex packages the production build uses: top-level deps not limited to dev or
+  # test, plus everything they need (non-optional), walked through mix.lock.
+  @doc false
+  def prod_hex_packages do
+    {lock, _} = Code.eval_file("mix.lock")
+
+    top =
+      for d <- Mix.Project.config()[:deps],
+          opts = if(is_list(elem(d, tuple_size(d) - 1)), do: elem(d, tuple_size(d) - 1), else: []),
+          only = List.wrap(opts[:only]),
+          only == [] or :prod in only,
+          do: elem(d, 0)
+
+    walk(top, lock, MapSet.new())
+    |> Enum.flat_map(fn app ->
+      case lock[app] do
+        {:hex, pkg, _, _, _, _, _, _} -> [to_string(pkg)]
+        _ -> []
+      end
+    end)
+    |> MapSet.new()
+  end
+
+  defp walk([], _lock, seen), do: seen
+
+  defp walk([app | rest], lock, seen) do
+    if app in seen do
+      walk(rest, lock, seen)
+    else
+      needs =
+        case lock[app] do
+          {:hex, _, _, _, _, ds, _, _} -> for {n, _, o} <- ds, !o[:optional], do: n
+          _ -> []
+        end
+
+      walk(needs ++ rest, lock, MapSet.put(seen, app))
+    end
+  end
+
+  @doc false
+  def keep_prod_only(cdx, prod) do
+    drop =
+      for c <- cdx["components"] || [],
+          String.starts_with?(c["purl"] || "", "pkg:hex/"),
+          c["name"] not in prod,
+          into: MapSet.new(),
+          do: c["bom-ref"]
+
+    cdx
+    |> Map.update!("components", fn cs -> Enum.reject(cs, &(&1["bom-ref"] in drop)) end)
+    |> Map.update("dependencies", [], fn ds ->
+      for d <- ds,
+          d["ref"] not in drop,
+          do: Map.update(d, "dependsOn", [], &Enum.reject(&1, fn r -> r in drop end))
+    end)
+  end
+
+  @doc false
+  def mark_build_only(cdx, names),
+    do:
+      Map.update!(cdx, "components", fn cs ->
+        Enum.map(cs, &if(&1["name"] in names, do: Map.put(&1, "scope", "excluded"), else: &1))
+      end)
+
+  # Vendored JavaScript, named and versioned from each file's own license header
+  # ("@license MIT" then "<name> <version>").
+  @doc false
+  def vendored_js do
+    for path <- Path.wildcard("assets/vendor/*.js"),
+        head = path |> File.read!() |> binary_part(0, 400),
+        [_, lic] <- [Regex.run(~r/@license\s+(\S+)/, head)],
+        [_, name, ver] <- [Regex.run(~r/\*\s+([a-z][\w.-]*)\s+v?(\d+\.\d+\.\d+)/, head)] do
+      %{
+        "bom-ref" => "vendor:#{name}@#{ver}",
+        "type" => "library",
+        "name" => name,
+        "version" => ver,
+        "scope" => "required",
+        "licenses" => [%{"license" => %{"id" => lic}}],
+        "purl" => "pkg:generic/#{name}@#{ver}",
+        "description" => "Vendored JavaScript, #{path}"
+      }
+    end
+  end
+
+  @doc false
+  def add_vendored(cdx, comps), do: Map.update!(cdx, "components", &(&1 ++ comps))
 
   defp write!(name, map) do
     path = Path.join(@out, name)

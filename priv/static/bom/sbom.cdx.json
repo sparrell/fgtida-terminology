@@ -244,77 +244,6 @@
       "version": "0.8.7"
     },
     {
-      "bom-ref": "otp:component:cc_precompiler:hex:79881853",
-      "cpe": "cpe:2.3:a:cocoa-xu:cc_precompiler:0.1.11:*:*:*:*:*:*:*",
-      "description": "NIF library Precompiler that uses C/C++ (cross-)compiler.",
-      "externalReferences": [
-        {
-          "type": "vcs",
-          "url": "https://github.com/cocoa-xu/cc_precompiler"
-        },
-        {
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "3427232caf0835f94680e5bcf082408a70b48ad68a5f5c0b02a3bea9f3a075b9"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://repo.hex.pm/tarballs/cc_precompiler-0.1.11.tar"
-        },
-        {
-          "comment": "changelog",
-          "type": "documentation",
-          "url": "https://github.com/cocoa-xu/cc_precompiler/blob/v0.1.11/CHANGELOG.md"
-        },
-        {
-          "comment": "docs",
-          "type": "documentation",
-          "url": "https://cc-precompiler.hexdocs.pm/0.1.11/"
-        },
-        {
-          "comment": "github",
-          "type": "vcs",
-          "url": "https://github.com/cocoa-xu/cc_precompiler"
-        },
-        {
-          "comment": "homepage",
-          "type": "website",
-          "url": "https://hex.pm/packages/cc_precompiler/0.1.11"
-        },
-        {
-          "comment": "precompilation guide",
-          "type": "other",
-          "url": "https://github.com/cocoa-xu/cc_precompiler/blob/v0.1.11/PRECOMPILATION_GUIDE.md"
-        },
-        {
-          "comment": "readme",
-          "type": "other",
-          "url": "https://github.com/cocoa-xu/cc_precompiler/blob/v0.1.11/README.md"
-        }
-      ],
-      "group": "hexpm",
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "3427232caf0835f94680e5bcf082408a70b48ad68a5f5c0b02a3bea9f3a075b9"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "name": "cc_precompiler",
-      "purl": "pkg:hex/cc_precompiler@0.1.11?checksum=sha256:3427232caf0835f94680e5bcf082408a70b48ad68a5f5c0b02a3bea9f3a075b9&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fcc_precompiler-0.1.11.tar&vcs_url=https:%2F%2Fgithub.com%2Fcocoa-xu%2Fcc_precompiler",
-      "scope": "required",
-      "type": "library",
-      "version": "0.1.11"
-    },
-    {
       "bom-ref": "otp:component:tailwind:hex:114449058",
       "cpe": "cpe:2.3:a:phoenixframework:tailwind:0.5.2:*:*:*:*:*:*:*",
       "description": "Mix tasks for installing and invoking tailwind",
@@ -361,7 +290,7 @@
       ],
       "name": "tailwind",
       "purl": "pkg:hex/tailwind@0.5.2?checksum=sha256:e0e5fd9799fb9231b97e52ce074d9ff509043d1946713a71fbc608e81eff7e66&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Ftailwind-0.5.2.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Ftailwind",
-      "scope": "required",
+      "scope": "excluded",
       "type": "library",
       "version": "0.5.2"
     },
@@ -826,7 +755,7 @@
       ],
       "name": "esbuild",
       "purl": "pkg:hex/esbuild@0.10.1?checksum=sha256:890f251330052dcacafa40c409769e7c42e3876fb0ae450707bde831be7b34ea&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fesbuild-0.10.1.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fesbuild",
-      "scope": "required",
+      "scope": "excluded",
       "type": "library",
       "version": "0.10.1"
     },
@@ -887,62 +816,6 @@
       "version": "1.1.1"
     },
     {
-      "bom-ref": "otp:component:elixir_make:hex:17116915",
-      "cpe": "cpe:2.3:a:elixir-lang:elixir_make:0.10.1:*:*:*:*:*:*:*",
-      "description": "A Make compiler for Mix",
-      "externalReferences": [
-        {
-          "type": "vcs",
-          "url": "https://github.com/elixir-lang/elixir_make"
-        },
-        {
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "ce1eaa234bc87f0279718e793fd6f8ad35b4e8ee8d412329e3879eee8d40adba"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://repo.hex.pm/tarballs/elixir_make-0.10.1.tar"
-        },
-        {
-          "comment": "docs",
-          "type": "documentation",
-          "url": "https://elixir-make.hexdocs.pm/0.10.1/"
-        },
-        {
-          "comment": "github",
-          "type": "vcs",
-          "url": "https://github.com/elixir-lang/elixir_make"
-        },
-        {
-          "comment": "homepage",
-          "type": "website",
-          "url": "https://hex.pm/packages/elixir_make/0.10.1"
-        }
-      ],
-      "group": "hexpm",
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "ce1eaa234bc87f0279718e793fd6f8ad35b4e8ee8d412329e3879eee8d40adba"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "name": "elixir_make",
-      "purl": "pkg:hex/elixir_make@0.10.1?checksum=sha256:ce1eaa234bc87f0279718e793fd6f8ad35b4e8ee8d412329e3879eee8d40adba&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Felixir_make-0.10.1.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-lang%2Felixir_make",
-      "scope": "required",
-      "type": "library",
-      "version": "0.10.1"
-    },
-    {
       "bom-ref": "otp:component:heroicons:github:82475738",
       "group": "tailwindlabs",
       "name": "heroicons",
@@ -996,62 +869,6 @@
       "scope": "required",
       "type": "library",
       "version": "1.1.0"
-    },
-    {
-      "bom-ref": "otp:component:fine:hex:119597386",
-      "cpe": "cpe:2.3:a:elixir-nx:fine:0.2.0:*:*:*:*:*:*:*",
-      "description": "C++ library enabling more ergonomic NIFs, tailored to Elixir",
-      "externalReferences": [
-        {
-          "type": "vcs",
-          "url": "https://github.com/elixir-nx/fine"
-        },
-        {
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "6f69a9e8dadbfd017b27f611b000362870683ae65f28aec904f36ec4c5058db5"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://repo.hex.pm/tarballs/fine-0.2.0.tar"
-        },
-        {
-          "comment": "docs",
-          "type": "documentation",
-          "url": "https://fine.hexdocs.pm/0.2.0/"
-        },
-        {
-          "comment": "github",
-          "type": "vcs",
-          "url": "https://github.com/elixir-nx/fine"
-        },
-        {
-          "comment": "homepage",
-          "type": "website",
-          "url": "https://hex.pm/packages/fine/0.2.0"
-        }
-      ],
-      "group": "hexpm",
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "6f69a9e8dadbfd017b27f611b000362870683ae65f28aec904f36ec4c5058db5"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "name": "fine",
-      "purl": "pkg:hex/fine@0.2.0?checksum=sha256:6f69a9e8dadbfd017b27f611b000362870683ae65f28aec904f36ec4c5058db5&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Ffine-0.2.0.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-nx%2Ffine",
-      "scope": "required",
-      "type": "library",
-      "version": "0.2.0"
     },
     {
       "bom-ref": "otp:component:telemetry_metrics:hex:37479828",
@@ -1824,6 +1641,22 @@
       "scope": "required",
       "type": "library",
       "version": "1.6.0"
+    },
+    {
+      "bom-ref": "vendor:topbar@3.0.0",
+      "description": "Vendored JavaScript, assets/vendor/topbar.js",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "topbar",
+      "purl": "pkg:generic/topbar@3.0.0",
+      "scope": "required",
+      "type": "library",
+      "version": "3.0.0"
     }
   ],
   "dependencies": [
@@ -1845,6 +1678,7 @@
       "ref": "otp:component:telemetry_poller:hex:23626768"
     },
     {
+      "dependsOn": [],
       "ref": "otp:component:eex:otp:129852926"
     },
     {
@@ -1856,6 +1690,7 @@
       "ref": "otp:component:websock:hex:3898161"
     },
     {
+      "dependsOn": [],
       "ref": "otp:component:daisyui:github:60701555"
     },
     {
@@ -1872,12 +1707,6 @@
     },
     {
       "dependsOn": [
-        "otp:component:elixir_make:hex:17116915"
-      ],
-      "ref": "otp:component:cc_precompiler:hex:79881853"
-    },
-    {
-      "dependsOn": [
         "otp:component:kernel:otp:92391947",
         "otp:component:stdlib:otp:73596104",
         "otp:component:elixir:otp:62794086",
@@ -1886,6 +1715,7 @@
       "ref": "otp:component:tailwind:hex:114449058"
     },
     {
+      "dependsOn": [],
       "ref": "otp:component:ssl:otp:98559392"
     },
     {
@@ -1970,6 +1800,7 @@
       "ref": "otp:component:phoenix:hex:74954488"
     },
     {
+      "dependsOn": [],
       "ref": "otp:component:kernel:otp:92391947"
     },
     {
@@ -1991,9 +1822,7 @@
       "ref": "otp:component:expo:hex:7969589"
     },
     {
-      "ref": "otp:component:elixir_make:hex:17116915"
-    },
-    {
+      "dependsOn": [],
       "ref": "otp:component:heroicons:github:82475738"
     },
     {
@@ -2030,9 +1859,6 @@
       "ref": "otp:component:fgtida_terminology:otp:81497877"
     },
     {
-      "ref": "otp:component:fine:hex:119597386"
-    },
-    {
       "dependsOn": [
         "otp:component:telemetry:hex:23514697",
         "otp:component:kernel:otp:92391947",
@@ -2060,6 +1886,7 @@
       "ref": "otp:component:hpax:hex:55468305"
     },
     {
+      "dependsOn": [],
       "ref": "otp:component:crypto:otp:110435755"
     },
     {
@@ -2137,6 +1964,7 @@
       "ref": "otp:component:mime:hex:25825086"
     },
     {
+      "dependsOn": [],
       "ref": "otp:component:public_key:otp:65801676"
     },
     {
@@ -2147,6 +1975,7 @@
       "ref": "otp:component:telemetry:hex:23514697"
     },
     {
+      "dependsOn": [],
       "ref": "otp:component:compiler:otp:7941463"
     },
     {
@@ -2180,7 +2009,7 @@
       "type": "application",
       "version": "0.4.0"
     },
-    "timestamp": "2026-12-04T14:59:02Z",
+    "timestamp": "2026-12-04T15:06:07Z",
     "tools": {
       "components": [
         {
@@ -2195,7 +2024,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:531a2ee7-9ed7-4f70-a2ea-814459963748",
+  "serialNumber": "urn:uuid:336d906b-c9ff-446a-833a-31644723c599",
   "specVersion": "1.6",
   "version": 1
 }

@@ -12,8 +12,9 @@
         (software bill of materials): the software packages used to build and run the site, each with
         its version, plus its source, checksum and declared license where the package publishes
         them. It also lists Erlang and Elixir's own applications (such as kernel and logger),
-        without checksums, and two build tools, esbuild and tailwind, which are used at build time
-        and do not run in the site.
+        without checksums, and the JavaScript library bundled into its pages (topbar), and the
+        Elixir wrappers for two build tools, esbuild and tailwind, which are used at build time,
+        do not run in the site, and are marked as excluded.
       </li>
       <li id="what-aibom">
         <strong>AIBOM</strong>
