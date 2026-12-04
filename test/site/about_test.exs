@@ -116,10 +116,22 @@ defmodule FgtidaTerminologyWeb.AboutTest do
     d = doc(conn, ~p"/about")
     sc = text(d, "#supply-chain")
 
-    for w <- ["SBOM", "AIBOM", "LifeOS", "Claude Code", "Opus", "Sonnet", "Haiku", "reviews"],
+    for w <- [
+          "SBOM",
+          "AIBOM",
+          "LifeOS",
+          "Claude Code",
+          "Opus",
+          "Sonnet",
+          "Haiku",
+          "Duncan Sparrell",
+          "CycloneDX",
+          "identity"
+        ],
         do: assert(sc =~ w, "missing #{w}")
 
-    assert sc =~ "not published yet"
+    assert sc =~ "Neither is published yet"
+    refute sc =~ "reviews and approves every change", "unsupported process claim"
 
     refute Enum.any?(hrefs(d, "#supply-chain a"), &(&1 =~ ~r/bom/i)),
            "links a BOM that does not exist"
