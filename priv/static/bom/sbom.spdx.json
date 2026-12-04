@@ -2,7 +2,7 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
     "comment": "Converted from the CycloneDX SBOM sbom.cdx.json by mix bom.",
-    "created": "2026-12-04T09:39:15Z",
+    "created": "2026-12-04T14:59:02Z",
     "creators": [
       "Tool: mix-bom",
       "Organization: sFractal Consulting",

@@ -251,6 +251,29 @@ defmodule FgtidaTerminologyWeb.AboutTest do
       ["/", "/about", "/about/cits", "/howto"] ++
         Enum.map(FgtidaTerminologyWeb.HowtoHTML.pages(), &"/howto/#{&1.slug}")
 
-    for p <- pages, do: refute(html(conn, p) =~ "CAISS", "CAISS on #{p}")
+    for p <- pages, do: refute(html(conn, p) =~ ~r/caiss/i, "CAISS on #{p}")
+  end
+
+  @tag isc: 120
+  test "ISC-120 the SPDX AIBOM claims no AI profile and marks models as models" do
+    g = bom("aibom.spdx.json")["@graph"]
+    doc = Enum.find(g, &(&1["type"] == "SpdxDocument"))
+    assert doc["profileConformance"] == ["core", "software"]
+
+    for m <- Enum.filter(g, &(&1["type"] == "ai_AIPackage")),
+        do: assert(m["software_primaryPurpose"] == "model", m["name"])
+  end
+
+  @tag isc: 121
+  test "ISC-121 the supply-chain how-to claims only what the files hold", %{conn: conn} do
+    t = text(doc(conn, ~p"/howto/supply-chain"), "main")
+
+    refute t =~
+             "every software package the running site uses, with its version, where it comes from, its checksum and its declared license"
+
+    refute t =~ "each package and version should match"
+
+    for w <- ["where the package publishes them", "build time", "Hex package", "AI profile"],
+        do: assert(t =~ w, "missing #{w}")
   end
 end

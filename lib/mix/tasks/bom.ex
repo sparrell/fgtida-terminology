@@ -247,7 +247,7 @@ defmodule Mix.Tasks.Bom do
           "name" => c["name"],
           "software_packageVersion" => c["version"],
           "description" => c["role"],
-          "software_primaryPurpose" => "application"
+          "software_primaryPurpose" => if(c["kind"] == "model", do: "model", else: "application")
         }
         |> put_if("suppliedBy", c["supplier"] == "Anthropic" && org)
       end
@@ -291,7 +291,7 @@ defmodule Mix.Tasks.Bom do
       "spdxId" => "#{base}/document",
       "creationInfo" => ci,
       "name" => "fgtida_terminology AIBOM #{version}",
-      "profileConformance" => ["core", "software", "ai"],
+      "profileConformance" => ["core", "software"],
       "rootElement" => [site],
       "element" => Enum.map(agents ++ elements, & &1["spdxId"])
     }

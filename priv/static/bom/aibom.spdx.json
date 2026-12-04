@@ -55,7 +55,7 @@
       "description": "Wrote most of the code and text, and ran the acceptance checks as separate, fresh agents that had not built the work.",
       "name": "Claude Opus 5.5",
       "software_packageVersion": "claude-opus-5-5",
-      "software_primaryPurpose": "application",
+      "software_primaryPurpose": "model",
       "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.4.0/model/claude-opus-5-5",
       "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.4.0/agent/anthropic",
       "type": "ai_AIPackage"
@@ -65,7 +65,7 @@
       "description": "Answered some turns of the building sessions.",
       "name": "Claude Sonnet 5.5",
       "software_packageVersion": "claude-sonnet-5-5",
-      "software_primaryPurpose": "application",
+      "software_primaryPurpose": "model",
       "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.4.0/model/claude-sonnet-5-5",
       "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.4.0/agent/anthropic",
       "type": "ai_AIPackage"
@@ -75,7 +75,7 @@
       "description": "Read public web pages for facts used on the site.",
       "name": "Claude Haiku 5.5",
       "software_packageVersion": "claude-haiku-5-5",
-      "software_primaryPurpose": "application",
+      "software_primaryPurpose": "model",
       "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.4.0/model/claude-haiku-5-5",
       "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.4.0/agent/anthropic",
       "type": "ai_AIPackage"
@@ -150,8 +150,7 @@
       "name": "fgtida_terminology AIBOM 0.4.0",
       "profileConformance": [
         "core",
-        "software",
-        "ai"
+        "software"
       ],
       "rootElement": [
         "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.4.0/package/site"

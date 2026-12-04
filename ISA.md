@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 119/119
+progress: 121/121
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-04T07:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -228,7 +228,9 @@ Reach: http://127.0.0.1:4000/about#supply-chain → links to the four BOM files
 - [x] ISC-115: Both AIBOM files come from one source, `data/aibom.yaml`, and name the LifeOS harness, Claude Code, and the models claude-opus-5-5, claude-sonnet-5-5 and claude-haiku-5-5 (supplier Anthropic), each with what it did, taken from the session record (Opus: building and acceptance checks; Sonnet: some build turns; Haiku: reading source web pages).
 - [x] ISC-116: `/about#supply-chain` links all four files and `/howto/supply-chain`, says what each file is, and no longer says the lists are unpublished.
 - [x] ISC-117: Anti: no BOM link appears outside `/about` and the how-to page (Duncan, 2026-12-04: "just needed in about not on every webpage").
-- [x] ISC-118: Anti: "CAISS" appears on no page; the collaboration is CAITS, the Collaboration on AI Trust Standards (Duncan, 2026-12-04, pending Arnaud).
+- [x] ISC-118: Anti: "CAISS" appears on no page, in any letter case and in element ids too; the collaboration is CAITS, the Collaboration on AI Trust Standards (Duncan, 2026-12-04, pending Arnaud).
+- [x] ISC-120: Anti: the SPDX AIBOM claims no profile it does not meet: `profileConformance` is `core` and `software` only, because the AI profile needs model release times that are not recorded (Duncan, 2026-12-04: does not know them), and each model's `software_primaryPurpose` is `model`. The how-to says this.
+- [x] ISC-121: Anti: the supply-chain how-to claims only what the files hold: checksums and declared licenses "where the package publishes them", Erlang and Elixir's own applications listed without checksums, build tools (esbuild, tailwind) named as build-time, and the mix.lock check limited to Hex packages, since mix.lock also lists dev and test tools and the SBOM also lists Erlang and Elixir's own applications.
 - [x] ISC-119: Every commit from F8 on carries a `Co-Authored-By` trailer naming the model that made it, so git records the AI part (plan F10, use case 051).
 
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
@@ -349,6 +351,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-116 | bash | about links four files and how-to | pass | `mix test --only isc:116` | literal |  | liveness |
 | ISC-117 | bash | no BOM links outside about and how-to | pass | `mix test --only isc:117` | literal |  | integrity |
 | ISC-118 | bash | no CAISS on any page | pass | `mix test --only isc:118` | literal |  | integrity |
+| ISC-120 | bash | SPDX AIBOM claims no AI profile; models purpose model | pass | `mix test --only isc:120` | literal |  | integrity |
+| ISC-121 | bash | how-to claims match the files | pass | `mix test --only isc:121` | literal |  | integrity |
 | ISC-119 | bash | F8 commits carry Co-Authored-By | 0 missing | `bun scripts/check-trailers.ts` | literal |  | integrity |
 | ISC-109 | bash | compiles with no warnings | exit 0 | `MIX_ENV=test mix compile --force --warnings-as-errors` | literal |  | integrity |
 | ISC-106 | bash | Open Telecom Platform only in OTP history | pass | `mix test --only isc:106` | literal |  | integrity |
@@ -425,6 +429,9 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- acceptance: fail 2026-12-04 (F8; fresh Opus; captures `~/Downloads/opus-audit-about-1440-500.png`, `~/Downloads/opus-audit-howto-390-500.png`). Site returned 500 because mix.lock changed (yaml_elixir update) after the server restart; server restarted, /about and /howto/supply-chain 200 again. Still to fix before re-check: (1) SPDX AIBOM claims profileConformance "ai" but ai_AIPackage lacks releaseTime and software_downloadLocation, and primaryPurpose should be "model"; drop the "ai" claim unless release dates are sourced; (2) how-to overstates the SBOM (no checksums for OTP/Elixir apps, no license for daisyui/heroicons; esbuild/tailwind are build-time); (3) how-to's mix.lock check sentence must allow dev/test-only lock entries and OTP apps; (4) `id="from-caiss"` in cits.html.heex → `from-caits`. Gotcha: restart `mix phx.server` after any mix.lock change, not only after a version bump.
+- Fixes for that fail (2026-12-04 15:05): ISC-118 (any case, ids too), ISC-120 (SPDX AIBOM claims core and software only; models purpose `model`; Duncan does not know model release dates) and ISC-121 (how-to claims match the files) each seen failing (3 failed), then `mix test` 120 pass, four BOMs valid, warnings-as-errors compile exit 0; live pages carry the new text. Second acceptance pass running.
 
 - F8 / plan F10 (2026-12-04): `mix bom` writes the four files; `bun scripts/validate-boms.ts` reports all four valid against the vendored CycloneDX 1.6, SPDX 2.3 and SPDX 3.0.1 schemas (ISC-114). The validator caught a real defect: the `sbom` package wrote yamerl's license as id "BSD 2-Clause", not an SPDX id; `mix bom` now moves such values to a license name. Tests for ISC-104, 107, 113, 116, 118 seen failing before the code; ISC-111, 112, 115 were written after their how-to and files (how-to first), so each was mutation-checked instead: dropping a package from the SPDX SBOM failed ISC-113, removing an AIBOM model failed ISC-115, moving a BOM file failed ISC-112, and removing `creationInfo` from the SPDX AIBOM made the validator exit 1 (ISC-114); files restored and revalidated. The first ISC-113 version used `Mix.Dep.Converger`, which changes the working directory and broke 4 async data tests; it now walks `mix.lock`. `mix test` 118 pass; warnings-as-errors compile exit 0; sobelow exit 0; deps.audit clean; scan-history 0 hits. `mix hex.audit` flagged yaml_elixir 2.12.2 (EEF-CVE-2026-140436, alias expansion, published before this run and present without F8's changes); updated to 2.13.0, the fixed version per OSV, then hex.audit clean, SBOM regenerated and revalidated. Live: /about, /howto/supply-chain and /bom/* serve 200 (JSON) at v0.4.0 after a server restart.
 

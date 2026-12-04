@@ -9,8 +9,11 @@
     <ul class="list-disc pl-6 space-y-2">
       <li id="what-sbom">
         <strong>SBOM</strong>
-        (software bill of materials): every software package the running site uses, with its
-        version, where it comes from, its checksum and its declared license.
+        (software bill of materials): the software packages used to build and run the site, each with
+        its version, plus its source, checksum and declared license where the package publishes
+        them. It also lists Erlang and Elixir's own applications (such as kernel and logger),
+        without checksums, and two build tools, esbuild and tailwind, which are used at build time
+        and do not run in the site.
       </li>
       <li id="what-aibom">
         <strong>AIBOM</strong>
@@ -32,7 +35,9 @@
       <li>
         <strong>SPDX 2.3</strong>
         for the SBOM, the version most SPDX tools read, and <strong>SPDX 3.0.1</strong>
-        for the AIBOM, because only SPDX 3 has a profile for AI.
+        for the AIBOM, because only SPDX 3 can describe AI models. The AIBOM uses SPDX 3's AI
+        package type for each model, but does not claim the full AI profile: that profile needs
+        each model's release time, which is not recorded here.
       </li>
     </ul>
 
@@ -49,12 +54,14 @@
     <ul id="how-to-check" class="list-disc pl-6 space-y-2">
       <li>Open any of the files with a CycloneDX or SPDX tool, or read them as plain JSON.</li>
       <li>
-        Compare the SBOM with the project's lock file, <code>mix.lock</code>: each package and
-        version should match.
+        Compare the SBOM with the project's lock file, <code>mix.lock</code>: each Hex package in
+        the SBOM should appear in the lock file at the same version. The lock file also lists tools
+        used only for development and testing, which the SBOM leaves out.
       </li>
       <li>
         Compare the AIBOM with the commits: from version 0.4.0 on, each commit made with AI names
-        the model in a <code>Co-Authored-By</code> line.
+        the main model in a <code>Co-Authored-By</code> line. The rest of the AIBOM comes from the
+        record of the working sessions.
       </li>
     </ul>
   </.howto_page>
