@@ -25,6 +25,8 @@ defmodule FgtidaTerminologyWeb.Router do
     get "/bibliography", TermController, :bibliography
     get "/howto", HowtoController, :index
     get "/about", AboutController, :show
+    get "/about/cits", AboutController, :cits
+    get "/about/cits", AboutController, :cits
     get "/howto/:slug", HowtoController, :show
   end
 

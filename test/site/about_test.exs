@@ -25,6 +25,9 @@ defmodule FgtidaTerminologyWeb.AboutTest do
     assert h =~ "One Tough Platform"
     assert h =~ "Duncan Sparrell"
     assert LazyHTML.query(d, "#otp-history .ref-todo") |> Enum.count() == 1
+    assert text(d, "#name-fits") =~ "keep running"
+    outside = text(d, "main") |> String.replace(h, "") |> String.replace("(OTP)", "")
+    refute outside =~ ~r/\bOTP\b/, "bare OTP outside the history paragraph"
   end
 
   @tag isc: 103
@@ -46,6 +49,8 @@ defmodule FgtidaTerminologyWeb.AboutTest do
     assert w =~ "CAISS"
     assert w =~ "Dispatch Committee"
     assert w =~ "proposed"
+    refute w =~ "ITU runs"
+    assert "/about/cits" in hrefs(d, "#wider a")
   end
 
   @tag isc: 105
@@ -75,5 +80,33 @@ defmodule FgtidaTerminologyWeb.AboutTest do
       |> String.replace(text(d, "#otp-history"), "")
 
     refute outside =~ "Open Telecom Platform"
+  end
+
+  @tag isc: 107
+  test "ISC-107 the CITS page gives sourced facts, quotes the ToR and links back", %{conn: conn} do
+    d = doc(conn, ~p"/about/cits")
+    t = text(d, "main")
+    assert t =~ "Collaboration on Intelligent Transport Systems Communication Standards"
+    assert t =~ "Global ITS Communication Standards Database"
+    assert t =~ "CAISS"
+
+    assert text(d, "#tor-quote") =~
+             "The Focus Group will explore transforming into a Collaboration platform on Trust Management (e.g. similar to CITS)."
+
+    links = hrefs(d, "main a")
+
+    for u <- [
+          "https://www.itu.int/en/ITU-T/extcoop/cits/Pages/default.aspx",
+          "https://www.itu.int/en/ITU-T/extcoop/cits/Documents/ToR/CITS-ToR-2018-03-09.docx",
+          "https://www.itu.int/itu-t/landscape?topic=tx21&group=g&search_text=",
+          "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx"
+        ],
+        do: assert(u in links, u)
+  end
+
+  @tag isc: 108
+  test "ISC-108 about links each how-to page by name", %{conn: conn} do
+    links = doc(conn, ~p"/about") |> hrefs("#how-it-works a")
+    for p <- FgtidaTerminologyWeb.HowtoHTML.pages(), do: assert("/howto/#{p.slug}" in links)
   end
 end
