@@ -1,0 +1,58 @@
+<Layouts.app flash={@flash}>
+  <section id="home" class="space-y-8">
+    <div class="flex flex-col items-center text-center gap-4 sm:flex-row sm:text-left sm:gap-6">
+      <img
+        src="/images/fg-tida-logo.png"
+        alt="FG-TIDA logo"
+        width="120"
+        height="120"
+        class="shrink-0 rounded-lg bg-white"
+      />
+      <div class="space-y-2">
+        <h1 class="text-2xl sm:text-3xl font-semibold">FG-TIDA Terminology</h1>
+        <p>
+          The terms and definitions used in the work of the ITU-T Focus Group on Trust and
+          Identity for Humans and Agentic AI (FG-TIDA), each with its source.
+        </p>
+      </div>
+    </div>
+
+    <ul id="features" class="grid gap-4 sm:grid-cols-2">
+      <li class="card bg-base-200">
+        <a href="/search" class="card-body">
+          <span class="card-title link">Search the terms</span>
+          <span>Find a term by word, contribution or source.</span>
+        </a>
+      </li>
+      <li class="card bg-base-200">
+        <a href="/bibliography" class="card-body">
+          <span class="card-title link">Bibliography</span>
+          <span>The standards and papers the definitions come from.</span>
+        </a>
+      </li>
+      <li class="card bg-base-200">
+        <a href="/howto" class="card-body">
+          <span class="card-title link">How-to</span>
+          <span>One short page for each feature of the site.</span>
+        </a>
+      </li>
+      <li class="card bg-base-200">
+        <a href="/about" class="card-body">
+          <span class="card-title link">About</span>
+          <span>Who runs the site, how it is built, and what it is built from.</span>
+        </a>
+      </li>
+      <li class="card bg-base-200">
+        <a href="/howto/versioning" class="card-body">
+          <span class="card-title link">Versions</span>
+          <span>What the site's version number means. This is v{Layouts.site_version()}.</span>
+        </a>
+      </li>
+    </ul>
+
+    <p id="tr-ts" class="text-sm opacity-80">
+      The Technical Report (TR), which holds every term in use, and the Technical
+      Specification (TS), which holds the terms FG-TIDA has approved, are not on the site yet.
+    </p>
+  </section>
+</Layouts.app>

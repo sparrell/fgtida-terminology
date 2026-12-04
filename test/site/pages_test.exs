@@ -12,7 +12,7 @@ defmodule FgtidaTerminologyWeb.PagesTest do
     } do
       c = Catalog.get()
       trust = c.by_slug["trust"]
-      {:ok, view, html} = live(conn, ~p"/?q=trust")
+      {:ok, view, html} = live(conn, ~p"/search?q=trust")
 
       for e <- Catalog.visible(trust.entries) do
         assert has_element?(view, "article##{e.id}"), "missing #{e.id}"
@@ -35,7 +35,7 @@ defmodule FgtidaTerminologyWeb.PagesTest do
 
     @tag isc: 60
     test "ISC-60 filters combine with the query and live in the URL", %{conn: conn} do
-      {:ok, view, _} = live(conn, ~p"/")
+      {:ok, view, _} = live(conn, ~p"/search")
 
       view
       |> form("#search-form", s: %{q: "trust", source: "b-ISO/IEC 24028"})
@@ -55,7 +55,7 @@ defmodule FgtidaTerminologyWeb.PagesTest do
 
       # a contribution that brought no trust definition empties it
       {:ok, view3, _} =
-        live(conn, ~p"/?q=trust&contribution=FG-TIDA-WG0-046&source=b-ISO/IEC 24028")
+        live(conn, ~p"/search?q=trust&contribution=FG-TIDA-WG0-046&source=b-ISO/IEC 24028")
 
       refute has_element?(view3, "article#trust-iso-iec-24028")
     end
@@ -64,7 +64,7 @@ defmodule FgtidaTerminologyWeb.PagesTest do
     test "ISC-64 the query is capped and matched as plain text", %{conn: conn} do
       assert String.length(Search.params(%{"q" => String.duplicate("a", 500)})["q"]) == 200
       # regex metacharacters are literal: no crash, and ".*" does not match everything
-      {:ok, view, _} = live(conn, ~p"/?q=.*(")
+      {:ok, view, _} = live(conn, ~p"/search?q=.*(")
       assert has_element?(view, "#result-count", "0 entries")
       html = render(view)
       assert html =~ ~s(maxlength="200")

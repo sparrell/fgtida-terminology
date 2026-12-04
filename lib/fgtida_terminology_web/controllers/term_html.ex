@@ -8,7 +8,7 @@ defmodule FgtidaTerminologyWeb.TermHTML do
   def show(assigns) do
     ~H"""
     <Layouts.app flash={@flash}>
-      <p class="text-sm"><a href="/" class="link">← Search</a></p>
+      <p class="text-sm"><a href="/search" class="link">← Search</a></p>
       <h1 class="text-3xl font-bold"><.term_title term={@term} link={false} /></h1>
       <p class="text-sm opacity-70">
         {length(@visible)} {if length(@visible) == 1, do: "entry", else: "entries"} in the default view

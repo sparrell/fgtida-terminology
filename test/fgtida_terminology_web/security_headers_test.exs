@@ -3,7 +3,7 @@ defmodule FgtidaTerminologyWeb.SecurityHeadersTest do
 
   @tag isc: 53
   test "ISC-53 pages carry a strict CSP with no inline script", %{conn: conn} do
-    conn = get(conn, ~p"/")
+    conn = get(conn, ~p"/search")
     [csp] = get_resp_header(conn, "content-security-policy")
     assert csp =~ "script-src 'self'"
     assert csp =~ "frame-ancestors 'none'"

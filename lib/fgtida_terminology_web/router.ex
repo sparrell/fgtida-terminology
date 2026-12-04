@@ -20,7 +20,8 @@ defmodule FgtidaTerminologyWeb.Router do
   scope "/", FgtidaTerminologyWeb do
     pipe_through :browser
 
-    live "/", SearchLive
+    get "/", HomeController, :show
+    live "/search", SearchLive
     get "/terms/:slug", TermController, :show
     get "/bibliography", TermController, :bibliography
     get "/howto", HowtoController, :index

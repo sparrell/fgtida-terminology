@@ -32,10 +32,10 @@ defmodule FgtidaTerminologyWeb.SearchLive do
   def handle_event("search", %{"s" => s}, socket) do
     spec = Search.params(s)
     query = spec |> Enum.reject(fn {_k, v} -> v == "" end) |> Map.new()
-    {:noreply, push_patch(socket, to: ~p"/?#{query}", replace: true)}
+    {:noreply, push_patch(socket, to: ~p"/search?#{query}", replace: true)}
   end
 
-  def handle_event("clear", _, socket), do: {:noreply, push_patch(socket, to: ~p"/")}
+  def handle_event("clear", _, socket), do: {:noreply, push_patch(socket, to: ~p"/search")}
 
   @impl true
   def render(assigns) do
@@ -55,7 +55,7 @@ defmodule FgtidaTerminologyWeb.SearchLive do
         id="search-form"
         phx-change="search"
         phx-submit="search"
-        action={~p"/"}
+        action={~p"/search"}
         method="get"
         class="space-y-3"
       >

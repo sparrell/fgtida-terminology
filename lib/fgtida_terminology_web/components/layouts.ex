@@ -40,15 +40,22 @@ defmodule FgtidaTerminologyWeb.Layouts do
     ~H"""
     <header class="navbar border-b border-base-300 px-4 sm:px-6 lg:px-8 gap-2">
       <div class="flex-1 min-w-0">
-        <a href="/" class="block truncate font-semibold text-base sm:text-lg">
-          <span id="title-short" class="sm:hidden">FG-TIDA</span><span
+        <a href="/" class="flex items-center gap-2 min-w-0 font-semibold text-base sm:text-lg">
+          <img
+            src="/images/fg-tida-logo.png"
+            alt=""
+            width="28"
+            height="28"
+            class="shrink-0 rounded bg-white"
+          />
+          <span id="title-short" class="truncate sm:hidden">FG-TIDA</span><span
             id="title-full"
             class="hidden sm:inline"
           >FG-TIDA Terminology</span>
         </a>
       </div>
       <nav class="flex-none flex items-center gap-0 sm:gap-3">
-        <a href="/" class="btn btn-ghost btn-sm px-2">Search</a>
+        <a href="/search" class="btn btn-ghost btn-sm px-2">Search</a>
         <a href="/bibliography" class="btn btn-ghost btn-sm px-2">Bibliography</a>
         <a href="/howto" class="btn btn-ghost btn-sm px-2">How-to</a>
         <a href="/about" class="hidden sm:inline-flex btn btn-ghost btn-sm px-2">About</a>
