@@ -1,0 +1,88 @@
+<Layouts.app flash={@flash}>
+  <h1 class="text-3xl font-bold">About this site</h1>
+
+  <section id="how-it-works" class="space-y-3 leading-relaxed">
+    <h2 class="text-xl font-semibold">How it works</h2>
+    <p>
+      This site holds the terms and candidate definitions that FG-TIDA is considering, with their
+      sources, their status and who contributed them. Every definition is kept once, as a plain
+      text file in a git repository, so each change is recorded and can be reviewed. The site is
+      a view of those files, and the Technical Report's terminology clause is generated from the
+      same files.
+    </p>
+    <p>
+      How each feature works, and how to take part, is explained in the <a
+        href="/howto"
+        class="link"
+      >how-to section</a>.
+    </p>
+  </section>
+
+  <section id="built-on" class="space-y-3 leading-relaxed">
+    <h2 class="text-xl font-semibold">What it is built on</h2>
+    <p>
+      The site is built with Elixir and the Phoenix web framework, running on Erlang and OTP.
+      On this site, OTP stands for <strong>One Tough Platform</strong>.
+    </p>
+    <p id="otp-history">
+      Officially, OTP is the Open Telecom Platform: Erlang and OTP were developed at Ericsson to
+      run telephone switches that had to stay up, and they have been open source since 1998.
+      Duncan Sparrell renamed it One Tough Platform in a talk at an Elixir conference some years
+      ago <span class="ref-todo opacity-60">[reference to be added]</span>.
+    </p>
+  </section>
+
+  <section id="why" class="space-y-3 leading-relaxed">
+    <h2 class="text-xl font-semibold">Why this stack</h2>
+    <p>
+      The authors chose it because they consider it a more secure and more dependable base for a
+      site like this one:
+    </p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>
+        Erlang code runs in a managed virtual machine, so whole classes of memory-safety bugs
+        common in other languages cannot occur.
+      </li>
+      <li>
+        Each piece of work runs in its own isolated, lightweight process with no shared memory,
+        so a fault in one part cannot corrupt another.
+      </li>
+      <li>
+        OTP supervisors restart a failed part in a known good state instead of letting the whole
+        site go down.
+      </li>
+      <li>
+        The site itself adds a strict Content-Security-Policy and audits its dependencies for
+        known vulnerabilities.
+      </li>
+    </ul>
+  </section>
+
+  <section id="no-elixir-needed" class="space-y-3 leading-relaxed">
+    <h2 class="text-xl font-semibold">You do not need to know Elixir</h2>
+    <p>
+      Nobody needs to know Elixir, Erlang, OTP or Phoenix to change this site. Ask your AI
+      assistant to make the change, and review what it proposes, the same way you would review
+      any other contribution.
+    </p>
+  </section>
+
+  <section id="wider" class="space-y-3 leading-relaxed">
+    <h2 class="text-xl font-semibold">The wider picture</h2>
+    <p>
+      For intelligent transport systems, ITU runs <a
+        href="https://www.itu.int/en/ITU-T/extcoop/cits/Pages/default.aspx"
+        class="link"
+        target="_blank"
+        rel="noopener"
+      >CITS</a>, the Collaboration on ITS Communication Standards, which brings the standards
+      bodies of that field together. The FG-TIDA Terms of Reference name CITS as a model.
+    </p>
+    <p>
+      A new work item is proposed for an AI equivalent: <strong>CAISS</strong>, the Collaboration
+      on AI Systems Standards. It is to go to the Dispatch Committee and does not exist yet; this
+      page will link to it once it does. This site would then be the terminology part of CAISS,
+      holding the terms from the standards in its domain.
+    </p>
+  </section>
+</Layouts.app>

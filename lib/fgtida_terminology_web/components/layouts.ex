@@ -51,6 +51,7 @@ defmodule FgtidaTerminologyWeb.Layouts do
         <a href="/" class="btn btn-ghost btn-sm px-2">Search</a>
         <a href="/bibliography" class="btn btn-ghost btn-sm px-2">Bibliography</a>
         <a href="/howto" class="btn btn-ghost btn-sm px-2">How-to</a>
+        <a href="/about" class="hidden sm:inline-flex btn btn-ghost btn-sm px-2">About</a>
         <div class="hidden sm:block"><.theme_toggle /></div>
       </nav>
     </header>
@@ -64,6 +65,7 @@ defmodule FgtidaTerminologyWeb.Layouts do
     <footer class="px-4 pb-8 sm:px-6 lg:px-8 text-xs opacity-60">
       <div class="mx-auto max-w-4xl">
         Read-only view of the git-tracked YAML in <code>data/</code>. Candidate definitions only; the FG decides.
+        · <a href="/about" class="link">About</a>
         · <a id="site-version" href="/howto/versioning" class="link">v{site_version()}</a>
       </div>
     </footer>

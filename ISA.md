@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 97/100
+progress: 103/106
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-04T07:05:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -202,6 +202,17 @@ Reach: http://127.0.0.1:4000/howto → heading "How-to" ; /howto/versioning → 
 - [x] ISC-100: At 390 px the header title is not cut off on any page: below the `sm` breakpoint it reads "FG-TIDA" and the full name shows from `sm` up (acceptance miss, 2026-12-04: "FG-TIDA Termin…").
 - [x] ISC-98: Anti: an unknown `/howto/<slug>` returns 404, and a slug is matched only against the fixed page list, never used as a path.
 
+### F7 · About page (phase 4; plan F5)
+Why: A visitor learns how the site works, what it is built on and why, and where it sits in the wider standards picture.
+Reach: http://127.0.0.1:4000/about → heading "About this site"
+
+- [x] ISC-101: `/about` explains how the site works and links to `/howto`.
+- [x] ISC-102: `/about` says the site is built on Erlang, Elixir, OTP and Phoenix, gives OTP's official name (Open Telecom Platform) once, in its history paragraph, and calls it One Tough Platform after Duncan's Elixir conference talk, with the talk's reference marked as still to add.
+- [x] ISC-103: `/about` says why the stack was chosen, security included, and that nobody needs to know Elixir, Erlang/OTP or Phoenix to change the site because they can ask their AI.
+- [x] ISC-104: `/about` links the CITS site and names CAISS (Collaboration on AI Systems Standards) as a proposed work item for the Dispatch Committee that does not exist yet.
+- [x] ISC-105: Every page's footer links to `/about`; the header links to it from `sm` up; at 390 px the header title is not clipped and nothing scrolls sideways.
+- [x] ISC-106: Anti: the words "Open Telecom Platform" appear on no page except inside `/about`'s OTP history paragraph.
+
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
 
@@ -304,9 +315,17 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-97 | bash | proposing page labelled proposed, lists the four states | pass | `mix test --only isc:97` | literal |  | liveness |
 | ISC-99 | bash | access page proposed, lists read/propose/approve and open sign-in | pass | `mix test --only isc:99` | literal |  | liveness |
 | ISC-100 | bash | short header title below sm | pass | `mix test --only isc:100` | literal |  | liveness |
+| ISC-101 | bash | about explains the site and links howto | pass | `mix test --only isc:101` | literal |  | liveness |
+| ISC-102 | bash | stack named, OTP history and One Tough Platform | pass | `mix test --only isc:102` | literal |  | liveness |
+| ISC-103 | bash | why the stack, security, ask your AI | pass | `mix test --only isc:103` | literal |  | liveness |
+| ISC-104 | bash | CITS link and CAISS named as proposed | pass | `mix test --only isc:104` | literal |  | liveness |
+| ISC-105 | bash | about linked from footer and sm header | pass | `mix test --only isc:105` | literal |  | liveness |
+| ISC-106 | bash | Open Telecom Platform only in OTP history | pass | `mix test --only isc:106` | literal |  | integrity |
 | ISC-98 | bash | unknown howto slug is 404 | pass | `mix test --only isc:98` | literal |  | integrity |
 
 ## Status
+
+- phase 4 (plan F5 → ISA F7, About): built 2026-12-04, v0.3.0.
 
 - phase 4 (plan F1, F4 → ISA F6): built 2026-12-04, v0.2.0 (commit a00c584).
 - acceptance: pass 2026-12-04 (second pass, fresh Opus, Interceptor VerifyViewport at 1440 and 390, 26 clicks; captures `scratchpad/caps/`). No sideways scroll on 12 page-widths; header How-to and footer v0.2.0 on all 6 pages. Follow-ups applied after the pass: the proposed-method banner was 3.09:1 contrast (now dark text on base-200 with a warning border); the proposing page now says maintainer-approved is added when F2 is built. Not done, noted: the repository is not named on the proposing page (no public repo yet). Phase 4 slice F1+F4 accepted.
@@ -347,6 +366,7 @@ teardown: kill the mix phx.server it launched
 - 2026-12-01 23:32: Phoenix is generated in phase 1 with `--no-ecto --no-mailer` so the repo shape is fixed early; there is no database.
 - 2026-12-01 23:32: Absence review skipped for phase 1 (local data tooling only; the principal checks direction at Restate). It runs before phase 4.
 - 2026-12-04 07:00: Phases renumbered (Duncan): phase 4 is now the new features of the feature plan (`../terminology-plan.html`), built locally; the public site and web editing move to phase 5. Every "phase 4" above that meant public now reads phase 5; the 2026-12-01 line keeps its original wording.
+- 2026-12-04 07:30: Plan F5 (About) is ISA F7. The About page explains itself, so it gets no separate how-to page. The header shows About only from `sm` up so the 390 px header still fits (ISC-100); the footer carries it on every width. Version 0.2.0 → 0.3.0 (new feature). Claims about Erlang are kept to well-known history (Ericsson, telephone switches, open source since 1998) and design traits; the talk reference stays marked "to add" until Duncan supplies it.
 - 2026-12-04 07:00: Phase 4 starts with plan F1 (how-to section) and F4 (versioning), as ISA F6. How-to pages are HEEx templates matched against a fixed slug list, so no Markdown dependency is added. The version comes from `mix.exs`; this release moves it 0.1.0 → 0.2.0, because new features bump B (Duncan, 2026-12-04: B for new terms or features, C for bug fixes, A stays 0). The F3 (access) how-to waits for the sign-in decision; F2's page ships as the proposal WG0 would agree to.
 - 2026-12-01 23:32: The GitHub private repo, its settings (secret scanning, push protection, Dependabot, branch protection, SHA-pinned Actions) and the Scorecard run wait for Duncan's yes on the repo name, so they are fog until then.
 - 2026-12-02 00:10: The inline citation keys rule covers ITU-T Recommendations and ISO standards; 30 key-map rows cover the 39 other citations (NIST, CNSS, SG17 drafts, EU, UN, IEEE, OMG, US law, dictionary). Key-map citation text is taken only from the contributions' own bibliography chapters. Duncan to review `import/fgtida/keymap.yaml` before the data goes to WG0.
@@ -370,6 +390,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- ISC-101..106 (2026-12-04): 6 new tests seen failing first (0/6), then `mix test` 108 pass; mutation: "Open Telecom Platform" added outside the history paragraph fails ISC-106, restored passes. VerifyViewport probe on /, /about, /howto, /bibliography: header not clipped, no sideways scroll at 1440 and 390, About in the header at 1440 only; footer v0.3.0. Captures `scratchpad/about/`. Gotcha (sharper): a running `mix phx.server` rewrites the dev `.app` from the mix.exs it loaded at start, so after a version bump stop the server, `MIX_ENV=dev mix compile --force`, then start it.
 
 - ISC-97, 99, 100 (2026-12-04): new assertions seen failing first (5/8), then `mix test` 102 pass. VerifyViewport probe on /, /bibliography and the four how-to pages: title "FG-TIDA Terminology" at 1440 and "FG-TIDA" at 390, not clipped, no sideways scroll, footer v0.2.0; captures `scratchpad/acc2/`.
 
