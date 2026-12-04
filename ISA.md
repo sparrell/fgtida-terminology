@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 118/119
+progress: 119/119
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-04T07:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -229,7 +229,7 @@ Reach: http://127.0.0.1:4000/about#supply-chain → links to the four BOM files
 - [x] ISC-116: `/about#supply-chain` links all four files and `/howto/supply-chain`, says what each file is, and no longer says the lists are unpublished.
 - [x] ISC-117: Anti: no BOM link appears outside `/about` and the how-to page (Duncan, 2026-12-04: "just needed in about not on every webpage").
 - [x] ISC-118: Anti: "CAISS" appears on no page; the collaboration is CAITS, the Collaboration on AI Trust Standards (Duncan, 2026-12-04, pending Arnaud).
-- [ ] ISC-119: Every commit from F8 on carries a `Co-Authored-By` trailer naming the model that made it, so git records the AI part (plan F10, use case 051).
+- [x] ISC-119: Every commit from F8 on carries a `Co-Authored-By` trailer naming the model that made it, so git records the AI part (plan F10, use case 051).
 
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
