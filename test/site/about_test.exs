@@ -302,4 +302,46 @@ defmodule FgtidaTerminologyWeb.AboutTest do
     p = Enum.find(bom("sbom.spdx.json")["packages"], &(&1["name"] == "topbar"))
     assert p["versionInfo"] == "3.0.0" and p["licenseDeclared"] == "MIT"
   end
+
+  @tag isc: 130
+  test "ISC-130 every BOM names the site at the mix.exs version" do
+    v = Mix.Project.config()[:version]
+    assert bom("sbom.cdx.json")["metadata"]["component"]["version"] == v
+    assert bom("aibom.cdx.json")["metadata"]["component"]["version"] == v
+    assert bom("sbom.spdx.json")["name"] =~ "-" <> v
+    assert Jason.encode!(bom("aibom.spdx.json")) =~ "aibom-" <> v
+    refute Jason.encode!(bom("aibom.spdx.json")) =~ ~r/aibom-(?!#{Regex.escape(v)})\d+\.\d+\.\d+/
+  end
+
+  @tag isc: 131
+  test "ISC-131 SPDX marks the build-only wrappers as build dependencies" do
+    doc = bom("sbom.spdx.json")
+
+    ids =
+      for p <- doc["packages"],
+          p["name"] in ~w(esbuild tailwind),
+          into: %{},
+          do: {p["SPDXID"], p["name"]}
+
+    assert map_size(ids) == 2
+    rels = doc["relationships"]
+
+    for {id, _} <- ids do
+      refute Enum.any?(
+               rels,
+               &(&1["relationshipType"] == "DEPENDS_ON" and &1["relatedSpdxElement"] == id)
+             )
+
+      assert Enum.any?(
+               rels,
+               &(&1["relationshipType"] == "BUILD_DEPENDENCY_OF" and &1["spdxElementId"] == id)
+             )
+    end
+  end
+
+  @tag isc: 132
+  test "ISC-132 About and the home page do not overstate", %{conn: conn} do
+    refute text(doc(conn, ~p"/about"), "main") =~ "every software package"
+    refute text(doc(conn, ~p"/"), "main") =~ "for each feature"
+  end
 end

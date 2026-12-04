@@ -173,6 +173,7 @@ defmodule Mix.Tasks.Bom do
     root = cdx["metadata"]["component"]
     comps = [root | cdx["components"] || []]
     ids = Map.new(comps, &{&1["bom-ref"], spdx_id(&1)})
+    build_only = for c <- comps, c["scope"] == "excluded", into: MapSet.new(), do: c["bom-ref"]
     tool = get_in(cdx, ["metadata", "tools", "components"]) |> List.wrap() |> List.first()
 
     %{
@@ -201,11 +202,21 @@ defmodule Mix.Tasks.Bom do
           for dep <- cdx["dependencies"] || [],
               on <- dep["dependsOn"] || [],
               ids[dep["ref"]] && ids[on] do
-            %{
-              "spdxElementId" => ids[dep["ref"]],
-              "relationshipType" => "DEPENDS_ON",
-              "relatedSpdxElement" => ids[on]
-            }
+            # A build-only tool (CycloneDX scope "excluded") is a build
+            # dependency of what uses it, not a runtime dependency.
+            if on in build_only do
+              %{
+                "spdxElementId" => ids[on],
+                "relationshipType" => "BUILD_DEPENDENCY_OF",
+                "relatedSpdxElement" => ids[dep["ref"]]
+              }
+            else
+              %{
+                "spdxElementId" => ids[dep["ref"]],
+                "relationshipType" => "DEPENDS_ON",
+                "relatedSpdxElement" => ids[on]
+              }
+            end
           end
     }
   end

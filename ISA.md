@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 129/129
+progress: 132/132
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-04T07:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -234,6 +234,9 @@ Reach: http://127.0.0.1:4000/about#supply-chain → links to the four BOM files
 - [x] ISC-127: Anti: neither SBOM lists a Hex package that only development or testing uses (acceptance miss, 2026-12-04: cc_precompiler, elixir_make and fine came in through test-only lazy_html although `mix bom` asks for prod). Build-only wrappers (esbuild, tailwind) carry CycloneDX scope `excluded`.
 - [x] ISC-128: Both SBOMs list the vendored JavaScript the site serves: topbar 3.0.0 (MIT, `assets/vendor/topbar.js`), read from the file's own header (acceptance miss, 2026-12-04).
 - [x] ISC-129: `mix bom` checks all four files against their schemas and fails without leaving invalid files claimed as checked, so the how-to's "checked before it is published" is enforced, not remembered.
+- [x] ISC-130: All four BOM files name the site at the version in mix.exs (acceptance miss, 2026-12-04: files written before the 0.5.0 bump still said 0.4.0).
+- [x] ISC-131: In the SPDX SBOM the build-only wrappers (esbuild, tailwind) are `BUILD_DEPENDENCY_OF` the site, never `DEPENDS_ON`, matching CycloneDX scope `excluded` and the how-to (acceptance miss, 2026-12-04).
+- [x] ISC-132: Anti: About and the home page claim no more than the pages and files hold: About does not call the SBOM "every software package the site uses", and the home page's How-to card does not promise a page for each feature (acceptance miss, 2026-12-04).
 - [x] ISC-119: Every commit from F8 on carries a `Co-Authored-By` trailer naming the model that made it, so git records the AI part (plan F10, use case 051).
 
 ### F9 · Home page with the FG-TIDA logo (phase 4; plan F8)
@@ -374,6 +377,9 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-127 | bash | no dev/test-only Hex package in SBOMs | pass | `mix test --only isc:127` | literal |  | integrity |
 | ISC-128 | bash | vendored topbar listed | pass | `mix test --only isc:128` | literal |  | integrity |
 | ISC-129 | bash | mix bom runs the schema check | exit 1 on a broken file | `mix bom` | literal |  | integrity |
+| ISC-130 | bash | BOM version equals mix.exs | pass | `mix test --only isc:130` | literal |  | integrity |
+| ISC-131 | bash | SPDX build tools are BUILD_DEPENDENCY_OF | pass | `mix test --only isc:131` | literal |  | integrity |
+| ISC-132 | bash | About and home claims not overstated | pass | `mix test --only isc:132` | literal |  | integrity |
 | ISC-119 | bash | F8 commits carry Co-Authored-By | 0 missing | `bun scripts/check-trailers.ts` | literal |  | integrity |
 | ISC-109 | bash | compiles with no warnings | exit 0 | `MIX_ENV=test mix compile --force --warnings-as-errors` | literal |  | integrity |
 | ISC-106 | bash | Open Telecom Platform only in OTP history | pass | `mix test --only isc:106` | literal |  | integrity |
@@ -457,6 +463,7 @@ teardown: kill the mix phx.server it launched
 - Fixes for that fail (2026-12-04 15:05): ISC-118 (any case, ids too), ISC-120 (SPDX AIBOM claims core and software only; models purpose `model`; Duncan does not know model release dates) and ISC-121 (how-to claims match the files) each seen failing (3 failed), then `mix test` 120 pass, four BOMs valid, warnings-as-errors compile exit 0; live pages carry the new text.
 - acceptance: fail 2026-12-04 (F8 second pass, fresh Opus; captures `~/Downloads/Interceptor/opus-f10-audit/`): SBOM held three test-only packages (cc_precompiler, elixir_make, fine via lazy_html) and missed the served vendored topbar.js. Fixed: ISC-127 (mix bom walks mix.lock from non-dev/test deps and drops the rest; esbuild/tailwind wrappers scope `excluded`), ISC-128 (vendored JS read from its own license header), ISC-129 (mix bom runs the schema check and fails; mutation: a bad timestamp in data/aibom.yaml made it exit 1, restored, exit 0). Both tests seen failing first. Plan and moduledoc no longer say "AI profile". Re-check runs together with F9.
 - F9 (plan F8, v0.5.0) 2026-12-04 15:40: ISC-122..124 and 126 seen failing (7 failed) before code, then `mix test` 126 pass with warnings-as-errors compile clean. `/?q=trust` → 302 `/search?q=trust`. ISC-125 probe `bun scripts/probe-layout.ts / /search /about` exit 0 at 1440 and 390; mutation (2000px-wide div on /) made it exit 1, restored exit 0. Server restarted for the version bump. Acceptance for F8 fixes and F9 running together.
+- acceptance: fail 2026-12-04 (F8 + F9, fresh Opus; captures /private/tmp/claude-501/s/445351245237/scratchpad/caps/): home page, logo (sha matches datatracker), /search, redirect and layout pass; BOMs still said 0.4.0 (written before the bump) and SPDX listed esbuild/tailwind as DEPENDS_ON. Fixed: ISC-130 (version test), ISC-131 (BUILD_DEPENDENCY_OF), ISC-132 (About and home wording); each seen failing (3 failed), then 129 pass, four BOMs valid, live /bom says 0.5.0. Plan's open "which logo?" removed. Third pass running.
 
 - F8 / plan F10 (2026-12-04): `mix bom` writes the four files; `bun scripts/validate-boms.ts` reports all four valid against the vendored CycloneDX 1.6, SPDX 2.3 and SPDX 3.0.1 schemas (ISC-114). The validator caught a real defect: the `sbom` package wrote yamerl's license as id "BSD 2-Clause", not an SPDX id; `mix bom` now moves such values to a license name. Tests for ISC-104, 107, 113, 116, 118 seen failing before the code; ISC-111, 112, 115 were written after their how-to and files (how-to first), so each was mutation-checked instead: dropping a package from the SPDX SBOM failed ISC-113, removing an AIBOM model failed ISC-115, moving a BOM file failed ISC-112, and removing `creationInfo` from the SPDX AIBOM made the validator exit 1 (ISC-114); files restored and revalidated. The first ISC-113 version used `Mix.Dep.Converger`, which changes the working directory and broke 4 async data tests; it now walks `mix.lock`. `mix test` 118 pass; warnings-as-errors compile exit 0; sobelow exit 0; deps.audit clean; scan-history 0 hits. `mix hex.audit` flagged yaml_elixir 2.12.2 (EEF-CVE-2026-140436, alias expansion, published before this run and present without F8's changes); updated to 2.13.0, the fixed version per OSV, then hex.audit clean, SBOM regenerated and revalidated. Live: /about, /howto/supply-chain and /bom/* serve 200 (JSON) at v0.4.0 after a server restart.
 
