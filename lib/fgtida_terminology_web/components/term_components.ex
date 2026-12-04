@@ -122,6 +122,7 @@ defmodule FgtidaTerminologyWeb.TermComponents do
 
   defp status_class("fg"), do: "badge-success"
   defp status_class("wg0"), do: "badge-info"
+  defp status_class("maintainer-approved"), do: "badge-warning"
   defp status_class("contributed"), do: "badge-neutral"
   defp status_class(_), do: "badge-error"
 

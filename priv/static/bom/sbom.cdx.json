@@ -2224,7 +2224,7 @@
         "tool:tailwindcss@4.3.3",
         "tool:esbuild@0.25.4"
       ],
-      "ref": "otp:component:fgtida_terminology:otp:29338886"
+      "ref": "otp:component:fgtida_terminology:otp:29231751"
     },
     {
       "dependsOn": [
@@ -2414,14 +2414,14 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "otp:component:fgtida_terminology:otp:29338886",
+      "bom-ref": "otp:component:fgtida_terminology:otp:29231751",
       "name": "fgtida_terminology",
-      "purl": "pkg:otp/fgtida_terminology@0.8.0",
+      "purl": "pkg:otp/fgtida_terminology@0.9.0",
       "scope": "required",
       "type": "application",
-      "version": "0.8.0"
+      "version": "0.9.0"
     },
-    "timestamp": "2026-12-04T20:13:39Z",
+    "timestamp": "2026-12-04T20:20:21Z",
     "tools": {
       "components": [
         {
@@ -2436,7 +2436,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:61163d4e-100b-4165-b148-7367db361063",
+  "serialNumber": "urn:uuid:f6bf541f-c6bd-4351-9a77-bbfe5b38009f",
   "specVersion": "1.6",
   "version": 1
 }

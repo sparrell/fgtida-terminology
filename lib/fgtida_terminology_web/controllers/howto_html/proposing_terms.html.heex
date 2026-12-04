@@ -6,9 +6,12 @@
     >
       This is a proposed method. WG0 has not agreed to it yet.
     </div>
+    <p id="agree-after">
+      The process is built and working first; WG0 is then asked to agree to it as built and
+      described here.
+    </p>
     <p>
       Terms and definitions move through four states, and the site shows which state each one is in.
-      The maintainer-approved state is added to the site when this process is built.
     </p>
     <ol id="states" class="list-decimal pl-6 space-y-2">
       <li><strong>contributed</strong>: someone has proposed a new term or a change.</li>
@@ -22,24 +25,44 @@
       </li>
       <li><strong>fg</strong>: approved by the whole Focus Group.</li>
     </ol>
+
     <h2 class="text-xl font-semibold">Two ways in, one path</h2>
-    <ul class="list-disc pl-6 space-y-2">
-      <li>From GitHub: open a pull request against this repository.</li>
+    <ul id="routes" class="list-disc pl-6 space-y-2">
       <li>
-        From the website (planned): an <a href="/howto/access" class="link">authorized user</a>
-        proposes the change on the site, and the site opens the pull request for them.
+        <strong>From the website</strong>: <a href="/signin" class="link">sign in</a>
+        (see <a href="/howto/access" class="link">who can propose</a>), open <a
+          href="/propose"
+          class="link"
+        >Propose a definition</a>, and fill in the term, the
+        definition, its source and, if you like, the clause and a note. The site checks it, writes
+        it as a new <code>contributed</code>
+        entry with your name and organization, and opens a
+        pull request for it. You get the link.
+      </li>
+      <li>
+        <strong>From GitHub</strong>: open a pull request against the repository yourself,
+        following the same file format.
       </li>
       <li>
         Either way, every change is a pull request, and maintainers review them all the same way.
-        Merging a pull request makes its items maintainer-approved.
+      </li>
+    </ul>
+
+    <h2 class="text-xl font-semibold">Approval</h2>
+    <ul id="approval" class="list-disc pl-6 space-y-2">
+      <li>
+        <strong>Merging a pull request makes its items maintainer-approved.</strong>
+        After merging, a maintainer runs <code>mix terms.approve_merged</code>, which records
+        the approval in the data for every merged site proposal: the status becomes
+        maintainer-approved, dated the day of the merge, naming the pull request.
+      </li>
+      <li>
+        A pull request opened by the website may show the site, not the person, as its author.
+        So the contributor's name and organization are recorded in the change itself, and never lost.
       </li>
       <li>
         When the WG0 meeting raises items to wg0, that change is also recorded in the repository and
         shown on the site.
-      </li>
-      <li>
-        A pull request opened by the website shows the site, not the person, as its author. So the
-        contributor's name and organization are recorded in the change itself, and never lost.
       </li>
     </ul>
   </.howto_page>

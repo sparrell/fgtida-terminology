@@ -1,0 +1,14 @@
+<Layouts.app flash={@flash}>
+  <section id="propose-done" class="max-w-2xl space-y-4">
+    <h1 class="text-2xl font-bold">Proposal sent</h1>
+    <p>
+      Your definition of <strong>{@proposal.term}</strong>
+      is in a pull request as entry <code>{@proposal.entry_id}</code>, status contributed:
+    </p>
+    <p><a id="pr-link" href={@url} class="link break-all">{@url}</a></p>
+    <p class="text-sm opacity-80">
+      It becomes maintainer-approved when a maintainer merges it, and goes to WG0 at its next meeting.
+    </p>
+    <p><a href="/propose" class="link">Propose another</a></p>
+  </section>
+</Layouts.app>

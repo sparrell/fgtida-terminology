@@ -1,0 +1,323 @@
+defmodule FgtidaTerminology.Proposals do
+  @moduledoc """
+  Site proposals (ISA F13). A signed-in editor's definition becomes one new `contributed`
+  entry, attributed from the editor list, and arrives as a pull request on GitHub. Merging
+  that pull request is the maintainer's approval; `approve_merged/2` records it in the data.
+
+  GitHub is reached only through the `gh` CLI, called with argument lists (never a shell),
+  and user text is passed with `-f` (a raw string), never `-F` (which reads `@file`).
+  The runner is the `:gh_runner` app setting (a 1-arity function of the argument list
+  returning `{output, exit_status}`), so tests use a fake.
+  """
+
+  alias FgtidaTerminology.Terms.{Importer, Store, TermYaml, YamlSafe}
+
+  @max_text 5000
+  @max_term 200
+  @max_clause 40
+  @max_note 2000
+  @label "site-proposal"
+  @marker "site-proposal-entries:"
+
+  def label, do: @label
+
+  def repo, do: Application.get_env(:fgtida_terminology, :proposal_repo)
+
+  # ---------- building the change
+
+  @doc "The term slug and file path a proposal for this term name lands in."
+  def target(catalog, name) do
+    name = clean(name)
+    down = String.downcase(name)
+
+    slug =
+      case Enum.find(catalog.terms, &(String.downcase(&1.term) == down)) do
+        nil -> Store.slugify(name)
+        t -> t.slug
+      end
+
+    {slug, "data/#{Path.basename(catalog.dir)}/terms/#{slug}.yaml"}
+  end
+
+  @doc """
+  Build the new file content. `current` is the term file as it is on `main` (nil for a new
+  term). Returns `{:ok, %{slug, path, entry_id, term, content}}` or `{:error, [reason]}`.
+  """
+  def build(params, editor, catalog, current, %Date{} = today, opts \\ []) do
+    name = clean(params["term"])
+    text = params["text"] |> to_string() |> String.replace("\r\n", "\n") |> String.trim()
+    source = clean(params["source"])
+    clause = clean(params["clause"])
+    note = params["note"] |> to_string() |> String.replace("\r\n", "\n") |> String.trim()
+    {slug, path} = target(catalog, name)
+
+    base =
+      case current && YamlSafe.load_string(current) do
+        {:ok, %{} = t} -> t
+        _ -> %{"term" => name, "slug" => slug, "entries" => []}
+      end
+
+    errors =
+      [
+        if(not String.match?(name, ~r/\p{L}/u),
+          do: "The term needs at least one letter."
+        ),
+        if(String.length(name) > @max_term,
+          do: "The term is over #{@max_term} characters."
+        ),
+        if(text == "", do: "The definition is empty."),
+        if(String.length(text) > @max_text,
+          do: "The definition is over #{@max_text} characters."
+        ),
+        if(source != "new" and not Map.has_key?(catalog.bib, source),
+          do: "The source must be new or a key from the bibliography."
+        ),
+        if(String.length(clause) > @max_clause,
+          do: "The clause is over #{@max_clause} characters."
+        ),
+        if(String.length(note) > @max_note, do: "The note is over #{@max_note} characters."),
+        if(Enum.any?(base["entries"] || [], &(&1["text"] == text)),
+          do: "That definition is already on this term."
+        )
+      ] ++
+        for k <- Importer.inline_refs([text, note]),
+            not Map.has_key?(catalog.bib, k),
+            do: "The text cites [#{k}], which is not in the bibliography."
+
+    case Enum.reject(errors, &is_nil/1) do
+      [] ->
+        date = Date.to_iso8601(today)
+        seq = opts[:seq] || rem(System.os_time(:millisecond), 86_400_000)
+        id = "#{slug}-site-#{Calendar.strftime(today, "%Y%m%d")}-#{seq}"
+
+        entry =
+          %{
+            "id" => id,
+            "kind" => "definition",
+            "text" => text,
+            "origin" => source,
+            "status" => "contributed",
+            "attributions" => [
+              %{
+                "contributor" => editor.name,
+                "organization" => editor.organization,
+                "date" => date,
+                "contribution" => "site proposal"
+              }
+            ],
+            "status_history" => [
+              %{"status" => "contributed", "date" => date, "by" => "site proposal"}
+            ]
+          }
+          |> put_if("clause", clause)
+          |> put_if("editor_notes", note != "" && [note])
+
+        term = Map.update(base, "entries", [entry], &(&1 ++ [entry]))
+
+        {:ok,
+         %{
+           slug: slug,
+           path: path,
+           entry_id: id,
+           term: term["term"],
+           content: TermYaml.encode(term)
+         }}
+
+      errs ->
+        {:error, errs}
+    end
+  end
+
+  defp put_if(m, _k, v) when v in [nil, false, ""], do: m
+  defp put_if(m, k, v), do: Map.put(m, k, v)
+
+  defp clean(v), do: v |> to_string() |> String.trim()
+
+  # ---------- GitHub
+
+  @doc "The term file as it is on `main`: `{:ok, text, sha}`, `{:ok, nil, nil}` if absent."
+  def fetch_main(path, opts \\ []) do
+    case gh(["api", "repos/#{repo()}/contents/#{path}?ref=main"], opts) do
+      {out, 0} ->
+        with {:ok, %{"content" => b64, "sha" => sha}} <- JSON.decode(out),
+             {:ok, text} <- Base.decode64(String.replace(b64, "\n", "")) do
+          {:ok, text, sha}
+        else
+          _ -> {:error, "GitHub returned an unreadable file."}
+        end
+
+      {_, _} ->
+        {:ok, nil, nil}
+    end
+  end
+
+  @doc "Open the pull request for a built proposal. Returns `{:ok, url}` or `{:error, reason}`."
+  def open_pr(p, editor, file_sha, opts \\ []) do
+    r = repo()
+    branch = "site-proposal/#{p.entry_id}"
+
+    body = """
+    Proposed on the FG-TIDA Terminology site.
+
+    - Term: #{p.term}
+    - Contributor: #{editor.name} (#{editor.organization})
+    - New entry: `#{p.entry_id}` (status contributed)
+
+    Merging this pull request makes the entry maintainer-approved; then run
+    `mix terms.approve_merged` to record it in the data.
+
+    <!-- #{@marker} #{p.entry_id} -->
+    """
+
+    put =
+      [
+        "api",
+        "-X",
+        "PUT",
+        "repos/#{r}/contents/#{p.path}",
+        "-f",
+        "message=Propose #{p.entry_id} (#{editor.name}, site proposal)",
+        "-f",
+        "content=#{Base.encode64(p.content)}",
+        "-f",
+        "branch=#{branch}"
+      ] ++ if(file_sha, do: ["-f", "sha=#{file_sha}"], else: [])
+
+    with {:ok, base} <-
+           step(["api", "repos/#{r}/git/ref/heads/main", "--jq", ".object.sha"], opts),
+         {:ok, _} <-
+           step(
+             [
+               "api",
+               "-X",
+               "POST",
+               "repos/#{r}/git/refs",
+               "-f",
+               "ref=refs/heads/#{branch}",
+               "-f",
+               "sha=#{String.trim(base)}"
+             ],
+             opts
+           ),
+         {:ok, _} <- step(put, opts),
+         _ <-
+           gh(
+             ["label", "create", @label, "--repo", r, "--color", "0E8A16", "--force"] ++
+               ["--description", "Proposed on the terminology site"],
+             opts
+           ),
+         {:ok, url} <-
+           step(
+             [
+               "pr",
+               "create",
+               "--repo",
+               r,
+               "--base",
+               "main",
+               "--head",
+               branch,
+               "--title",
+               "Propose a definition of #{p.term}",
+               "--body",
+               body,
+               "--label",
+               @label
+             ],
+             opts
+           ) do
+      {:ok, url |> String.trim() |> String.split("\n") |> List.last()}
+    end
+  end
+
+  defp step(args, opts) do
+    case gh(args, opts) do
+      {out, 0} -> {:ok, out}
+      {out, _} -> {:error, "GitHub refused the change: " <> String.slice(out, 0, 300)}
+    end
+  end
+
+  defp gh(args, opts) do
+    runner = opts[:gh] || Application.get_env(:fgtida_terminology, :gh_runner, &default_gh/1)
+    runner.(args)
+  end
+
+  defp default_gh(args), do: System.cmd("gh", args, stderr_to_stdout: true)
+
+  # ---------- approval on merge
+
+  @doc """
+  Record maintainer approval for every entry listed in a merged `site-proposal` pull request.
+  Only entries still `contributed` change; each gets a status-history line dated the merge
+  day naming the pull request. Returns `{:ok, [{entry_id, pr_number}]}` for what changed.
+  """
+  def approve_merged(dir, opts \\ []) do
+    args =
+      ["pr", "list", "--repo", repo() || "", "--state", "merged", "--label", @label] ++
+        ["--limit", "500", "--json", "number,mergedAt,body"]
+
+    with {:ok, out} <- step(args, opts),
+         {:ok, prs} when is_list(prs) <- JSON.decode(out) do
+      wanted =
+        for %{"number" => n, "mergedAt" => m, "body" => b} <- prs,
+            is_binary(m),
+            id <- entry_ids(b),
+            into: %{},
+            do: {id, {n, String.slice(m, 0, 10)}}
+
+      changed =
+        for path <- Path.wildcard(Path.join(dir, "terms/*.yaml")) |> Enum.sort(),
+            {:ok, t} = YamlSafe.load_file(path),
+            {t2, hits} = approve_term(t, wanted),
+            hits != [] do
+          File.write!(path <> ".tmp", TermYaml.encode(t2))
+          File.rename!(path <> ".tmp", path)
+          hits
+        end
+
+      {:ok, List.flatten(changed)}
+    else
+      {:ok, _} -> {:error, "GitHub returned an unexpected pull request list."}
+      other -> other
+    end
+  end
+
+  @doc "Entry ids named in a pull request body's marker line."
+  def entry_ids(body) when is_binary(body) do
+    case Regex.run(~r/#{@marker}\s*([^>]*?)\s*-->/, body) do
+      [_, ids] -> ids |> String.split(~r/[\s,]+/, trim: true)
+      _ -> []
+    end
+  end
+
+  def entry_ids(_), do: []
+
+  defp approve_term(t, wanted) do
+    {entries, hits} =
+      Enum.map_reduce(t["entries"] || [], [], fn e, acc ->
+        case wanted[e["id"]] do
+          {n, date} when is_map_key(e, "status") ->
+            if e["status"] == "contributed" do
+              h = %{
+                "status" => "maintainer-approved",
+                "date" => date,
+                "by" => "pull request ##{n}"
+              }
+
+              {%{
+                 e
+                 | "status" => "maintainer-approved",
+                   "status_history" => (e["status_history"] || []) ++ [h]
+               }, [{e["id"], n} | acc]}
+            else
+              {e, acc}
+            end
+
+          _ ->
+            {e, acc}
+        end
+      end)
+
+    {%{t | "entries" => entries}, Enum.reverse(hits)}
+  end
+end

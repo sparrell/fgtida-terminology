@@ -1,0 +1,87 @@
+<Layouts.app flash={@flash}>
+  <section id="propose" class="max-w-2xl space-y-4">
+    <h1 class="text-2xl font-bold">Propose a definition</h1>
+    <p class="text-sm opacity-80">
+      Your proposal becomes a new <strong>contributed</strong>
+      entry, credited to <strong>{@current_editor.name}</strong>
+      ({@current_editor.organization}), and arrives as a
+      pull request for the maintainers. See <a href="/howto/proposing-terms" class="link">how proposing works</a>.
+    </p>
+
+    <div :if={@errors != []} id="propose-errors" role="alert" class="alert alert-error">
+      <div>
+        <p class="font-semibold">Not sent. Please fix:</p>
+        <ul class="list-disc pl-5">
+          <li :for={e <- @errors}>{e}</li>
+        </ul>
+      </div>
+    </div>
+
+    <.form for={%{}} as={:proposal} action="/propose" id="propose-form" class="space-y-3">
+      <label class="form-control w-full">
+        <span class="label-text">Term (pick an existing one or type a new one)</span>
+        <input
+          type="text"
+          name="proposal[term]"
+          id="proposal-term"
+          list="term-names"
+          required
+          maxlength="200"
+          value={@values["term"]}
+          class="input input-bordered w-full"
+        />
+        <datalist id="term-names">
+          <option :for={t <- @terms} value={t}></option>
+        </datalist>
+      </label>
+      <label class="form-control w-full">
+        <span class="label-text">Definition</span>
+        <textarea
+          name="proposal[text]"
+          id="proposal-text"
+          required
+          maxlength="5000"
+          rows="5"
+          class="textarea textarea-bordered w-full"
+        >{@values["text"]}</textarea>
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="form-control w-full sm:col-span-2">
+          <span class="label-text">Source</span>
+          <select
+            name="proposal[source]"
+            id="proposal-source"
+            class="select select-bordered w-full"
+          >
+            <option value="new" selected={@values["source"] in [nil, "new"]}>
+              new (FG-TIDA's own)
+            </option>
+            <option :for={k <- @sources} value={k} selected={@values["source"] == k}>{k}</option>
+          </select>
+        </label>
+        <label class="form-control w-full">
+          <span class="label-text">Clause (optional)</span>
+          <input
+            type="text"
+            name="proposal[clause]"
+            id="proposal-clause"
+            maxlength="40"
+            value={@values["clause"]}
+            class="input input-bordered w-full"
+          />
+        </label>
+      </div>
+      <label class="form-control w-full">
+        <span class="label-text">Note for the maintainers (optional)</span>
+        <textarea
+          name="proposal[note]"
+          id="proposal-note"
+          maxlength="2000"
+          rows="2"
+          class="textarea textarea-bordered w-full"
+        >{@values["note"]}</textarea>
+      </label>
+      <button type="submit" class="btn btn-primary">Send as a pull request</button>
+    </.form>
+  </section>
+</Layouts.app>

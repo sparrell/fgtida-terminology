@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 157/157
+progress: 164/165
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-04T21:20:00Z
+updated: 2026-12-04T21:30:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -97,7 +97,7 @@ Why: The repo is safe to make public on day one and stays that way, because it w
 Why: One schema serves every group, and nothing malformed ever lands, so the files stay trustworthy as the group edits them.
 
 - [x] ISC-12: Each group config `data/<group>/group.yaml` names its settings (status ladder, bibliography key prefix, output path).
-- [x] ISC-48: The `fgtida` ladder runs contributed → wg0 → fg, with off-ladder statuses (rejected, withdrawn, superseded).
+- [x] ISC-48: The `fgtida` ladder runs contributed → maintainer-approved → wg0 → fg, with off-ladder statuses (rejected, withdrawn, superseded) (maintainer-approved added 2026-12-04 with F13).
 - [x] ISC-13: A term file holds one term (display form, slug, optional abbreviation) with a list of entries.
 - [x] ISC-57: Each entry has a kind (definition, provision, undefined).
 - [x] ISC-14: Each definition has a stable id unique across its group.
@@ -289,6 +289,19 @@ Reach: http://127.0.0.1:4000/signin → heading "Sign in to propose changes" ; /
 - [x] ISC-156: `/howto/access` says sign-in is by an emailed code to a hand-kept list, who is on it for now (the site's maintainer only), that FG-TIDA management is added once the site is public and the whole list later, and still carries the proposed-method notice.
 - [x] ISC-157: At 1440 and 390 px `/signin` has no sideways scroll and the header title is not clipped, signed in or out.
 
+### F13 · Proposing terms on the site, as pull requests (phase 4, local; plan F2)
+Why: A signed-in editor proposes a definition in a form, and it arrives where maintainers already review everything, as a pull request, with the contributor recorded in the data.
+Reach: http://127.0.0.1:4000/propose → heading "Propose a definition" (signed in)
+
+- [x] ISC-158: The `fgtida` ladder is contributed → maintainer-approved → wg0 → fg (ISC-48 updated with it).
+- [x] ISC-159: `/propose` is for signed-in editors only (anyone else goes to `/signin`); its form takes the term (an existing term or a new one), the definition text, the source (`new` or a bibliography key from a list), an optional clause and an optional note.
+- [x] ISC-160: A proposal becomes one new entry with status `contributed`, attributed to the signed-in editor's name and organization from the editor list, dated today, with a status history naming the site proposal. Anti: every other line of the term file is unchanged, because the writer re-encodes every committed term file byte for byte.
+- [x] ISC-161: A proposal that would not validate (empty text, an unknown source key, text over 5000 characters, a term name with no letters) is refused with the reason and opens nothing.
+- [x] ISC-162: A valid proposal opens one pull request against `main` on its own branch, labelled `site-proposal`, whose body names the contributor and organization and lists the new entry ids; the site shows the link. GitHub is called through `gh` with argument lists only.
+- [x] ISC-163: `mix terms.approve_merged` moves each entry listed in a merged `site-proposal` pull request from contributed to maintainer-approved, with a status-history entry dated the merge day naming the pull request; it touches no other entry, a second run changes nothing, and closed-unmerged pull requests are left alone.
+- [x] ISC-164: `/howto/proposing-terms` describes the process as built (the site and GitHub routes, maintainer-approved on merge, `mix terms.approve_merged`), keeps the proposed-method notice, and says WG0 is asked to agree once it works (Duncan, 2026-12-04).
+- [ ] ISC-165: At 1440 and 390 px `/propose` has no sideways scroll and the header title is not clipped.
+
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
 
@@ -449,6 +462,14 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-155 | bash | local mailbox in dev/test; prod mail from env | pass | `mix test --only isc:155` | literal |  | integrity |
 | ISC-156 | bash | access how-to states the method and the list | pass | `mix test --only isc:156` | literal |  | liveness |
 | ISC-157 | bash | signin fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /signin` | literal |  | liveness |
+| ISC-158 | bash | ladder includes maintainer-approved | pass | `mix test --only isc:158` | literal |  | liveness |
+| ISC-159 | bash | propose page signed-in only, form fields | pass | `mix test --only isc:159` | literal |  | integrity |
+| ISC-160 | bash | proposal entry attributed; other lines unchanged; round-trip | pass | `mix test --only isc:160` | derived: attribution |  | integrity |
+| ISC-161 | bash | invalid proposal refused, nothing opened | pass | `mix test --only isc:161` | derived: fail-loud |  | integrity |
+| ISC-162 | bash | one PR, own branch, label, contributor in body, arg lists | pass | `mix test --only isc:162` | derived: input-safety |  | integrity |
+| ISC-163 | bash | approve_merged flips only listed merged entries, idempotent | pass | `mix test --only isc:163` | literal |  | integrity |
+| ISC-164 | bash | proposing how-to describes the built process | pass | `mix test --only isc:164` | literal |  | liveness |
+| ISC-165 | bash | propose fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /propose` | literal |  | liveness |
 
 ## Status
 
@@ -488,6 +509,8 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-04 21:25: Plan F2 is ISA F13. A site proposal is one new entry written with `TermYaml`, which re-encodes all 235 committed term files byte for byte, so nothing else in the file moves. The pull request is opened with the `gh` CLI under whoever runs the site (locally, Duncan); the GitHub App named in the plan replaces it when the site goes public. Merging is the maintainer approval: `mix terms.approve_merged` records it in the data from the merged pull requests, because the merge date is not known when the pull request is opened.
 
 - 2026-12-04 20:10: Duncan said yes to the private repo `sparrell/fgtida-terminology` (created and `main` pushed, visibility PRIVATE) and to sign-in by emailed code. Plan F3 is ISA F12, built first; plan F2 (proposals as pull requests) follows as ISA F13. Mail goes through Swoosh: the Local adapter in dev and test, so nothing is sent while the site runs locally; production SMTP settings are runtime environment variables, set only when the site goes public. Codes are kept in an ETS table as SHA-256 hashes; the editor list is re-read on each request, so editing it needs no restart.
 
@@ -529,6 +552,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- F13 (plan F2, v0.9.0) 2026-12-04: tests ran first (7 failed, module missing), then 158..164 pass twice; mutation: dropping the still-contributed guard in approve_merged fails ISC-163, restored passes. All 235 term files round-trip byte for byte through TermYaml. Full suite 158 pass, warnings-as-errors clean, terms.validate valid, sobelow 0, deps.audit clean. Real flow in the Interceptor test profile: signed in by emailed code, submitted a labelled test term on /propose, page showed "Proposal sent" with https://github.com/sparrell/fgtida-terminology/pull/1; gh shows base main, head site-proposal/kvx-verification-term-site-20261204-73254352, label site-proposal, one new file with a contributed entry attributed Duncan Sparrell / sFractal Consulting, body carries the contributor and the entries marker. PR #1 closed unmerged; its branch is left on GitHub. Real `mix terms.approve_merged` against GitHub: "nothing to approve" (no merged proposals). ISC-165 open: /propose at 1440 signed in captured clean (capture interceptor-capture-20261204-212121-95406.png); the 390 px signed-in view was not captured (probe-layout and VerifyViewport run signed out and hit /signin; window resize did not apply).
 
 - F12 (plan F3, v0.8.0) 2026-12-04: the tests could not compile before the code (modules missing), then ISC-150..156 pass; the lockout test found a real bug (after a lock ended the wrong-code count stayed at 5, so the next mistake re-locked at once), fixed by clearing the count when the lock expires; run 3 times, stable. Swoosh 1.30 and gen_smtp 1.3 added; `mix bom` regenerated (ISC-113 failed until it was); `mix test` 151 pass; warnings-as-errors compile clean; hex.audit and deps.audit clean; sobelow exit 0. Test addresses are built at runtime so no literal address is tracked (ISC-8). Real flow in the Interceptor test profile on v0.8.0: typed the editor address on /signin, the page said the code is on its way, the code email was in /dev/mailbox (to the editor, right subject), typed the code, landed signed in with "Signed in as Duncan Sparrell" and Sign out on every page (capture `scratchpad/Interceptor/interceptor-capture-20261204-211419-91701.png`), clicked Sign out and the bar was gone. The server log holds no 6-digit number. probe-layout passes /signin and /howto/access at 1440 and 390 (ISC-157). The editor file `~/.config/fgtida-terminology/editors.yaml` (mode 600, outside the repo) holds Duncan with a placeholder address until he supplies the real one.
 

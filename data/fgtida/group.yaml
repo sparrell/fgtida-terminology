@@ -2,6 +2,7 @@ name: FG-TIDA
 title: ITU-T Focus Group on Trust and Identity for Humans and Agentic AI
 ladder:
   - contributed
+  - maintainer-approved
   - wg0
   - fg
 off_ladder:

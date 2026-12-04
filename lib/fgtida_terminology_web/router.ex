@@ -32,6 +32,8 @@ defmodule FgtidaTerminologyWeb.Router do
     get "/signin", SigninController, :new
     post "/signin", SigninController, :request
     post "/signin/code", SigninController, :verify
+    get "/propose", ProposeController, :new
+    post "/propose", ProposeController, :create
     delete "/signout", SigninController, :delete
     get "/howto/:slug", HowtoController, :show
   end

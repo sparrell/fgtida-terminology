@@ -1,0 +1,46 @@
+defmodule FgtidaTerminologyWeb.ProposeController do
+  @moduledoc "Propose a definition (ISA F13): signed-in editors only; each proposal becomes a pull request."
+  use FgtidaTerminologyWeb, :controller
+
+  alias FgtidaTerminology.{Catalog, Proposals}
+
+  plug :require_editor
+
+  def new(conn, _params), do: form(conn, 200, %{}, [])
+
+  def create(conn, %{"proposal" => params}) when is_map(params) do
+    editor = conn.assigns.current_editor
+    c = Catalog.get()
+    {_slug, path} = Proposals.target(c, params["term"])
+
+    with {:ok, current, sha} <- Proposals.fetch_main(path),
+         {:ok, p} <- Proposals.build(params, editor, c, current, Date.utc_today()),
+         {:ok, url} <- Proposals.open_pr(p, editor, sha) do
+      render(conn, :done, page_title: "Proposal sent", url: url, proposal: p)
+    else
+      {:error, errs} -> form(conn, 422, params, List.wrap(errs))
+    end
+  end
+
+  def create(conn, _), do: form(conn, 422, %{}, ["The form was empty."])
+
+  defp form(conn, status, values, errors) do
+    c = Catalog.get()
+
+    conn
+    |> put_status(status)
+    |> render(:new,
+      page_title: "Propose a definition",
+      values: values,
+      errors: errors,
+      terms: Enum.map(c.terms, & &1.term),
+      sources: Enum.map(c.bib_list, & &1.key)
+    )
+  end
+
+  defp require_editor(conn, _) do
+    if conn.assigns[:current_editor],
+      do: conn,
+      else: conn |> redirect(to: ~p"/signin") |> halt()
+  end
+end

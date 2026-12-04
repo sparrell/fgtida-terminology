@@ -155,7 +155,7 @@ defmodule FgtidaTerminology.Terms.ValidatorTest do
   @tag isc: 48
   test "ISC-48 the fgtida ladder" do
     {:ok, g} = YamlSafe.load_file("data/fgtida/group.yaml")
-    assert g["ladder"] == ["contributed", "wg0", "fg"]
+    assert g["ladder"] == ["contributed", "maintainer-approved", "wg0", "fg"]
     assert g["off_ladder"] == ["rejected", "withdrawn", "superseded"]
   end
 
