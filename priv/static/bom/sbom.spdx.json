@@ -2,7 +2,7 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
     "comment": "Converted from the CycloneDX SBOM sbom.cdx.json by mix bom.",
-    "created": "2026-12-04T15:14:26Z",
+    "created": "2026-12-04T15:22:00Z",
     "creators": [
       "Tool: mix-bom",
       "Organization: sFractal Consulting",
@@ -10,7 +10,7 @@
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/fgtida_terminology-0.5.0-04e8c654c0ec",
+  "documentNamespace": "https://spdx.org/spdxdocs/fgtida_terminology-0.5.0-6a00fd780722",
   "name": "fgtida_terminology-0.5.0",
   "packages": [
     {
@@ -861,6 +861,42 @@
       "licenseDeclared": "MIT",
       "name": "topbar",
       "versionInfo": "3.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-tailwindcss-4.3.3",
+      "copyrightText": "NOASSERTION",
+      "description": "Asset build tool, version from config/config.exs",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/tailwindcss@4.3.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "tailwindcss",
+      "versionInfo": "4.3.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-esbuild-0.25.4",
+      "copyrightText": "NOASSERTION",
+      "description": "Asset build tool, version from config/config.exs",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/esbuild@0.25.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "esbuild",
+      "versionInfo": "0.25.4"
     }
   ],
   "relationships": [
@@ -1358,6 +1394,16 @@
       "relatedSpdxElement": "SPDXRef-Package-yaml-elixir-2.13.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.5.0"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-tailwindcss-4.3.3",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.5.0"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-fgtida-terminology-0.5.0",
+      "relationshipType": "BUILD_DEPENDENCY_OF",
+      "spdxElementId": "SPDXRef-Package-esbuild-0.25.4"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-telemetry-1.4.3",

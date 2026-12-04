@@ -13,7 +13,9 @@ defmodule Mix.Tasks.Bom do
   top-level deps that are not limited to dev or test (walked through mix.lock,
   because the sbom tool lets test-only transitive packages through), Erlang and
   Elixir's own applications, and the vendored JavaScript in `assets/vendor`.
-  Build-only wrappers are marked with scope `excluded`. All four files are checked
+  Build-only wrappers and esbuild are marked with scope `excluded`; Tailwind CSS is
+  listed as required because its CSS ships. `mix deps.audit` and `mix hex.audit` run
+  first and any finding stops the task. All four files are checked
   against their schemas (`scripts/validate-boms.ts`); the task fails if any is invalid. Both AIBOM files come from
   `data/aibom.yaml`. See `/howto/supply-chain`.
 
@@ -26,6 +28,7 @@ defmodule Mix.Tasks.Bom do
 
   @impl true
   def run(_args) do
+    audit!()
     File.mkdir_p!(@out)
     cdx_path = Path.join(@out, "sbom.cdx.json")
 
@@ -49,6 +52,7 @@ defmodule Mix.Tasks.Bom do
       |> keep_prod_only(prod_hex_packages())
       |> mark_build_only(~w(esbuild tailwind))
       |> add_vendored(vendored_js())
+      |> add_build_tools()
 
     write!("sbom.cdx.json", cdx)
     write!("sbom.spdx.json", spdx_sbom(cdx))
@@ -159,6 +163,63 @@ defmodule Mix.Tasks.Bom do
 
   @doc false
   def add_vendored(cdx, comps), do: Map.update!(cdx, "components", &(&1 ++ comps))
+
+  # The tools the asset build runs, at the versions config/config.exs pins.
+  # Tailwind CSS's generated CSS ships in every page, so it is required;
+  # esbuild only bundles the JavaScript, so it is a build tool (excluded).
+  @doc false
+  def add_build_tools(cdx) do
+    root = cdx["metadata"]["component"]["bom-ref"]
+
+    tools =
+      for {name, app, scope, url} <- [
+            {"tailwindcss", :tailwind, "required", "https://github.com/tailwindlabs/tailwindcss"},
+            {"esbuild", :esbuild, "excluded", "https://github.com/evanw/esbuild"}
+          ],
+          ver = Application.get_env(app, :version) do
+        %{
+          "bom-ref" => "tool:#{name}@#{ver}",
+          "type" => "application",
+          "name" => name,
+          "version" => ver,
+          "scope" => scope,
+          "licenses" => [%{"license" => %{"id" => "MIT"}}],
+          "purl" => "pkg:npm/#{name}@#{ver}",
+          "externalReferences" => [%{"type" => "vcs", "url" => url}],
+          "description" => "Asset build tool, version from config/config.exs"
+        }
+      end
+
+    refs = Enum.map(tools, & &1["bom-ref"])
+
+    cdx
+    |> Map.update!("components", &(&1 ++ tools))
+    |> Map.update("dependencies", [], fn ds ->
+      Enum.map(
+        ds,
+        &if(&1["ref"] == root,
+          do: Map.update(&1, "dependsOn", refs, fn d -> d ++ refs end),
+          else: &1
+        )
+      )
+    end)
+  end
+
+  # Known-vulnerability audits run every time the BOM is built; any finding
+  # stops the build, so About's "audits its dependencies" stays true.
+  defp audit! do
+    for task <- ["deps.audit", "hex.audit"] do
+      case System.cmd("mix", [task], stderr_to_stdout: true) do
+        {out, 0} ->
+          Mix.shell().info(
+            "* #{task}: " <> (out |> String.trim() |> String.split("\n") |> List.last())
+          )
+
+        {out, _} ->
+          Mix.raise("mix bom: #{task} found a problem; fix it before publishing.\n" <> out)
+      end
+    end
+  end
 
   defp write!(name, map) do
     path = Path.join(@out, name)

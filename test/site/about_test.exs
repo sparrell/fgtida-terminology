@@ -194,10 +194,19 @@ defmodule FgtidaTerminologyWeb.AboutTest do
           do: {to_string(pkg), version}
 
     assert map_size(want) > 10
-    cdx = for c <- bom("sbom.cdx.json")["components"], into: %{}, do: {c["name"], c["version"]}
+    hex? = &String.starts_with?(&1 || "", "pkg:hex/")
+
+    cdx =
+      for c <- bom("sbom.cdx.json")["components"],
+          hex?.(c["purl"]),
+          into: %{},
+          do: {c["name"], c["version"]}
 
     spdx =
-      for p <- bom("sbom.spdx.json")["packages"], into: %{}, do: {p["name"], p["versionInfo"]}
+      for p <- bom("sbom.spdx.json")["packages"],
+          Enum.any?(p["externalRefs"] || [], &hex?.(&1["referenceLocator"])),
+          into: %{},
+          do: {p["name"], p["versionInfo"]}
 
     for {pkg, v} <- want do
       assert cdx[pkg] == v, "CycloneDX SBOM: #{pkg} #{inspect(cdx[pkg])} != lock #{v}"
@@ -323,7 +332,8 @@ defmodule FgtidaTerminologyWeb.AboutTest do
           into: %{},
           do: {p["SPDXID"], p["name"]}
 
-    assert map_size(ids) == 2
+    # the two Hex wrappers and the esbuild binary
+    assert map_size(ids) == 3
     rels = doc["relationships"]
 
     for {id, _} <- ids do
@@ -343,5 +353,33 @@ defmodule FgtidaTerminologyWeb.AboutTest do
   test "ISC-132 About and the home page do not overstate", %{conn: conn} do
     refute text(doc(conn, ~p"/about"), "main") =~ "every software package"
     refute text(doc(conn, ~p"/"), "main") =~ "for each feature"
+  end
+
+  @tag isc: 133
+  test "ISC-133 both SBOMs list the asset build tools at the configured versions" do
+    tw = Application.get_env(:tailwind, :version)
+    es = Application.get_env(:esbuild, :version)
+    cs = bom("sbom.cdx.json")["components"]
+    t = Enum.find(cs, &(&1["name"] == "tailwindcss"))
+    e = Enum.find(cs, &(&1["name"] == "esbuild" and &1["version"] == es))
+    assert t["version"] == tw and t["scope"] == "required"
+    assert e["scope"] == "excluded"
+
+    doc = bom("sbom.spdx.json")
+    assert Enum.any?(doc["packages"], &(&1["name"] == "tailwindcss" and &1["versionInfo"] == tw))
+    ep = Enum.find(doc["packages"], &(&1["name"] == "esbuild" and &1["versionInfo"] == es))
+
+    assert Enum.any?(
+             doc["relationships"],
+             &(&1["relationshipType"] == "BUILD_DEPENDENCY_OF" and
+                 &1["spdxElementId"] == ep["SPDXID"])
+           )
+  end
+
+  @tag isc: 134
+  test "ISC-134 mix bom runs the dependency audits; About says when", %{conn: conn} do
+    src = File.read!("lib/mix/tasks/bom.ex")
+    assert src =~ ~s("deps.audit") and src =~ ~s("hex.audit")
+    assert text(doc(conn, ~p"/about"), "main") =~ "whenever its bill of materials is built"
   end
 end

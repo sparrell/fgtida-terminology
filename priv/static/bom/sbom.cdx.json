@@ -1657,6 +1657,50 @@
       "scope": "required",
       "type": "library",
       "version": "3.0.0"
+    },
+    {
+      "bom-ref": "tool:tailwindcss@4.3.3",
+      "description": "Asset build tool, version from config/config.exs",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/tailwindlabs/tailwindcss"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss@4.3.3",
+      "scope": "required",
+      "type": "application",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "tool:esbuild@0.25.4",
+      "description": "Asset build tool, version from config/config.exs",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/evanw/esbuild"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "esbuild",
+      "purl": "pkg:npm/esbuild@0.25.4",
+      "scope": "excluded",
+      "type": "application",
+      "version": "0.25.4"
     }
   ],
   "dependencies": [
@@ -1854,7 +1898,9 @@
         "otp:component:jason:hex:102454825",
         "otp:component:dns_cluster:hex:7925560",
         "otp:component:bandit:hex:15941008",
-        "otp:component:yaml_elixir:hex:51247833"
+        "otp:component:yaml_elixir:hex:51247833",
+        "tool:tailwindcss@4.3.3",
+        "tool:esbuild@0.25.4"
       ],
       "ref": "otp:component:fgtida_terminology:otp:42288761"
     },
@@ -2009,7 +2055,7 @@
       "type": "application",
       "version": "0.5.0"
     },
-    "timestamp": "2026-12-04T15:14:26Z",
+    "timestamp": "2026-12-04T15:22:00Z",
     "tools": {
       "components": [
         {
@@ -2024,7 +2070,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:6f5d190e-d6c3-481f-856d-eb614e84d707",
+  "serialNumber": "urn:uuid:1dab88a5-9fac-411f-93fa-9c5ab47ac806",
   "specVersion": "1.6",
   "version": 1
 }

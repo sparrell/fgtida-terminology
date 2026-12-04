@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 132/132
+progress: 134/134
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-04T07:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -237,6 +237,8 @@ Reach: http://127.0.0.1:4000/about#supply-chain → links to the four BOM files
 - [x] ISC-130: All four BOM files name the site at the version in mix.exs (acceptance miss, 2026-12-04: files written before the 0.5.0 bump still said 0.4.0).
 - [x] ISC-131: In the SPDX SBOM the build-only wrappers (esbuild, tailwind) are `BUILD_DEPENDENCY_OF` the site, never `DEPENDS_ON`, matching CycloneDX scope `excluded` and the how-to (acceptance miss, 2026-12-04).
 - [x] ISC-132: Anti: About and the home page claim no more than the pages and files hold: About does not call the SBOM "every software package the site uses", and the home page's How-to card does not promise a page for each feature (acceptance miss, 2026-12-04).
+- [x] ISC-133: Both SBOMs list the tools the asset build runs, at the versions in `config/config.exs`: Tailwind CSS (`tailwindcss`, MIT, required, because its generated CSS ships in every page) and esbuild (MIT, CycloneDX scope `excluded`, SPDX `BUILD_DEPENDENCY_OF`) (acceptance miss, 2026-12-04: served CSS says tailwindcss v4.3.3, SBOM listed only the Elixir wrappers).
+- [x] ISC-134: About's "audits its dependencies for known vulnerabilities" is enforced: `mix bom` runs `mix deps.audit` and `mix hex.audit` and fails on any finding, and About says the audit runs whenever the bill of materials is built.
 - [x] ISC-119: Every commit from F8 on carries a `Co-Authored-By` trailer naming the model that made it, so git records the AI part (plan F10, use case 051).
 
 ### F9 · Home page with the FG-TIDA logo (phase 4; plan F8)
@@ -380,6 +382,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-130 | bash | BOM version equals mix.exs | pass | `mix test --only isc:130` | literal |  | integrity |
 | ISC-131 | bash | SPDX build tools are BUILD_DEPENDENCY_OF | pass | `mix test --only isc:131` | literal |  | integrity |
 | ISC-132 | bash | About and home claims not overstated | pass | `mix test --only isc:132` | literal |  | integrity |
+| ISC-133 | bash | asset build tools listed at config versions | pass | `mix test --only isc:133` | literal |  | integrity |
+| ISC-134 | bash | mix bom runs the dependency audits | pass | `mix test --only isc:134` | literal |  | integrity |
 | ISC-119 | bash | F8 commits carry Co-Authored-By | 0 missing | `bun scripts/check-trailers.ts` | literal |  | integrity |
 | ISC-109 | bash | compiles with no warnings | exit 0 | `MIX_ENV=test mix compile --force --warnings-as-errors` | literal |  | integrity |
 | ISC-106 | bash | Open Telecom Platform only in OTP history | pass | `mix test --only isc:106` | literal |  | integrity |
