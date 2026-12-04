@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 173/174
+progress: 174/175
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-04T22:05:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -301,6 +301,7 @@ Reach: http://127.0.0.1:4000/propose → heading "Propose a definition" (signed 
 - [x] ISC-163: `mix terms.approve_merged` moves each entry listed in a merged `site-proposal` pull request from contributed to maintainer-approved, with a status-history entry dated the merge day naming the pull request; it touches no other entry, a second run changes nothing, and closed-unmerged pull requests are left alone.
 - [x] ISC-164: `/howto/proposing-terms` describes the process as built (the site and GitHub routes, maintainer-approved on merge, `mix terms.approve_merged`), keeps the proposed-method notice, and says WG0 is asked to agree once it works (Duncan, 2026-12-04).
 - [ ] ISC-165: At 1440 and 390 px `/propose` has no sideways scroll and the header title is not clipped.
+- [x] ISC-175: README "Contributing" has three kinds (Duncan, 2026-12-04): 1 FG-TIDA/WG work in general (the participation/IPR text, saying terminology does not go this way), 2 the site and tools (issues and pull requests here), 3 terms, with 3b the website (preferred, linked to the proposing how-to) and 3a a hand-made pull request on `data/fgtida/terms/` that must be kept consistent with the other YAML files by hand.
 
 ### F14 · Technical Specification (TS) output, the glossary (phase 4, local; plan F7)
 Why: Beside the TR, which collects every candidate definition, FG-TIDA needs the glossary it adopts for its own use: only what WG0 has approved, in the FG-TIDA spec-template layout with the ITU TS clauses of FGEAI's TS-Term-glossary (018).
@@ -493,6 +494,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-172 | bash | bibliography = cited keys | pass | `mix test --only isc:172` | literal |  | integrity |
 | ISC-173 | bash | mix terms.spec writes rst/docx/pdf; empty still writes | pass | `mix test --only isc:173` | literal |  | liveness |
 | ISC-174 | bash | no email address in TS output | pass | `mix test --only isc:174` | literal |  | integrity |
+| ISC-175 | bash | README contributing has 3 kinds, 3a/3b | pass | `mix test --only isc:175` | literal |  | liveness |
 
 ## Status
 
