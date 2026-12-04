@@ -37,9 +37,9 @@
         </a>
       </li>
       <li class="card bg-base-200">
-        <a href="/about" class="card-body">
-          <span class="card-title link">About</span>
-          <span>Who runs the site, how it is built, and what it is built from.</span>
+        <a href="/propose" class="card-body">
+          <span class="card-title link">Contribute term[src]:definition</span>
+          <span>Propose a new or changed definition. Sign in with your email address and a one-time code.</span>
         </a>
       </li>
       <li class="card bg-base-200">
@@ -48,17 +48,14 @@
           <span>The proposed Collaboration on AI Trust Standards, and the bodies this record already spans.</span>
         </a>
       </li>
-      <li class="card bg-base-200">
-        <a href="/howto/versioning" class="card-body">
-          <span class="card-title link">Versions</span>
-          <span>What the site's version number means. This is v{Layouts.site_version()}.</span>
-        </a>
-      </li>
     </ul>
 
-    <p id="tr-ts" class="text-sm opacity-80">
-      The Technical Report (TR), which holds every term in use, and the Technical
-      Specification (TS), which holds the terms FG-TIDA has approved, are not on the site yet.
-    </p>
+    <div id="lower" class="text-sm opacity-80 space-y-2">
+      <p id="tr-ts">
+        The Technical Report (TR), with every candidate definition, and the Technical
+        Specification (TS), with only the definitions WG0 has approved, are generated from this
+        data by the maintainers; see <a href="/howto/tr-and-ts" class="link">the two documents</a>.
+      </p>
+    </div>
   </section>
 </Layouts.app>

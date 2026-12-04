@@ -30,7 +30,7 @@ defmodule FgtidaTerminologyWeb.ProposeController do
     conn
     |> put_status(status)
     |> render(:new,
-      page_title: "Propose a definition",
+      page_title: "Contribute term[src]:definition",
       values: values,
       errors: errors,
       terms: Enum.map(c.terms, & &1.term),

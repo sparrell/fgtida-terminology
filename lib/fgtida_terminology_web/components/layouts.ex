@@ -38,8 +38,8 @@ defmodule FgtidaTerminologyWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <header class="navbar border-b border-base-300 px-4 sm:px-6 lg:px-8 gap-2">
-      <div class="flex-1 min-w-0">
+    <header class="navbar flex-wrap border-b border-base-300 px-4 sm:px-6 lg:px-8 gap-x-2 gap-y-1">
+      <div class="flex-1 min-w-0 basis-full sm:basis-0">
         <a href="/" class="flex items-center gap-2 min-w-0 font-semibold text-base sm:text-lg">
           <img
             src="/images/fg-tida-logo.png"
@@ -55,10 +55,12 @@ defmodule FgtidaTerminologyWeb.Layouts do
         </a>
       </div>
       <nav class="flex-none flex items-center gap-0 sm:gap-3">
-        <a href="/search" class="btn btn-ghost btn-sm px-2">Search</a>
-        <a href="/bibliography" class="btn btn-ghost btn-sm px-2">Bibliography</a>
-        <a href="/howto" class="btn btn-ghost btn-sm px-2">How-to</a>
-        <a href="/about" class="hidden sm:inline-flex btn btn-ghost btn-sm px-2">About</a>
+        <a href="/search" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">Search</a>
+        <a href="/bibliography" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">Bibliography</a>
+        <a href="/howto" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">How-to</a>
+        <a href="/propose" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">
+          <span class="sm:hidden">Contribute</span><span class="hidden sm:inline">Contribute term[src]:definition</span>
+        </a>
         <div class="hidden sm:block"><.theme_toggle /></div>
       </nav>
     </header>
@@ -71,7 +73,7 @@ defmodule FgtidaTerminologyWeb.Layouts do
 
     <footer class="px-4 pb-8 sm:px-6 lg:px-8 text-xs opacity-60">
       <div class="mx-auto max-w-4xl">
-        Read-only view of the git-tracked YAML in <code>data/</code>. Candidate definitions only; the FG decides.
+        Candidate definitions, kept in git; WG0 decides which ones FG-TIDA uses.
         · <a href="/about" class="link">About</a>
         · <a id="site-version" href="/howto/versioning" class="link">v{site_version()}</a>
       </div>

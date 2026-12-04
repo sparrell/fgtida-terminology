@@ -58,9 +58,9 @@ defmodule FgtidaTerminologyWeb.AboutTest do
     for path <- ["/", "/bibliography", "/terms/trust", "/howto", "/about"] do
       d = doc(conn, path)
       assert "/about" in hrefs(d, "footer a"), "no footer About on #{path}"
-      a = LazyHTML.query(d, "header nav a[href='/about']")
-      assert Enum.count(a) == 1
-      assert LazyHTML.attribute(a, "class") |> hd() =~ "hidden sm:inline-flex"
+      assert LazyHTML.query(d, "header a[href='/about']") |> Enum.count() == 0
+      classes = LazyHTML.query(d, "footer a") |> LazyHTML.attribute("class") |> Enum.uniq()
+      assert length(classes) == 1, "footer links styled differently on #{path}"
     end
   end
 

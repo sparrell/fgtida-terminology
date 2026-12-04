@@ -13,13 +13,21 @@ defmodule FgtidaTerminologyWeb.HomeTest do
     assert LazyHTML.query(d, ~s(main img[alt="FG-TIDA logo"])) |> Enum.count() == 1
     links = hrefs(d, "main a")
 
-    for p <- ~w(/search /bibliography /howto /about /howto/versioning),
-        do: assert(p in links, "missing #{p}")
+    cards = hrefs(d, "#features a")
+    assert cards == ~w(/search /bibliography /howto /propose /caits)
+    assert text(d, "#features") =~ "Contribute term[src]:definition"
+
+    lower = hrefs(d, "footer a")
+    assert "/about" in lower and "/howto/versioning" in lower
+    refute "/about" in cards or "/howto/versioning" in cards
 
     t = text(d, "main")
-    assert t =~ "not on the site yet"
-    assert t =~ "TR" and t =~ "TS"
-    refute Enum.any?(links, &(&1 =~ ~r/\b(tr|ts)\b/i)), "links a TR or TS that is not served"
+    refute t =~ "not on the site yet"
+    assert t =~ "Technical Report" and t =~ "Technical Specification" and t =~ "generated"
+    assert "/howto/tr-and-ts" in links
+
+    refute Enum.any?(links, &(&1 =~ ~r/\.(docx|pdf|rst)$/)),
+           "links a TR or TS file that is not served"
   end
 
   @tag isc: 123

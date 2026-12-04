@@ -2,7 +2,7 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
     "comment": "Converted from the CycloneDX SBOM sbom.cdx.json by mix bom.",
-    "created": "2026-12-04T20:35:32Z",
+    "created": "2026-12-04T21:46:11Z",
     "creators": [
       "Tool: mix-bom",
       "Organization: sFractal Consulting",
@@ -10,17 +10,17 @@
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/fgtida_terminology-0.10.0-f2611e814b8b",
-  "name": "fgtida_terminology-0.10.0",
+  "documentNamespace": "https://spdx.org/spdxdocs/fgtida_terminology-0.10.1-f2611e814b8b",
+  "name": "fgtida_terminology-0.10.1",
   "packages": [
     {
-      "SPDXID": "SPDXRef-Package-fgtida-terminology-0.10.0",
+      "SPDXID": "SPDXRef-Package-fgtida-terminology-0.10.1",
       "copyrightText": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:otp/fgtida_terminology@0.10.0",
+          "referenceLocator": "pkg:otp/fgtida_terminology@0.10.1",
           "referenceType": "purl"
         }
       ],
@@ -28,7 +28,7 @@
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "name": "fgtida_terminology",
-      "versionInfo": "0.10.0"
+      "versionInfo": "0.10.1"
     },
     {
       "SPDXID": "SPDXRef-Package-dns-cluster-0.2.0",
@@ -1033,7 +1033,7 @@
   ],
   "relationships": [
     {
-      "relatedSpdxElement": "SPDXRef-Package-fgtida-terminology-0.10.0",
+      "relatedSpdxElement": "SPDXRef-Package-fgtida-terminology-0.10.1",
       "relationshipType": "DESCRIBES",
       "spdxElementId": "SPDXRef-DOCUMENT"
     },
@@ -1455,110 +1455,110 @@
     {
       "relatedSpdxElement": "SPDXRef-Package-logger-1.20.5",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-elixir-1.20.5",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-phoenix-live-view-1.2.15",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-runtime-tools-2.5",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-phoenix-1.8.17",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-phoenix-html-4.4.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-phoenix-live-dashboard-0.8.7",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-fgtida-terminology-0.10.0",
+      "relatedSpdxElement": "SPDXRef-Package-fgtida-terminology-0.10.1",
       "relationshipType": "BUILD_DEPENDENCY_OF",
       "spdxElementId": "SPDXRef-Package-esbuild-0.10.1"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-fgtida-terminology-0.10.0",
+      "relatedSpdxElement": "SPDXRef-Package-fgtida-terminology-0.10.1",
       "relationshipType": "BUILD_DEPENDENCY_OF",
       "spdxElementId": "SPDXRef-Package-tailwind-0.5.2"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-heroicons-0435d4ca364a608cc75e2f8683d374e55abbae26",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-daisyui-22ecff57f2c391b80a75617325748cf4d13fdf47",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-telemetry-metrics-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-telemetry-poller-1.3.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-gettext-1.0.2",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-jason-1.4.5",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-dns-cluster-0.2.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-bandit-1.15.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-yaml-elixir-2.13.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-swoosh-1.30.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-gen-smtp-1.3.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-tailwindcss-4.3.3",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.0"
+      "spdxElementId": "SPDXRef-Package-fgtida-terminology-0.10.1"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-fgtida-terminology-0.10.0",
+      "relatedSpdxElement": "SPDXRef-Package-fgtida-terminology-0.10.1",
       "relationshipType": "BUILD_DEPENDENCY_OF",
       "spdxElementId": "SPDXRef-Package-esbuild-0.25.4"
     },

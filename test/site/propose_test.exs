@@ -90,7 +90,7 @@ defmodule FgtidaTerminologyWeb.ProposeTest do
     assert drain() == []
 
     html = conn |> signed_in() |> get(~p"/propose") |> html_response(200)
-    assert html =~ "Propose a definition"
+    assert html =~ "Contribute term[src]:definition"
 
     for name <- ~w(term text source clause note),
         do: assert(html =~ ~s(name="proposal[#{name}]"))
