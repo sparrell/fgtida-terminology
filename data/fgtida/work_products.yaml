@@ -1,0 +1,9 @@
+# FG-TIDA work products and where the current baseline of each lives.
+# Only the most recent baseline or current text counts: never older versions or contributions.
+# A work product with a repository gives `repo` (owner/name) and an optional `path`;
+# one without a repository yet gives a `file` (.md, .rst or .txt, relative to the project root).
+# After editing, run `mix terms.usage` and `mix terms.validate`, and commit both files.
+- id: wg2-charter
+  title: WG2 charter
+  repo: fg-tida-wg2/wg2-ibea-charter
+  path: src/doc

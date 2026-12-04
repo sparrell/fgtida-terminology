@@ -23,7 +23,9 @@ defmodule FgtidaTerminology.Catalog do
     ladder: [],
     off_ladder: [],
     link_regex: nil,
-    link_targets: %{}
+    link_targets: %{},
+    work_products: [],
+    usage: %{}
   ]
 
   @doc "The catalog for the configured group directory."
@@ -80,6 +82,17 @@ defmodule FgtidaTerminology.Catalog do
 
     {regex, targets} = link_index(terms)
 
+    usage =
+      for u <- list(is_map(data.usage) && data.usage["work_products"]),
+          is_map(u),
+          into: %{},
+          do: {u["id"], MapSet.new(list(u["terms"]))}
+
+    work_products =
+      for wp <- list(data.work_products),
+          is_map(wp),
+          do: %{id: wp["id"], title: wp["title"], scanned?: Map.has_key?(usage, wp["id"])}
+
     %__MODULE__{
       dir: dir,
       group: group,
@@ -93,7 +106,9 @@ defmodule FgtidaTerminology.Catalog do
       ladder: list(group["ladder"]),
       off_ladder: list(group["off_ladder"]),
       link_regex: regex,
-      link_targets: targets
+      link_targets: targets,
+      work_products: work_products,
+      usage: usage
     }
   end
 
@@ -236,6 +251,27 @@ defmodule FgtidaTerminology.Catalog do
     |> Enum.uniq()
     |> Enum.sort_by(&String.downcase/1)
   end
+
+  @doc "Publishers recorded in the bibliography for sources the entries cite (the body filter)."
+  def bodies(c) do
+    for(t <- c.terms, e <- t.entries, p = body_of(c, e), is_binary(p), do: p)
+    |> Enum.uniq()
+    |> Enum.sort_by(&String.downcase/1)
+  end
+
+  @doc "The publisher of an entry's source as recorded; nil for a new term or an unrecorded publisher."
+  def body_of(c, e) do
+    case c.bib[e.origin] do
+      %{publisher: p} when is_binary(p) -> p
+      _ -> nil
+    end
+  end
+
+  @doc "Work products that have been scanned, for the used-in filter."
+  def scanned_work_products(c), do: Enum.filter(c.work_products, & &1.scanned?)
+
+  @doc "Whether a term is used by a work product, per usage.yaml."
+  def used_in?(c, wp_id, slug), do: MapSet.member?(Map.get(c.usage, wp_id, MapSet.new()), slug)
 
   def contributors(c), do: attribution_values(c, "contributor")
   def contributions(c), do: attribution_values(c, "contribution")

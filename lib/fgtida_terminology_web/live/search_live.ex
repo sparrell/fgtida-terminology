@@ -71,7 +71,7 @@ defmodule FgtidaTerminologyWeb.SearchLive do
           phx-debounce="200"
           class="input input-bordered w-full text-base"
         />
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <.filter
             name="status"
             label="Status"
@@ -86,6 +86,21 @@ defmodule FgtidaTerminologyWeb.SearchLive do
             label="Source"
             value={@spec["source"]}
             options={[{"Any source", ""}] ++ Enum.map(Catalog.sources(@catalog), &{&1, &1})}
+          />
+          <.filter
+            name="body"
+            label="Standards body"
+            value={@spec["body"]}
+            options={[{"Any body", ""}] ++ Enum.map(Catalog.bodies(@catalog), &{&1, &1})}
+          />
+          <.filter
+            name="used_in"
+            label="Used in"
+            value={@spec["used_in"]}
+            options={
+              [{"Any document", ""}] ++
+                Enum.map(Catalog.scanned_work_products(@catalog), &{&1.title, &1.id})
+            }
           />
           <.filter
             name="contributor"
@@ -103,6 +118,9 @@ defmodule FgtidaTerminologyWeb.SearchLive do
           />
         </div>
         <noscript><button type="submit" class="btn btn-sm">Search</button></noscript>
+        <p class="text-xs opacity-70">
+          <a href={~p"/howto/filters"} class="link">How the filters work</a>
+        </p>
       </.form>
 
       <section :if={@active?} id="results" class="space-y-6">

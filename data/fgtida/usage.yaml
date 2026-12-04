@@ -1,0 +1,31 @@
+work_products:
+- id: wg2-charter
+  read: |-
+    fg-tida-wg2/wg2-ibea-charter@7a5738fc0cdd4002b519d11183abc4e97354d203 src/doc
+  terms:
+  - action
+  - agent-identity
+  - ai-agent
+  - attestation
+  - attestation-result
+  - authority
+  - authorization
+  - claim
+  - collision
+  - credential
+  - delegation
+  - enforcement-point
+  - human
+  - identity
+  - intent
+  - least-agency
+  - model
+  - negative-control
+  - operation
+  - purpose
+  - repository
+  - revocation
+  - scope
+  - standing
+  - subject
+  - task

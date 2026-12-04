@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 134/134
+progress: 144/144
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-04T07:45:00Z
+updated: 2026-12-04T20:30:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -251,6 +251,21 @@ Reach: http://127.0.0.1:4000/ → the FG-TIDA logo and links to every feature
 - [x] ISC-125: At 1440 and 390 px, `/` and `/search` have no sideways scroll and the header title is not clipped.
 - [x] ISC-126: Anti: the logo is FG-TIDA's own, byte for byte as served by the TIDA datatracker (`/static/images/fg-tida-logo.png`, sha256 `39ef3ba3e219d70854bee6164e58d1afa1a02fb73ce6b0f93ae7d24201ab670f`), never redrawn (Duncan, 2026-12-04: "use the tida logo as on datatracker page").
 
+### F10 · Filter by standards body and by where a term is used (phase 4; plan F9)
+Why: A reader narrows the record to one body's definitions (only IETF, only ITU-T), or to the terms one FG-TIDA work product actually uses, without reading the documents.
+Reach: http://127.0.0.1:4000/search → selects "Standards body" and "Used in" ; /howto/filters → heading "How the search filters work"
+
+- [x] ISC-135: `/search` has a "Standards body" filter whose options are the publishers recorded in the bibliography for sources the entries cite; picking one shows only entries whose origin's bibliography entry has that publisher. It combines with the query and the other filters and is carried in the URL as `body=`.
+- [x] ISC-136: Anti: an entry whose origin is `new`, or whose source records no publisher, never passes a body filter; the publisher is matched exactly as recorded, never guessed.
+- [x] ISC-137: `data/<group>/work_products.yaml` lists each work product once (id, title, and where its current baseline lives: a GitHub `repo` as owner/name with an optional `path`, or a local `file`). It names only the most recent baseline or current text of each work product, never older versions or contributions (Duncan, 2026-12-04).
+- [x] ISC-138: `mix terms.validate` fails on a work product with both or neither of `repo` and `file`, a duplicate id, a `repo` not of the form owner/name, or a `file` that is not .md, .rst or .txt.
+- [x] ISC-139: `mix terms.usage` reads each work product's current baseline (the repo's default branch, recording the commit it read, or the file), finds every defined term in it by the site's cross-link rules (whole word, any case, plurals, the hyphen rule, abbreviations), and writes `data/<group>/usage.yaml`: per work product its id, what it read, and the sorted slugs of the terms it uses. Doc level only: no page, clause or line (Duncan, 2026-12-04).
+- [x] ISC-140: `/search` has a "Used in" filter listing the work products in `usage.yaml` by title; picking one shows only the terms that work product uses. It combines with the query and the other filters and is carried in the URL as `used_in=`.
+- [x] ISC-141: Anti: `mix terms.usage` runs git with an argument list, never a shell string, only against `https://github.com/<owner>/<name>`; a failed fetch or unreadable file exits non-zero naming the work product and leaves the old `usage.yaml` untouched.
+- [x] ISC-142: `mix terms.validate` fails when `usage.yaml` names a work product that is not in `work_products.yaml` or a slug that is not a term.
+- [x] ISC-143: `/howto/filters` is listed on `/howto` and says where each filter's data comes from (the bibliography's publisher; the latest baseline of each work product, document level), how to add a work product and how to refresh the usage list.
+- [x] ISC-144: At 1440 and 390 px `/search` with its six filters has no sideways scroll and the header title is not clipped.
+
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
 
@@ -388,6 +403,16 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-109 | bash | compiles with no warnings | exit 0 | `MIX_ENV=test mix compile --force --warnings-as-errors` | literal |  | integrity |
 | ISC-106 | bash | Open Telecom Platform only in OTP history | pass | `mix test --only isc:106` | literal |  | integrity |
 | ISC-98 | bash | unknown howto slug is 404 | pass | `mix test --only isc:98` | literal |  | integrity |
+| ISC-135 | bash | body filter by recorded publisher, combined, in URL | pass | `mix test --only isc:135` | literal |  | liveness |
+| ISC-136 | bash | new and publisher-less entries never pass a body filter | pass | `mix test --only isc:136` | literal |  | integrity |
+| ISC-137 | bash | work products list loads with repo or file | pass | `mix test --only isc:137` | literal |  | liveness |
+| ISC-138 | bash | validator refuses malformed work products | non-zero exit | `mix test --only isc:138` | derived: fail-loud |  | liveness |
+| ISC-139 | bash | usage scan by cross-link rules, doc level | pass | `mix test --only isc:139` | literal |  | integrity |
+| ISC-140 | bash | used-in filter, combined, in URL | pass | `mix test --only isc:140` | literal |  | liveness |
+| ISC-141 | bash | git by argument list; failure keeps old usage | pass | `mix test --only isc:141` | derived: input-safety |  | integrity |
+| ISC-142 | bash | validator refuses dangling usage | non-zero exit | `mix test --only isc:142` | derived: fail-loud |  | liveness |
+| ISC-143 | bash | filters how-to listed and complete | pass | `mix test --only isc:143` | literal |  | liveness |
+| ISC-144 | bash | search fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /search` | literal |  | liveness |
 
 ## Status
 
@@ -428,6 +453,8 @@ teardown: kill the mix phx.server it launched
 
 ## Decisions
 
+- 2026-12-04 19:45: Plan F9 is ISA F10 (Duncan: "build F9 with source and usage filters"). Body comes from the bibliography's `publisher`, matched as recorded; publishers spelled two ways (EU / European Union, US / United States) stay two options until the data is fixed. Usage is FG-TIDA work products only, document level only, and only the most recent baseline or current text of each (Duncan, 2026-12-04). Most work products have no repo yet, so `work_products.yaml` is a short hand-kept list naming a repo or a file per work product, and `usage.yaml` is generated by `mix terms.usage` and committed, so the site never fetches at request time. First entry: the WG2 charter repo `fg-tida-wg2/wg2-ibea-charter`, read from its default branch (no tags yet). Version 0.5.0 → 0.6.0.
+
 - 2026-12-04 15:10: Plan F8 (home page) is ISA F9. Logo: FG-TIDA's own, from the TIDA datatracker (Duncan). The landing page takes `/`; search moves to `/search`, and `/?q=…` redirects there so shared links survive. The TR and TS are not served by the site yet, so the home page says so rather than linking them. A home page explains itself, so it gets no how-to page (as with About). Version 0.4.0 → 0.5.0.
 
 - 2026-12-04 09:40: Plan F10 is ISA F8. Duncan: CAISS becomes CAITS, the Collaboration on AI Trust Standards, for now (Arnaud has not replied; issue #42 stays open). Both formats for each list: CycloneDX 1.6 for both; SPDX 2.3 for the SBOM (widest tool support) and SPDX 3.0.1 for the AIBOM, because only SPDX 3 has an AI profile. BOM links live on About and its how-to only, not the footer. The SBOM covers the production Hex packages from the `sbom` package's CycloneDX output; the SPDX SBOM is converted from it by `mix bom`. Schemas are vendored so the check runs offline. Version 0.3.0 → 0.4.0.
@@ -462,6 +489,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- F10 (plan F9, v0.6.0) 2026-12-04: how-to written first (ISC-143 passed before code); ISC-135..142 seen failing (8 of 9), then all 9 pass; `mix test` 140 pass after `mix bom` (ISC-130 failed on the version bump until the BOMs were rebuilt); warnings-as-errors compile clean; sobelow exit 0; four BOMs valid; `mix terms.validate` valid. Real scan: `mix terms.usage` read `fg-tida-wg2/wg2-ibea-charter@7a5738f` `src/doc` (one file, index.rst, the charter text) and found 26 terms. Browser: VerifyViewport at 1440 and 390 on `/search?used_in=wg2-charter&body=ITU-T` shows both selects set and 3 entries in 3 terms; probe-layout passes /search, the filtered search and /howto/filters at both widths (ISC-144). History scan reports 3 hits, all in the CycloneDX schemas vendored by F8 (a3b2df8): two example placeholders and the JSF schema author's public address; ISC-8 has been red since F8, not from this change.
 
 - acceptance: fail 2026-12-04 (F8; fresh Opus; captures `~/Downloads/opus-audit-about-1440-500.png`, `~/Downloads/opus-audit-howto-390-500.png`). Site returned 500 because mix.lock changed (yaml_elixir update) after the server restart; server restarted, /about and /howto/supply-chain 200 again. Still to fix before re-check: (1) SPDX AIBOM claims profileConformance "ai" but ai_AIPackage lacks releaseTime and software_downloadLocation, and primaryPurpose should be "model"; drop the "ai" claim unless release dates are sourced; (2) how-to overstates the SBOM (no checksums for OTP/Elixir apps, no license for daisyui/heroicons; esbuild/tailwind are build-time); (3) how-to's mix.lock check sentence must allow dev/test-only lock entries and OTP apps; (4) `id="from-caiss"` in cits.html.heex → `from-caits`. Gotcha: restart `mix phx.server` after any mix.lock change, not only after a version bump.
 - Fixes for that fail (2026-12-04 15:05): ISC-118 (any case, ids too), ISC-120 (SPDX AIBOM claims core and software only; models purpose `model`; Duncan does not know model release dates) and ISC-121 (how-to claims match the files) each seen failing (3 failed), then `mix test` 120 pass, four BOMs valid, warnings-as-errors compile exit 0; live pages carry the new text.

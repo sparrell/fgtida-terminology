@@ -1,0 +1,83 @@
+<Layouts.app flash={@flash}>
+  <.howto_page page={@page}>
+    <p>
+      The <a href={~p"/search"} class="link">search page</a>
+      has six filters. They combine with the search words and with each other, and the
+      page address carries them, so a filtered search can be shared as a link.
+      Status, Source, Contributor and Contribution are described on the search page itself.
+      This page covers the two that need more explanation.
+    </p>
+
+    <h2 id="body" class="text-xl font-semibold mt-6">Standards body</h2>
+    <p>
+      Shows only the definitions whose source comes from one body, for example only IETF
+      or only ITU-T. The body is the <strong>publisher</strong>
+      recorded for the source in the <a href={~p"/bibliography"} class="link">bibliography</a>, matched exactly as written there.
+    </p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>
+        A definition marked <code>[new]</code>
+        comes from an FG-TIDA contribution, not from another body, so it never passes this filter.
+      </li>
+      <li>
+        A source with no publisher recorded never passes it either. Nothing is guessed:
+        to bring such a source in, add its publisher to the bibliography.
+      </li>
+      <li>
+        A body spelled two ways in the bibliography (for example "EU" and "European Union")
+        shows as two choices until the bibliography is made consistent.
+      </li>
+    </ul>
+
+    <h2 id="used-in" class="text-xl font-semibold mt-6">Used in</h2>
+    <p>
+      Shows only the terms that one FG-TIDA work product uses. It answers "which terms does
+      this document rely on?", to the level of the whole document: it does not say on which
+      page or in which clause.
+    </p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li id="used-in-latest">
+        Only the <strong>most recent baseline or current text</strong>
+        of each work product counts. Older versions and contributions are not read.
+      </li>
+      <li>
+        A term counts as used when its name or abbreviation appears in the text as a whole
+        word, in any case, including plurals, by the same rules the site uses to link terms
+        inside definitions.
+      </li>
+      <li>
+        The list of terms each work product uses is worked out ahead of time and stored with
+        the data, so the site never fetches documents while you search.
+      </li>
+    </ul>
+
+    <h3 id="add-work-product" class="text-lg font-semibold mt-4">Adding a work product</h3>
+    <p>
+      Work products are listed in <code>data/fgtida/work_products.yaml</code>, one entry
+      each, with an id, a title and where its current baseline lives. Most work products
+      will end up as GitHub repositories; until one has a repository, point at a file.
+    </p>
+    <pre class="bg-base-200 p-3 rounded text-sm overflow-x-auto"><code>- id: wg2-charter
+  title: WG2 charter
+  repo: fg-tida-wg2/wg2-ibea-charter
+  path: src/doc
+- id: example
+  title: A work product without a repository yet
+  file: ../datatracker/wg0/example.md</code></pre>
+    <p>
+      A repository is read from its default branch. A file must be Markdown,
+      reStructuredText or plain text. When a work product moves to a repository,
+      replace its <code>file</code> line with <code>repo</code>.
+    </p>
+
+    <h3 id="refresh" class="text-lg font-semibold mt-4">Refreshing the usage list</h3>
+    <p>
+      Run <code>mix terms.usage</code>. It reads every work product in the list, writes
+      <code>data/fgtida/usage.yaml</code>
+      with the terms each one uses and the exact commit or file it read, and stops without
+      changing anything if any work product cannot be read. Then run
+      <code>mix terms.validate</code>
+      and commit both files.
+    </p>
+  </.howto_page>
+</Layouts.app>

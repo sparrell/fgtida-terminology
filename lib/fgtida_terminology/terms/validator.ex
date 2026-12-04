@@ -17,7 +17,7 @@ defmodule FgtidaTerminology.Terms.Validator do
     load_errors ++ validate(data)
   end
 
-  def validate(%{group: group, bibliography: bib, terms: terms, dir: dir}) do
+  def validate(%{group: group, bibliography: bib, terms: terms, dir: dir} = data) do
     gfile = Path.join(dir, "group.yaml")
     bfile = Path.join(dir, "bibliography.yaml")
 
@@ -46,7 +46,26 @@ defmodule FgtidaTerminology.Terms.Validator do
     term_errs =
       Enum.flat_map(terms, fn {path, t} -> check_term(t, path, statuses, keys, targets) end)
 
-    gerrs ++ berrs ++ dup_errs ++ term_errs
+    gerrs ++
+      berrs ++
+      dup_errs ++
+      term_errs ++ usage_errs(Map.get(data, :work_products), Map.get(data, :usage), slugs, dir)
+  end
+
+  # work_products.yaml and usage.yaml are optional; when present they must be well formed
+  # and usage may name only listed work products and existing terms.
+  defp usage_errs(wps, usage, slugs, dir) do
+    wfile = Path.join(dir, "work_products.yaml")
+    ufile = Path.join(dir, "usage.yaml")
+
+    wp_errs = Enum.map(FgtidaTerminology.Usage.check(wps), &err(wfile, &1))
+
+    u_errs =
+      if wp_errs == [],
+        do: Enum.map(FgtidaTerminology.Usage.check_usage(usage, wps, slugs), &err(ufile, &1)),
+        else: []
+
+    wp_errs ++ u_errs
   end
 
   defp err(file, msg), do: %{file: file, line: nil, message: msg}

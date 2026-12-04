@@ -2,7 +2,7 @@ defmodule FgtidaTerminology.Search do
   @moduledoc """
   Search over a catalog. The query is plain text matched case-insensitively as a
   substring (never compiled as a regex), capped at `max_query/0` characters. Filters
-  (status, source, contributor, contribution) combine with the query and with each other.
+  (status, source, body, contributor, contribution, used_in) combine with the query and with each other.
 
   Status `""` means the default view (everything not hidden); `"all"` includes hidden
   entries; any other value is one exact status.
@@ -13,7 +13,7 @@ defmodule FgtidaTerminology.Search do
   @max_query 200
   def max_query, do: @max_query
 
-  @filters ~w(status source contributor contribution)
+  @filters ~w(status source body contributor contribution used_in)
 
   @doc "Normalize URL params into a search spec."
   def params(p) when is_map(p) do
@@ -40,8 +40,9 @@ defmodule FgtidaTerminology.Search do
     q = String.downcase(spec["q"] || "")
 
     c.terms
+    |> Enum.filter(&term_used?(c, &1, spec["used_in"]))
     |> Enum.flat_map(fn t ->
-      entries = Enum.filter(t.entries, &entry_passes_filters?(&1, spec))
+      entries = Enum.filter(t.entries, &entry_passes_filters?(c, &1, spec))
       name_match? = q != "" and name_match?(t, q)
 
       shown =
@@ -91,9 +92,14 @@ defmodule FgtidaTerminology.Search do
     Enum.any?(fields, fn f -> is_binary(f) and String.contains?(String.downcase(f), q) end)
   end
 
-  defp entry_passes_filters?(e, spec) do
+  defp term_used?(_c, _t, u) when u in [nil, ""], do: true
+  defp term_used?(c, t, u), do: Catalog.used_in?(c, u, t.slug)
+
+  # The body is the publisher recorded for the source; an entry with none never passes.
+  defp entry_passes_filters?(c, e, spec) do
     status_ok?(e, spec["status"]) and
       eq?(spec["source"], e.origin) and
+      eq?(spec["body"], Catalog.body_of(c, e)) and
       attr?(e, "contributor", spec["contributor"]) and
       attr?(e, "contribution", spec["contribution"])
   end

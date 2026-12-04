@@ -36,6 +36,13 @@ defmodule FgtidaTerminologyWeb.HowtoHTML do
       summary:
         "The software and the AI the site is built with, in CycloneDX and SPDX, and how to check them.",
       status: "in use"
+    },
+    %{
+      slug: "filters",
+      template: :filters,
+      title: "How the search filters work",
+      summary: "Filtering by standards body and by the FG-TIDA work products that use a term.",
+      status: "in use"
     }
   ]
 
