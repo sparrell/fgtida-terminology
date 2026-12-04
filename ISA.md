@@ -308,7 +308,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
-- phase 4 (plan F1, F4 → ISA F6): built 2026-12-04, v0.2.0.
+- phase 4 (plan F1, F4 → ISA F6): built 2026-12-04, v0.2.0 (commit a00c584).
+- acceptance: pass 2026-12-04 (second pass, fresh Opus, Interceptor VerifyViewport at 1440 and 390, 26 clicks; captures `scratchpad/caps/`). No sideways scroll on 12 page-widths; header How-to and footer v0.2.0 on all 6 pages. Follow-ups applied after the pass: the proposed-method banner was 3.09:1 contrast (now dark text on base-200 with a warning border); the proposing page now says maintainer-approved is added when F2 is built. Not done, noted: the repository is not named on the proposing page (no public repo yet). Phase 4 slice F1+F4 accepted.
 - acceptance: fail 2026-12-04 (first pass, fresh Opus, Interceptor VerifyViewport at 1440 and 390; captures `scratchpad/shots/`). Differences and disposition: F3 access how-to missing (fixed: ISC-99, /howto/access as a proposed page with sign-in marked undecided); header title cut to "FG-TIDA Termin…" at 390 by the new How-to link (fixed: ISC-100, "FG-TIDA" below sm; probe: title not clipped, no sideways scroll on 6 pages at 1440 and 390); proposing page dropped merge→maintainer-approved, the wg0 record, the authorized-user definition and the GitHub-App reason (fixed, ISC-97 tightened); /howto intro implied pages for Search and Bibliography (now "for every feature built from now on"); versioning page named mix.exs (removed).
 
 - phase 2: built 2026-12-02 (commit d8d1c8b); acceptance pending a fresh-agent browser pass (Opus, audit mode, brief = Duncan's words, the prompt file, the URL, the return shape).
