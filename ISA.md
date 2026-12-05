@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 179/182
+progress: 189/191
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-05T13:10:00Z
+updated: 2026-12-05T19:20:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -286,7 +286,7 @@ Reach: http://127.0.0.1:4000/signin → heading "Sign in to propose changes" ; /
 - [x] ISC-151: `/signin` takes an email address; for an address on the list (matched without regard to case) it emails a 6-digit code valid for 10 minutes. The page says the same thing whether or not the address is on the list.
 - [x] ISC-152: The right code signs the editor in, and the header then shows their name and a Sign out button; a wrong, reused or expired code fails with one message, and after 5 wrong codes that address is locked for 15 minutes.
 - [x] ISC-153: Anti: a code is kept only as a hash in memory, is single use, and never appears in a log line or a page other than the email.
-- [x] ISC-154: Sign out ends the session; a session carries only the editor's email, never their name or role, so a change to the list takes effect at the next request.
+- [x] ISC-154: Sign out ends the session; a session carries only the editor's email and its own validity data (sign-in and last-use times, run id, sign-out generation), never their name or role, so a change to the list takes effect at the next request.
 - [x] ISC-155: In dev and test, mail goes to the local mailbox (`/dev/mailbox` in dev), so running the site locally sends nothing; production mail settings come from runtime environment variables, never from the repository.
 - [x] ISC-156: `/howto/access` says sign-in is by an emailed code to a hand-kept list, who is on it for now (the site's maintainer only), that FG-TIDA management is added once the site is public and the whole list later, and still carries the proposed-method notice.
 - [x] ISC-157: At 1440 and 390 px `/signin` has no sideways scroll and the header title is not clipped, signed in or out.
@@ -327,8 +327,17 @@ Reach: `mix terms.spec` → `output/fgtida/ts/`; http://127.0.0.1:4000/howto/tr-
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
 
-- [ ] ISC-47: Before phase 5 ships, `docs/threat-model.md` holds a STRIDE model of the editor flow.
-- [ ] ISC-56: Before phase 5 ships, the OWASP ASVS checks pass (L1 for reading, L2 for editing).
+- [x] ISC-47: Before phase 5 ships, `docs/threat-model.md` holds a STRIDE model of the editor flow.
+- [ ] ISC-56: Before phase 5 ships, the OWASP ASVS checks pass (L1 for reading, L2 for editing), each requirement marked in `docs/asvs.md` with its evidence.
+- [x] ISC-183: Anti: a proposer cannot get another entry approved: the pull request body puts the entries marker before any text the proposer typed, and `mix terms.approve_merged` approves an entry only from a merged pull request that changed that entry's own term file (threat model T1).
+- [x] ISC-184: Each further sign-in lockout within 24 hours of the last one is four times longer (15 min, 1 h, 4 h, capped at 24 h); a day with no lockout starts again at 15 minutes (threat model S1).
+- [x] ISC-185: A sign-in lasts at most 12 hours, enforced by the app from the session's sign-in time and by the cookie's max age, and the session cookie is encrypted so the address cannot be read from it (threat model S2, I1).
+- [x] ISC-186: Sign-in successes, failures and lockouts are logged by editor name, never by address or code (threat model R2).
+- [x] ISC-187: In production the session cookie is `Secure` and named with the `__Host-` prefix (ASVS V3.3.1, V3.3.3).
+- [x] ISC-188: A sign-in code works only in the browser that asked for it: a random value in that browser's session is part of the code's hash (ASVS V6.6.2).
+- [x] ISC-189: A session ends after 2 hours idle; signing out ends every copy of that editor's session cookie; a restart of the app ends every session (ASVS V7.3.1, V7.4.1).
+- [x] ISC-190: Responses to a signed-in editor and the sign-in pages carry `Cache-Control: no-store`; public pages do not (ASVS V14.2.2, V14.3.2).
+- [x] ISC-191: A refused request for an editors-only page is logged (ASVS V16.3.2).
 
 ## Test Strategy
 
@@ -417,6 +426,15 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-84 | bash | missing citations reported | pass | `mix test --only isc:84` | derived: fail-loud |  | liveness |
 | ISC-85 | bash | same-term order matches bibliography order | pass | `mix test --only isc:85` | literal |  | integrity |
 | ISC-47 | manual | STRIDE threat model written before phase 5 | file reviewed | review docs/threat-model.md before any public deploy | literal |  | build |
+| ISC-183 | bash | no approval by hidden marker | pass | `mix test --only isc:183` | literal |  | integrity |
+| ISC-184 | bash | lockout escalates | pass | `mix test --only isc:184` | literal |  | integrity |
+| ISC-185 | bash | 12 h session, encrypted cookie | pass | `mix test --only isc:185` | literal |  | integrity |
+| ISC-186 | bash | auth events logged without address or code | pass | `mix test --only isc:186` | literal |  | integrity |
+| ISC-187 | bash | prod cookie Secure and __Host- | pass | `mix test --only isc:187` | literal |  | integrity |
+| ISC-188 | bash | code bound to the asking browser | pass | `mix test --only isc:188` | literal |  | integrity |
+| ISC-189 | bash | idle limit, sign-out and restart end sessions | pass | `mix test --only isc:189` | literal |  | integrity |
+| ISC-190 | bash | no-store on signed-in and sign-in pages | pass | `mix test --only isc:190` | literal |  | integrity |
+| ISC-191 | bash | refused access logged | pass | `mix test --only isc:191` | literal |  | integrity |
 | ISC-56 | manual | ASVS checks before phase 5 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
 | ISC-92 | bash | howto index lists pages and the how-to-first rule | pass | `mix test --only isc:92` | literal |  | liveness |
 | ISC-93 | bash | header links to howto on every page | pass | `mix test --only isc:93` | literal |  | liveness |
@@ -547,6 +565,8 @@ teardown: kill the mix phx.server it launched
 
 ## Decisions
 
+- 2026-12-05 17:35: Duncan: host on Fly.io (one machine, so the in-memory sign-in state holds) at `terms.sfractal.com`, moved to an FG-TIDA domain at handover. Step 1 of the phase 5 plan (threat model, ASVS, scan hits) started on his word; going public still waits for steps 2 to 8. Loosening scan-history for the vendored schema examples is held for his yes (a gate change).
+
 - 2026-12-04 21:40: Plan F7 is ISA F14. Duncan: approved means wg0 (so wg0 and fg); several approved definitions of one term are all listed, flagged; terms required by the ToR stay as TBD. Format: the FG-TIDA spec-template (RST/Sphinx, web and PDF) carrying the ITU TS clauses of FGEAI TS-Term-glossary 018. Required terms seeded with the FG's name terms (trust, identity, human, agentic AI), as FG-EAI kept its name terms AI and EAI; Duncan can edit `ts.required_terms`. Authors table has no contact column, so no address lands in the output.
 
 - 2026-12-04 21:25: Plan F2 is ISA F13. A site proposal is one new entry written with `TermYaml`, which re-encodes all 235 committed term files byte for byte, so nothing else in the file moves. The pull request is opened with the `gh` CLI under whoever runs the site (locally, Duncan); the GitHub App named in the plan replaces it when the site goes public. Merging is the maintainer approval: `mix terms.approve_merged` records it in the data from the merged pull requests, because the merge date is not known when the pull request is opened.
@@ -592,6 +612,8 @@ teardown: kill the mix phx.server it launched
 
 ## Verification
 
+- ASVS 5.0 pass, part 1 (v0.10.3) 2026-12-05: the official 5.0.0 requirement list (OWASP release asset, flat JSON) has 253 Level 1 and 2 requirements; OAuth/OIDC, self-contained tokens and WebRTC (43) do not apply. Gaps found and fixed with tests seen failing first: ISC-187 (prod cookie not Secure, no __Host- prefix), ISC-188 (a code typed in another browser signed in), ISC-189 (no idle limit; a copied cookie still worked after sign-out), ISC-190 (no no-store), ISC-191 (refusals not logged). ISC-189/190 first failed on the missing `session_for/2`. Older sign-in tests that asked for a code in one test browser and typed it in another were changed to use one browser, as ISC-188 now requires. `mix bom` succeeded on the background retry once hex.pm sped up; 184 pass. ISC-56 stays open: more gaps are being fixed and `docs/asvs.md` still needs every requirement marked.
+- Phase 5 step 1 (v0.10.3) 2026-12-05: STRIDE model written (`docs/threat-model.md`, ISC-47). It found one real hole: a term name could carry its own `site-proposal-entries` marker ahead of the real one, hidden as an HTML comment, and get another contributed entry approved on merge. ISC-183..186 tests written first and seen failing for the right reasons (183 returned `["trust-anchor-victim"]`; 184 issued a code inside what should be the 1 h lock; 185 no sign-in time; 186 no auth log lines), then the fixes, then 179 pass. Three older propose tests needed their fake session to carry the sign-in time, as a real sign-in now does; the ISC-163 fixture now lists the pull request's files. ASVS: chapter-level status in `docs/asvs.md`; the requirement-level pass is still owed, so ISC-56 stays open. scan-history: 3 hits, all upstream example values in vendored CycloneDX/JSF schemas (an example.com address, a fictional 555 phone number, the JSF author's published address). Duncan said yes (2026-12-05): `scan-history.ts` now accepts exactly those three values, by SHA-256, and only under `test/fixtures/schemas/`; scan 0 hits, and a different address staged in that folder was still caught (mutation, file removed). After the bump to 0.10.3, `mix bom` failed all 5 retries: hex.pm answered in 4.5–5.1 s (TLS 1.9 s, first byte 5.06 s; repo.hex.pm timed out at 15 s) against the `sbom` package's fixed 5 s limit, so ISC-10 and ISC-113 are red (2 failing, 177 passing) until the BOM regenerates. A background retry every 5 minutes for up to 2 hours runs `mix bom` and the suite; the commit waits for green. Signed-in `/propose` probe passes at 1440 and 390 on the running server with the new session cookie.
 - ISC-10 and ISC-165 (v0.10.2) 2026-12-05: ISC-165's real gap was the probe, not the page: signed out, `/propose` redirects to `/signin` and the old probe passed that page (shown again today: `path: /signin`, pass). `probe-layout.ts --signin` now signs its own Chrome in through the real email-code flow (code read from /dev/mailbox) and fails any page that lands off the asked path; signed in, `/propose` passes at 1440 and 390 with `path: /propose`, and a full-page 390 capture read back clean (signed-in bar, title, form, no sideways scroll). No CSS change needed. ISC-10: test first, it failed on the bump to 0.10.2 ("sbom.cdx.json is for another version"), passed after `mix bom`; the BOM diff is version fields only. `mix release.tag` added (local annotated tag, never pushes). `mix bom` hit the `sbom` package's fixed 5 s Hex-metadata timeout on 3 of 5 runs; the CycloneDX step now retries up to 5 times (run 1 needed 2 retries, run 2 none).
 - F14 (plan F7, v0.10.0) 2026-12-04: tests first (module missing), then ISC-166..174 pass twice; mutation: letting maintainer-approved into the TS fails ISC-167, restored passes. The first fixture picked an `undefined` trust entry; fixture corrected to real definitions, code unchanged. Full suite 167 pass, warnings-as-errors clean, terms.validate valid, sobelow 0. Real run `mix terms.spec --format docx,pdf`: 0 approved at wg0, fg; TBD trust, identity, human, agentic AI; wrote index.rst, 5 chapters, ts.docx, ts.pdf. Sample with 4 entries moved up: PDF page 1 read back with clauses 1-4 numbered, AI in clause 3 on one line (print CSS padded), 4.1.1 agentic AI TBD, both trust definitions then the editor's note. /howto/tr-and-ts: probe-layout passes 1440 and 390; captures read at both (on a phone the table first overflowed, then its headers overlapped; fixed with a fixed-width table and short TR/TS headers).
 

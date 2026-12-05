@@ -50,10 +50,11 @@ defmodule FgtidaTerminologyWeb.SigninTest do
 
   defp request_code(conn, email), do: post(conn, ~p"/signin", %{"signin" => %{"email" => email}})
 
+  # The code is entered in the browser that asked for it (ISC-188).
   defp sign_in(conn, email) do
-    request_code(build_conn(), email)
+    asked = request_code(conn, email)
     {code, _} = code_from_mail()
-    post(conn, ~p"/signin/code", %{"signin" => %{"email" => email, "code" => code}})
+    post(recycle(asked), ~p"/signin/code", %{"signin" => %{"email" => email, "code" => code}})
   end
 
   @tag isc: 150
@@ -108,14 +109,12 @@ defmodule FgtidaTerminologyWeb.SigninTest do
     assert page =~ "Sign out"
 
     # reused
-    request_code(build_conn(), @bo)
-    {code, _} = code_from_mail()
+    {:ok, code} = Codes.issue(@bo)
     assert Codes.verify(@bo, code) == :ok
     assert Codes.verify(@bo, code) == {:error, :invalid}
 
     # wrong and expired
-    request_code(build_conn(), @ada_lc)
-    {code2, _} = code_from_mail()
+    {:ok, code2} = Codes.issue(@ada_lc)
     wrong = if code2 == "000000", do: "111111", else: "000000"
     assert Codes.verify(@ada_lc, wrong) == {:error, :invalid}
     now = System.system_time(:second)
@@ -131,8 +130,7 @@ defmodule FgtidaTerminologyWeb.SigninTest do
 
     # lockout after 5 wrong codes, even with the right one
     Codes.reset()
-    request_code(build_conn(), @ada_lc)
-    {good, _} = code_from_mail()
+    {:ok, good} = Codes.issue(@ada_lc)
     bad_code = if good == "999999", do: "888888", else: "999999"
     t = System.system_time(:second)
     for _ <- 1..5, do: Codes.verify(@ada_lc, bad_code, t)

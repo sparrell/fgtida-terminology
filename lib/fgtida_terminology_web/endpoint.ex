@@ -1,15 +1,23 @@
 defmodule FgtidaTerminologyWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :fgtida_terminology
 
-  # The session will be stored in the cookie and signed,
-  # this means its contents can be read but not tampered with.
-  # Set :encryption_salt if you would also like to encrypt it.
+  # The session lives in a signed and encrypted cookie (the editor address cannot be read
+  # out of it) that the browser drops after 12 hours; CurrentEditor also refuses a sign-in
+  # older than that (ISC-185).
+  # In production the cookie is Secure and named __Host-..., so it is sent only over HTTPS
+  # and only to this exact host (ISC-187); config/prod.exs sets both.
   @session_options [
     store: :cookie,
     key: "_fgtida_terminology_key",
     signing_salt: "XNMzRWl+",
-    same_site: "Lax"
+    encryption_salt: "eO7bShLg",
+    same_site: "Lax",
+    max_age: FgtidaTerminologyWeb.CurrentEditor.max_age()
   ]
+  @session_options Keyword.merge(
+                     @session_options,
+                     Application.compile_env(:fgtida_terminology, :session_cookie, [])
+                   )
 
   socket "/live", Phoenix.LiveView.Socket,
     websocket: [connect_info: [session: @session_options]],

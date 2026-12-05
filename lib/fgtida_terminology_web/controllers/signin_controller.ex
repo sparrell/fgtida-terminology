@@ -1,20 +1,43 @@
 defmodule FgtidaTerminologyWeb.SigninController do
   use FgtidaTerminologyWeb, :controller
+  require Logger
 
   alias FgtidaTerminology.{Editors, Mailer}
   alias FgtidaTerminology.Auth.Codes
+  alias FgtidaTerminologyWeb.CurrentEditor
 
   @max_email 254
+
+  # Sign-in pages are never cached (ISC-190).
+  plug :no_store
+
+  defp no_store(conn, _), do: put_resp_header(conn, "cache-control", "no-store")
+
+  # The random value that ties a code to this browser (ISC-188).
+  defp browser_binding(conn) do
+    case get_session(conn, "signin_binding") do
+      b when is_binary(b) ->
+        {conn, b}
+
+      _ ->
+        b = Base.url_encode64(:crypto.strong_rand_bytes(16))
+        {put_session(conn, "signin_binding", b), b}
+    end
+  end
 
   def new(conn, _params), do: render(conn, :new, page_title: "Sign in", step: :email, email: "")
 
   # The reply is the same whether or not the address is on the list.
   def request(conn, %{"signin" => %{"email" => email}}) when is_binary(email) do
     email = email |> String.slice(0, @max_email) |> Editors.normalize()
+    {conn, bound} = browser_binding(conn)
 
-    with %{} = editor <- Editors.find(email),
-         {:ok, code} <- Codes.issue(email) do
-      Mailer.deliver(Mailer.signin_code(editor, code))
+    with %{} = editor <- Editors.find(email) do
+      case Codes.issue(email, System.system_time(:second), bound) do
+        {:ok, code} -> Mailer.deliver(Mailer.signin_code(editor, code))
+        {:error, :locked} -> Logger.warning("sign-in locked: code refused for #{editor.name}")
+        {:error, :too_soon} -> :ok
+      end
     end
 
     render(conn, :new, page_title: "Sign in", step: :code, email: email)
@@ -27,13 +50,30 @@ defmodule FgtidaTerminologyWeb.SigninController do
     email = email |> String.slice(0, @max_email) |> Editors.normalize()
     code = code |> String.trim() |> String.slice(0, 6)
 
-    with %{} <- Editors.find(email), :ok <- Codes.verify(email, code) do
-      conn
-      |> configure_session(renew: true)
-      |> put_session("editor_email", email)
+    # Auth events are logged by editor name, never by address or code (ISC-186).
+    editor = Editors.find(email)
+    bound = get_session(conn, "signin_binding") || ""
+    now = System.system_time(:second)
+
+    with %{} <- editor, :ok <- Codes.verify(email, code, now, bound) do
+      Logger.info("sign-in ok: #{editor.name}")
+
+      email
+      |> CurrentEditor.session_for(now)
+      |> Enum.reduce(configure_session(conn, renew: true), fn {k, v}, c ->
+        put_session(c, k, v)
+      end)
+      |> delete_session("signin_binding")
       |> redirect(to: ~p"/")
     else
-      _ ->
+      result ->
+        who = if editor, do: editor.name, else: "an address not on the list"
+
+        case result do
+          {:error, :locked} -> Logger.warning("sign-in locked: #{who}")
+          _ -> Logger.warning("sign-in failed: #{who}")
+        end
+
         conn
         |> put_flash(:error, "That code did not work. Ask for a new one if it has expired.")
         |> render(:new, page_title: "Sign in", step: :code, email: email)
@@ -42,7 +82,9 @@ defmodule FgtidaTerminologyWeb.SigninController do
 
   def verify(conn, _), do: new(conn, %{})
 
+  # Signing out ends every session of this editor, not only this browser's (ISC-189).
   def delete(conn, _params) do
+    if email = get_session(conn, "editor_email"), do: Codes.revoke(email)
     conn |> configure_session(drop: true) |> redirect(to: ~p"/")
   end
 end

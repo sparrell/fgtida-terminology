@@ -1,6 +1,7 @@
 defmodule FgtidaTerminologyWeb.ProposeController do
   @moduledoc "Propose a definition (ISA F13): signed-in editors only; each proposal becomes a pull request."
   use FgtidaTerminologyWeb, :controller
+  require Logger
 
   alias FgtidaTerminology.{Catalog, Proposals}
 
@@ -41,6 +42,10 @@ defmodule FgtidaTerminologyWeb.ProposeController do
   defp require_editor(conn, _) do
     if conn.assigns[:current_editor],
       do: conn,
-      else: conn |> redirect(to: ~p"/signin") |> halt()
+      else:
+        (
+          Logger.warning("refused: #{conn.request_path} needs a signed-in editor")
+          conn |> redirect(to: ~p"/signin") |> halt()
+        )
   end
 end

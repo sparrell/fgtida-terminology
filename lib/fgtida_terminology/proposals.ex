@@ -156,7 +156,11 @@ defmodule FgtidaTerminology.Proposals do
     r = repo()
     branch = "site-proposal/#{p.entry_id}"
 
+    # The marker comes first, before any text a proposer typed, so a term name carrying
+    # its own marker cannot change which entries a merge approves (ISC-183).
     body = """
+    <!-- #{@marker} #{p.entry_id} -->
+
     Proposed on the FG-TIDA Terminology site.
 
     - Term: #{p.term}
@@ -165,8 +169,6 @@ defmodule FgtidaTerminology.Proposals do
 
     Merging this pull request makes the entry maintainer-approved; then run
     `mix terms.approve_merged` to record it in the data.
-
-    <!-- #{@marker} #{p.entry_id} -->
     """
 
     put =
@@ -254,21 +256,21 @@ defmodule FgtidaTerminology.Proposals do
   def approve_merged(dir, opts \\ []) do
     args =
       ["pr", "list", "--repo", repo() || "", "--state", "merged", "--label", @label] ++
-        ["--limit", "500", "--json", "number,mergedAt,body"]
+        ["--limit", "500", "--json", "number,mergedAt,body,files"]
 
     with {:ok, out} <- step(args, opts),
          {:ok, prs} when is_list(prs) <- JSON.decode(out) do
       wanted =
-        for %{"number" => n, "mergedAt" => m, "body" => b} <- prs,
+        for %{"number" => n, "mergedAt" => m, "body" => b} = pr <- prs,
             is_binary(m),
             id <- entry_ids(b),
             into: %{},
-            do: {id, {n, String.slice(m, 0, 10)}}
+            do: {id, {n, String.slice(m, 0, 10), changed_terms(pr)}}
 
       changed =
         for path <- Path.wildcard(Path.join(dir, "terms/*.yaml")) |> Enum.sort(),
             {:ok, t} = YamlSafe.load_file(path),
-            {t2, hits} = approve_term(t, wanted),
+            {t2, hits} = approve_term(t, "terms/" <> Path.basename(path), wanted),
             hits != [] do
           File.write!(path <> ".tmp", TermYaml.encode(t2))
           File.rename!(path <> ".tmp", path)
@@ -292,12 +294,21 @@ defmodule FgtidaTerminology.Proposals do
 
   def entry_ids(_), do: []
 
-  defp approve_term(t, wanted) do
+  # The term files a pull request changed, as "terms/<slug>.yaml". An entry is approved
+  # only from a pull request that changed its own term file (ISC-183).
+  defp changed_terms(pr) do
+    for %{"path" => p} <- pr["files"] || [],
+        [_, rel] <- [Regex.run(~r{(terms/[^/]+\.yaml)$}, p)],
+        into: MapSet.new(),
+        do: rel
+  end
+
+  defp approve_term(t, rel, wanted) do
     {entries, hits} =
       Enum.map_reduce(t["entries"] || [], [], fn e, acc ->
         case wanted[e["id"]] do
-          {n, date} when is_map_key(e, "status") ->
-            if e["status"] == "contributed" do
+          {n, date, files} when is_map_key(e, "status") ->
+            if e["status"] == "contributed" and MapSet.member?(files, rel) do
               h = %{
                 "status" => "maintainer-approved",
                 "date" => date,

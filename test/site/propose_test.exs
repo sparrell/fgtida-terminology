@@ -58,7 +58,12 @@ defmodule FgtidaTerminologyWeb.ProposeTest do
     :ok
   end
 
-  defp signed_in(conn), do: init_test_session(conn, %{"editor_email" => @ada})
+  defp signed_in(conn),
+    do:
+      init_test_session(
+        conn,
+        FgtidaTerminologyWeb.CurrentEditor.session_for(@ada, System.system_time(:second))
+      )
 
   defp editor, do: %{name: "Ada Editor", organization: "Example Org", email: @ada}
 
@@ -222,7 +227,8 @@ defmodule FgtidaTerminologyWeb.ProposeTest do
         %{
           "number" => 12,
           "mergedAt" => "2026-12-05T10:00:00Z",
-          "body" => "x\n<!-- site-proposal-entries: #{first} -->"
+          "body" => "x\n<!-- site-proposal-entries: #{first} -->",
+          "files" => [%{"path" => "data/fgtida/terms/trust-anchor.yaml"}]
         },
         %{
           "number" => 13,

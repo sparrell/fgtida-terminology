@@ -23,5 +23,10 @@ config :fgtida_terminology, FgtidaTerminologyWeb.Endpoint,
 # Do not print debug messages in production
 config :logger, level: :info
 
+# The session cookie is sent only over HTTPS and only to this host (ISC-187).
+config :fgtida_terminology, :session_cookie,
+  key: "__Host-fgtida_session",
+  secure: true
+
 # Runtime production configuration, including reading
 # of environment variables, is done on config/runtime.exs.
