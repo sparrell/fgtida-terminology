@@ -200,8 +200,21 @@ defmodule FgtidaTerminology.Proposals do
                "sha=#{String.trim(base)}"
              ],
              opts
-           ),
-         {:ok, _} <- step(put, opts),
+           ) do
+      # From here on a failure leaves a branch behind, so it is deleted (ISC-192).
+      case finish_pr(r, branch, put, body, p, opts) do
+        {:ok, _} = ok ->
+          ok
+
+        error ->
+          gh(["api", "-X", "DELETE", "repos/#{r}/git/refs/heads/#{branch}"], opts)
+          error
+      end
+    end
+  end
+
+  defp finish_pr(r, branch, put, body, p, opts) do
+    with {:ok, _} <- step(put, opts),
          _ <-
            gh(
              ["label", "create", @label, "--repo", r, "--color", "0E8A16", "--force"] ++

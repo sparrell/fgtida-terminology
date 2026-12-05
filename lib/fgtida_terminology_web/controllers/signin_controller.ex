@@ -34,7 +34,7 @@ defmodule FgtidaTerminologyWeb.SigninController do
 
     with %{} = editor <- Editors.find(email) do
       case Codes.issue(email, System.system_time(:second), bound) do
-        {:ok, code} -> Mailer.deliver(Mailer.signin_code(editor, code))
+        {:ok, code} -> send_code(editor, code)
         {:error, :locked} -> Logger.warning("sign-in locked: code refused for #{editor.name}")
         {:error, :too_soon} -> :ok
       end
@@ -83,8 +83,27 @@ defmodule FgtidaTerminologyWeb.SigninController do
   def verify(conn, _), do: new(conn, %{})
 
   # Signing out ends every session of this editor, not only this browser's (ISC-189).
+  # A code that could not be mailed is logged by editor name, never with the code (ISC-196).
+  # The deliver function is an app setting so tests can make delivery fail.
+  defp send_code(editor, code) do
+    deliver = Application.get_env(:fgtida_terminology, :mailer_deliver, &Mailer.deliver/1)
+
+    case deliver.(Mailer.signin_code(editor, code)) do
+      {:ok, _} ->
+        :ok
+
+      {:error, reason} ->
+        Logger.error("sign-in code not sent to #{editor.name}: #{inspect(reason)}")
+    end
+  end
+
   def delete(conn, _params) do
     if email = get_session(conn, "editor_email"), do: Codes.revoke(email)
-    conn |> configure_session(drop: true) |> redirect(to: ~p"/")
+
+    # The browser also drops what the site stored (ASVS V14.3.1, ISC-195).
+    conn
+    |> put_resp_header("clear-site-data", ~s("cache", "cookies", "storage"))
+    |> configure_session(drop: true)
+    |> redirect(to: ~p"/")
   end
 end

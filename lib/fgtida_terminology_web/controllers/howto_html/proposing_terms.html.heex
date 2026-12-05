@@ -48,6 +48,25 @@
       </li>
     </ul>
 
+    <h2 class="text-xl font-semibold">What the site checks</h2>
+    <ul id="rules" class="list-disc pl-6 space-y-2">
+      <li>The term needs at least one letter and at most 200 characters.</li>
+      <li>The definition must not be empty, and is at most 5000 characters.</li>
+      <li>
+        The source is <code>new</code>
+        or a key from the <a href="/bibliography" class="link">bibliography</a>, and every
+        <code>[b-...]</code>
+        key cited in the definition or the note must be in the bibliography too.
+      </li>
+      <li>The clause is at most 40 characters, and the note at most 2000.</li>
+      <li>The same definition cannot be added to a term twice.</li>
+      <li>
+        Sign-in: a code lasts 10 minutes and works once, only in the browser that asked for
+        it; one new code a minute; five wrong codes lock the address for 15 minutes, and
+        repeat lockouts within a day last longer.
+      </li>
+    </ul>
+
     <h2 class="text-xl font-semibold">Approval</h2>
     <ul id="approval" class="list-disc pl-6 space-y-2">
       <li>

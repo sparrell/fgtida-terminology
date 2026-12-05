@@ -18,6 +18,9 @@ config :swoosh, :api_client, false
 # Sign-in codes and addresses never reach the logs.
 config :phoenix, :filter_parameters, ["password", "code", "email"]
 
+# Log times in UTC (ASVS V16.2.2, ISC-197).
+config :logger, utc_log: true
+
 config :fgtida_terminology,
   generators: [timestamp_type: :utc_datetime]
 

@@ -25,7 +25,17 @@ if config_env() == :prod do
     username: System.fetch_env!("SMTP_USERNAME"),
     password: System.fetch_env!("SMTP_PASSWORD"),
     tls: :always,
-    auth: :always
+    auth: :always,
+    # Check the mail server's certificate and name; gen_smtp does not by default (ISC-194).
+    tls_options: [
+      verify: :verify_peer,
+      cacerts: :public_key.cacerts_get(),
+      server_name_indication: String.to_charlist(System.fetch_env!("SMTP_HOST")),
+      depth: 99,
+      customize_hostname_check: [
+        match_fun: :public_key.pkix_verify_hostname_match_fun(:https)
+      ]
+    ]
 
   config :fgtida_terminology, :mail_from, System.fetch_env!("MAIL_FROM")
 end

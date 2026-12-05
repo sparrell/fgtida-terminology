@@ -2,7 +2,7 @@ defmodule FgtidaTerminologyWeb.Router do
   use FgtidaTerminologyWeb, :router
 
   # Strict CSP: no inline script, nothing loaded from other origins, no framing.
-  @csp "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  @csp FgtidaTerminologyWeb.SecurityHeaders.csp()
 
   pipeline :browser do
     plug :accepts, ["html"]

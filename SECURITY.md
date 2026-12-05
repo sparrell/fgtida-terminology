@@ -8,6 +8,12 @@ Please report security problems privately through GitHub's private vulnerability
 Include what you found, how to reproduce it, and the impact you expect. You will get an
 acknowledgement within seven days and a fix or a plan within thirty.
 
+## How fast fixes come
+
+For a vulnerability in this code or in a dependency (found by a report, `mix hex.audit`
+or `mix deps.audit`): critical within 7 days, high within 30, medium within 90, low with
+the next release. A release is not cut while either audit reports anything.
+
 ## Scope
 
 - The site, the import and validation tasks, and the report generator in this repository.

@@ -234,4 +234,98 @@ defmodule FgtidaTerminologyWeb.SecurityTest do
     log = capture_log(fn -> get(build_conn(), ~p"/propose") end)
     assert log =~ "refused: /propose needs a signed-in editor"
   end
+
+  @tag isc: 192
+  test "ISC-192 a proposal that fails after its branch was made deletes the branch" do
+    me = self()
+
+    p = %{
+      entry_id: "x-site-20261205-2",
+      term: "x",
+      path: "data/fgtida/terms/x.yaml",
+      content: "a"
+    }
+
+    gh = fn args ->
+      send(me, {:gh, args})
+
+      cond do
+        Enum.at(args, 2) == "PUT" -> {"refused", 1}
+        true -> {"abc\n", 0}
+      end
+    end
+
+    assert {:error, _} = Proposals.open_pr(p, %{name: "Bo", organization: "O"}, nil, gh: gh)
+    assert_received {:gh, ["api", "-X", "DELETE", "repos/" <> rest]}
+    assert String.ends_with?(rest, "/git/refs/heads/site-proposal/x-site-20261205-2")
+  end
+
+  @tag isc: 193
+  test "ISC-193 every response, static files and BOMs included, carries the security headers" do
+    for path <- ["/", "/bom/sbom.cdx.json", "/images/fg-tida-logo.png"] do
+      conn = get(build_conn(), path)
+      assert get_resp_header(conn, "x-content-type-options") == ["nosniff"], path
+      assert get_resp_header(conn, "referrer-policy") != [], path
+      [csp] = get_resp_header(conn, "content-security-policy")
+      assert csp =~ "frame-ancestors 'none'", path
+    end
+  end
+
+  @tag isc: 194
+  test "ISC-194 the production mailer checks the mail server's certificate and name" do
+    vars = %{
+      "SMTP_HOST" => "smtp.example.test",
+      "SMTP_USERNAME" => "u",
+      "SMTP_PASSWORD" => "p",
+      "MAIL_FROM" => "site",
+      "SECRET_KEY_BASE" => String.duplicate("k", 64)
+    }
+
+    old = Map.new(vars, fn {k, _} -> {k, System.get_env(k)} end)
+    System.put_env(vars)
+
+    on_exit(fn ->
+      for {k, v} <- old, do: if(v, do: System.put_env(k, v), else: System.delete_env(k))
+    end)
+
+    mailer =
+      Config.Reader.read!("config/runtime.exs", env: :prod)[:fgtida_terminology][
+        FgtidaTerminology.Mailer
+      ]
+
+    tls = mailer[:tls_options]
+    assert tls[:verify] == :verify_peer
+    assert tls[:server_name_indication] == ~c"smtp.example.test"
+    assert is_list(tls[:cacerts]) and tls[:cacerts] != []
+    assert is_function(tls[:customize_hostname_check][:match_fun])
+  end
+
+  @tag isc: 195
+  test "ISC-195 signing out tells the browser to clear what the site stored" do
+    now = System.system_time(:second)
+    signed = build_conn() |> init_test_session(CurrentEditor.session_for(@bo, now))
+    out = delete(signed, ~p"/signout")
+    assert get_resp_header(out, "clear-site-data") == [~s("cache", "cookies", "storage")]
+  end
+
+  @tag isc: 196
+  test "ISC-196 a sign-in code that could not be mailed is logged, without the code" do
+    old = Application.get_env(:fgtida_terminology, :mailer_deliver)
+    Application.put_env(:fgtida_terminology, :mailer_deliver, fn _ -> {:error, :smtp_down} end)
+
+    on_exit(fn ->
+      if old,
+        do: Application.put_env(:fgtida_terminology, :mailer_deliver, old),
+        else: Application.delete_env(:fgtida_terminology, :mailer_deliver)
+    end)
+
+    log = capture_log(fn -> post(build_conn(), ~p"/signin", %{"signin" => %{"email" => @bo}}) end)
+    assert log =~ "sign-in code not sent to Bo Proposer"
+    refute log =~ ~r/\b\d{6}\b/
+  end
+
+  @tag isc: 197
+  test "ISC-197 log times are UTC" do
+    assert Application.get_env(:logger, :utc_log) == true
+  end
 end
