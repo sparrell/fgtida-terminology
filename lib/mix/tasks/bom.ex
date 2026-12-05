@@ -32,17 +32,7 @@ defmodule Mix.Tasks.Bom do
     File.mkdir_p!(@out)
     cdx_path = Path.join(@out, "sbom.cdx.json")
 
-    Mix.Task.run("sbom.cyclonedx", [
-      "--force",
-      "--pretty",
-      "--only",
-      "prod",
-      "--no-vulnerabilities",
-      "--format",
-      "json",
-      "--output",
-      cdx_path
-    ])
+    cyclonedx!(cdx_path, 5)
 
     cdx =
       cdx_path
@@ -207,6 +197,30 @@ defmodule Mix.Tasks.Bom do
 
   # Known-vulnerability audits run every time the BOM is built; any finding
   # stops the build, so About's "audits its dependencies" stays true.
+  # The sbom package fetches Hex metadata for every package with a fixed 5 s
+  # timeout and exits on the first slow reply (seen twice on 2026-12-05), so the
+  # step is retried; the output is the same on every successful run.
+  defp cyclonedx!(cdx_path, attempts) do
+    Mix.Task.rerun("sbom.cyclonedx", [
+      "--force",
+      "--pretty",
+      "--only",
+      "prod",
+      "--no-vulnerabilities",
+      "--format",
+      "json",
+      "--output",
+      cdx_path
+    ])
+  catch
+    :exit, reason when attempts > 1 ->
+      Mix.shell().info(
+        "sbom.cyclonedx timed out (#{inspect(reason) |> String.slice(0, 80)}); retrying"
+      )
+
+      cyclonedx!(cdx_path, attempts - 1)
+  end
+
   defp audit! do
     for task <- ["deps.audit", "hex.audit"] do
       case System.cmd("mix", [task], stderr_to_stdout: true) do
