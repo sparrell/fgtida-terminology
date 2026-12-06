@@ -211,7 +211,7 @@ Reach: http://127.0.0.1:4000/about → heading "About this site"
 - [x] ISC-103: `/about` says why the stack was chosen, security included, and that nobody needs to know Elixir, Erlang/OTP or Phoenix to change the site because they can ask their AI.
 - [x] ISC-104: `/about` links the CITS site and names CAITS (Collaboration on AI Trust Standards; was CAISS until 2026-12-04) as a proposed work item for the Dispatch Committee that does not exist yet.
 - [x] ISC-105: Every page's footer links to `/about` and the version, styled like the rest of the footer text; the header does not link About (amended 2026-12-04, Duncan: About and the version belong in the lower text); at 390 px the header title is not clipped and nothing scrolls sideways.
-- [x] ISC-181: Every page's header links `/propose` beside Search, Bibliography and How-to, labelled "Contribute term[src]:definition" from `sm` up and "Contribute" on phones; `/propose`'s heading and the how-to's link use the same name (Duncan, 2026-12-04: reaching sign-in or the proposal form only through the how-to was a miss).
+- [x] ISC-181: Every page's header links `/propose` beside Search, Bibliography and How-to, labelled "Contribute term[src]:definition" from `lg` up and "Contribute" below it (moved from `sm`, 2026-12-06, so the menu fits beside the name at tablet widths); `/propose`'s heading and the how-to's link use the same name (Duncan, 2026-12-04: reaching sign-in or the proposal form only through the how-to was a miss).
 - [x] ISC-182: Anti: no page calls the site read-only, and the footer says WG0 decides, not "the FG" (Duncan, 2026-12-04: the old footer was stale once proposals shipped).
 - [x] ISC-107: `/about/cits` describes CITS from a CAITS point of view, using only facts from the CITS page and the FG-TIDA ToR (full name, purpose, ITU-T hosting, who takes part, the Global ITS Communication Standards Database), quotes the ToR sentence naming CITS, links back to the CITS site, its ToR and its standards database, and is linked from `/about`.
 - [x] ISC-108: `/about` links each how-to page by name, not only the index.
@@ -247,7 +247,7 @@ Reach: http://127.0.0.1:4000/about#supply-chain → links to the four BOM files
 Why: A visitor lands on a page that says what the site is and leads to every feature, under the group's own logo, instead of straight into a search box.
 Reach: http://127.0.0.1:4000/ → the FG-TIDA logo and links to every feature
 
-- [x] ISC-122: `/` is a landing page: the FG-TIDA logo (alt text "FG-TIDA logo"), one or two sentences on what the site is, and a card for each feature: `/search`, `/bibliography`, `/howto`, `/propose` ("Contribute term[src]:definition") and `/caits`. About and the version are not cards: they are plain links in the lower text (Duncan, 2026-12-04). It says the TR and TS are generated from this data by commands, links the how-to that explains them, and links no TR or TS file the site does not serve (amended 2026-12-04: "not on the site yet" was stale once F14 shipped).
+- [x] ISC-122: `/` is a landing page: the FG-TIDA logo (alt text "FG-TIDA logo", shown in the hero from `lg` up, as tida.community shows its shield only on wide screens; narrower screens have the header logo), one or two sentences on what the site is, and a card for each feature: `/search`, `/bibliography`, `/howto`, `/propose` ("Contribute term[src]:definition") and `/caits`. About and the version are not cards: they are plain links in the lower text (Duncan, 2026-12-04). It says the TR and TS are generated from this data by commands, links the how-to that explains them, and links no TR or TS file the site does not serve (amended 2026-12-04: "not on the site yet" was stale once F14 shipped).
 - [x] ISC-123: Search lives at `/search`; every search test runs there. An old link `/?q=…` redirects to `/search` with the same query parameters, so links already shared keep working.
 - [x] ISC-124: Every page's header shows the logo beside the title, the title links to `/`, the header's Search link goes to `/search`, and the browser tab icon is the logo.
 - [x] ISC-125: At 1440 and 390 px, `/` and `/search` have no sideways scroll and the header title is not clipped.
@@ -631,6 +631,8 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-06 19:55: Code review of v0.12.0 (Review.ts, pass, two minor findings, both adopted as ISA edits): ISC-181 still said the long Contribute label shows from `sm`, and ISC-122 did not say the hero logo is hidden below `lg`. Both now say what is built.
 
 - 2026-12-06 19:40: Step 6 (GitHub App) started on Duncan's word. Choices made by KVX, open to his redirect: no new dependency, so the SBOM does not change (Erlang's own `:httpc` and `:public_key` make the calls and sign the JWT); the installation id is looked up from the repository with the app's JWT, so it is not a secret to keep; the app is registered under Duncan's account, installed on this one repository, with Contents and Pull requests read and write and nothing else, webhook off; labels are made and applied under the pull-requests permission, so the app needs no Issues permission; `gh` stays for local development. Code waits until F15 has shipped, because `fly deploy` builds from the working folder.
 
