@@ -88,14 +88,15 @@ defmodule FgtidaTerminologyWeb.SigninController do
   def verify(conn, _), do: new(conn, %{})
 
   # Signing out ends every session of this editor, not only this browser's (ISC-189).
-  # A code that could not be mailed is logged by editor name, never with the code (ISC-196).
+  # A code that was or could not be mailed is logged by editor name, never with the code (ISC-196, ISC-219).
   # The deliver function is an app setting so tests can make delivery fail.
   defp send_code(editor, code) do
     deliver = Application.get_env(:fgtida_terminology, :mailer_deliver, &Mailer.deliver/1)
 
     case deliver.(Mailer.signin_code(editor, code)) do
       {:ok, _} ->
-        :ok
+        # A delivered code is logged too, by editor name only (ISC-219).
+        Logger.info("sign-in code sent to #{editor.name}")
 
       {:error, reason} ->
         Logger.error("sign-in code not sent to #{editor.name}: #{inspect(reason)}")

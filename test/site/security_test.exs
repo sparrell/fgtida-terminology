@@ -325,6 +325,19 @@ defmodule FgtidaTerminologyWeb.SecurityTest do
     refute log =~ ~r/\b\d{6}\b/
   end
 
+  @tag isc: 219
+  test "ISC-219 a sign-in code that was mailed is logged by editor name, without code or address" do
+    Logger.configure(level: :info)
+    on_exit(fn -> Logger.configure(level: :warning) end)
+
+    {_, log} =
+      with_log(fn -> post(build_conn(), ~p"/signin", %{"signin" => %{"email" => @bo}}) end)
+
+    assert log =~ "sign-in code sent to Bo Proposer"
+    refute log =~ ~r/\b\d{6}\b/
+    refute log =~ @bo
+  end
+
   @tag isc: 197
   test "ISC-197 log times are UTC" do
     assert Application.get_env(:logger, :utc_log) == true

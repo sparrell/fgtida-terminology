@@ -9,6 +9,8 @@ defmodule FgtidaTerminology.Application do
   def start(_type, _args) do
     # A malformed editor list secret stops the start, not the first sign-in (ISC-204).
     FgtidaTerminology.Editors.check!()
+    # So do GitHub App secrets that cannot work (ISC-214).
+    FgtidaTerminology.GitHubApp.check!()
     FgtidaTerminologyWeb.CsrfLog.attach()
 
     children = [

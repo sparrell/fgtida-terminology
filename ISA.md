@@ -336,6 +336,8 @@ Reference: https://tida.community (named by Duncan, 2026-12-06), as captured tha
 - [x] ISC-209: At 1440 and 390 px the new home page has no sideways scroll, the hero text is not clipped, and both hero buttons are fully visible.
 - [x] ISC-210: Seen beside tida.community at 1440 and 390 px, the home page reads as the same family: gradient hero with white text, yellow main button, eyebrow lines, a headed section with a short blue rule, and a dark-blue statement band.
 - [x] ISC-211: The README opens with the same line as the home page hero, so GitHub and the site say the same thing.
+- [x] ISC-222: The home page says who runs the site: a working prototype run by a WG0 participant, and it makes no statement about being official or not (Duncan, 2026-12-06: leave the first sentence, "take out 'It is not an official ITU website.'") (acceptance finding, 2026-12-06: the site looks like FG-TIDA's own and nowhere said whose it is; Duncan: "yes to fix 'who runs'").
+- [x] ISC-223: The README's status line says the site is public as a preview and gives its address; it no longer says "not public yet" (Duncan, 2026-12-06).
 
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
@@ -364,15 +366,15 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-202: The production image is built by `Dockerfile` from the release; `.dockerignore` keeps out `.git`, `deps`, `_build`, `tmp`, `output` and crash dumps, and the built image holds no `.git` directory (ASVS V13.4.1).
 - [x] ISC-203: `fly.toml` runs exactly one machine that never stops for idle (threat model E3), serves HTTPS only on `terms.sfractal.com`, and holds no secret; `docs/deploy.md` lists every secret by name with what it does (ASVS V13.3.1, V13.3.2).
 - [x] ISC-204: In production the editor list can come from the `FGTIDA_EDITORS_YAML` secret, so no personal data is in the image or the repository; a malformed value is refused at start, not at the first sign-in.
-- [ ] ISC-212: In production the site reaches GitHub over HTTPS as a GitHub App: it signs a short-lived JWT (RS256) with the app's private key and exchanges it for an installation token. No `gh` command and no personal token is used (threat model E1, ASVS V13.2.2).
-- [ ] ISC-213: The installation token is asked for the proposal repository only, with contents write and pull-requests write only, by naming both in the token request.
-- [ ] ISC-214: The app id and private key come only from the `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` secrets. With neither set, reading and searching work and a proposal is refused with a plain message; a key that is set but unreadable is refused at start.
-- [ ] ISC-215: Anti: the private key, the JWT and the installation token never appear in a log line or in any message shown to an editor.
-- [ ] ISC-216: Every call to GitHub checks its certificate and host name.
-- [ ] ISC-217: A proposal made through the app opens the same pull request as ISC-162 (own branch, `site-proposal` label, the marker first in the body) and a failure still deletes the branch (ISC-192).
-- [ ] ISC-218: Development and the tests need no app secret: locally the site still opens pull requests through `gh`.
-- [ ] ISC-219: A sign-in code that was mailed logs one line naming the editor, never the code or the address (miss, 2026-12-06: only a failed send was logged, so a delivered code could not be confirmed from the logs).
-- [ ] ISC-220: `docs/deploy.md`, the threat model (E1) and `docs/asvs.md` (V13.2.2, V13.3.2) say what is built, and `/howto/proposing-terms` says the pull request is opened by the site's GitHub App.
+- [x] ISC-212: In production the site reaches GitHub over HTTPS as a GitHub App: it signs a short-lived JWT (RS256) with the app's private key and exchanges it for an installation token. No `gh` command and no personal token is used (threat model E1, ASVS V13.2.2).
+- [x] ISC-213: The installation token is asked for the proposal repository only, with contents write and pull-requests write only, by naming both in the token request.
+- [x] ISC-214: The app id and private key come only from the `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` secrets. With neither set, reading and searching work and a proposal is refused with a plain message; a key that is set but unreadable is refused at start.
+- [x] ISC-215: Anti: the private key, the JWT and the installation token never appear in a log line or in any message shown to an editor.
+- [x] ISC-216: Every call to GitHub checks its certificate and host name.
+- [x] ISC-217: A proposal made through the app opens the same pull request as ISC-162 (own branch, `site-proposal` label, the marker first in the body) and a failure still deletes the branch (ISC-192).
+- [x] ISC-218: Development and the tests need no app secret: locally the site still opens pull requests through `gh`.
+- [x] ISC-219: A sign-in code that was mailed logs one line naming the editor, never the code or the address (miss, 2026-12-06: only a failed send was logged, so a delivered code could not be confirmed from the logs).
+- [x] ISC-220: `docs/deploy.md`, the threat model (E1) and `docs/asvs.md` (V13.2.2, V13.3.2) say what is built, and `/howto/proposing-terms` says the pull request is opened by the site's GitHub App.
 - [ ] ISC-221: On the live site a signed-in editor's proposal opens a pull request on the repository, authored by the app.
 
 ## Test Strategy
@@ -501,6 +503,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-209 | bash | home page fits at 1440 and 390 | pass | `bun scripts/probe-layout.ts /` | literal |  | build |
 | ISC-210 | manual | home page reads as the same family as tida.community | acceptance pass | fresh agent compares both sites in a real browser at 1440 and 390 | literal |  | build |
 | ISC-211 | bash | README opens with the hero line | pass | `mix test --only isc:211` | literal |  | integrity |
+| ISC-222 | bash | home page says who runs the site | pass | `mix test --only isc:222` | literal |  | liveness |
+| ISC-223 | bash | README status says public preview | pass | `mix test --only isc:223` | literal |  | liveness |
 | ISC-56 | manual | ASVS checks before phase 5 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
 | ISC-92 | bash | howto index lists pages and the how-to-first rule | pass | `mix test --only isc:92` | literal |  | liveness |
 | ISC-93 | bash | header links to howto on every page | pass | `mix test --only isc:93` | literal |  | liveness |
@@ -692,6 +696,10 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- Step 6 GitHub App (v0.13.0) 2026-12-06: `lib/fgtida_terminology/github_app.ex` (no new dependency: Erlang `:httpc` and `:public_key`), `Proposals` picks `gh` or the app by the `:github_backend` setting, which only `config/runtime.exs` sets, in production. `test/site/github_app_test.exs` covers ISC-212 to 218 against a fake GitHub with a throwaway key; 213 pass. Not test-first this time: the client was written before its tests, so the tests were not seen failing, except ISC-219, ISC-203 (secret names in the deploy guide), ISC-222 and ISC-223, which failed before their code. Real client run once locally: api.github.com answers 401 to a made-up credential (TLS and the request shape work), and the same TLS options refuse wrong.host, expired and self-signed certificates at badssl.com (ISC-216). ASVS V13.2.2 and V13.3.2 now met: 148 met, 100 n/a, 2 planned, 3 accepted. ISC-221 (a live proposal) stays open until the app's secrets are set on Fly and Duncan proposes a term.
+
+- ISC-222 and ISC-223 (Duncan, 2026-12-06: "yes to fix 'who runs' and 'public'"): the home page band says the site is a working prototype run by a WG0 participant (my added sentence "It is not an official ITU website." was removed on Duncan's word before release); the README status says the site is public as a preview, with its address.
 
 - F15 live 2026-12-06 19:48 (Duncan: "yes ship it", after acceptance passed): v0.12.0 tagged by `mix release.tag`, pushed (main 3ee04dc and the tag), `fly deploy`, one machine started, health check passing. https://terms.sfractal.com: footer v0.12.0, the hero headline in the page, /, /search, /about, /bibliography and /signin 200, HSTS and CSP present; `SITE=https://terms.sfractal.com bun scripts/probe-layout.ts / /search` passes at 1440 and 390; live captures of `/` viewed at 1440 and 390. Review.ts: pass, two minor findings adopted as ISA edits.
 

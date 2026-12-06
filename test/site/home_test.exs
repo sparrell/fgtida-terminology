@@ -104,6 +104,25 @@ defmodule FgtidaTerminologyWeb.HomeTest do
     end
   end
 
+  @tag isc: 222
+  test "ISC-222 the home page says who runs the site", %{conn: conn} do
+    d = conn |> get(~p"/") |> html_response(200) |> LazyHTML.from_document()
+    t = d |> LazyHTML.query("#who-runs") |> LazyHTML.text() |> String.replace(~r/\s+/, " ")
+    assert t =~ "working prototype, run by a WG0 participant"
+    refute t =~ "official"
+  end
+
+  @tag isc: 223
+  test "ISC-223 the README says the site is public as a preview" do
+    status =
+      File.read!("README.md")
+      |> String.split("\n")
+      |> Enum.find(&String.starts_with?(&1, "**Status:**"))
+
+    assert status =~ "public as a preview at <https://terms.sfractal.com>"
+    refute File.read!("README.md") =~ "not public yet"
+  end
+
   @tag isc: 211
   test "ISC-211 the README opens with the hero line" do
     assert File.read!("README.md") |> String.split("\n## ") |> hd() =~ @hero_line

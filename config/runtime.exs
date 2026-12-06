@@ -39,6 +39,18 @@ if config_env() == :prod do
 
   config :fgtida_terminology, :mail_from, System.fetch_env!("MAIL_FROM")
 
+  # In production the site reaches GitHub as its GitHub App, never through `gh` (ISC-212).
+  # Without both secrets the site runs and only proposing is off (ISC-214).
+  config :fgtida_terminology, github_backend: :app
+
+  if id = System.get_env("GITHUB_APP_ID") do
+    config :fgtida_terminology, :github_app_id, id
+  end
+
+  if key = System.get_env("GITHUB_APP_PRIVATE_KEY") do
+    config :fgtida_terminology, :github_app_private_key, key
+  end
+
   # The editor list as a Fly secret, so no personal data is in the image (ISC-204).
   if yaml = System.get_env("FGTIDA_EDITORS_YAML") do
     config :fgtida_terminology, :editors_yaml, yaml

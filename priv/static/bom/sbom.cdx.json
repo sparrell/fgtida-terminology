@@ -475,6 +475,45 @@
       "version": "4.4.0"
     },
     {
+      "bom-ref": "otp:component:inets:otp:22757808",
+      "cpe": "cpe:2.3:a:erlang:inets:9.8.2:*:*:*:*:*:*:*",
+      "description": "INETS  CXC 138 49",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/erlang/otp.git#lib/inets"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/erlang/otp/archive/refs/heads/master.zip"
+        },
+        {
+          "comment": "github",
+          "type": "vcs",
+          "url": "https://github.com/erlang/otp"
+        },
+        {
+          "comment": "website",
+          "type": "website",
+          "url": "https://www.erlang.org"
+        }
+      ],
+      "group": "erlang.otp",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "inets",
+      "purl": "pkg:otp/inets@9.8.2?download_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp%2Farchive%2Frefs%2Fheads%2Fmaster.zip&repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp&vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git#lib/inets",
+      "scope": "required",
+      "type": "library",
+      "version": "9.8.2"
+    },
+    {
       "bom-ref": "otp:component:yamerl:hex:60235696",
       "cpe": "cpe:2.3:a:yakaz:yamerl:0.10.0:*:*:*:*:*:*:*",
       "description": "YAML 1.2 and JSON parser in pure Erlang",
@@ -2071,7 +2110,12 @@
       "ref": "otp:component:tailwind:hex:114449058"
     },
     {
-      "dependsOn": [],
+      "dependsOn": [
+        "otp:component:crypto:otp:110435755",
+        "otp:component:public_key:otp:65801676",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104"
+      ],
       "ref": "otp:component:ssl:otp:98559392"
     },
     {
@@ -2104,6 +2148,13 @@
         "otp:component:logger:otp:75914615"
       ],
       "ref": "otp:component:phoenix_html:hex:19175624"
+    },
+    {
+      "dependsOn": [
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104"
+      ],
+      "ref": "otp:component:inets:otp:22757808"
     },
     {
       "dependsOn": [
@@ -2202,7 +2253,10 @@
     {
       "dependsOn": [
         "otp:component:logger:otp:75914615",
+        "otp:component:ssl:otp:98559392",
         "otp:component:elixir:otp:62794086",
+        "otp:component:public_key:otp:65801676",
+        "otp:component:inets:otp:22757808",
         "otp:component:phoenix_live_view:hex:15243484",
         "otp:component:runtime_tools:otp:94855964",
         "otp:component:phoenix:hex:74954488",
@@ -2224,7 +2278,7 @@
         "tool:tailwindcss@4.3.3",
         "tool:esbuild@0.25.4"
       ],
-      "ref": "otp:component:fgtida_terminology:otp:27594242"
+      "ref": "otp:component:fgtida_terminology:otp:129768078"
     },
     {
       "dependsOn": [
@@ -2365,7 +2419,12 @@
       "ref": "otp:component:mime:hex:25825086"
     },
     {
-      "dependsOn": [],
+      "dependsOn": [
+        "otp:component:asn1:otp:118884608",
+        "otp:component:crypto:otp:110435755",
+        "otp:component:kernel:otp:92391947",
+        "otp:component:stdlib:otp:73596104"
+      ],
       "ref": "otp:component:public_key:otp:65801676"
     },
     {
@@ -2414,14 +2473,14 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "otp:component:fgtida_terminology:otp:27594242",
+      "bom-ref": "otp:component:fgtida_terminology:otp:129768078",
       "name": "fgtida_terminology",
-      "purl": "pkg:otp/fgtida_terminology@0.12.0",
+      "purl": "pkg:otp/fgtida_terminology@0.13.0",
       "scope": "required",
       "type": "application",
-      "version": "0.12.0"
+      "version": "0.13.0"
     },
-    "timestamp": "2026-12-06T19:38:07Z",
+    "timestamp": "2026-12-06T19:54:44Z",
     "tools": {
       "components": [
         {
@@ -2436,7 +2495,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:1ef9686b-1711-4af3-ae76-6430fefac289",
+  "serialNumber": "urn:uuid:1a512abf-9d63-4fee-a550-28f060347325",
   "specVersion": "1.6",
   "version": 1
 }

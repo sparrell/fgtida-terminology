@@ -4,13 +4,30 @@ defmodule FgtidaTerminology.Proposals do
   entry, attributed from the editor list, and arrives as a pull request on GitHub. Merging
   that pull request is the maintainer's approval; `approve_merged/2` records it in the data.
 
-  GitHub is reached only through the `gh` CLI, called with argument lists (never a shell),
-  and user text is passed with `-f` (a raw string), never `-F` (which reads `@file`).
-  The runner is the `:gh_runner` app setting (a 1-arity function of the argument list
-  returning `{output, exit_status}`), so tests use a fake.
+  GitHub is reached in one of two ways, chosen by the `:github_backend` app setting:
+
+    * `:gh` (development and tests): the `gh` CLI, called with argument lists (never a
+      shell), with user text passed with `-f` (a raw string), never `-F` (which reads
+      `@file`). The runner is the `:gh_runner` app setting (a 1-arity function of the
+      argument list returning `{output, exit_status}`), so tests use a fake.
+    * `:app` (production): the site's GitHub App over HTTPS (`GitHubApp`, ISC-212). With
+      the app's secrets not set, proposals are refused with a plain message (ISC-214).
   """
 
+  alias FgtidaTerminology.GitHubApp
   alias FgtidaTerminology.Terms.{Importer, Store, TermYaml, YamlSafe}
+
+  @off "Proposing on this site is not switched on yet. Propose on GitHub for now."
+
+  # Which way to GitHub: a test's own runner wins, then the app setting.
+  defp backend(opts) do
+    cond do
+      opts[:gh] -> :gh
+      Application.get_env(:fgtida_terminology, :github_backend, :gh) != :app -> :gh
+      GitHubApp.configured?() -> :app
+      true -> :off
+    end
+  end
 
   @max_text 5000
   @max_term 200
@@ -137,6 +154,34 @@ defmodule FgtidaTerminology.Proposals do
 
   @doc "The term file as it is on `main`: `{:ok, text, sha}`, `{:ok, nil, nil}` if absent."
   def fetch_main(path, opts \\ []) do
+    case backend(opts) do
+      :gh -> gh_fetch_main(path, opts)
+      :app -> app_fetch_main(path)
+      :off -> {:error, @off}
+    end
+  end
+
+  defp app_fetch_main(path) do
+    with {:ok, token} <- GitHubApp.token(repo()) do
+      url = "/repos/#{repo()}/contents/#{URI.encode(path)}?ref=main"
+
+      case GitHubApp.request(:get, url, nil, token) do
+        {:ok, 200, %{"content" => b64, "sha" => sha}} ->
+          case Base.decode64(String.replace(b64, "\n", "")) do
+            {:ok, text} -> {:ok, text, sha}
+            :error -> {:error, "GitHub returned an unreadable file."}
+          end
+
+        {:ok, 404, _} ->
+          {:ok, nil, nil}
+
+        _ ->
+          {:error, "GitHub could not be reached. Try again in a minute."}
+      end
+    end
+  end
+
+  defp gh_fetch_main(path, opts) do
     case gh(["api", "repos/#{repo()}/contents/#{path}?ref=main"], opts) do
       {out, 0} ->
         with {:ok, %{"content" => b64, "sha" => sha}} <- JSON.decode(out),
@@ -171,6 +216,67 @@ defmodule FgtidaTerminology.Proposals do
     `mix terms.approve_merged` to record it in the data.
     """
 
+    case backend(opts) do
+      :gh -> gh_open_pr(r, branch, body, p, editor, file_sha, opts)
+      :app -> app_open_pr(r, branch, body, p, editor, file_sha)
+      :off -> {:error, @off}
+    end
+  end
+
+  # The same pull request as the `gh` route makes, through the GitHub App (ISC-217).
+  defp app_open_pr(r, branch, body, p, editor, file_sha) do
+    with {:ok, token} <- GitHubApp.token(r),
+         call = fn method, path, json ->
+           GitHubApp.request(method, "/repos/#{r}" <> path, json, token)
+         end,
+         {:ok, %{"object" => %{"sha" => base}}} <- ok(call.(:get, "/git/ref/heads/main", nil)),
+         {:ok, _} <-
+           ok(call.(:post, "/git/refs", %{ref: "refs/heads/#{branch}", sha: base})) do
+      # From here on a failure leaves a branch behind, so it is deleted (ISC-192).
+      case app_finish_pr(call, branch, body, p, editor, file_sha) do
+        {:ok, _} = ok ->
+          ok
+
+        error ->
+          call.(:delete, "/git/refs/heads/#{branch}", nil)
+          error
+      end
+    end
+  end
+
+  defp app_finish_pr(call, branch, body, p, editor, file_sha) do
+    file =
+      %{
+        message: "Propose #{p.entry_id} (#{editor.name}, site proposal)",
+        content: Base.encode64(p.content),
+        branch: branch
+      }
+      |> put_if(:sha, file_sha)
+
+    label = %{name: @label, color: "0E8A16", description: "Proposed on the terminology site"}
+    pull = %{title: "Propose a definition of #{p.term}", head: branch, base: "main", body: body}
+
+    with {:ok, _} <- ok(call.(:put, "/contents/#{URI.encode(p.path)}", file)),
+         # The label may exist already; GitHub then answers 422, which is fine.
+         _ <- call.(:post, "/labels", label),
+         {:ok, %{"html_url" => url, "number" => number}} <- ok(call.(:post, "/pulls", pull)),
+         {:ok, _} <- ok(call.(:post, "/issues/#{number}/labels", %{labels: [@label]})) do
+      {:ok, url}
+    end
+  end
+
+  # A 2xx answer is success; anything else is an error an editor can read. GitHub's own
+  # short message is shown, never a credential (ISC-215).
+  defp ok({:ok, status, body}) when status in 200..299, do: {:ok, body || %{}}
+
+  defp ok({:ok, status, body}) do
+    why = if is_map(body), do: body["message"] |> to_string() |> String.slice(0, 200), else: ""
+    {:error, "GitHub refused the change (#{status}): " <> why}
+  end
+
+  defp ok({:error, _}), do: {:error, "GitHub could not be reached. Try again in a minute."}
+
+  defp gh_open_pr(r, branch, body, p, editor, file_sha, opts) do
     put =
       [
         "api",

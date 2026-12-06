@@ -34,6 +34,8 @@ one leaking does not expose the others (V13.3.2).
 | `SMTP_PASSWORD` | secret | Its password (for Postmark, the same token). |
 | `MAIL_FROM` | secret | The sender address on sign-in mail. Must be a verified sender at the mail service. |
 | `FGTIDA_EDITORS_YAML` | secret | The editor list, as YAML (name, email, organization, role per editor). Kept as a secret so no address is in the image or the repository. A malformed list stops the app from starting. |
+| `GITHUB_APP_ID` | secret | The number of the site's GitHub App (step 6). Set together with the key. |
+| `GITHUB_APP_PRIVATE_KEY` | secret | The app's private key: PEM text, or one line of base64 of it. Used only to sign the short-lived request for a token limited to this repository. |
 | `DNS_CLUSTER_QUERY` | not set | For clustering several machines. This site runs one, so it stays unset. |
 
 Set the editor list from a file kept outside the repository:
@@ -78,6 +80,25 @@ time; shipping them elsewhere is not decided yet (V16.4.3).
 
 ## Proposals on the live site
 
-The image does not contain the `gh` command, so proposing a definition on the live site
-does not work until step 6 replaces it with a GitHub App limited to this repository.
-Reading and searching work from the first deploy.
+The image does not contain the `gh` command. In production the site opens pull requests as
+its own GitHub App (threat model E1): it signs a nine-minute JWT with the app's private key
+and exchanges it for an installation token asked for this repository only, with contents
+write and pull-requests write only. Every call checks GitHub's certificate and host name.
+Nothing logs the key, the JWT or a token.
+
+The app is registered on GitHub with two repository permissions (Contents: read and write,
+Pull requests: read and write), no webhook, and is installed on this repository only. Its
+two secrets are set together, in a terminal, so the key is never in a chat or a file in git:
+
+```sh
+fly secrets set GITHUB_APP_ID=<the app's number> \
+  GITHUB_APP_PRIVATE_KEY="$(base64 < <the downloaded .pem file> | tr -d '\n')"
+```
+
+`GITHUB_APP_PRIVATE_KEY` is the key's PEM text, or that text as one line of base64. With
+neither secret set the site runs and refuses a proposal with a plain message. With one set
+without the other, or a key that cannot be read, the site refuses to start and says which
+setting is wrong, never the key. Rotate the key by generating a new one in the app's
+settings, setting the secret again, and deleting the old key on GitHub.
+
+Development and the tests need no app secret: locally the site uses the `gh` command.

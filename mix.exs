@@ -4,7 +4,7 @@ defmodule FgtidaTerminology.MixProject do
   def project do
     [
       app: :fgtida_terminology,
-      version: "0.12.0",
+      version: "0.13.0",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -21,7 +21,7 @@ defmodule FgtidaTerminology.MixProject do
   def application do
     [
       mod: {FgtidaTerminology.Application, []},
-      extra_applications: [:logger, :runtime_tools]
+      extra_applications: [:logger, :runtime_tools, :inets, :ssl, :public_key]
     ]
   end
 

@@ -90,13 +90,12 @@ Status: ✅ in place and tested · 🟡 planned for a named phase 5 step · ⚪ 
 
 | # | Threat | Answer | Status |
 |---|---|---|---|
-| E1 | The site's GitHub credential can do more than open proposals. Today it is the maintainer's own `gh` login. | Replace it with a GitHub App installed on this one repository, with contents and pull-request write only, so a compromised app cannot touch other repositories or settings. | 🟡 step 6 |
+| E1 | The site's GitHub credential can do more than open proposals. | In production the credential is a GitHub App installed on this one repository. Each token is asked for this repository with contents and pull-request write only, and lasts an hour, so a compromised site cannot touch other repositories or settings. The key is a Fly secret and is never logged (ISC-212 to ISC-216). Development still uses the maintainer's own `gh` login. | ✅ |
 | E2 | A proposer approves their own entry. | Only a merge on GitHub (maintainer permission) and `approve_merged`, run by a maintainer, move an entry past contributed; wg0 and fg only by a WG0 or FG decision recorded in the data. | ✅ |
 | E3 | Sign-in state is in one machine's memory, so two machines would each keep their own counts. | Run exactly one machine (step 4). | 🟡 step 4 |
 
 ## Open before going public
 
 - D1, D2, E3: rate limits and one machine (step 4).
-- E1: GitHub App in place of a personal login (step 6).
 - HTTPS and HSTS live on the real domain (step 4, checked in step 8).
 - The OWASP ASVS pass (ISC-56): `docs/asvs.md`.
