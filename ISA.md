@@ -199,7 +199,7 @@ Reach: http://127.0.0.1:4000/howto → heading "How-to" ; /howto/versioning → 
 - [x] ISC-96: `mix.exs` carries a version of the form 0.B.C.
 - [x] ISC-97: `/howto/proposing-terms` is labelled a proposed method that WG0 has not agreed, gives the states contributed → maintainer-approved → wg0 → fg, says merging a pull request makes it maintainer-approved, and links "authorized user" to the access page.
 - [x] ISC-99: `/howto/access` is labelled a proposed method and says reading is open to everyone, proposing to people on the editor list, and approval by maintainers then the WG0 meeting (sign-in method decided 2026-12-04, see ISC-156; was "anyone on the WG0 mailing list" and "sign-in still open").
-- [x] ISC-100: At 390 px the header title is not cut off on any page: below the `sm` breakpoint it reads "FG-TIDA" and the full name shows from `sm` up (acceptance miss, 2026-12-04: "FG-TIDA Termin…").
+- [x] ISC-100: At 390 px the header title is not cut off on any page: below the `lg` breakpoint it reads "FG-TIDA" and the full name shows from `lg` up, on one line, so it never runs into the menu (acceptance miss, 2026-12-04: "FG-TIDA Termin…"; 2026-12-06: between 642 and 800 px the full name wrapped and overlapped Search, so the switch moved from `sm` to `lg`).
 - [x] ISC-98: Anti: an unknown `/howto/<slug>` returns 404, and a slug is matched only against the fixed page list, never used as a path.
 
 ### F7 · About page (phase 4; plan F5)
@@ -324,6 +324,19 @@ Reach: `mix terms.spec` → `output/fgtida/ts/`; http://127.0.0.1:4000/howto/tr-
 - [x] ISC-173: `mix terms.spec` writes the set to `output/fgtida/ts/` and, with `--format docx,pdf`, `ts.docx` and `ts.pdf`; with no approved definitions it still writes the TS (required terms TBD) and says 0 approved.
 - [x] ISC-174: No email address appears in any TS output file.
 
+### F15 · Home page in the FG-TIDA website's look and wording (phase 5)
+Why: The terminology site should read as part of FG-TIDA's own web presence, so a visitor coming from the Focus Group's site recognises it at once.
+Reach: https://terms.sfractal.com/ → a hero in FG-TIDA's blue-to-yellow, then the feature cards
+Reference: https://tida.community (named by Duncan, 2026-12-06), as captured that day at 1440 and 390 px.
+
+- [x] ISC-205: `/` opens with a full-width hero: a short upper-case eyebrow line, an `h1` that names trust and identity for humans and agentic AI, one or two sentences on what the site is, and two buttons, the first to `/search` and the second to `/propose`.
+- [x] ISC-206: The site's colours are the FG-TIDA website's: primary `#0F5082`, secondary `#F7CB15` and ITU blue `#009cd5` are set in `assets/css/app.css`, and the hero background runs from the blue to the yellow.
+- [x] ISC-207: Below the feature cards `/` has a dark-blue band with one statement about common words, and a link to `https://tida.community` named as FG-TIDA's own website.
+- [x] ISC-208: Anti: the home page does not present itself as the Focus Group's or ITU's official website, and repeats none of tida.community's news, press or supporter content.
+- [x] ISC-209: At 1440 and 390 px the new home page has no sideways scroll, the hero text is not clipped, and both hero buttons are fully visible.
+- [x] ISC-210: Seen beside tida.community at 1440 and 390 px, the home page reads as the same family: gradient hero with white text, yellow main button, eyebrow lines, a headed section with a short blue rule, and a dark-blue statement band.
+- [x] ISC-211: The README opens with the same line as the home page hero, so GitHub and the site say the same thing.
+
 ### F5 · Public site and web editing (phase 5, on Duncan's word)
 Why: The group edits its own record, through a door that is safe on the open internet.
 
@@ -351,6 +364,16 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-202: The production image is built by `Dockerfile` from the release; `.dockerignore` keeps out `.git`, `deps`, `_build`, `tmp`, `output` and crash dumps, and the built image holds no `.git` directory (ASVS V13.4.1).
 - [x] ISC-203: `fly.toml` runs exactly one machine that never stops for idle (threat model E3), serves HTTPS only on `terms.sfractal.com`, and holds no secret; `docs/deploy.md` lists every secret by name with what it does (ASVS V13.3.1, V13.3.2).
 - [x] ISC-204: In production the editor list can come from the `FGTIDA_EDITORS_YAML` secret, so no personal data is in the image or the repository; a malformed value is refused at start, not at the first sign-in.
+- [ ] ISC-212: In production the site reaches GitHub over HTTPS as a GitHub App: it signs a short-lived JWT (RS256) with the app's private key and exchanges it for an installation token. No `gh` command and no personal token is used (threat model E1, ASVS V13.2.2).
+- [ ] ISC-213: The installation token is asked for the proposal repository only, with contents write and pull-requests write only, by naming both in the token request.
+- [ ] ISC-214: The app id and private key come only from the `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` secrets. With neither set, reading and searching work and a proposal is refused with a plain message; a key that is set but unreadable is refused at start.
+- [ ] ISC-215: Anti: the private key, the JWT and the installation token never appear in a log line or in any message shown to an editor.
+- [ ] ISC-216: Every call to GitHub checks its certificate and host name.
+- [ ] ISC-217: A proposal made through the app opens the same pull request as ISC-162 (own branch, `site-proposal` label, the marker first in the body) and a failure still deletes the branch (ISC-192).
+- [ ] ISC-218: Development and the tests need no app secret: locally the site still opens pull requests through `gh`.
+- [ ] ISC-219: A sign-in code that was mailed logs one line naming the editor, never the code or the address (miss, 2026-12-06: only a failed send was logged, so a delivered code could not be confirmed from the logs).
+- [ ] ISC-220: `docs/deploy.md`, the threat model (E1) and `docs/asvs.md` (V13.2.2, V13.3.2) say what is built, and `/howto/proposing-terms` says the pull request is opened by the site's GitHub App.
+- [ ] ISC-221: On the live site a signed-in editor's proposal opens a pull request on the repository, authored by the app.
 
 ## Test Strategy
 
@@ -461,6 +484,23 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-202 | bash | image builds and holds no .git | pass | `docker build -t fgtida-terms . && docker run --rm --entrypoint sh fgtida-terms -c "test ! -e /app/.git"` | literal |  | build |
 | ISC-203 | bash | one machine, no secrets in fly.toml, secrets documented | pass | `mix test --only isc:203` | literal |  | integrity |
 | ISC-204 | bash | editor list from secret, malformed refused at start | pass | `mix test --only isc:204` | literal |  | integrity |
+| ISC-212 | bash | GitHub App JWT and installation token, no gh in production | pass | `mix test --only isc:212` | literal |  | integrity |
+| ISC-213 | bash | token scoped to one repository and two permissions | pass | `mix test --only isc:213` | literal |  | integrity |
+| ISC-214 | bash | app secrets optional for reading, malformed key refused at start | pass | `mix test --only isc:214` | literal |  | integrity |
+| ISC-215 | bash | no key, JWT or token in logs or messages | pass | `mix test --only isc:215` | literal |  | integrity |
+| ISC-216 | bash | GitHub calls verify certificate and host | pass | `mix test --only isc:216` | literal |  | integrity |
+| ISC-217 | bash | app path opens the same pull request, cleans up on failure | pass | `mix test --only isc:217` | literal |  | integrity |
+| ISC-218 | bash | dev and test work with no app secret | pass | `mix test --only isc:218` | literal |  | liveness |
+| ISC-219 | bash | mailed sign-in code logged by editor name | pass | `mix test --only isc:219` | literal |  | integrity |
+| ISC-220 | bash | docs and how-to describe the app | pass | `mix test --only isc:220` | literal |  | integrity |
+| ISC-221 | manual | live proposal opens a pull request authored by the app | pull request seen | sign in on the live site, propose a test definition, read the pull request with `gh pr view`, then close it | literal |  | build |
+| ISC-205 | bash | hero with eyebrow, h1, lede and two buttons | pass | `mix test --only isc:205` | literal |  | liveness |
+| ISC-206 | bash | FG-TIDA colours in app.css, gradient hero | pass | `mix test --only isc:206` | literal |  | integrity |
+| ISC-207 | bash | statement band and link to tida.community | pass | `mix test --only isc:207` | literal |  | liveness |
+| ISC-208 | bash | no official-site claim, no copied news | pass | `mix test --only isc:208` | literal |  | integrity |
+| ISC-209 | bash | home page fits at 1440 and 390 | pass | `bun scripts/probe-layout.ts /` | literal |  | build |
+| ISC-210 | manual | home page reads as the same family as tida.community | acceptance pass | fresh agent compares both sites in a real browser at 1440 and 390 | literal |  | build |
+| ISC-211 | bash | README opens with the hero line | pass | `mix test --only isc:211` | literal |  | integrity |
 | ISC-56 | manual | ASVS checks before phase 5 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
 | ISC-92 | bash | howto index lists pages and the how-to-first rule | pass | `mix test --only isc:92` | literal |  | liveness |
 | ISC-93 | bash | header links to howto on every page | pass | `mix test --only isc:93` | literal |  | liveness |
@@ -469,7 +509,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-96 | bash | version is 0.B.C | match | `rg -q 'version: "0\.[0-9]+\.[0-9]+"' mix.exs` | literal |  | liveness |
 | ISC-97 | bash | proposing page labelled proposed, lists the four states | pass | `mix test --only isc:97` | literal |  | liveness |
 | ISC-99 | bash | access page proposed, lists read/propose/approve and open sign-in | pass | `mix test --only isc:99` | literal |  | liveness |
-| ISC-100 | bash | short header title below sm | pass | `mix test --only isc:100` | literal |  | liveness |
+| ISC-100 | bash | short header title below lg | pass | `mix test --only isc:100` | literal |  | liveness |
 | ISC-101 | bash | about explains the site and links howto | pass | `mix test --only isc:101` | literal |  | liveness |
 | ISC-102 | bash | stack named, OTP history and One Tough Platform | pass | `mix test --only isc:102` | literal |  | liveness |
 | ISC-103 | bash | why the stack, security, ask your AI | pass | `mix test --only isc:103` | literal |  | liveness |
@@ -555,6 +595,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 ## Status
 
 - phase 4 (plan F5 → ISA F7, About): built 2026-12-04, v0.3.0 (commit 561c0e3).
+- acceptance: pass 2026-12-06 (F15 home page against https://tida.community; fresh Opus, Interceptor VerifyViewport at 1440, 768 and 390, light and dark; captures `scratchpad/acceptance/`). Findings and disposition: header name ran into Search between 642 and 800 px (fixed: ISC-100 moved to `lg`, the long Contribute label too; probe clear and unclipped at 1440, 1024, 900, 768, 700, 642, 390, 360); gradient dropped below 1024 px (kept: white text would sit on the yellow end with no logo column beside it); logo on a white tile (kept: ISC-126 bars altering the file, and the blue mark needs a light ground); header is a solid bar where the reference lays it over the gradient, phone menu is links where the reference has a hamburger, no Inter font file shipped, inner pages keep their plain body (noted, Duncan's call); the site nowhere says who runs it, only that FG-TIDA's own website is tida.community (noted for Duncan).
 - acceptance: fail 2026-12-04 (first pass, fresh Opus, VerifyViewport 1440/390; captures `scratchpad/f5acc/`). Fixed: CITS page added (ISC-107), how-to pages linked by name (ISC-108), One Tough Platform used everywhere with why the name fits (ISC-102), "ITU-T hosts" (ISC-104), memory-safety claim scoped to Erlang and Elixir code. Probe: /about and /about/cits not clipped, no sideways scroll at 1440 and 390; captures `scratchpad/about2/`.
 
 - phase 4 (plan F1, F4 → ISA F6): built 2026-12-04, v0.2.0 (commit a00c584).
@@ -590,6 +631,10 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-06 19:40: Step 6 (GitHub App) started on Duncan's word. Choices made by KVX, open to his redirect: no new dependency, so the SBOM does not change (Erlang's own `:httpc` and `:public_key` make the calls and sign the JWT); the installation id is looked up from the repository with the app's JWT, so it is not a secret to keep; the app is registered under Duncan's account, installed on this one repository, with Contents and Pull requests read and write and nothing else, webhook off; labels are made and applied under the pull-requests permission, so the app needs no Issues permission; `gh` stays for local development. Code waits until F15 has shipped, because `fly deploy` builds from the working folder.
+
+- 2026-12-06 19:30: Duncan, before step 6: "Update homepage of server (and maybe readme of GitHub) to have look/feel/wording of https://tida.community". This is ISA F15. Choices made by KVX, open to his redirect: the colours change for the whole site (one palette), while the hero, section headings and statement band are on the home page only; the font stack names Inter first but ships no font file, because a vendored font would need an SBOM entry and a licence line (Duncan's call); the logo stays FG-TIDA's own file, unaltered (ISC-126), shown on a white tile; the wording echoes the Focus Group's tagline but says only what this site holds (ISC-132, ISC-208); the README takes the wording only, since GitHub renders no custom styling.
 
 - 2026-12-06 18:26: Duncan: keep logs on Fly only for now; logging to whatever ITU uses is a future feature once ITU takes the site over (ASVS V16.4.3 accepted, V16.4.2 met). ASVS now 146 met, 100 not applicable, 4 planned (steps 6 and 8), 3 accepted.
 
@@ -645,6 +690,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- F15 home page (v0.12.0) 2026-12-06: ISC-205, 206, 207, 211 tests written first and seen failing (no hero, no palette, no band, no README line); ISC-208 is an absence test and passed from the start. 202 pass. `scripts/probe-layout.ts / /search /about`: no sideways scroll at 1440 and 390; both hero buttons inside the viewport and the h1 unclipped at both widths (VerifyViewport probe). Viewed captures: light 1440, 390 and 768, dark 1440. Headline changed from "The terms of…" to "The terminology of…" on Duncan's word before shipping.
 
 - Phase 5 step 5 (sign-in mail) 2026-12-06 19:24: Postmark account and server made by Duncan, approval for outside recipients requested; sfractal.com verified at Postmark (DKIM green there; Return-Path CNAME `pm-bounces` to `pm.mtasv.net` seen on GoDaddy, Google and Cloudflare resolvers; the Microsoft 365 SPF and MX records unchanged). Fly secrets: SMTP host, port, token as username and password, the sender (the `terms` mailbox at sfractal.com) and `FGTIDA_EDITORS_YAML` (one editor, Duncan). Two faults found and fixed on the way: the password secret still held the first-deploy placeholder (Postmark answered `auth_failed`; its shape was checked on the machine without printing it), then the sender secret did too (Postmark queued the mail but could not send from an unverified sender; seen in the raw message Duncan pasted). After both fixes a mail sent from the live machine (`Mailer.deliver` by rpc) was queued by Postmark and arrived in Duncan's inbox (his word, 19:24). Full sign-in proven 19:25: Duncan asked for a code on the live site, got it by mail and signed in; Fly logs show `POST /signin`, `POST /signin/code` and `sign-in ok: Duncan Sparrell`. Not yet proven: mail to an address outside sfractal.com, which waits on Postmark approval. Gap noticed: a sent code logs nothing, only a failed one does, so success cannot be confirmed from the logs.
 
@@ -715,7 +762,7 @@ teardown: kill the mix phx.server it launched
 
 - fog: GitHub repo settings and CI criteria. They resolve once Duncan approves creating `sparrell/fgtida-terminology`.
 - fog: Word styles for FG-TIDA. They depend on whether FG-TIDA has a reference .docx; until then the output uses pandoc's default style and is marked unstyled.
-- fog: phase 5 criteria for the GitHub App (step 6) and auto-redeploy (step 7). Step 4's are ISC-198..204.
+- fog: phase 5 criteria for auto-redeploy (step 7). Step 4's are ISC-198..204, step 6's ISC-212..221.
 
 ## Articulation Log
 

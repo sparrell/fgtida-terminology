@@ -34,11 +34,15 @@ defmodule FgtidaTerminologyWeb.Layouts do
     default: nil,
     doc: "the current [scope](https://phoenix.hexdocs.pm/scopes.html)"
 
+  attr :wide, :boolean,
+    default: false,
+    doc: "true when the page lays out its own full-width sections (the home page)"
+
   slot :inner_block, required: true
 
   def app(assigns) do
     ~H"""
-    <header class="navbar flex-wrap border-b border-base-300 px-4 sm:px-6 lg:px-8 gap-x-2 gap-y-1">
+    <header class="navbar tida-header flex-wrap px-4 sm:px-6 lg:px-8 gap-x-2 gap-y-1">
       <div class="flex-1 min-w-0 basis-full sm:basis-0">
         <a href="/" class="flex items-center gap-2 min-w-0 font-semibold text-base sm:text-lg">
           <img
@@ -48,9 +52,9 @@ defmodule FgtidaTerminologyWeb.Layouts do
             height="28"
             class="shrink-0 rounded bg-white"
           />
-          <span id="title-short" class="truncate sm:hidden">FG-TIDA</span><span
+          <span id="title-short" class="whitespace-nowrap lg:hidden">FG-TIDA</span><span
             id="title-full"
-            class="hidden sm:inline"
+            class="hidden lg:inline whitespace-nowrap"
           >FG-TIDA Terminology</span>
         </a>
       </div>
@@ -59,20 +63,21 @@ defmodule FgtidaTerminologyWeb.Layouts do
         <a href="/bibliography" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">Bibliography</a>
         <a href="/howto" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">How-to</a>
         <a href="/propose" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">
-          <span class="sm:hidden">Contribute</span><span class="hidden sm:inline">Contribute term[src]:definition</span>
+          <span class="lg:hidden">Contribute</span><span class="hidden lg:inline">Contribute term[src]:definition</span>
         </a>
         <div class="hidden sm:block"><.theme_toggle /></div>
       </nav>
     </header>
 
-    <main class="px-4 py-6 sm:px-6 lg:px-8">
+    <main :if={@wide}>{render_slot(@inner_block)}</main>
+    <main :if={!@wide} class="px-4 py-6 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-4xl space-y-6">
         {render_slot(@inner_block)}
       </div>
     </main>
 
-    <footer class="px-4 pb-8 sm:px-6 lg:px-8 text-xs opacity-60">
-      <div class="mx-auto max-w-4xl">
+    <footer class="tida-footer px-4 py-6 sm:px-6 lg:px-8 text-xs">
+      <div class={["mx-auto", if(@wide, do: "max-w-6xl", else: "max-w-4xl")]}>
         Candidate definitions, kept in git; WG0 decides which ones FG-TIDA uses.
         · <a href="/about" class="link">About</a>
         · <a id="site-version" href="/howto/versioning" class="link">v{site_version()}</a>
@@ -139,7 +144,7 @@ defmodule FgtidaTerminologyWeb.Layouts do
   """
   def theme_toggle(assigns) do
     ~H"""
-    <div class="card relative flex flex-row items-center border-2 border-base-300 bg-base-300 rounded-full">
+    <div class="card relative flex flex-row items-center border-2 border-base-300 bg-base-300 text-base-content rounded-full">
       <div class="absolute w-1/3 h-full rounded-full border-1 border-base-200 bg-base-100 brightness-200 left-0 [[data-theme=light]_&]:left-1/3 [[data-theme=dark]_&]:left-2/3 [[data-theme-source=system]_&]:!left-0 transition-[left]" />
 
       <button

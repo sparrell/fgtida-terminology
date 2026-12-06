@@ -5,7 +5,7 @@
       "@id": "_:creationinfo",
       "created": "2026-12-04T00:00:00Z",
       "createdBy": [
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/agent/directed-by"
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/agent/directed-by"
       ],
       "specVersion": "3.0.1",
       "type": "CreationInfo"
@@ -13,22 +13,22 @@
     {
       "creationInfo": "_:creationinfo",
       "name": "Duncan Sparrell (sFractal Consulting)",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/agent/directed-by",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/agent/directed-by",
       "type": "Person"
     },
     {
       "creationInfo": "_:creationinfo",
       "name": "Anthropic",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/agent/anthropic",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/agent/anthropic",
       "type": "Organization"
     },
     {
       "creationInfo": "_:creationinfo",
       "description": "FG-TIDA Terminology site",
       "name": "fgtida_terminology",
-      "software_packageVersion": "0.11.0",
+      "software_packageVersion": "0.12.0",
       "software_primaryPurpose": "application",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/package/site",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/package/site",
       "type": "software_Package"
     },
     {
@@ -37,7 +37,7 @@
       "name": "LifeOS",
       "software_packageVersion": "8.761.0",
       "software_primaryPurpose": "application",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/harness/lifeos",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/harness/lifeos",
       "type": "software_Package"
     },
     {
@@ -46,8 +46,8 @@
       "name": "Claude Code",
       "software_packageVersion": "2.1.336",
       "software_primaryPurpose": "application",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/tool/claude-code",
-      "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/agent/anthropic",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/tool/claude-code",
+      "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/agent/anthropic",
       "type": "software_Package"
     },
     {
@@ -56,8 +56,8 @@
       "name": "Claude Opus 5.5",
       "software_packageVersion": "claude-opus-5-5",
       "software_primaryPurpose": "model",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/model/claude-opus-5-5",
-      "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/agent/anthropic",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/model/claude-opus-5-5",
+      "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/agent/anthropic",
       "type": "ai_AIPackage"
     },
     {
@@ -66,8 +66,8 @@
       "name": "Claude Sonnet 5.5",
       "software_packageVersion": "claude-sonnet-5-5",
       "software_primaryPurpose": "model",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/model/claude-sonnet-5-5",
-      "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/agent/anthropic",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/model/claude-sonnet-5-5",
+      "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/agent/anthropic",
       "type": "ai_AIPackage"
     },
     {
@@ -76,86 +76,86 @@
       "name": "Claude Haiku 5.5",
       "software_packageVersion": "claude-haiku-5-5",
       "software_primaryPurpose": "model",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/model/claude-haiku-5-5",
-      "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/agent/anthropic",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/model/claude-haiku-5-5",
+      "suppliedBy": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/agent/anthropic",
       "type": "ai_AIPackage"
     },
     {
       "creationInfo": "_:creationinfo",
-      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/package/site",
+      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/package/site",
       "relationshipType": "usesTool",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/0",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/0",
       "to": [
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/harness/lifeos"
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/harness/lifeos"
       ],
       "type": "Relationship"
     },
     {
       "creationInfo": "_:creationinfo",
-      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/package/site",
+      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/package/site",
       "relationshipType": "usesTool",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/1",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/1",
       "to": [
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/tool/claude-code"
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/tool/claude-code"
       ],
       "type": "Relationship"
     },
     {
       "creationInfo": "_:creationinfo",
-      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/package/site",
+      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/package/site",
       "relationshipType": "usesTool",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/2",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/2",
       "to": [
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/model/claude-opus-5-5"
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/model/claude-opus-5-5"
       ],
       "type": "Relationship"
     },
     {
       "creationInfo": "_:creationinfo",
-      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/package/site",
+      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/package/site",
       "relationshipType": "usesTool",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/3",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/3",
       "to": [
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/model/claude-sonnet-5-5"
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/model/claude-sonnet-5-5"
       ],
       "type": "Relationship"
     },
     {
       "creationInfo": "_:creationinfo",
-      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/package/site",
+      "from": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/package/site",
       "relationshipType": "usesTool",
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/4",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/4",
       "to": [
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/model/claude-haiku-5-5"
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/model/claude-haiku-5-5"
       ],
       "type": "Relationship"
     },
     {
       "creationInfo": "_:creationinfo",
       "element": [
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/agent/directed-by",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/agent/anthropic",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/package/site",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/harness/lifeos",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/tool/claude-code",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/model/claude-opus-5-5",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/model/claude-sonnet-5-5",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/model/claude-haiku-5-5",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/0",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/1",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/2",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/3",
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/relationship/4"
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/agent/directed-by",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/agent/anthropic",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/package/site",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/harness/lifeos",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/tool/claude-code",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/model/claude-opus-5-5",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/model/claude-sonnet-5-5",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/model/claude-haiku-5-5",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/0",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/1",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/2",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/3",
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/relationship/4"
       ],
-      "name": "fgtida_terminology AIBOM 0.11.0",
+      "name": "fgtida_terminology AIBOM 0.12.0",
       "profileConformance": [
         "core",
         "software"
       ],
       "rootElement": [
-        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/package/site"
+        "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/package/site"
       ],
-      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.11.0/document",
+      "spdxId": "https://spdx.org/spdxdocs/fgtida_terminology-aibom-0.12.0/document",
       "type": "SpdxDocument"
     }
   ]

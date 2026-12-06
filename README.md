@@ -4,6 +4,8 @@
 
 # FG-TIDA terminology
 
+**The terminology of trust and identity for humans and agentic AI.**
+
 Every candidate term and definition for the ITU-T Focus Group on Trust and Identity for Humans and Agentic AI (FG-TIDA), in one searchable place, with the Focus Group's own glossary generated from what WG0 approves.
 
 **Status:** working prototype, run by a WG0 participant. The site is not public yet. The plan is a public preview, then WG0 agreeing the process, then FG-TIDA forking the repository and running the site on its own domain. Everything here is a *candidate*: WG0 decides which definitions the Focus Group uses.

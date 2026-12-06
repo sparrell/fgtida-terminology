@@ -1,60 +1,92 @@
-<Layouts.app flash={@flash}>
-  <section id="home" class="space-y-8">
-    <div class="flex flex-col items-center text-center gap-4 sm:flex-row sm:text-left sm:gap-6">
-      <img
-        src="/images/fg-tida-logo.png"
-        alt="FG-TIDA logo"
-        width="120"
-        height="120"
-        class="shrink-0 rounded-lg bg-white"
-      />
-      <div class="space-y-2">
-        <h1 class="text-2xl sm:text-3xl font-semibold">FG-TIDA Terminology</h1>
-        <p>
-          The terms and definitions used in the work of the ITU-T Focus Group on Trust and
-          Identity for Humans and Agentic AI (FG-TIDA), each with its source.
+<Layouts.app flash={@flash} wide>
+  <section id="hero" class="tida-hero">
+    <div class="tida-wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[3fr_2fr] lg:py-28">
+      <div class="space-y-5">
+        <p class="tida-eyebrow tida-eyebrow-yellow">Focus Group terminology · FG-TIDA</p>
+        <h1 class="text-3xl sm:text-5xl font-bold leading-tight">
+          The terminology of trust and identity for humans and agentic AI
+        </h1>
+        <p class="max-w-xl sm:text-lg">
+          Every term and candidate definition used in the work of the ITU-T Focus Group on Trust
+          and Identity for Humans and Agentic AI (FG-TIDA), each with its source.
         </p>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a href="/search" class="tida-btn tida-btn-primary">Search the terms</a>
+          <a href="/propose" class="tida-btn tida-btn-outline">Contribute a definition</a>
+        </div>
       </div>
+      <figure class="hidden justify-self-center text-center lg:block">
+        <img
+          src="/images/fg-tida-logo.png"
+          alt="FG-TIDA logo"
+          width="180"
+          height="180"
+          class="mx-auto bg-white p-5"
+        />
+        <figcaption class="tida-eyebrow tida-caption mt-4">
+          The shield mark · trust, identity, agents
+        </figcaption>
+      </figure>
     </div>
+  </section>
 
-    <ul id="features" class="grid gap-4 sm:grid-cols-2">
-      <li class="card bg-base-200">
-        <a href="/search" class="card-body">
-          <span class="card-title link">Search the terms</span>
-          <span>Find a term by word, contribution or source.</span>
-        </a>
-      </li>
-      <li class="card bg-base-200">
-        <a href="/bibliography" class="card-body">
-          <span class="card-title link">Bibliography</span>
-          <span>The standards and papers the definitions come from.</span>
-        </a>
-      </li>
-      <li class="card bg-base-200">
-        <a href="/howto" class="card-body">
-          <span class="card-title link">How-to</span>
-          <span>Short pages on using the site.</span>
-        </a>
-      </li>
-      <li class="card bg-base-200">
-        <a href="/propose" class="card-body">
-          <span class="card-title link">Contribute term[src]:definition</span>
-          <span>Propose a new or changed definition. Sign in with your email address and a one-time code.</span>
-        </a>
-      </li>
-      <li class="card bg-base-200">
-        <a href="/caits" class="card-body">
-          <span class="card-title link">CAITS</span>
-          <span>The proposed Collaboration on AI Trust Standards, and the bodies this record already spans.</span>
-        </a>
-      </li>
-    </ul>
-
-    <div id="lower" class="text-sm opacity-80 space-y-2">
-      <p id="tr-ts">
+  <section id="home" class="bg-base-200">
+    <div class="tida-wrap space-y-6 py-12 sm:py-16">
+      <p class="tida-eyebrow text-primary">What is here</p>
+      <h2 class="tida-title">One record of every candidate definition</h2>
+      <ul id="features" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <li>
+          <a href="/search" class="tida-card p-6 space-y-2">
+            <span class="block text-lg font-bold text-primary">Search the terms</span>
+            <span class="block">Find a term by word, contribution or source.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/bibliography" class="tida-card p-6 space-y-2">
+            <span class="block text-lg font-bold text-primary">Bibliography</span>
+            <span class="block">The standards and papers the definitions come from.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/howto" class="tida-card p-6 space-y-2">
+            <span class="block text-lg font-bold text-primary">How-to</span>
+            <span class="block">Short pages on using the site.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/propose" class="tida-card p-6 space-y-2">
+            <span class="block text-lg font-bold text-primary">Contribute term[src]:definition</span>
+            <span class="block">
+              Propose a new or changed definition. Sign in with your email address and a one-time code.
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="/caits" class="tida-card p-6 space-y-2">
+            <span class="block text-lg font-bold text-primary">CAITS</span>
+            <span class="block">
+              The proposed Collaboration on AI Trust Standards, and the bodies this record already spans.
+            </span>
+          </a>
+        </li>
+      </ul>
+      <p id="tr-ts" class="max-w-3xl text-sm">
         The Technical Report (TR), with every candidate definition, and the Technical
         Specification (TS), with only the definitions WG0 has approved, are generated from this
         data by the maintainers; see <a href="/howto/tr-and-ts" class="link">the two documents</a>.
+      </p>
+    </div>
+  </section>
+
+  <section id="why" class="tida-band">
+    <div class="tida-wrap space-y-5 py-14 text-center sm:py-20">
+      <p class="tida-eyebrow tida-eyebrow-yellow">Why terms</p>
+      <p class="mx-auto max-w-3xl text-xl font-bold leading-snug sm:text-3xl">
+        Common foundations need common words. Every candidate definition is here with its
+        source, and WG0 decides which ones FG-TIDA uses.
+      </p>
+      <p class="text-sm">
+        FG-TIDA's own website is <a href="https://tida.community">tida.community</a>.
       </p>
     </div>
   </section>

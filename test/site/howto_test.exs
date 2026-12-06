@@ -81,16 +81,16 @@ defmodule FgtidaTerminologyWeb.HowtoTest do
   end
 
   @tag isc: 100
-  test "ISC-100 the header shows a short title below sm and the full one from sm up",
+  test "ISC-100 the header shows a short title below lg and the full one from lg up",
        %{conn: conn} do
     for path <- ["/", "/bibliography", "/howto"] do
       d = doc(conn, path)
       short = LazyHTML.query(d, "header #title-short")
       full = LazyHTML.query(d, "header #title-full")
       assert LazyHTML.text(short) == "FG-TIDA"
-      assert LazyHTML.attribute(short, "class") |> hd() =~ "sm:hidden"
+      assert LazyHTML.attribute(short, "class") |> hd() =~ "lg:hidden"
       assert LazyHTML.text(full) == "FG-TIDA Terminology"
-      assert LazyHTML.attribute(full, "class") |> hd() =~ "hidden sm:inline"
+      assert LazyHTML.attribute(full, "class") |> hd() =~ "hidden lg:inline"
     end
   end
 

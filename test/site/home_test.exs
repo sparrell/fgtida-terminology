@@ -59,4 +59,53 @@ defmodule FgtidaTerminologyWeb.HomeTest do
     sha = :crypto.hash(:sha256, File.read!(@logo)) |> Base.encode16(case: :lower)
     assert sha == "39ef3ba3e219d70854bee6164e58d1afa1a02fb73ce6b0f93ae7d24201ab670f"
   end
+
+  @hero_line "The terminology of trust and identity for humans and agentic AI"
+
+  @tag isc: 205
+  test "ISC-205 the home page opens with a hero: eyebrow, h1, lede, two buttons", %{conn: conn} do
+    d = doc(conn, ~p"/")
+    assert text(d, "#hero .tida-eyebrow") =~ "FG-TIDA"
+    assert text(d, "#hero h1") =~ @hero_line
+    assert LazyHTML.query(d, "h1") |> Enum.count() == 1
+    assert text(d, "#hero") =~ "each with its source"
+    assert hrefs(d, "#hero a") == ~w(/search /propose)
+  end
+
+  @tag isc: 206
+  test "ISC-206 the colours are the FG-TIDA website's and the hero runs blue to yellow" do
+    css = File.read!("assets/css/app.css") |> String.downcase()
+    for c <- ~w(#0f5082 #f7cb15 #009cd5), do: assert(css =~ c, "missing #{c}")
+    [hero] = Regex.run(~r/\.tida-hero\s*\{[^}]*\}/, css)
+    assert hero =~ "linear-gradient"
+  end
+
+  @tag isc: 207
+  test "ISC-207 a statement band links FG-TIDA's own website", %{conn: conn} do
+    d = doc(conn, ~p"/")
+    assert text(d, "#why") =~ "common words"
+    assert hrefs(d, "#why a") == ["https://tida.community"]
+    assert text(d, "#why") =~ "FG-TIDA's own website"
+  end
+
+  @tag isc: 208
+  test "ISC-208 the home page claims no official status and copies no news", %{conn: conn} do
+    t = doc(conn, ~p"/") |> text("main") |> String.downcase()
+
+    for phrase <- [
+          "official website",
+          "press release",
+          "supporters",
+          "join the focus group",
+          "convened by itu",
+          "under the auspices"
+        ] do
+      refute t =~ phrase, "home page says: #{phrase}"
+    end
+  end
+
+  @tag isc: 211
+  test "ISC-211 the README opens with the hero line" do
+    assert File.read!("README.md") |> String.split("\n## ") |> hd() =~ @hero_line
+  end
 end

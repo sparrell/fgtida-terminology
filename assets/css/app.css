@@ -30,10 +30,10 @@
   --color-base-200: oklch(25.26% 0.014 253.1);
   --color-base-300: oklch(20.15% 0.012 254.09);
   --color-base-content: oklch(97.807% 0.029 256.847);
-  --color-primary: oklch(58% 0.233 277.117);
-  --color-primary-content: oklch(96% 0.018 272.314);
-  --color-secondary: oklch(58% 0.233 277.117);
-  --color-secondary-content: oklch(96% 0.018 272.314);
+  --color-primary: #6db3e8;
+  --color-primary-content: #0b1b2b;
+  --color-secondary: #F7CB15;
+  --color-secondary-content: #110505;
   --color-accent: oklch(60% 0.25 292.717);
   --color-accent-content: oklch(96% 0.016 293.756);
   --color-neutral: oklch(37% 0.044 257.287);
@@ -48,7 +48,7 @@
   --color-error-content: oklch(96% 0.015 12.422);
   --radius-selector: 0.25rem;
   --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
+  --radius-box: 0.25rem;
   --size-selector: 0.21875rem;
   --size-field: 0.21875rem;
   --border: 1.5px;
@@ -65,12 +65,13 @@
   --color-base-200: oklch(96% 0.001 286.375);
   --color-base-300: oklch(92% 0.004 286.32);
   --color-base-content: oklch(21% 0.006 285.885);
-  --color-primary: oklch(70% 0.213 47.604);
-  --color-primary-content: oklch(98% 0.016 73.684);
-  --color-secondary: oklch(55% 0.027 264.364);
-  --color-secondary-content: oklch(98% 0.002 247.839);
-  --color-accent: oklch(0% 0 0);
-  --color-accent-content: oklch(100% 0 0);
+  /* The FG-TIDA website's palette (tida.community), ISC-206. */
+  --color-primary: #0F5082;
+  --color-primary-content: #ffffff;
+  --color-secondary: #F7CB15;
+  --color-secondary-content: #110505;
+  --color-accent: #009cd5;
+  --color-accent-content: #110505;
   --color-neutral: oklch(44% 0.017 285.786);
   --color-neutral-content: oklch(98% 0 0);
   --color-info: oklch(62% 0.214 259.815);
@@ -83,7 +84,7 @@
   --color-error-content: oklch(96% 0.015 12.422);
   --radius-selector: 0.25rem;
   --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
+  --radius-box: 0.25rem;
   --size-selector: 0.21875rem;
   --size-field: 0.21875rem;
   --border: 1.5px;
@@ -118,3 +119,87 @@ a.bibref:hover,
 a.extlink:hover {
   text-decoration-style: solid;
 }
+
+/* The FG-TIDA website's look (ISA F15). Fixed colours, so the hero, the header, the
+   statement band and the footer read the same in the light and the dark theme. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, Helvetica, sans-serif;
+}
+.tida-wrap {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .tida-wrap { padding-inline: 2rem; }
+}
+.tida-hero {
+  background: #3f76ab linear-gradient(90deg, #3f76ab 0%, #4a7ba6 35%, #f7cb15 100%);
+  color: #ffffff;
+}
+@media (max-width: 1023px) {
+  .tida-hero { background: #3f76ab; }
+}
+.tida-header {
+  background: #0f5082;
+  color: #ffffff;
+  border-bottom: 0;
+}
+.tida-band {
+  background: #0f5082;
+  color: #ffffff;
+}
+.tida-band a { color: #f7cb15; text-decoration: underline; text-underline-offset: 3px; }
+.tida-footer {
+  background: #1b1b1b;
+  color: #e6e6e6;
+}
+.tida-footer a { color: #ffffff; }
+.tida-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.tida-eyebrow-yellow { color: #f7cb15; }
+/* Dark text: this caption sits on the yellow end of the hero. */
+.tida-caption { color: #110505; }
+.tida-title {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+@media (min-width: 640px) {
+  .tida-title { font-size: 2.25rem; }
+}
+.tida-title::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  background: #009cd5;
+}
+.tida-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 0.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.tida-btn-primary { background: #f7cb15; border-color: #f7cb15; color: #0f5082; }
+.tida-btn-primary:hover { background: #e0ac00; border-color: #e0ac00; }
+.tida-btn-outline { border-color: #ffffff; color: #ffffff; }
+.tida-btn-outline:hover { background: #ffffff; color: #0f5082; }
+.tida-btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+.tida-card {
+  display: block;
+  height: 100%;
+  background: var(--color-base-100);
+  border: 1px solid var(--color-base-300);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+.tida-card:hover { box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); }
