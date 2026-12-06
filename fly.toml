@@ -1,0 +1,43 @@
+# Fly.io settings for the FG-TIDA terminology site (phase 5 step 4; ISA ISC-203).
+# No secrets here: they are set with `fly secrets set` (see docs/deploy.md).
+#
+# Exactly one machine: sign-in codes, sessions and rate limits live in that machine's
+# memory (threat model E3). The first deploy uses `fly deploy --ha=false`, so Fly does
+# not add its default second machine, and the machine never stops for being idle.
+
+app = "fgtida-terms"
+primary_region = "iad"
+
+[build]
+
+[env]
+  PHX_HOST = "terms.sfractal.com"
+  PORT = "4000"
+
+[http_service]
+  internal_port = 4000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 200
+    hard_limit = 250
+
+  # The app redirects plain HTTP to HTTPS, so the check says it came over HTTPS.
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    method = "GET"
+    path = "/about"
+    timeout = "5s"
+    [http_service.checks.headers]
+      X-Forwarded-Proto = "https"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

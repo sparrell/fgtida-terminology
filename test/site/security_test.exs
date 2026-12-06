@@ -278,7 +278,8 @@ defmodule FgtidaTerminologyWeb.SecurityTest do
       "SMTP_USERNAME" => "u",
       "SMTP_PASSWORD" => "p",
       "MAIL_FROM" => "site",
-      "SECRET_KEY_BASE" => String.duplicate("k", 64)
+      "SECRET_KEY_BASE" => String.duplicate("k", 64),
+      "PHX_HOST" => "terms.example.test"
     }
 
     old = Map.new(vars, fn {k, _} -> {k, System.get_env(k)} end)

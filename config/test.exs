@@ -10,6 +10,9 @@ config :fgtida_terminology, FgtidaTerminologyWeb.Endpoint,
   secret_key_base: "PxGasxjzgqFRluoH/Jv/0c6niUbxmwLNQMUWy13YRWnaTf/Zdk/0EJnjJGsPp3Ce",
   server: false
 
+# Rate limits are off so ordinary tests can sign in freely; the ISC-198/199 tests turn them on.
+config :fgtida_terminology, :rate_limit, enabled: false
+
 # Print only warnings and errors during test
 config :logger, level: :warning
 

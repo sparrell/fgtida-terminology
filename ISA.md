@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 195/197
+progress: 202/204
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-05T19:30:00Z
+updated: 2026-12-06T03:00:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -344,6 +344,13 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-195: Signing out sends `Clear-Site-Data: "cache", "cookies", "storage"` (ASVS V14.3.1).
 - [x] ISC-196: A sign-in code that could not be mailed is logged by editor name, never with the code (ASVS V16.3.4).
 - [x] ISC-197: Log times are UTC (ASVS V16.2.2).
+- [x] ISC-198: Each client IP may send at most 10 sign-in posts (`POST /signin`, `POST /signin/code`) in 10 minutes; the next gets 429 with `Retry-After` and is logged with the IP, never the address (threat model D1, ASVS V2.4.1, V6.3.1).
+- [x] ISC-199: Each signed-in editor may send at most 10 proposals in an hour, and each client IP at most 20; the next gets 429 with `Retry-After`, opens no pull request, and is logged by editor name (threat model D2, ASVS V2.4.1).
+- [x] ISC-200: In production the client IP comes only from Fly's `Fly-Client-IP` header (never `X-Forwarded-For`); a header that is not an IP address is ignored; the IP is in every request log line (ASVS V4.1.3, V15.3.4, V16.2.1).
+- [x] ISC-201: A request refused for a missing or wrong CSRF token is logged with its path and client IP, and still gets 403 (ASVS V16.3.3).
+- [x] ISC-202: The production image is built by `Dockerfile` from the release; `.dockerignore` keeps out `.git`, `deps`, `_build`, `tmp`, `output` and crash dumps, and the built image holds no `.git` directory (ASVS V13.4.1).
+- [x] ISC-203: `fly.toml` runs exactly one machine that never stops for idle (threat model E3), serves HTTPS only on `terms.sfractal.com`, and holds no secret; `docs/deploy.md` lists every secret by name with what it does (ASVS V13.3.1, V13.3.2).
+- [x] ISC-204: In production the editor list can come from the `FGTIDA_EDITORS_YAML` secret, so no personal data is in the image or the repository; a malformed value is refused at start, not at the first sign-in.
 
 ## Test Strategy
 
@@ -447,6 +454,13 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-195 | bash | sign-out clears site data | pass | `mix test --only isc:195` | literal |  | integrity |
 | ISC-196 | bash | failed code mail logged | pass | `mix test --only isc:196` | literal |  | integrity |
 | ISC-197 | bash | UTC logs | pass | `mix test --only isc:197` | literal |  | integrity |
+| ISC-198 | bash | per-IP sign-in limit | pass | `mix test --only isc:198` | literal |  | integrity |
+| ISC-199 | bash | per-editor and per-IP proposal limit | pass | `mix test --only isc:199` | literal |  | integrity |
+| ISC-200 | bash | client IP from Fly-Client-IP only, in logs | pass | `mix test --only isc:200` | literal |  | integrity |
+| ISC-201 | bash | CSRF refusals logged | pass | `mix test --only isc:201` | literal |  | integrity |
+| ISC-202 | bash | image builds and holds no .git | pass | `docker build -t fgtida-terms . && docker run --rm --entrypoint sh fgtida-terms -c "test ! -e /app/.git"` | literal |  | build |
+| ISC-203 | bash | one machine, no secrets in fly.toml, secrets documented | pass | `mix test --only isc:203` | literal |  | integrity |
+| ISC-204 | bash | editor list from secret, malformed refused at start | pass | `mix test --only isc:204` | literal |  | integrity |
 | ISC-56 | manual | ASVS checks before phase 5 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
 | ISC-92 | bash | howto index lists pages and the how-to-first rule | pass | `mix test --only isc:92` | literal |  | liveness |
 | ISC-93 | bash | header links to howto on every page | pass | `mix test --only isc:93` | literal |  | liveness |
@@ -577,6 +591,10 @@ teardown: kill the mix phx.server it launched
 
 ## Decisions
 
+- 2026-12-06 03:00: Duncan: Fly.io account made and `flyctl` signed in on his Mac (checked: `fly auth whoami` succeeds); GoDaddy hosts DNS for `sfractal.com`, so the certificate record for `terms.sfractal.com` is added there. Step 4 committed as v0.11.0 on his yes; push, tag and the first deploy each wait for their own yes.
+
+- 2026-12-06 02:45: Phase 5 step 4 (production release) started on Duncan's word ("continue with step 4"). Choices made by KVX, open to his redirect: rate limits are kept in memory (one machine, like the sign-in state), with no new dependency; limits are 10 sign-in posts per IP per 10 minutes, and 10 proposals per editor and 20 per IP per hour (fewer than ten editors, so a real one never meets them); the editor list goes to Fly as a secret (`FGTIDA_EDITORS_YAML`) instead of a volume, so it never sits in the image; logs stay on Fly's own log store until Duncan says where else to ship them (ASVS V16.4.3). The first real deploy waits for his Fly account and the DNS host for `sfractal.com`. `gh` is not in the image: proposals on the live site wait for step 6's GitHub App.
+
 - 2026-12-05 18:25: Duncan: no MFA (ASVS V6.3.3) and no list of active sessions (V7.5.2) for this site; editors can only propose, and nothing changes the record until a maintainer merges. Sign-in mail goes through Postmark (step 5; account and DNS records still to set up).
 
 - 2026-12-05 17:35: Duncan: host on Fly.io (one machine, so the in-memory sign-in state holds) at `terms.sfractal.com`, moved to an FG-TIDA domain at handover. Step 1 of the phase 5 plan (threat model, ASVS, scan hits) started on his word; going public still waits for steps 2 to 8. Loosening scan-history for the vendored schema examples is held for his yes (a gate change).
@@ -625,6 +643,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- Phase 5 step 4 (v0.11.0) 2026-12-06: ISC-198..204 tests written first, all 7 seen failing on their own assertions (no 429, remote_ip unchanged, no CSRF log line, no fly.toml, editor list not read from the secret), then built; 197 pass. Docker image built (hexpm/elixir 1.20.5 / OTP 29.1.3, debian trixie-20261123-slim): no `/app/.git`, runs as `nobody`; with dummy secrets it served `/about` and a term page 200, redirected plain HTTP 301, logged `remote_ip=203.0.113.9` from `Fly-Client-IP`, and refused to start on a malformed `FGTIDA_EDITORS_YAML` without printing it. `PHX_HOST` is now required in production (it defaulted to example.com). Still owed: `docs/asvs.md` rows for step 4 move to met after the first real deploy, which waits on Duncan's Fly account and the DNS host.
 
 - ASVS 5.0 pass, part 2 (v0.10.4) 2026-12-05: ISC-192..197 tests written first and all six seen failing on their own assertions (no DELETE of the branch, no headers on /bom and the logo, `verify` missing from tls_options, no Clear-Site-Data, no log line, utc_log unset), then fixed; 190 pass. Live dev server: nosniff, referrer policy and CSP on /, /bom/sbom.cdx.json and the logo (3/3 each). `scripts/asvs-report.ts` writes `docs/asvs.md` from the official 5.0.0 list and refuses to write if any Level 1 or 2 requirement is unmarked: 253 marked, 137 met, 100 not applicable, 14 planned for steps 4, 6 and 8, 2 accepted by Duncan. Two claims were checked before marking: TRACE and a missing CSRF token gave 500 on the dev server only because of `debug_errors`; in production they raise NoRouteError (404) and InvalidCSRFTokenError (403), per their `plug_status` in deps. Whether a 403 is logged in production was not proven, so CSRF-failure logging is marked planned (step 4), not met. `/howto/proposing-terms` gained "What the site checks" and `SECURITY.md` gained fix times, which the doc cites. ISC-56 stays open until the 14 planned rows are done and step 8 checks the live site.
 - ASVS 5.0 pass, part 1 (v0.10.3) 2026-12-05: the official 5.0.0 requirement list (OWASP release asset, flat JSON) has 253 Level 1 and 2 requirements; OAuth/OIDC, self-contained tokens and WebRTC (43) do not apply. Gaps found and fixed with tests seen failing first: ISC-187 (prod cookie not Secure, no __Host- prefix), ISC-188 (a code typed in another browser signed in), ISC-189 (no idle limit; a copied cookie still worked after sign-out), ISC-190 (no no-store), ISC-191 (refusals not logged). ISC-189/190 first failed on the missing `session_for/2`. Older sign-in tests that asked for a code in one test browser and typed it in another were changed to use one browser, as ISC-188 now requires. `mix bom` succeeded on the background retry once hex.pm sped up; 184 pass. ISC-56 stays open: more gaps are being fixed and `docs/asvs.md` still needs every requirement marked. Released: commit 14155e2, tag v0.10.3 cut by `mix release.tag` (BOM matched), both pushed on Duncan's yes; origin/main matches HEAD. Still to fix from the pass: security headers (nosniff, CSP, referrer policy) are missing on static files and `/bom/*` (V3.4.4–3.4.6); SMTP TLS does not verify the server certificate (gen_smtp's default; V12.3.2); a failed proposal can leave an orphan branch on GitHub (V2.3.3); sign-out sends no Clear-Site-Data (V14.3.1); mail delivery failures are not logged (V16.3.4); logs are not in UTC (V16.2.2). For Duncan to decide: MFA at Level 2 (V6.3.3) and listing active sessions (V7.5.2).
@@ -687,7 +707,7 @@ teardown: kill the mix phx.server it launched
 
 - fog: GitHub repo settings and CI criteria. They resolve once Duncan approves creating `sparrell/fgtida-terminology`.
 - fog: Word styles for FG-TIDA. They depend on whether FG-TIDA has a reference .docx; until then the output uses pandoc's default style and is marked unstyled.
-- fog: phase 5 criteria (OAuth allowlist, GitHub App edits, rate limits, HSTS). They resolve when Duncan calls phase 5.
+- fog: phase 5 criteria for the GitHub App (step 6) and auto-redeploy (step 7). Step 4's are ISC-198..204.
 
 ## Articulation Log
 

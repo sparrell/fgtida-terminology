@@ -7,12 +7,17 @@ defmodule FgtidaTerminology.Application do
 
   @impl true
   def start(_type, _args) do
+    # A malformed editor list secret stops the start, not the first sign-in (ISC-204).
+    FgtidaTerminology.Editors.check!()
+    FgtidaTerminologyWeb.CsrfLog.attach()
+
     children = [
       FgtidaTerminologyWeb.Telemetry,
       {DNSCluster,
        query: Application.get_env(:fgtida_terminology, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: FgtidaTerminology.PubSub},
       FgtidaTerminology.Auth.Codes,
+      FgtidaTerminology.RateLimit,
       # Start a worker by calling: FgtidaTerminology.Worker.start_link(arg)
       # {FgtidaTerminology.Worker, arg},
       # Start to serve requests, typically the last entry

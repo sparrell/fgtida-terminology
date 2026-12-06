@@ -11,6 +11,11 @@ defmodule FgtidaTerminologyWeb.SigninController do
   # Sign-in pages are never cached (ISC-190).
   plug :no_store
 
+  # 10 sign-in posts per client IP in 10 minutes (ISC-198).
+  plug :rate_limit when action in [:request, :verify]
+
+  defp rate_limit(conn, o), do: FgtidaTerminologyWeb.RateLimitPlug.signin(conn, o)
+
   defp no_store(conn, _), do: put_resp_header(conn, "cache-control", "no-store")
 
   # The random value that ties a code to this browser (ISC-188).

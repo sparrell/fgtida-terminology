@@ -20,6 +20,9 @@ config :fgtida_terminology, FgtidaTerminologyWeb.Endpoint,
     ]
   ]
 
+# Behind Fly's proxy the client IP is in Fly-Client-IP, and only there (ISC-200).
+config :fgtida_terminology, :client_ip_header, "fly-client-ip"
+
 # Do not print debug messages in production
 config :logger, level: :info
 

@@ -1,0 +1,25 @@
+# Only what the image needs goes into the build context (ISA ISC-202; ASVS V13.4.1).
+.git
+.gitignore
+.harness
+.sobelow-conf
+_build
+deps
+tmp
+output
+cover
+doc
+import
+test
+scripts
+docs
+erl_crash.dump
+*.ez
+.env
+.env.*
+priv/static/assets
+priv/static/cache_manifest.json
+assets/node_modules
+fly.toml
+Dockerfile
+.dockerignore

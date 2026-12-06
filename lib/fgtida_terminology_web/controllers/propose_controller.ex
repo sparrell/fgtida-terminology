@@ -7,6 +7,11 @@ defmodule FgtidaTerminologyWeb.ProposeController do
 
   plug :require_editor
 
+  # 10 proposals per editor and 20 per client IP in an hour (ISC-199).
+  plug :rate_limit when action == :create
+
+  defp rate_limit(conn, o), do: FgtidaTerminologyWeb.RateLimitPlug.propose(conn, o)
+
   def new(conn, _params), do: form(conn, 200, %{}, [])
 
   def create(conn, %{"proposal" => params}) when is_map(params) do
