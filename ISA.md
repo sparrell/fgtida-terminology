@@ -591,6 +591,8 @@ teardown: kill the mix phx.server it launched
 
 ## Decisions
 
+- 2026-12-06 18:26: Duncan: keep logs on Fly only for now; logging to whatever ITU uses is a future feature once ITU takes the site over (ASVS V16.4.3 accepted, V16.4.2 met). ASVS now 146 met, 100 not applicable, 4 planned (steps 6 and 8), 3 accepted.
+
 - 2026-12-06 03:00: Duncan: Fly.io account made and `flyctl` signed in on his Mac (checked: `fly auth whoami` succeeds); GoDaddy hosts DNS for `sfractal.com`, so the certificate record for `terms.sfractal.com` is added there. Step 4 committed as v0.11.0 on his yes; push, tag and the first deploy each wait for their own yes.
 
 - 2026-12-06 02:45: Phase 5 step 4 (production release) started on Duncan's word ("continue with step 4"). Choices made by KVX, open to his redirect: rate limits are kept in memory (one machine, like the sign-in state), with no new dependency; limits are 10 sign-in posts per IP per 10 minutes, and 10 proposals per editor and 20 per IP per hour (fewer than ten editors, so a real one never meets them); the editor list goes to Fly as a secret (`FGTIDA_EDITORS_YAML`) instead of a volume, so it never sits in the image; logs stay on Fly's own log store until Duncan says where else to ship them (ASVS V16.4.3). The first real deploy waits for his Fly account and the DNS host for `sfractal.com`. `gh` is not in the image: proposals on the live site wait for step 6's GitHub App.
