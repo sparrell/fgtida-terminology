@@ -1,0 +1,20 @@
+term: testing system
+slug: testing-system
+entries:
+- id: testing-system-site-20261207-12092395
+  kind: definition
+  text: |-
+    this is not a real term. It should be rejected. It was for testing the system
+  origin: new
+  editor_notes:
+  - for testing system
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-07"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-07"
+    by: site proposal
