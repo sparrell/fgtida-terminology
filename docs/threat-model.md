@@ -81,8 +81,8 @@ Status: ✅ in place and tested · 🟡 planned for a named phase 5 step · ⚪ 
 
 | # | Threat | Answer | Status |
 |---|---|---|---|
-| D1 | Floods of sign-in requests make the site mail an editor over and over. | At most one code a minute per address. A per-IP limit on `/signin`, `/signin/code` and `/propose`, using Fly's client-IP header, is part of step 4. | 🟡 step 4 |
-| D2 | A signed-in editor floods proposals, each opening a pull request. | Field length limits apply now; the per-IP and per-editor limit comes with step 4. | 🟡 step 4 |
+| D1 | Floods of sign-in requests make the site mail an editor over and over. | At most one code a minute per address, and at most 10 sign-in posts per client IP in 10 minutes, counted on Fly's client-IP header; the next gets 429 (ISC-198, ISC-200). | ✅ |
+| D2 | A signed-in editor floods proposals, each opening a pull request. | Field length limits, and at most 10 proposals an hour per editor and 20 per client IP; the next gets 429 and opens no pull request (ISC-199). | ✅ |
 | D3 | Large request bodies. | Plug's parser limits; definition 5000 characters, note 2000. | ✅ |
 | D4 | Lockout used to keep a real editor out. | An attacker can lock an address by guessing. The editor can still use GitHub (route 3a) and a maintainer can clear it by restarting the app. | ⚪ |
 
@@ -92,11 +92,11 @@ Status: ✅ in place and tested · 🟡 planned for a named phase 5 step · ⚪ 
 |---|---|---|---|
 | E1 | The site's GitHub credential can do more than open proposals. | In production the credential is a GitHub App installed on this one repository. Each token is asked for this repository with contents and pull-request write only, and lasts an hour, so a compromised site cannot touch other repositories or settings. The key is a Fly secret and is never logged (ISC-212 to ISC-216). Development still uses the maintainer's own `gh` login. | ✅ |
 | E2 | A proposer approves their own entry. | Only a merge on GitHub (maintainer permission) and `approve_merged`, run by a maintainer, move an entry past contributed; wg0 and fg only by a WG0 or FG decision recorded in the data. | ✅ |
-| E3 | Sign-in state is in one machine's memory, so two machines would each keep their own counts. | Run exactly one machine (step 4). | 🟡 step 4 |
+| E3 | Sign-in state is in one machine's memory, so two machines would each keep their own counts. | `fly.toml` runs exactly one machine that never stops for idle (ISC-203); `fly status` showed one machine on 2026-12-07. | ✅ |
 | E4 | The deploy workflow is made to run someone else's code, or its Fly token is taken, and an attacker deploys their own site. | The workflow (`.github/workflows/deploy.yml`) starts on a push to `main` only, so a fork's pull request never runs beside the token; every action is pinned to a full commit; its GitHub token is `contents: read`; `FLY_API_TOKEN` is a Fly deploy token for this one app, given to one step after the tests pass (ISC-224 to ISC-228). What is left: whoever can push to `main` can deploy, so `main` is for maintainers and code pull requests are read before merging. | ✅ |
 
-## Open before going public
+## What was open before going public, now closed
 
-- D1, D2, E3: rate limits and one machine (step 4).
-- HTTPS and HSTS live on the real domain (step 4, checked in step 8).
-- The OWASP ASVS pass (ISC-56): `docs/asvs.md`.
+- D1, D2, E3: rate limits and one machine, built in step 4 (ISC-198, ISC-199, ISC-203).
+- HTTPS and HSTS on the real domain: built in step 4, checked on the live domain in step 8 on 2026-12-07 by `scripts/tls-probe.ts` and `scripts/live-check.ts` (ISC-231 to ISC-233).
+- The OWASP ASVS pass (ISC-56): `docs/asvs.md`, with no requirement left planned.

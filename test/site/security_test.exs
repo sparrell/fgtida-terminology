@@ -176,6 +176,16 @@ defmodule FgtidaTerminologyWeb.SecurityTest do
 
   # ---- ASVS 5.0 pass (docs/asvs.md)
 
+  @tag isc: 234
+  test "ISC-234 no ASVS requirement is left planned" do
+    doc = File.read!("docs/asvs.md")
+    rows = Regex.scan(~r/^\| V\d+\.\d+\.\d+ \| \d \| (\S+) \|/m, doc, capture: :all_but_first)
+    assert length(rows) > 200
+    planned = Enum.count(rows, &(&1 == ["🟡"]))
+    assert planned == 0, "#{planned} requirement(s) still planned in docs/asvs.md"
+    assert doc =~ "🟡 0 planned"
+  end
+
   @tag isc: 187
   test "ISC-187 in production the session cookie is Secure and named with the __Host- prefix" do
     prod = Config.Reader.read!("config/prod.exs", env: :prod)
