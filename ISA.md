@@ -375,7 +375,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-218: Development and the tests need no app secret: locally the site still opens pull requests through `gh`.
 - [x] ISC-219: A sign-in code that was mailed logs one line naming the editor, never the code or the address (miss, 2026-12-06: only a failed send was logged, so a delivered code could not be confirmed from the logs).
 - [x] ISC-220: `docs/deploy.md`, the threat model (E1) and `docs/asvs.md` (V13.2.2, V13.3.2) say what is built, and `/howto/proposing-terms` says the pull request is opened by the site's GitHub App.
-- [ ] ISC-221: On the live site a signed-in editor's proposal opens a pull request on the repository, authored by the app.
+- [x] ISC-221: On the live site a signed-in editor's proposal opens a pull request on the repository, authored by the app.
 
 ## Test Strategy
 
@@ -698,6 +698,7 @@ teardown: kill the mix phx.server it launched
 ## Verification
 
 - Step 6 GitHub App (v0.13.0) 2026-12-06: `lib/fgtida_terminology/github_app.ex` (no new dependency: Erlang `:httpc` and `:public_key`), `Proposals` picks `gh` or the app by the `:github_backend` setting, which only `config/runtime.exs` sets, in production. `test/site/github_app_test.exs` covers ISC-212 to 218 against a fake GitHub with a throwaway key; 213 pass. Not test-first this time: the client was written before its tests, so the tests were not seen failing, except ISC-219, ISC-203 (secret names in the deploy guide), ISC-222 and ISC-223, which failed before their code. Real client run once locally: api.github.com answers 401 to a made-up credential (TLS and the request shape work), and the same TLS options refuse wrong.host, expired and self-signed certificates at badssl.com (ISC-216). ASVS V13.2.2 and V13.3.2 now met: 148 met, 100 n/a, 2 planned, 3 accepted. ISC-221 (a live proposal) stays open until the app's secrets are set on Fly and Duncan proposes a term.
+- ISC-221 closed 2026-12-07: Duncan set the app's two secrets on Fly (machine restarted, check passing). The first token request was refused with 422 because the app had pull-requests write but not contents write; he added Contents read and write and accepted it on the installation. The live site then minted a token that reaches only this repository. He signed in on the live site and proposed a test term: pull request #3, author `app/fgtida-terms`, one commit by `fgtida-terms[bot]`, one new file `data/fgtida/terms/testing-system.yaml`, label `site-proposal`, contributor named in the body and the entry. Read with `gh pr view 3`, then closed unmerged (the branch is left in place).
 
 - ISC-222 and ISC-223 (Duncan, 2026-12-06: "yes to fix 'who runs' and 'public'"): the home page band says the site is a working prototype run by a WG0 participant (my added sentence "It is not an official ITU website." was removed on Duncan's word before release); the README status says the site is public as a preview, with its address.
 
