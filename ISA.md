@@ -382,7 +382,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-227: The deploy job runs only after the test job passed in the same run; the test job runs the history scan and the whole test suite on the Elixir and Erlang versions the image uses, and installs the one outside program the suite calls (pandoc, a named version checked against its SHA-256 before it is installed).
 - [x] ISC-228: Deploys never overlap: one concurrency group, and a running deploy is never cancelled part-way.
 - [x] ISC-229: `docs/deploy.md` says what the workflow does, how its Fly token is made (one app, deploy only) and that a deploy signs every editor out; the threat model names the deploy token and the workflow.
-- [ ] ISC-230: On the public repository a push to `main` deploys by itself: the workflow run ends green and the live machine runs the new image, with no `fly deploy` typed by anyone.
+- [x] ISC-230: On the public repository a push to `main` deploys by itself: the workflow run ends green and the live machine runs the new image, with no `fly deploy` typed by anyone.
 
 ## Test Strategy
 
@@ -612,7 +612,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
-- phase 5 step 7 (automatic deploy, ISC-224..230): built 2026-12-07, v0.14.0. ISC-224..229 pass (`mix test test/site/workflow_test.exs`, 6 tests; whole suite 219 pass; independent review on the commit: pass). Accepted by the builder's run of the real commands, as an internal tool: no page changed. ISC-230 open: it needs the `FLY_API_TOKEN` repository secret and a push to `main`, both waiting on Duncan's yes.
+- phase 5 step 7 (automatic deploy, ISC-224..230): built 2026-12-07, v0.14.0. ISC-224..229 pass (`mix test test/site/workflow_test.exs`, 6 tests; whole suite 219 pass; independent review on the commit: pass). Accepted by the builder's run of the real commands, as an internal tool: no page changed. ISC-230 closed 2026-12-07 on v0.14.1: the push of `bc99994` to `main` started run 47745522788 by itself; test job green in 1m8s, deploy job green in 2m23s; Fly release v9 replaced v8, one machine, check passing; the live footer reads v0.14.1; `/`, `/search`, `/signin`, `/about` and `/howto/proposing-terms` answer 200; layout probe passes at 1440 and 390. Nobody typed `fly deploy`. The run before it (47745262720) failed its tests and deployed nothing.
 
 - phase 4 (plan F5 → ISA F7, About): built 2026-12-04, v0.3.0 (commit 561c0e3).
 - acceptance: pass 2026-12-06 (F15 home page against https://tida.community; fresh Opus, Interceptor VerifyViewport at 1440, 768 and 390, light and dark; captures `scratchpad/acceptance/`). Findings and disposition: header name ran into Search between 642 and 800 px (fixed: ISC-100 moved to `lg`, the long Contribute label too; probe clear and unclipped at 1440, 1024, 900, 768, 700, 642, 390, 360); gradient dropped below 1024 px (kept: white text would sit on the yellow end with no logo column beside it); logo on a white tile (kept: ISC-126 bars altering the file, and the blue mark needs a light ground); header is a solid bar where the reference lays it over the gradient, phone menu is links where the reference has a hamburger, no Inter font file shipped, inner pages keep their plain body (noted, Duncan's call); the site nowhere says who runs it, only that FG-TIDA's own website is tida.community (noted for Duncan).
