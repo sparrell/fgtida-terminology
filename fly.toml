@@ -4,11 +4,19 @@
 # Exactly one machine: sign-in codes, sessions and rate limits live in that machine's
 # memory (threat model E3). The first deploy uses `fly deploy --ha=false`, so Fly does
 # not add its default second machine, and the machine never stops for being idle.
+#
+# A deploy is blue-green (issue 4; ISA ISC-235): Fly starts a machine on the new release,
+# moves traffic to it only after the health check below passes, then destroys the old
+# one. So two machines exist for a short time during a deploy, and one before and after.
+# Blue-green needs the health check and cannot be used with a volume ([mounts]).
 
 app = "fgtida-terms"
 primary_region = "iad"
 
 [build]
+
+[deploy]
+  strategy = "bluegreen"
 
 [env]
   PHX_HOST = "terms.sfractal.com"

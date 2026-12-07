@@ -118,4 +118,64 @@ defmodule FgtidaTerminology.WorkflowTest do
     assert tm =~ "FLY_API_TOKEN"
     assert tm =~ "deploy.yml"
   end
+
+  # Blue-green deploys (issue 4, ISC-235..240). fly.toml is read as text: the release
+  # carries no TOML parser, and these are single settings.
+  defp fly, do: File.read!("fly.toml")
+
+  # The lines of one fly.toml table, from its header to the next header.
+  defp table(toml, name) do
+    case Regex.run(~r/^\[#{Regex.escape(name)}\]\s*\n(.*?)(?=^\s*\[|\z)/ms, toml) do
+      [_, body] -> body
+      nil -> nil
+    end
+  end
+
+  @tag isc: 235
+  test "ISC-235 fly.toml deploys blue-green" do
+    deploy = table(fly(), "deploy")
+    assert deploy, "fly.toml has no [deploy] table"
+    assert deploy =~ ~r/^\s*strategy\s*=\s*"bluegreen"\s*$/m
+    # One strategy line in the whole file, so nothing later overrides it.
+    assert length(Regex.scan(~r/^\s*strategy\s*=/m, fly())) == 1
+  end
+
+  @tag isc: 236
+  test "ISC-236 fly.toml has an HTTP health check" do
+    toml = fly()
+    assert toml =~ ~r/^\s*\[\[http_service\.checks\]\]\s*$/m
+    checks = toml |> String.split("[[http_service.checks]]") |> Enum.at(1)
+    assert checks =~ ~r/^\s*path\s*=\s*"\/[a-z]+"\s*$/m
+  end
+
+  @tag isc: 237
+  test "ISC-237 fly.toml has no volume" do
+    refute fly() =~ ~r/^\s*\[\[?mounts\]\]?/m,
+           "blue-green cannot deploy a machine with a volume"
+  end
+
+  # Sentences wrap in the guide, so read it with every run of white space as one space.
+  defp guide, do: "docs/deploy.md" |> File.read!() |> String.replace(~r/\s+/, " ")
+
+  @tag isc: 238
+  test "ISC-238 the deploy guide says a deploy runs two machines for a short time" do
+    assert guide() =~ "bluegreen"
+    assert guide() =~ ~r/two machines (run|exist)[^.]*short time/i
+    refute guide() =~ "replaces the one machine"
+  end
+
+  @tag isc: 239
+  test "ISC-239 the deploy guide says a code sent before the switch is asked for again" do
+    assert guide() =~ ~r/sign-in code just before the switch[^.]*asks? for a new one/
+  end
+
+  @tag isc: 240
+  test "ISC-240 threat model E3 names the deploy overlap as accepted" do
+    tm = File.read!("docs/threat-model.md")
+    [e3] = Regex.run(~r/^\| E3 \|.*$/m, tm)
+    assert e3 =~ "blue-green"
+    assert e3 =~ "two machines"
+    assert e3 =~ "Accepted:"
+    assert e3 =~ "ISC-235"
+  end
 end

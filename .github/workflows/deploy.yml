@@ -67,7 +67,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
-      # The image is built on Fly's builders from this commit, then replaces the one machine.
+      # The image is built on Fly's builders from this commit, then deployed blue-green
+      # (fly.toml): a new machine takes the traffic once healthy, and the old one is destroyed.
       - run: flyctl deploy --remote-only
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

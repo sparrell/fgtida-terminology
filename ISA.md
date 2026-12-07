@@ -387,6 +387,14 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-233: The live domain sends HSTS with a one-year max age, redirects plain HTTP with a 301, refuses a WebSocket from another origin with a 403 while accepting its own, and marks the session cookie `__Host-`, `Secure`, `HttpOnly`, `SameSite=Lax` (the live half of ASVS V3.4.1, V4.4.2, V12.2.1).
 - [x] ISC-234: `docs/asvs.md` has no requirement left planned, and a test fails if one comes back.
 - [x] ISC-230: On the public repository a push to `main` deploys by itself: the workflow run ends green and the live machine runs the new image, with no `fly deploy` typed by anyone.
+- [x] ISC-235: `fly.toml` sets the deploy strategy to `bluegreen` (issue 4): a deploy moves traffic to a machine on the new release only after its health check passes.
+- [x] ISC-236: `fly.toml` has an HTTP health check, which a blue-green deploy needs.
+- [x] ISC-237: `fly.toml` has no volume (`[mounts]`), which a blue-green deploy cannot use.
+- [x] ISC-238: `docs/deploy.md` says a deploy runs two machines for a short time.
+- [x] ISC-239: `docs/deploy.md` says a sign-in code sent just before the switch has to be asked for again.
+- [x] ISC-240: Threat model E3 names the two-machine overlap during a deploy as accepted, with the reason.
+- [ ] ISC-241: On the live site a deploy fails no request: `scripts/deploy-gap.ts`, asking for `/about` twice a second through a whole deploy, gets 200 every time.
+- [ ] ISC-242: After a blue-green deploy `fly status` shows one machine.
 
 ## Test Strategy
 
@@ -527,6 +535,14 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-232 | bash | every accepted suite is forward-secret AEAD; probe fails a weak host | exit 0 live, exit 1 on the control | `bun scripts/tls-probe.ts terms.sfractal.com`, then `bun scripts/tls-probe.ts tls-v1-1.badssl.com` | literal |  | build |
 | ISC-233 | bash | HSTS, 301, WebSocket origin check and cookie flags on the live domain | all seen | `bun scripts/live-check.ts` | literal |  | build |
 | ISC-234 | bash | no ASVS requirement left planned | pass | `mix test --only isc:234` | literal |  | integrity |
+| ISC-235 | bash | fly.toml deploy strategy is bluegreen | pass | `mix test --only isc:235` | literal |  | integrity |
+| ISC-236 | bash | fly.toml has an HTTP health check | pass | `mix test --only isc:236` | literal |  | integrity |
+| ISC-237 | bash | fly.toml has no volume | pass | `mix test --only isc:237` | literal |  | integrity |
+| ISC-238 | bash | deploy guide says two machines run for a short time | pass | `mix test --only isc:238` | literal |  | integrity |
+| ISC-239 | bash | deploy guide says the code has to be asked for again | pass | `mix test --only isc:239` | literal |  | integrity |
+| ISC-240 | bash | threat model E3 names the deploy overlap | pass | `mix test --only isc:240` | literal |  | integrity |
+| ISC-241 | bash | no failed request through a live deploy | exit 0 | `bun scripts/deploy-gap.ts`, running while a push to `main` deploys | literal |  | build |
+| ISC-242 | bash | one machine after a deploy | one machine listed | `fly status -a fgtida-terms` | literal |  | build |
 | ISC-56 | manual | ASVS checks before phase 5 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
 | ISC-92 | bash | howto index lists pages and the how-to-first rule | pass | `mix test --only isc:92` | literal |  | liveness |
 | ISC-93 | bash | header links to howto on every page | pass | `mix test --only isc:93` | literal |  | liveness |
@@ -620,6 +636,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
+- issue 4 (blue-green deploys, ISC-235..242): built 2026-12-07, not yet pushed. ISC-235..240 pass (`mix test test/site/workflow_test.exs`, 12 tests; the strategy, guide and threat-model tests were seen failing before the change, the health-check and no-volume tests already held; `mix precommit`: all pass). `scripts/deploy-gap.ts` exits 0 against the live site and 1 against a host that does not answer. ISC-241 and ISC-242 are open until a push to `main` deploys with the probe running.
+
 - phase 5 step 8 (final live check, ISC-231..234 and ISC-56): done 2026-12-07, v0.14.2. Phase 5's eight steps are all done. Still open outside the steps: Postmark approval for mail to addresses outside sfractal.com, and ISC-180 (conduct contact handover).
 - acceptance: pass 2026-12-07 (step 8, by the builder's run of the real commands against the live domain, plus a real-browser pass: Interceptor VerifyViewport on `/`, `/search`, a term page, `/signin` and `/about` at 1440 and 390; captures in the session scratchpad `step8/`; no sideways scroll, no error shown). No page changed in this step.
 
@@ -662,6 +680,8 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-07 17:25: Issue 4 (blue-green deploys) started on Duncan's word ("implement blue green issue 4"). Choice made by KVX, open to his redirect: the short two-machine overlap is accepted against E3. Fly sends traffic to the old machine until the new one is healthy and then to the new one, so the two never share traffic for long; the worst case is a sign-in code asked for seconds before the switch, which the editor asks for again. A deploy already cleared codes, sessions and rate-limit counts before this change, so the overlap gives an attacker nothing a deploy did not already give. Editors are still signed out by a deploy; that is issue 5. The version stays 0.14.2: a bump needs `mix bom`, which refused on 2026-12-07 because `hex_core` 0.21.1 (pulled in by `sbom`, development only, not in the image) got two advisories that day (CVE-2026-141137, CVE-2026-141265) and `sbom` 0.12.1 does not yet allow the fixed 0.22.0. The check was left as it is; the bump waits for `sbom`.
 
 - 2026-12-06 19:55: Code review of v0.12.0 (Review.ts, pass, two minor findings, both adopted as ISA edits): ISC-181 still said the long Contribute label shows from `sm`, and ISC-122 did not say the hero logo is hidden below `lg`. Both now say what is built.
 

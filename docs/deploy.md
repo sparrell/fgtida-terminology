@@ -16,6 +16,10 @@ from one and be refused by the other. So:
 
 A restart or deploy ends every session and clears the counts. Editors sign in again.
 
+The one exception is a deploy, which is blue-green (`strategy = "bluegreen"` in
+`fly.toml`, ISC-235): two machines exist for a short time, the old one serving until the
+new one passes its health check. See "Later deploys".
+
 ## Settings
 
 Plain settings are in `fly.toml` under `[env]`. Secrets are set with `fly secrets set` and
@@ -69,10 +73,28 @@ Every push to `main`, a merged pull request included, deploys by itself. The wor
 1. the test job runs the history scan and the whole test suite, on the same Elixir and
    Erlang as the image;
 2. only if that passes, the deploy job runs `flyctl deploy --remote-only`, which builds the
-   image on Fly's builders and replaces the one machine.
+   image on Fly's builders and deploys it blue-green.
 
-A deploy restarts the machine, which ends every session: editors sign in again. So a merge
-during a working session signs every editor out.
+A blue-green deploy (`[deploy] strategy = "bluegreen"` in `fly.toml`) goes like this:
+
+1. Fly starts a second machine on the new release, beside the running one;
+2. the old machine keeps serving until the new one passes the health check (`GET /about`);
+3. Fly moves traffic to the new machine and destroys the old one.
+
+So the site stays reachable through a deploy, and a release that cannot start never takes
+traffic. Two machines exist for a short time, each with its own memory. An editor who was
+sent a sign-in code just before the switch finds it refused on the new machine, and asks
+for a new one.
+
+The new machine starts with empty memory, so a deploy still ends every session: editors
+sign in again. A merge during a working session signs every editor out.
+
+Blue-green needs the health check in `fly.toml` and cannot be used with a volume, so
+neither may change without changing the strategy.
+
+To see that a deploy failed no request, run `bun scripts/deploy-gap.ts` before pushing and
+stop it (Ctrl-C) when the run is done. It asks for `/about` twice a second and exits 1 if
+any answer was not 200.
 
 Watch a run with `gh run watch`, or on the repository's Actions tab. A failed test job
 means nothing was deployed. `fly status` should still show one machine.
