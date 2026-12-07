@@ -394,7 +394,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-239: `docs/deploy.md` says a sign-in code sent just before the switch has to be asked for again.
 - [x] ISC-240: Threat model E3 names the two-machine overlap during a deploy as accepted, with the reason.
 - [ ] ISC-241: On the live site a deploy fails no request: `scripts/deploy-gap.ts`, asking for `/about` twice a second through a whole deploy, gets 200 every time.
-- [ ] ISC-242: After a blue-green deploy `fly status` shows one machine.
+- [x] ISC-242: After a blue-green deploy `fly status` shows one machine.
 
 ## Test Strategy
 
@@ -636,7 +636,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
-- issue 4 (blue-green deploys, ISC-235..242): built 2026-12-07, not yet pushed. ISC-235..240 pass (`mix test test/site/workflow_test.exs`, 12 tests; the strategy, guide and threat-model tests were seen failing before the change, the health-check and no-volume tests already held; `mix precommit`: all pass). `scripts/deploy-gap.ts` exits 0 against the live site and 1 against a host that does not answer. ISC-241 and ISC-242 are open until a push to `main` deploys with the probe running.
+- issue 4 (blue-green deploys, ISC-235..242): built 2026-12-07, live the same day. ISC-235..240 pass (`mix test test/site/workflow_test.exs`, 12 tests; the strategy, guide and threat-model tests were seen failing before the change, the health-check and no-volume tests already held; `mix precommit`: all pass). `scripts/deploy-gap.ts` exits 0 against the live site and 1 against a host that does not answer. First live deploy: the push of `d76dbab` started run 47879426948; test job green, deploy job green from 17:30:54 to 17:33:23 UTC; Fly machine `894d55f6057398` (version 11) took over from `8572712f499678` (version 10), one machine, check passing (ISC-242). The probe saw no failed request between the start and end of the deploy job. It did log five timeouts between 17:29:13 and 17:29:50, before the deploy job began and with the old machine untouched and no control probe running, so their cause is unknown and ISC-241 stays open for a clean run.
 
 - phase 5 step 8 (final live check, ISC-231..234 and ISC-56): done 2026-12-07, v0.14.2. Phase 5's eight steps are all done. Still open outside the steps: Postmark approval for mail to addresses outside sfractal.com, and ISC-180 (conduct contact handover).
 - acceptance: pass 2026-12-07 (step 8, by the builder's run of the real commands against the live domain, plus a real-browser pass: Interceptor VerifyViewport on `/`, `/search`, a term page, `/signin` and `/about` at 1440 and 390; captures in the session scratchpad `step8/`; no sideways scroll, no error shown). No page changed in this step.
