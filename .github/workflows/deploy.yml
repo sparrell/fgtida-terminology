@@ -44,6 +44,16 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: "1.4.4"
+      # Two report tests run pandoc. A named version, checked before it is installed.
+      - env:
+          PANDOC_VERSION: "3.14"
+          PANDOC_SHA256: dedb81f20345b76d7168ba551d90abceb707977fece789a79874094fe3833915
+        run: |
+          set -euo pipefail
+          deb="pandoc-${PANDOC_VERSION}-1-amd64.deb"
+          curl -fsSLo "$deb" "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/$deb"
+          echo "${PANDOC_SHA256}  $deb" | sha256sum --check
+          sudo dpkg -i "$deb"
       - run: mix deps.get
       - run: bun scripts/scan-history.ts
       - run: mix test

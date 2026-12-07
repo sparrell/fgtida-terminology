@@ -71,6 +71,18 @@ defmodule FgtidaTerminology.WorkflowTest do
     assert Enum.any?(runs, &(&1 =~ "bun scripts/scan-history.ts"))
     assert Enum.any?(runs, &(&1 =~ ~r/^mix test\s*$/m))
 
+    # pandoc, which two report tests call, is a named version checked before install.
+    pandoc = Enum.find(runs, &(&1 =~ "pandoc"))
+    assert pandoc, "the test job must install pandoc"
+    assert pandoc =~ ~r/releases\/download\/\$\{?PANDOC_VERSION\}?\//
+    assert pandoc =~ ~r/sha256sum (-c|--check)/
+    assert pandoc =~ ~r/set -euo pipefail/
+    env = Enum.find(wf["jobs"]["test"]["steps"], &((&1["run"] || "") =~ "pandoc"))["env"]
+    assert env["PANDOC_VERSION"] =~ ~r/^\d+\.\d+(\.\d+)*$/
+    assert env["PANDOC_SHA256"] =~ ~r/^[0-9a-f]{64}$/
+    idx = fn re -> Enum.find_index(runs, &(&1 =~ re)) end
+    assert idx.(~r/pandoc/) < idx.(~r/^mix test\s*$/m)
+
     # The same Elixir and Erlang as the production image.
     docker = File.read!("Dockerfile")
     [_, elixir] = Regex.run(~r/ARG ELIXIR_VERSION=(\S+)/, docker)
