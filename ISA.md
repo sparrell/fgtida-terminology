@@ -376,6 +376,13 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-219: A sign-in code that was mailed logs one line naming the editor, never the code or the address (miss, 2026-12-06: only a failed send was logged, so a delivered code could not be confirmed from the logs).
 - [x] ISC-220: `docs/deploy.md`, the threat model (E1) and `docs/asvs.md` (V13.2.2, V13.3.2) say what is built, and `/howto/proposing-terms` says the pull request is opened by the site's GitHub App.
 - [x] ISC-221: On the live site a signed-in editor's proposal opens a pull request on the repository, authored by the app.
+- [x] ISC-224: `.github/workflows/deploy.yml` runs on a push to `main` and on nothing else: no `pull_request`, `pull_request_target`, `workflow_run`, `schedule` or `issue_comment` trigger, so code from a fork never runs beside the deploy token.
+- [x] ISC-225: Every action the workflow uses is pinned to a full 40-character commit, never a tag or branch.
+- [x] ISC-226: The workflow's token permissions are `contents: read` and nothing else, and `FLY_API_TOKEN` is read from the repository's secrets in the deploy job only; the test job never sees it.
+- [x] ISC-227: The deploy job runs only after the test job passed in the same run; the test job runs the history scan and the whole test suite on the Elixir and Erlang versions the image uses.
+- [x] ISC-228: Deploys never overlap: one concurrency group, and a running deploy is never cancelled part-way.
+- [x] ISC-229: `docs/deploy.md` says what the workflow does, how its Fly token is made (one app, deploy only) and that a deploy signs every editor out; the threat model names the deploy token and the workflow.
+- [ ] ISC-230: On the public repository a push to `main` deploys by itself: the workflow run ends green and the live machine runs the new image, with no `fly deploy` typed by anyone.
 
 ## Test Strategy
 
@@ -505,6 +512,13 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-211 | bash | README opens with the hero line | pass | `mix test --only isc:211` | literal |  | integrity |
 | ISC-222 | bash | home page says who runs the site | pass | `mix test --only isc:222` | literal |  | liveness |
 | ISC-223 | bash | README status says public preview | pass | `mix test --only isc:223` | literal |  | liveness |
+| ISC-224 | bash | deploy workflow runs on push to main only | pass | `mix test --only isc:224` | literal |  | integrity |
+| ISC-225 | bash | every action pinned to a full commit | pass | `mix test --only isc:225` | literal |  | integrity |
+| ISC-226 | bash | contents read only; Fly token in the deploy job only | pass | `mix test --only isc:226` | literal |  | integrity |
+| ISC-227 | bash | deploy needs the test job; test job scans and tests on the image's versions | pass | `mix test --only isc:227` | literal |  | integrity |
+| ISC-228 | bash | one deploy at a time, never cancelled | pass | `mix test --only isc:228` | literal |  | integrity |
+| ISC-229 | bash | deploy guide and threat model describe the workflow and its token | pass | `mix test --only isc:229` | literal |  | integrity |
+| ISC-230 | manual | a push to main deploys by itself | run green, new image live | `gh run list --workflow deploy.yml`, then `fly status` shows a newer machine version and the site answers 200 | literal |  | build |
 | ISC-56 | manual | ASVS checks before phase 5 | L1 read L2 edit pass | ASVS checklist run before any public deploy | literal |  | build |
 | ISC-92 | bash | howto index lists pages and the how-to-first rule | pass | `mix test --only isc:92` | literal |  | liveness |
 | ISC-93 | bash | header links to howto on every page | pass | `mix test --only isc:93` | literal |  | liveness |
@@ -597,6 +611,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-180 | bash | handover issue open | open | `gh issue view 2 --repo sparrell/fgtida-terminology` | literal |  | liveness |
 
 ## Status
+
+- phase 5 step 7 (automatic deploy, ISC-224..230): built 2026-12-07, v0.14.0. ISC-224..229 pass (`mix test test/site/workflow_test.exs`, 6 tests; whole suite 219 pass; independent review on the commit: pass). Accepted by the builder's run of the real commands, as an internal tool: no page changed. ISC-230 open: it needs the `FLY_API_TOKEN` repository secret and a push to `main`, both waiting on Duncan's yes.
 
 - phase 4 (plan F5 → ISA F7, About): built 2026-12-04, v0.3.0 (commit 561c0e3).
 - acceptance: pass 2026-12-06 (F15 home page against https://tida.community; fresh Opus, Interceptor VerifyViewport at 1440, 768 and 390, light and dark; captures `scratchpad/acceptance/`). Findings and disposition: header name ran into Search between 642 and 800 px (fixed: ISC-100 moved to `lg`, the long Contribute label too; probe clear and unclipped at 1440, 1024, 900, 768, 700, 642, 390, 360); gradient dropped below 1024 px (kept: white text would sit on the yellow end with no logo column beside it); logo on a white tile (kept: ISC-126 bars altering the file, and the blue mark needs a light ground); header is a solid bar where the reference lays it over the gradient, phone menu is links where the reference has a hamburger, no Inter font file shipped, inner pages keep their plain body (noted, Duncan's call); the site nowhere says who runs it, only that FG-TIDA's own website is tida.community (noted for Duncan).
@@ -698,6 +714,7 @@ teardown: kill the mix phx.server it launched
 ## Verification
 
 - Step 6 GitHub App (v0.13.0) 2026-12-06: `lib/fgtida_terminology/github_app.ex` (no new dependency: Erlang `:httpc` and `:public_key`), `Proposals` picks `gh` or the app by the `:github_backend` setting, which only `config/runtime.exs` sets, in production. `test/site/github_app_test.exs` covers ISC-212 to 218 against a fake GitHub with a throwaway key; 213 pass. Not test-first this time: the client was written before its tests, so the tests were not seen failing, except ISC-219, ISC-203 (secret names in the deploy guide), ISC-222 and ISC-223, which failed before their code. Real client run once locally: api.github.com answers 401 to a made-up credential (TLS and the request shape work), and the same TLS options refuse wrong.host, expired and self-signed certificates at badssl.com (ISC-216). ASVS V13.2.2 and V13.3.2 now met: 148 met, 100 n/a, 2 planned, 3 accepted. ISC-221 (a live proposal) stays open until the app's secrets are set on Fly and Duncan proposes a term.
+- Step 7 automatic deploy (v0.14.0) 2026-12-07: criteria ISC-224..230 written first, then `test/site/workflow_test.exs`, all six seen failing (five on the missing workflow file, ISC-229 on the deploy guide), then `.github/workflows/deploy.yml`, the deploy guide's new section and threat model row E4; 219 pass. Before writing the workflow the suite was run in a fresh clone of the public repository, as the runner will see it: 200 passed, 13 excluded (the `:source` and `:manifest_source` tests, which read contributions kept outside the repository), so the test job needs nothing that is not in the repository. Choices by KVX, open to Duncan's redirect: deploy on every push to `main` (a merged proposal needs its data in the image, so a tag-only trigger would not serve); no dependency cache (one less thing a public repository can have poisoned); actions pinned to the commits of their latest releases on this date (checkout v7.0.1, setup-beam v1.24.1, setup-bun v2.2.0, flyctl-actions 1.5); the Fly token is a one-year deploy token for this one app. Consequence to know: from the first push with this file, a push to `main` is a production deploy. Seen and not changed: `main` has no branch protection, and the repository allows any action (the pinning is by this file and its test, not by a repository rule). ISC-230 stays open until `FLY_API_TOKEN` is set and a push is seen deploying.
 - ISC-221 closed 2026-12-07: Duncan set the app's two secrets on Fly (machine restarted, check passing). The first token request was refused with 422 because the app had pull-requests write but not contents write; he added Contents read and write and accepted it on the installation. The live site then minted a token that reaches only this repository. He signed in on the live site and proposed a test term: pull request #3, author `app/fgtida-terms`, one commit by `fgtida-terms[bot]`, one new file `data/fgtida/terms/testing-system.yaml`, label `site-proposal`, contributor named in the body and the entry. Read with `gh pr view 3`, then closed unmerged (the branch is left in place).
 
 - ISC-222 and ISC-223 (Duncan, 2026-12-06: "yes to fix 'who runs' and 'public'"): the home page band says the site is a working prototype run by a WG0 participant (my added sentence "It is not an official ITU website." was removed on Duncan's word before release); the README status says the site is public as a preview, with its address.
@@ -775,7 +792,7 @@ teardown: kill the mix phx.server it launched
 
 - fog: GitHub repo settings and CI criteria. They resolve once Duncan approves creating `sparrell/fgtida-terminology`.
 - fog: Word styles for FG-TIDA. They depend on whether FG-TIDA has a reference .docx; until then the output uses pandoc's default style and is marked unstyled.
-- fog: phase 5 criteria for auto-redeploy (step 7). Step 4's are ISC-198..204, step 6's ISC-212..221.
+- Step 7's criteria are ISC-224..230 (step 4's are ISC-198..204, step 6's ISC-212..221).
 
 ## Articulation Log
 

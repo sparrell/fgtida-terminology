@@ -93,6 +93,7 @@ Status: ✅ in place and tested · 🟡 planned for a named phase 5 step · ⚪ 
 | E1 | The site's GitHub credential can do more than open proposals. | In production the credential is a GitHub App installed on this one repository. Each token is asked for this repository with contents and pull-request write only, and lasts an hour, so a compromised site cannot touch other repositories or settings. The key is a Fly secret and is never logged (ISC-212 to ISC-216). Development still uses the maintainer's own `gh` login. | ✅ |
 | E2 | A proposer approves their own entry. | Only a merge on GitHub (maintainer permission) and `approve_merged`, run by a maintainer, move an entry past contributed; wg0 and fg only by a WG0 or FG decision recorded in the data. | ✅ |
 | E3 | Sign-in state is in one machine's memory, so two machines would each keep their own counts. | Run exactly one machine (step 4). | 🟡 step 4 |
+| E4 | The deploy workflow is made to run someone else's code, or its Fly token is taken, and an attacker deploys their own site. | The workflow (`.github/workflows/deploy.yml`) starts on a push to `main` only, so a fork's pull request never runs beside the token; every action is pinned to a full commit; its GitHub token is `contents: read`; `FLY_API_TOKEN` is a Fly deploy token for this one app, given to one step after the tests pass (ISC-224 to ISC-228). What is left: whoever can push to `main` can deploy, so `main` is for maintainers and code pull requests are read before merging. | ✅ |
 
 ## Open before going public
 

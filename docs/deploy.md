@@ -63,12 +63,42 @@ to report the certificate issued (Let's Encrypt, ASVS V12.2.2).
 
 ## Later deploys
 
+Every push to `main`, a merged pull request included, deploys by itself. The workflow is
+`.github/workflows/deploy.yml`:
+
+1. the test job runs the history scan and the whole test suite, on the same Elixir and
+   Erlang as the image;
+2. only if that passes, the deploy job runs `flyctl deploy --remote-only`, which builds the
+   image on Fly's builders and replaces the one machine.
+
+A deploy restarts the machine, which ends every session: editors sign in again. So a merge
+during a working session signs every editor out.
+
+Watch a run with `gh run watch`, or on the repository's Actions tab. A failed test job
+means nothing was deployed. `fly status` should still show one machine.
+
+### The deploy token
+
+The workflow reads one GitHub Actions secret, `FLY_API_TOKEN`. It is a Fly deploy token
+for this one app: it can deploy `fgtida-terms` and nothing else in the Fly account. Make
+it and store it without it ever appearing on screen:
+
 ```sh
-fly deploy
+fly tokens create deploy -a fgtida-terms -n github-actions -x 8760h \
+  | gh secret set FLY_API_TOKEN --repo sparrell/fgtida-terminology
 ```
 
-`fly status` should show one machine. Step 7 runs this automatically when a pull request is
-merged into `main`.
+It lasts one year; make a new one the same way before then. To cut it off at once,
+`fly tokens list -a fgtida-terms` then `fly tokens revoke <id>`.
+
+The repository is public, so the workflow is written to keep that token away from other
+people's code: it starts on a push to `main` only (a pull request from a fork never runs
+it), every action is pinned to a full commit, and the token is given to one step, after
+the tests. Anyone who can push to `main` can deploy, so only maintainers may, and a pull
+request that changes code or this workflow is read before it is merged. A site proposal
+changes one file under `data/fgtida/terms/`.
+
+By hand, from a checkout, `fly deploy` still works.
 
 ## Client IP and logs
 

@@ -1,0 +1,63 @@
+# Deploys the site to Fly.io when main changes (phase 5 step 7; ISA ISC-224..230).
+#
+# This repository is public, so this file is written to keep the Fly token away from
+# anyone else's code:
+#   - it starts on a push to main and on nothing else, so a pull request from a fork
+#     never runs here;
+#   - every action is pinned to a full commit;
+#   - the token is given to one step of the deploy job, which runs only after the
+#     tests passed.
+# test/site/workflow_test.exs checks each of these.
+
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One deploy at a time. A deploy that has started always finishes.
+concurrency:
+  group: deploy-fgtida-terms
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MIX_ENV: test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The history scan reads every commit.
+          fetch-depth: 0
+          persist-credentials: false
+      # The same Elixir and Erlang as the Dockerfile.
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          elixir-version: "1.20.5"
+          otp-version: "29.1.3"
+          version-type: strict
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.4"
+      - run: mix deps.get
+      - run: bun scripts/scan-history.ts
+      - run: mix test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
+      # The image is built on Fly's builders from this commit, then replaces the one machine.
+      - run: flyctl deploy --remote-only
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
