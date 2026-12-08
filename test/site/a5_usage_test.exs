@@ -325,8 +325,19 @@ defmodule FgtidaTerminologyWeb.A5UsageTest do
     assert Validator.validate_dir(dir) == []
     c = Catalog.build(dir)
 
+    # the bodies that record a yes themselves; the bodies below them inherit it
     assert c.bodies |> Enum.filter(fn {_, b} -> b.a5 end) |> Enum.map(&elem(&1, 0)) |> Enum.sort() ==
-             ["FG-TIDA", "IEEE", "IETF", "ISO", "ITU-T", "NIST", "OMG", "W3C"]
+             ["ieee", "ietf", "iso", "itu", "omg", "us.nist", "w3c"]
+
+    for {key, want} <- [
+          {"b-ITU-T X.1252", true},
+          {"b-FG-TIDA-WG2-005", true},
+          {"b-NIST SP 800-207", true},
+          {"b-CNSSI 4009", false},
+          {"b-EU AI Act", false}
+        ] do
+      assert Catalog.a5(c, %{origin: key}) == want, key
+    end
 
     assert c.a5_list.url == "https://www.itu.int/en/ITU-T/extcoop/Pages/sdo.aspx"
     assert c.a5_list.read == "2026-12-07"

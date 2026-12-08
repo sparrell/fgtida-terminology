@@ -104,6 +104,8 @@ defmodule FgtidaTerminology.Terms.Store do
         {"key", b.key},
         {"citation", b.citation},
         {"publisher", b[:publisher]},
+        {"body", b[:body]},
+        {"legal", if(b[:legal], do: true, else: nil)},
         {"url", b.url},
         {"draft", if(b.draft, do: true, else: nil)},
         {"missing", if(b[:missing], do: true, else: nil)}

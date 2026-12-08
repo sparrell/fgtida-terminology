@@ -35,8 +35,14 @@ defmodule FgtidaTerminologyWeb.CaitsTest do
     visible = for t <- c.terms, e <- Catalog.visible(t.entries), do: e
 
     rows =
-      for body <- Catalog.bodies(c) do
-        n = Enum.count(visible, &(Catalog.body_of(c, &1) == body))
+      for body <- Catalog.bodies(c), Catalog.root(c, body) == body do
+        # a top-level body counts every entry at or below it (ISC-286)
+        n =
+          Enum.count(visible, fn e ->
+            b = Catalog.body_of(c, e)
+            b != nil and Catalog.under?(c, b, body)
+          end)
+
         id = "body-" <> FgtidaTerminology.Terms.Store.slugify(body)
         row = LazyHTML.query(d, "##{id}")
         assert Enum.count(row) == 1, "no row for #{body}"

@@ -45,7 +45,7 @@ defmodule FgtidaTerminology.Report do
               {:ok,
                %{
                  definitions: definitions_rst(entries, clause),
-                 references: bibliography_rst(keys, bib),
+                 references: bibliography_rst(keys, bib, data.bodies),
                  count: length(entries),
                  keys: keys,
                  statuses: statuses,
@@ -212,16 +212,55 @@ defmodule FgtidaTerminology.Report do
   end
 
   @doc "The Bibliography chapter for these keys (used by the TR and the TS)."
-  def bibliography_rst(keys, bib) do
+  def bibliography_rst(keys, bib, bodies \\ nil) do
     [
       ".. _chapter-references:\n\n",
       heading("Bibliography", "="),
-      Enum.map(keys, fn k -> [bib_entry(bib[k]), "\n"] end)
+      case top_levels(bodies) do
+        nil -> Enum.map(keys, fn k -> [bib_entry(bib[k]), "\n"] end)
+        tops -> grouped(keys, bib, tops)
+      end
     ]
     |> IO.iodata_to_binary()
     |> String.trim_trailing()
     |> Kernel.<>("\n")
   end
+
+  @no_body "No body recorded"
+
+  # One heading per top-level body, in name order, the keys under each in their given
+  # order; sources with no body come last.
+  defp grouped(keys, bib, tops) do
+    name = fn k ->
+      case bib[k]["body"] do
+        b when is_binary(b) -> Map.get(tops, b |> String.split(".") |> hd(), @no_body)
+        _ -> @no_body
+      end
+    end
+
+    keys
+    |> Enum.group_by(name)
+    |> Enum.sort_by(fn {n, _} -> {n == @no_body, String.downcase(n)} end)
+    |> Enum.map(fn {n, ks} ->
+      [heading(n, "-"), Enum.map(ks, fn k -> [bib_entry(bib[k]), "\n"] end)]
+    end)
+  end
+
+  # Top-level id => name, or nil when the group's bodies carry no ids.
+  defp top_levels(%{"bodies" => bs}) when is_list(bs) do
+    tops =
+      for b <- bs,
+          is_map(b),
+          is_binary(b["id"]),
+          is_binary(b["name"]),
+          not String.contains?(b["id"], "."),
+          into: %{},
+          do: {b["id"], b["name"]}
+
+    if tops == %{}, do: nil, else: tops
+  end
+
+  defp top_levels(_), do: nil
 
   defp bib_entry(b) do
     body =

@@ -17,12 +17,15 @@ defmodule FgtidaTerminology.Terms.Validator do
     load_errors ++ validate(data)
   end
 
+  @body_id ~r/\A[a-z0-9][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)*\z/
+
   def validate(%{group: group, bibliography: bib, terms: terms, dir: dir} = data) do
     gfile = Path.join(dir, "group.yaml")
     bfile = Path.join(dir, "bibliography.yaml")
 
     {statuses, gerrs} = check_group(group, gfile)
     {keys, berrs} = check_bib(bib, bfile)
+    hierarchy_errs = check_bib_bodies(bib, bfile, Map.get(data, :bodies))
 
     all_ids =
       for {_p, t} <- terms,
@@ -46,8 +49,15 @@ defmodule FgtidaTerminology.Terms.Validator do
     term_errs =
       Enum.flat_map(terms, fn {path, t} -> check_term(t, path, statuses, keys, targets) end)
 
+    # Every body a source names, with the bodies above it: a listed body must be one of these.
     publishers =
-      for b <- list(bib), is_map(b), str?(b["publisher"]), into: MapSet.new(), do: b["publisher"]
+      for b <- list(bib),
+          is_map(b),
+          name = if(str?(b["body"]), do: b["body"], else: b["publisher"]),
+          str?(name),
+          id <- ancestors(name),
+          into: MapSet.new(),
+          do: id
 
     {licence_keys, lerrs} =
       check_licences(Map.get(data, :licences), Path.join(dir, "licences.yaml"))
@@ -62,6 +72,7 @@ defmodule FgtidaTerminology.Terms.Validator do
 
     gerrs ++
       berrs ++
+      hierarchy_errs ++
       dup_errs ++
       term_errs ++
       lerrs ++
@@ -137,6 +148,8 @@ defmodule FgtidaTerminology.Terms.Validator do
       ]
       |> Enum.reject(&is_nil/1)
 
+    ids = body_ids(doc)
+
     each =
       bodies
       |> list()
@@ -144,12 +157,35 @@ defmodule FgtidaTerminology.Terms.Validator do
       |> Enum.flat_map(fn
         {b, i} when is_map(b) ->
           label = "body #{i} (#{inspect(b["name"])})"
+          id = b["id"]
+          key = if str?(id), do: id, else: b["name"]
+          parent = if str?(id), do: FgtidaTerminology.Catalog.parent_of(id)
 
           [
             unless(str?(b["name"]), do: err(file, "body #{i}: name is required")),
-            unless(is_boolean(b["a5"]), do: err(file, "#{label}: a5 must be true or false")),
-            if(str?(b["name"]) and not MapSet.member?(publishers, b["name"]),
-              do: err(file, "#{label}: no bibliography entry has publisher #{inspect(b["name"])}")
+            unless(id == nil or (is_binary(id) and id =~ @body_id),
+              do:
+                err(
+                  file,
+                  "#{label}: id must be a dotted lower-case path such as itu.t.sg17"
+                )
+            ),
+            if(parent && not MapSet.member?(ids, parent),
+              do: err(file, "#{label}: parent #{inspect(parent)} is not listed")
+            ),
+            # A body below another may leave a5 out: the value above it applies.
+            unless(is_boolean(b["a5"]) or (b["a5"] == nil and parent != nil),
+              do: err(file, "#{label}: a5 must be true or false")
+            ),
+            unless(b["jurisdiction"] == nil or str?(b["jurisdiction"]),
+              do: err(file, "#{label}: jurisdiction must be text")
+            ),
+            if(str?(key) and not MapSet.member?(publishers, key),
+              do:
+                err(
+                  file,
+                  "#{label}: no bibliography entry has publisher or body #{inspect(key)}, or one below it"
+                )
             ),
             unless(b["note"] == nil or is_binary(b["note"]),
               do: err(file, "#{label}: note must be text")
@@ -169,11 +205,80 @@ defmodule FgtidaTerminology.Terms.Validator do
       end)
 
     names = for b <- list(bodies), is_map(b), str?(b["name"]), do: b["name"]
-    head ++ each ++ dup_errs(names, file, "body")
+    id_list = for b <- list(bodies), is_map(b), str?(b["id"]), do: b["id"]
+    head ++ each ++ dup_errs(names, file, "body") ++ dup_errs(id_list, file, "body id")
   end
 
   defp check_bodies(_, file, _, _),
     do: [err(file, "bodies.yaml must be a mapping with a bodies list")]
+
+  defp body_ids(%{"bodies" => bs}) when is_list(bs),
+    do: for(b <- bs, is_map(b), str?(b["id"]), into: MapSet.new(), do: b["id"])
+
+  defp body_ids(_), do: MapSet.new()
+
+  # "itu.t.sg17" -> itu.t.sg17, itu.t, itu. A free-text publisher is only itself.
+  defp ancestors(name) do
+    if name =~ @body_id do
+      parts = String.split(name, ".")
+      for n <- length(parts)..1//-1, do: parts |> Enum.take(n) |> Enum.join(".")
+    else
+      [name]
+    end
+  end
+
+  # ---------- a source's place in the hierarchy, and the legal-text mark
+
+  defp check_bib_bodies(bib, file, bodies_doc) when is_list(bib) do
+    ids = body_ids(bodies_doc)
+
+    by_id =
+      for b <- list(is_map(bodies_doc) && bodies_doc["bodies"]),
+          is_map(b),
+          str?(b["id"]),
+          into: %{},
+          do: {b["id"], b}
+
+    jurisdiction? = fn id ->
+      Enum.any?(ancestors(id), fn a -> is_map(by_id[a]) and str?(by_id[a]["jurisdiction"]) end)
+    end
+
+    bib
+    |> Enum.with_index(1)
+    |> Enum.flat_map(fn
+      {b, i} when is_map(b) ->
+        label = "entry #{i} (#{b["key"]})"
+        body = b["body"]
+
+        [
+          unless(body == nil or (is_binary(body) and MapSet.member?(ids, body)),
+            do: err(file, "#{label}: body #{inspect(body)} is not an id in bodies.yaml")
+          ),
+          if(body != nil and b["publisher"] != nil,
+            do: err(file, "#{label}: has both body and publisher; keep body")
+          ),
+          if(body == nil and b["publisher"] != nil and MapSet.size(ids) > 0,
+            do: err(file, "#{label}: publisher is not used in this group; use body")
+          ),
+          unless(b["legal"] in [nil, true, false],
+            do: err(file, "#{label}: legal must be true or false")
+          ),
+          if(b["legal"] == true and not (is_binary(body) and jurisdiction?.(body)),
+            do:
+              err(
+                file,
+                "#{label}: marked legal but no jurisdiction is recorded at or above its body"
+              )
+          )
+        ]
+        |> Enum.reject(&is_nil/1)
+
+      _ ->
+        []
+    end)
+  end
+
+  defp check_bib_bodies(_, _, _), do: []
 
   defp dup_errs(values, file, what) do
     for {v, n} <- Enum.frequencies(values),

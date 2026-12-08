@@ -13,7 +13,7 @@ defmodule FgtidaTerminology.Search do
   @max_query 200
   def max_query, do: @max_query
 
-  @filters ~w(status source body a5 contributor contribution used_in use)
+  @filters ~w(status source body a5 legal contributor contribution used_in use)
 
   @doc "Normalize URL params into a search spec."
   def params(p) when is_map(p) do
@@ -106,12 +106,27 @@ defmodule FgtidaTerminology.Search do
   defp a5_ok?(c, e, "no"), do: Catalog.a5(c, e) == false
   defp a5_ok?(_c, _e, _), do: true
 
-  # The body is the publisher recorded for the source; an entry with none never passes.
+  # Legal text: only a source marked so in the bibliography passes.
+  defp legal_ok?(c, e, "yes"), do: Catalog.legal(c, e) != nil
+  defp legal_ok?(_c, _e, _), do: true
+
+  # The body filter passes a source at the chosen body or anywhere below it.
+  defp body_ok?(_c, _e, f) when f in [nil, ""], do: true
+
+  defp body_ok?(c, e, f) do
+    case Catalog.body_of(c, e) do
+      nil -> false
+      b -> Catalog.under?(c, b, f)
+    end
+  end
+
+  # The body is the one recorded for the source; an entry with none never passes.
   defp entry_passes_filters?(c, e, spec) do
     status_ok?(e, spec["status"]) and
       eq?(spec["source"], e.origin) and
-      eq?(spec["body"], Catalog.body_of(c, e)) and
+      body_ok?(c, e, spec["body"]) and
       a5_ok?(c, e, spec["a5"]) and
+      legal_ok?(c, e, spec["legal"]) and
       attr?(e, "contributor", spec["contributor"]) and
       attr?(e, "contribution", spec["contribution"])
   end

@@ -91,13 +91,19 @@ defmodule FgtidaTerminologyWeb.SearchLive do
             name="body"
             label="Standards body"
             value={@spec["body"]}
-            options={[{"Any body", ""}] ++ Enum.map(Catalog.bodies(@catalog), &{&1, &1})}
+            options={[{"Any body", ""}] ++ Catalog.body_options(@catalog)}
           />
           <.filter
             name="a5"
             label="ITU-T A.5"
             value={@spec["a5"]}
             options={[{"Any", ""}, {"Qualified", "yes"}, {"Not qualified", "no"}]}
+          />
+          <.filter
+            name="legal"
+            label="Legal text"
+            value={@spec["legal"]}
+            options={[{"Any source", ""}, {"Legal texts only", "yes"}]}
           />
           <.filter
             name="use"

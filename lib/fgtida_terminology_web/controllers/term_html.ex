@@ -81,7 +81,14 @@ defmodule FgtidaTerminologyWeb.TermHTML do
             <span :if={b.missing?} class="badge badge-error badge-sm ml-1 missing">citation missing</span>
           </p>
           <p>{Rst.plain(b.citation)}</p>
-          <p :if={b.publisher} class="text-sm opacity-70">{b.publisher}</p>
+          <p :if={b.body} class="text-sm opacity-70">
+            <span class="body-path">{Enum.join(Catalog.body_path(@catalog, b.body), " › ")}</span>
+            <a
+              :if={legal = Catalog.legal_of(@catalog, b)}
+              href="/howto/filters#legal"
+              class="badge badge-sm badge-outline legal ml-1"
+            >{Catalog.legal_label(legal)}</a>
+          </p>
           <p :if={safe_url(b.url)} class="text-sm break-all">
             <a href={safe_url(b.url)} class="link" rel="noopener noreferrer" target="_blank">{b.url}</a>
           </p>

@@ -304,7 +304,7 @@ defmodule FgtidaTerminologyWeb.FiltersTest do
 
     for s <- [
           "How the search filters work",
-          "publisher",
+          "bodies.yaml",
           "most recent baseline or current text",
           "work_products.yaml",
           "mix terms.usage",

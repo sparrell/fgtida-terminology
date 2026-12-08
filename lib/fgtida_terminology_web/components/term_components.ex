@@ -17,6 +17,7 @@ defmodule FgtidaTerminologyWeb.TermComponents do
       assign(assigns,
         bib: bib,
         a5: Catalog.a5(assigns.catalog, e),
+        legal: Catalog.legal(assigns.catalog, e),
         licence: Catalog.licence_of(assigns.catalog, e),
         replaced_by: e.superseded_by && Catalog.see_href(assigns.catalog, e.superseded_by),
         draft?: (bib && bib.draft?) || String.contains?(e.text, "[DRAFT]")
@@ -46,6 +47,12 @@ defmodule FgtidaTerminologyWeb.TermComponents do
             ]}
             title="Whether ITU-T may already reference this source's body under Recommendation ITU-T A.5"
           >A.5: {if @a5, do: "yes", else: "no"}</a>
+          <a
+            :if={@legal}
+            href="/howto/filters#legal"
+            class="badge badge-sm badge-outline legal"
+            title="This source is a law or regulation"
+          >{Catalog.legal_label(@legal)}</a>
         </div>
 
         <p :if={@replaced_by} class="superseded-by text-sm">

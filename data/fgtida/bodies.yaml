@@ -1,37 +1,133 @@
-# The bodies that publish the sources in bibliography.yaml, and what is recorded once per body.
-# name: exactly as the bibliography's publisher field writes it. Every document of that
-#       publisher inherits the values here.
+# The bodies that publish the sources in bibliography.yaml, as a hierarchy, and what is
+# recorded once per body. A bibliography entry names its body by `body: <id>`.
+# id:   a dotted lower-case path. The part before the last dot is the parent, which must
+#       be listed too: itu.t.sg17 sits under itu.t, which sits under itu.
+# name: the one spelling of the body, as shown on the site and in the report.
 # a5:   whether ITU-T may already reference the body under Recommendation ITU-T A.5:
 #       true for a body ITU-T's list marks as qualified, for ISO and IEC (A.5 needs no
 #       qualification step for them) and for ITU's own text; false otherwise.
-#       A publisher not listed here counts as false.
-# licence: optional, a key in licences.yaml.
+#       Required on a top-level body. A body below another may leave it out, and then
+#       the value above it applies.
+# note: optional, where the a5 value comes from.
+# licence: optional, a key in licences.yaml; applies to the bodies below unless they set one.
+# jurisdiction: optional, for a body whose sources include laws: the jurisdiction shown
+#       on a source marked `legal: true`. Applies to the bodies below unless they set one.
+# The filter on the search page works at any level: choosing a body shows its own
+# sources and those of every body below it.
 # After editing, run `mix terms.validate`.
 a5_list:
   url: "https://www.itu.int/en/ITU-T/extcoop/Pages/sdo.aspx"
   read: "2026-12-07"
 bodies:
-- name: FG-TIDA
+# ---------- ITU
+- id: itu
+  name: ITU
   a5: true
   note: ITU's own text; no A.5 step is needed.
-- name: IEEE
+- id: itu.t
+  name: ITU-T
+- id: itu.t.sg17
+  name: Study Group 17
+- id: itu.t.fg-tida
+  name: FG-TIDA
+- id: itu.t.fg-eai
+  name: FG-EAI
+# ---------- other standards bodies
+- id: ieee
+  name: IEEE
   a5: true
   note: Qualified, TSAG-R39 (2000-06).
-- name: IETF
+- id: ieee.smc
+  name: IEEE Systems, Man, and Cybernetics Society
+- id: ieee.usa
+  name: IEEE-USA
+- id: ietf
+  name: IETF
   a5: true
   note: Qualified as ISOC/IETF, TSAG-R21 (1998-09).
-- name: ISO
+- id: iso
+  name: ISO
   a5: true
   note: A.5 needs no qualification step for ISO and IEC.
-- name: ITU-T
-  a5: true
-  note: ITU's own text; no A.5 step is needed.
-- name: NIST
-  a5: true
-  note: Qualified, TSAG-TD72 (2001-11).
-- name: OMG
+- id: omg
+  name: OMG
   a5: true
   note: Qualified.
-- name: W3C
+- id: w3c
+  name: W3C
   a5: true
   note: Qualified, TSAG-TD55 (2002-06).
+# ---------- intergovernmental organizations
+- id: oecd
+  name: OECD
+  a5: false
+- id: un
+  name: United Nations
+  a5: false
+- id: un.uncitral
+  name: UNCITRAL
+- id: unesco
+  name: UNESCO
+  a5: false
+# ---------- jurisdictions, with the public bodies under them
+- id: eu
+  name: European Union
+  a5: false
+  jurisdiction: European Union
+- id: uk
+  name: United Kingdom
+  a5: false
+  jurisdiction: United Kingdom
+- id: uk.fca
+  name: Financial Conduct Authority
+- id: us
+  name: United States
+  a5: false
+  jurisdiction: United States
+- id: us.cnss
+  name: CNSS
+- id: us.la
+  name: Louisiana
+  jurisdiction: Louisiana, United States
+- id: us.nist
+  name: NIST
+  a5: true
+  note: Qualified, TSAG-TD72 (2001-11).
+- id: us.va
+  name: Virginia
+  jurisdiction: Virginia, United States
+# ---------- everything else, one level above the documents
+- id: academic
+  name: Academic
+  a5: false
+- id: academic.stanford-hai
+  name: Stanford HAI
+- id: caict
+  name: CAICT
+  a5: false
+- id: industry
+  name: Industry and open-source projects
+  a5: false
+- id: industry.a2a
+  name: A2A Project
+- id: industry.ap2
+  name: Agent Payments Protocol
+- id: industry.microsoft
+  name: Microsoft
+- id: industry.nvidia
+  name: NVIDIA
+- id: industry.oix
+  name: OIX
+- id: industry.sbj
+  name: Solutions by Jewel
+- id: industry.ucan
+  name: UCAN Working Group
+- id: reference
+  name: Dictionaries and reference works
+  a5: false
+- id: reference.cornell-lii
+  name: Cornell LII
+- id: reference.merriam-webster
+  name: Merriam-Webster
+- id: reference.parecki
+  name: Aaron Parecki

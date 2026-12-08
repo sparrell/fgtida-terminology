@@ -2,32 +2,63 @@
   <.howto_page page={@page}>
     <p>
       The <a href={~p"/search"} class="link">search page</a>
-      has eight filters. They combine with the search words and with each other, and the
+      has nine filters. They combine with the search words and with each other, and the
       page address carries them, so a filtered search can be shared as a link.
       Status, Source, Contributor and Contribution are described on the search page itself.
-      This page covers the four that need more explanation.
+      This page covers the five that need more explanation.
     </p>
 
     <h2 id="body" class="text-xl font-semibold mt-6">Standards body</h2>
     <p>
-      Shows only the definitions whose source comes from one body, for example only IETF
-      or only ITU-T. The body is the <strong>publisher</strong>
-      recorded for the source in the <a href={~p"/bibliography"} class="link">bibliography</a>, matched exactly as written there.
+      Shows only the definitions whose source comes from one body. Bodies are kept as a
+      hierarchy, so the filter works at any level: choosing ITU shows every ITU source,
+      choosing ITU-T under it shows only those of ITU-T, and choosing a study group or a
+      focus group under that shows only that group's. The list shows each body set in under
+      the one above it.
     </p>
     <ul class="list-disc pl-6 space-y-2">
+      <li>
+        Each source's place is recorded in the <a href={~p"/bibliography"} class="link">bibliography</a>, and each
+        body is spelled one way, in <code>data/fgtida/bodies.yaml</code>.
+      </li>
+      <li>
+        Sources that have no body of their own to sit under share a level above them, such
+        as Academic, so the list stays short enough to pick from.
+      </li>
+      <li>
+        A law sits under its jurisdiction, beside the public bodies of that jurisdiction.
+      </li>
       <li>
         A definition marked <code>[new]</code>
         comes from an FG-TIDA contribution, not from another body, so it never passes this filter.
       </li>
       <li>
-        A source with no publisher recorded never passes it either. Nothing is guessed:
-        to bring such a source in, add its publisher to the bibliography.
-      </li>
-      <li>
-        A body spelled two ways in the bibliography (for example "EU" and "European Union")
-        shows as two choices until the bibliography is made consistent.
+        A source placed only at a higher level, for example an ITU-T Recommendation whose
+        study group is not yet recorded, shows under that level and not under a group.
       </li>
     </ul>
+
+    <h2 id="legal" class="text-xl font-semibold mt-6">Legal text</h2>
+    <div id="legal-text" class="space-y-3">
+      <p>
+        Shows only the definitions whose source is a law or regulation. Such a source is
+        marked in the bibliography, and each of its definitions carries a "legal text" tag
+        with the jurisdiction the law belongs to.
+      </p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>
+          The tag is a fact about the source, recorded the same way as any other. It says
+          nothing about the definition itself or about how it compares with any other.
+        </li>
+        <li>
+          Only the mark on the source counts. A source is not treated as a legal text
+          because of the body or jurisdiction it sits under.
+        </li>
+        <li>
+          The jurisdiction is recorded once, on the body the source sits under, in <code>data/fgtida/bodies.yaml</code>.
+        </li>
+      </ul>
+    </div>
 
     <h2 id="a5" class="text-xl font-semibold mt-6">ITU-T A.5</h2>
     <% a5 = FgtidaTerminology.Catalog.get().a5_list %>
@@ -55,15 +86,15 @@
       </li>
       <li>
         "No" means the source's body is not on that list as qualified, or the source records
-        no publisher. It says nothing about the definition itself.
+        no body. It says nothing about the definition itself.
       </li>
       <li>
         A definition marked <code>[new]</code> has no outside source, so it carries no flag
         and never passes this filter.
       </li>
       <li>
-        The flag is set once per body in <code>data/fgtida/bodies.yaml</code>, under the
-        publisher name the bibliography uses, and every document of that body inherits it.
+        The flag is set once per body in <code>data/fgtida/bodies.yaml</code>. Every document
+        of that body, and of each body below it that sets no flag of its own, inherits it.
       </li>
     </ul>
 

@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 271/273
+progress: 286/288
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-08T21:58:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -319,12 +319,32 @@ Reach: https://terms.sfractal.com → header buttons system, light, dark
 - [x] ISC-272: Anti: a top-level path that is not a listed file or a fingerprinted name of one is still refused with 404.
 - [x] ISC-273: On the live site, clicking the dark button turns the page dark, a reload keeps it dark, and clicking the system button clears the choice.
 
+### F20 · Source hierarchy and the legal-text tag (issues 12 and 11)
+Why: A reader can ask for everything from ITU, or only ITU-T, or only one group, and gets it; each body is spelled one way; and a definition that comes from a law says so, with its jurisdiction, as one more fact about its source.
+Reach: http://127.0.0.1:4000/search → selects "Standards body" (bodies listed under their parents) and "Legal text" ; /terms/<slug> → badge "legal text" ; /bibliography → each source's place in the hierarchy ; `mix terms.report` → bibliography grouped by top-level body
+
+- [x] ISC-274: A body in `bodies.yaml` may carry an `id`, a dotted lower-case path such as `itu.t.sg17`; its parent is the id without its last part, and a bibliography entry names its body by `body: <id>`. The catalog gives each source its body and the names from the top level down.
+- [x] ISC-275: `mix terms.validate` fails on a body id that is not a dotted lower-case path, an id listed twice, an id whose parent is not listed, a top-level body with no `a5`, a bibliography `body` that is no listed id, an entry with both `body` and `publisher`, and a `publisher` in a group whose bodies carry ids.
+- [x] ISC-276: The body filter keeps the entries whose source sits at the chosen body or anywhere below it, combines with the other filters and shows in the URL.
+- [x] ISC-277: The body filter lists each body under its parent, and only bodies that have a cited source at or below them.
+- [x] ISC-278: A source inherits `a5`, `licence` and `jurisdiction` from the nearest body at or above its own that records one.
+- [x] ISC-279: In the committed data every bibliography entry has a `body`, none has a `publisher`, and no two bodies share a name.
+- [x] ISC-280: A bibliography entry marked `legal: true` puts a "legal text" badge with its jurisdiction on every definition from that source, on the term page and in search results.
+- [x] ISC-281: `mix terms.validate` fails on a `legal` that is not true or false, and on a legal source for which no jurisdiction is recorded.
+- [x] ISC-282: Search has a "Legal text" filter that keeps only definitions from a legal source, combines with the other filters and shows in the URL.
+- [x] ISC-283: Anti: a source not marked `legal` shows no legal badge whatever body it sits under; nothing is inferred from the body or its jurisdiction.
+- [x] ISC-284: The Technical Report's bibliography is grouped under one heading per top-level body, in name order, when the group's bodies carry ids; a group without them keeps the flat list.
+- [x] ISC-285: `/bibliography` shows each source's place in the hierarchy, top level first, and "legal text" with the jurisdiction on a legal source.
+- [x] ISC-286: `/caits` has one row per top-level body, counting every entry at or below it, linked to that body's filter; the rows, new entries and unrecorded ones add up to the default view.
+- [x] ISC-287: `/howto/filters` says the body filter works at any level and explains the legal-text tag, in words that pass no judgment on any law or jurisdiction.
+- [x] ISC-288: `/search`, `/bibliography` and a term page with a legal source have no sideways scroll at 1440 and 390.
+
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
 Reach: http://127.0.0.1:4000/caits → heading "CAITS: the Collaboration on AI Trust Standards"
 
 - [x] ISC-145: `/caits` says CAITS, the Collaboration on AI Trust Standards, is a proposed work item that does not exist yet and has not been approved, and that this page is published ahead of that approval (Duncan, 2026-12-04: "implement on site and generate the webpage without approval"). It claims nothing about CAITS beyond what About and `/about/cits` already say.
-- [x] ISC-146: `/caits` lists every standards body recorded as a publisher for the entries' sources, each with its number of entries in the default view and a link to `/search?body=<body>`, plus the number of `[new]` entries and of entries whose source records no publisher; the counts add up to every entry in the default view, and they are computed from the data on each request.
+- [x] ISC-146: `/caits` lists every top-level body the entries' sources sit at or below (ISC-286), each with its number of entries in the default view and a link to `/search?body=<body>`, plus the number of `[new]` entries and of entries whose source records no publisher; the counts add up to every entry in the default view, and they are computed from the data on each request.
 - [x] ISC-147: `/caits` lists every scanned FG-TIDA work product with the number of terms it uses, each linking to `/search?used_in=<id>`.
 - [x] ISC-148: `/caits` is linked from the home page's feature list, from About's "wider picture" section and from `/about/cits`; it links to `/about/cits` and to the CITS site.
 - [x] ISC-149: At 1440 and 390 px `/caits` has no sideways scroll and the header title is not clipped.
@@ -715,10 +735,27 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-271 | bash | fingerprinted top-level static file is served | pass | `mix test --only isc:271` | literal |  | liveness |
 | ISC-272 | bash | unlisted top-level path still refused | pass | `mix test --only isc:272` | literal |  | integrity |
 | ISC-273 | bash | theme buttons change and keep the theme on the live site | exit 0 | `SITE=https://terms.sfractal.com bun scripts/probe-theme.ts` | literal |  | build |
+| ISC-274 | bash | body ids, parents and `body:` on a source load into the catalog | pass | `mix test --only isc:274` | literal |  | liveness |
+| ISC-275 | bash | validator refuses a malformed hierarchy | pass | `mix test --only isc:275` | derived: fail-loud |  | integrity |
+| ISC-276 | bash | body filter matches at any level | pass | `mix test --only isc:276` | literal |  | liveness |
+| ISC-277 | bash | filter lists bodies under parents, cited ones only | pass | `mix test --only isc:277` | literal |  | liveness |
+| ISC-278 | bash | a5, licence, jurisdiction inherited | pass | `mix test --only isc:278` | literal |  | liveness |
+| ISC-279 | bash | committed data: body on every source, one name per body | pass | `mix test --only isc:279` | literal |  | integrity |
+| ISC-280 | bash | legal badge with jurisdiction on term page and search | pass | `mix test --only isc:280` | literal |  | liveness |
+| ISC-281 | bash | validator refuses bad legal values | pass | `mix test --only isc:281` | derived: fail-loud |  | integrity |
+| ISC-282 | bash | legal filter | pass | `mix test --only isc:282` | literal |  | liveness |
+| ISC-283 | bash | no legal badge without the mark | pass | `mix test --only isc:283` | literal |  | integrity |
+| ISC-284 | bash | TR bibliography grouped by top-level body | pass | `mix test --only isc:284` | literal |  | liveness |
+| ISC-285 | bash | /bibliography shows the path and the legal tag | pass | `mix test --only isc:285` | literal |  | liveness |
+| ISC-286 | bash | /caits rows per top-level body add up | pass | `mix test --only isc:286` | literal |  | liveness |
+| ISC-287 | bash | how-to explains levels and the legal tag | pass | `mix test --only isc:287` | literal |  | liveness |
+| ISC-288 | bash | no sideways scroll on the changed pages | exit 0 | `bun scripts/probe-layout.ts /search /bibliography /terms/<slug with a legal source>` | literal |  | build |
 | ISC-181 | bash | header link says Contribute on every page | pass | `mix test --only isc:181` | literal |  | liveness |
 
 ## Status
 
+- issues 12 and 11 (F20, ISC-274..288): built 2026-12-08, committed locally, **not pushed**: the hierarchy's form, its top levels and which sources are marked legal are Duncan's to read first. ISC-274..287 pass (`mix test test/site/hierarchy_test.exs`, 15 tests); `mix precommit` 270 passed; `mix terms.validate` valid with all 123 sources placed. The new tests were written before the code but first run after it; four then failed on the tests' own expectations (URL parameter order, markup inside the tag, key order in the report) and were corrected. ISC-288: `bun scripts/probe-layout.ts /search /bibliography /terms/provider /howto/filters /caits` passes at 1440 and 390. Seen in a real browser by the builder, captures in the session scratchpad under `h12/`: `search-1440.png` (body filter set to ITU-T), `provider-390.png` (the legal tag), `bib-1440.png`, `caits-1440.png`; a gap inside the legal tag was found there and fixed. The report written to the scratchpad groups 108 cited sources under 16 headings. Existing tests changed with their criteria: ISC-146 (CAITS rows are top-level bodies), ISC-143 (the how-to names `bodies.yaml`), ISC-250 (the bodies that record a yes are now ids).
+- acceptance: pending 2026-12-08 (issues 12 and 11): no fresh-agent pass has run; only the builder has looked at the pages. Owed before the push, or waived by Duncan.
 - issue 13 live 2026-12-08: Duncan pushed `8a9cf24` himself; run 48181385344, test job green 22:54:59 to 22:56:06 UTC, deploy job green 22:56:08 to 22:57:55; Fly version 15, one machine, check passing. ISC-273 closed: `SITE=https://terms.sfractal.com bun scripts/probe-theme.ts` exits 0 with all five checks passing (light sets light, dark sets dark, the page colour changes, a reload keeps dark, system clears the stored choice); the same probe failed all five before the fix. The live `/theme-9299fc4123285c9cbc7240e3627326b1.js` answers 200 as `text/javascript`, and an unlisted fingerprinted name answers 404.
 - acceptance: pass 2026-12-08 (issue 13, against Duncan's words "clicking on them doesn't seem to do anything"): the builder's recorded run of the live click probe above in a real Chrome, and captures of the live `/about` after choosing light, viewed at both widths, in the session scratchpad under `accept10/`: `live-theme-light-1440.png`, `live-theme-light-390.png`. No fresh-agent pass was run for this fix. Seen in the 390 capture and left as it is: the three theme buttons are not shown in the header at phone width.
 - issue 13 (theme buttons, F19, ISC-271..273), the record before the push: fixed 2026-12-08 in commit `8d833c2`, not pushed at first: the session's permission layer refused the push, so the live site still has the bug and ISC-273 stays open. ISC-271 and ISC-272 pass (`mix test test/site/static_test.exs`, 3 tests; the two ISC-271 tests were seen failing first, one with 404 for the fingerprinted name); `mix precommit` 255 passed; `Review.ts` on `8d833c2` PASS, standard tier, one minor note left as it is (`scripts/probe-theme.ts` names the Interceptor tool by its path under the home folder, as `probe-layout.ts` does). `SITE=https://terms.sfractal.com bun scripts/probe-theme.ts` run before the fix fails all five checks (`data-theme` stays unset after each click), which is the bug as Duncan reported it. Owed after the push: that probe passing against the live site, then the acceptance record.
@@ -773,6 +810,8 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-08 23:25: Issues 12 and 11 built together on Duncan's word ("do #12 and #11 together"), as F20. Choices made by KVX, all open to his redirect, none pushed. (1) Form: a body has a dotted lower-case `id` (`itu.t.sg17`); the parent is the id without its last part; a source names its body by `body: <id>` and the free-text `publisher` is gone from this group's data. The older flat form (a body with a name and no id, a source with `publisher`) still loads, so a group without a hierarchy keeps working. (2) Top levels: each standards body and intergovernmental organization on its own (ITU, ISO, IEEE, IETF, W3C, OMG, OECD, UNESCO, United Nations, CAICT); each jurisdiction (European Union, United Kingdom, United States) with its laws and its public bodies under it (NIST and CNSS under United States, the FCA under United Kingdom, Louisiana and Virginia under United States); and three shared levels for sources with no body of their own: Academic, Industry and open-source projects, Dictionaries and reference works. (3) ITU: ITU, then ITU-T, then the group. A source sits at Study Group 17, FG-TIDA or FG-EAI only where its own citation names that group; every Recommendation sits at ITU-T, because which study group owns each has not been read from ITU's pages. (4) The legal-text tag is a mark on the source (`legal: true`), never inferred from the body, and the jurisdiction is recorded on the body and inherited. Marked: the seven enacted statutes and regulations (1 U.S.C. § 8, eIDAS, Regulation 260/2012, the AI Act, PSD2, the Louisiana Civil Code, the Code of Virginia). Not marked, for Duncan to decide: the ICCPR and the UDHR, the two UNCITRAL model laws, the OECD and UNESCO recommendations, and the UK FCA and OfDIA guidance. (5) `a5`, `licence` and `jurisdiction` are inherited from the nearest body above that records one. Side effect to know: nine sources that had no publisher now have a body, and those under ITU, ISO, IEEE, IETF and NIST (among them `b-IEEE-SMC`, `b-IEEE-USA`, `b-ISO 8373:2021`, `b-IETF RFC 3198`, the four FG-EAI documents) now show A.5 yes where they showed no. (6) The Technical Report's bibliography gets one heading per top-level body; the Technical Specification's stays flat. (7) CAITS counts at the top level, so its rows still add up. Licences: still none recorded. What was read on 2026-12-07 is ITU-T's rules for referencing and quoting other bodies (A.5, A.25, A.7) and its list of qualified bodies, which gave the A.5 flags; no body's licence terms have been read, and A.1's copyright text was not confirmed.
 
 - 2026-12-08 22:52: Issue 13 (theme buttons) fixed on Duncan's word ("fix theme bug #13"). Reproduced before the code was read: on the live site clicking dark then light left `data-theme` unset, and `/theme-<hash>.js` answered 404; locally the same clicks worked. Cause: in production `~p"/theme.js"` is written as its fingerprinted name, and `Plug.Static`'s `only:` list matches top-level names exactly, so the fingerprinted name was refused. Fixed for the class, not the one file: every top-level file in `static_paths` is also allowed under its `name-` prefix (`only_matching`), so a file added to that list later cannot fail the same way. Class sweep: the live home page names one top-level static file, `theme.js`; the favicon is under `/images/` and `robots.txt` is asked for by its plain name. The check that was missing is ISC-273, a click probe against the live domain: every earlier browser pass ran against a local site, where the plain name is used.
 

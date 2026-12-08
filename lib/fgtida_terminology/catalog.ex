@@ -76,9 +76,11 @@ defmodule FgtidaTerminology.Catalog do
       |> Enum.map(fn {_path, t} -> term(t, hidden) end)
       |> Enum.sort_by(&String.downcase(&1.term))
 
+    bodies = body_map(data.bodies)
+
     bib_list =
       data.bibliography
-      |> Enum.map(&bib_entry/1)
+      |> Enum.map(&bib_entry(&1, bodies))
       |> Enum.sort_by(&String.downcase(&1.key))
 
     by_entry_id =
@@ -124,7 +126,7 @@ defmodule FgtidaTerminology.Catalog do
       link_targets: targets,
       work_products: work_products,
       usage: usage,
-      bodies: body_map(data.bodies),
+      bodies: bodies,
       a5_list: a5_list(data.bodies),
       licences: Map.new(licence_list, &{&1.key, &1}),
       licence_list: licence_list
@@ -166,12 +168,18 @@ defmodule FgtidaTerminology.Catalog do
     }
   end
 
-  defp bib_entry(b) do
+  # A source names its body by `body: <id>`; the older free-text `publisher` is read as a
+  # body with no place in a hierarchy. `publisher` is the body's name as shown.
+  defp bib_entry(b, bodies) do
+    body = blank_nil(b["body"]) || blank_nil(b["publisher"])
+
     %{
       key: b["key"],
       anchor: anchor(b["key"]),
       citation: b["citation"] || "",
-      publisher: blank_nil(b["publisher"]),
+      body: body,
+      publisher: body && ((bodies[body] && bodies[body].name) || body),
+      legal?: b["legal"] == true,
       url: blank_nil(b["url"]),
       draft?: b["draft"] == true,
       missing?: b["missing"] == true
@@ -272,31 +280,126 @@ defmodule FgtidaTerminology.Catalog do
     |> Enum.sort_by(&String.downcase/1)
   end
 
-  @doc "Publishers recorded in the bibliography for sources the entries cite (the body filter)."
+  @doc """
+  The bodies the entries' sources sit at or below (the body filter), each parent before
+  its children, siblings in name order.
+  """
   def bodies(c) do
-    for(t <- c.terms, e <- t.entries, p = body_of(c, e), is_binary(p), do: p)
+    for(t <- c.terms, e <- t.entries, b = body_of(c, e), is_binary(b), id <- chain(c, b), do: id)
     |> Enum.uniq()
-    |> Enum.sort_by(&String.downcase/1)
+    |> Enum.sort_by(fn id -> c |> body_path(id) |> Enum.map(&String.downcase/1) end)
   end
 
-  @doc "The publisher of an entry's source as recorded; nil for a new term or an unrecorded publisher."
+  @doc "The body filter's choices: `{label, id}`, a child's label set in under its parent."
+  def body_options(c) do
+    for id <- bodies(c) do
+      depth = length(chain(c, id)) - 1
+      {String.duplicate("\u00A0\u00A0\u00A0", depth) <> body_name(c, id), id}
+    end
+  end
+
+  @doc "The body of an entry's source: its id; nil for a new term or a source with none recorded."
   def body_of(c, e) do
     case c.bib[e.origin] do
-      %{publisher: p} when is_binary(p) -> p
+      %{body: b} when is_binary(b) -> b
       _ -> nil
     end
   end
 
+  @doc "A body and the bodies above it, nearest first. A body not in bodies.yaml stands alone."
+  def chain(_c, nil), do: []
+
+  def chain(c, id) do
+    case c.bodies[id] do
+      %{parent: p} when is_binary(p) -> [id | chain(c, p)]
+      _ -> [id]
+    end
+  end
+
+  @doc "Whether a body is the given one or sits anywhere below it."
+  def under?(c, id, ancestor), do: ancestor in chain(c, id)
+
+  @doc "The top-level body above a body (or the body itself)."
+  def root(c, id), do: c |> chain(id) |> List.last()
+
+  def body_name(c, id), do: (c.bodies[id] && c.bodies[id].name) || id
+
+  @doc "A body's names from the top level down."
+  def body_path(c, id), do: c |> chain(id) |> Enum.reverse() |> Enum.map(&body_name(c, &1))
+
+  # The nearest value of a field at or above a body.
+  defp inherited(c, id, field) do
+    Enum.find_value(chain(c, id), fn b ->
+      case c.bodies[b] do
+        %{^field => v} when v != nil -> {:ok, v}
+        _ -> nil
+      end
+    end)
+    |> case do
+      {:ok, v} -> v
+      nil -> nil
+    end
+  end
+
+  @doc "The jurisdiction recorded at or above a body, or nil."
+  def jurisdiction(c, id), do: inherited(c, id, :jurisdiction)
+
+  @doc """
+  For an entry whose source is marked a legal text: `%{jurisdiction: text}`; nil otherwise.
+  Only the mark on the source counts. Nothing is inferred from the body.
+  """
+  def legal(c, e) do
+    case c.bib[e.origin] do
+      %{legal?: true} = b -> legal_of(c, b)
+      _ -> nil
+    end
+  end
+
+  @doc ~s(The tag as shown: "legal text: <jurisdiction>".)
+  def legal_label(%{jurisdiction: j}) when is_binary(j), do: "legal text: " <> j
+  def legal_label(_), do: "legal text"
+
+  @doc "The same for a bibliography entry."
+  def legal_of(c, %{legal?: true, body: body}), do: %{jurisdiction: jurisdiction(c, body)}
+  def legal_of(_c, _b), do: nil
+
   # ---------- bodies: ITU-T A.5 status and licence, set once per body
 
+  # Keyed by id. A body with no `id` (the older flat form) is keyed by its name and has no
+  # parent. `a5` is nil where the body records none, so the value above it applies.
   defp body_map(%{"bodies" => bs}) when is_list(bs) do
+    ids = for b <- bs, is_map(b), is_binary(b["id"]), into: MapSet.new(), do: b["id"]
+
     for b <- bs, is_map(b), is_binary(b["name"]), into: %{} do
-      {b["name"],
-       %{a5: b["a5"] == true, note: blank_nil(b["note"]), licence: blank_nil(b["licence"])}}
+      id = if is_binary(b["id"]), do: b["id"], else: b["name"]
+
+      {id,
+       %{
+         id: id,
+         name: b["name"],
+         parent: is_binary(b["id"]) && parent_id(b["id"], ids),
+         a5: if(is_boolean(b["a5"]), do: b["a5"]),
+         note: blank_nil(b["note"]),
+         licence: blank_nil(b["licence"]),
+         jurisdiction: blank_nil(b["jurisdiction"])
+       }}
     end
   end
 
   defp body_map(_), do: %{}
+
+  @doc "The id above a dotted id, or nil for a top-level one."
+  def parent_of(id) when is_binary(id) do
+    case id |> String.split(".") |> Enum.drop(-1) do
+      [] -> nil
+      parts -> Enum.join(parts, ".")
+    end
+  end
+
+  defp parent_id(id, ids) do
+    p = parent_of(id)
+    if p && MapSet.member?(ids, p), do: p, else: nil
+  end
 
   defp a5_list(%{"a5_list" => %{"url" => url, "read" => read}}) when is_binary(url),
     do: %{url: url, read: to_string(read)}
@@ -311,14 +414,14 @@ defmodule FgtidaTerminology.Catalog do
   def a5(c, e) do
     case c.bib[e.origin] do
       nil -> nil
-      %{publisher: p} -> match?(%{a5: true}, c.bodies[p])
+      %{body: b} -> inherited(c, b, :a5) == true
     end
   end
 
   @doc "The licence recorded for the body of an entry's source, or nil."
   def licence_of(c, e) do
-    with %{publisher: p} when is_binary(p) <- c.bib[e.origin],
-         %{licence: key} when is_binary(key) <- c.bodies[p] do
+    with %{body: b} when is_binary(b) <- c.bib[e.origin],
+         key when is_binary(key) <- inherited(c, b, :licence) do
       c.licences[key]
     else
       _ -> nil

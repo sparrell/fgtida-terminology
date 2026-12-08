@@ -52,7 +52,7 @@
             id={"body-" <> FgtidaTerminology.Terms.Store.slugify(b.body)}
           >
             <td>
-              <a href={"/search?" <> URI.encode_query(%{"body" => b.body})} class="link">{b.body}</a>
+              <a href={"/search?" <> URI.encode_query(%{"body" => b.body})} class="link">{b.name}</a>
             </td>
             <td class="count text-right">{b.count}</td>
           </tr>
