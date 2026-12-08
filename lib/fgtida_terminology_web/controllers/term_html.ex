@@ -43,8 +43,8 @@ defmodule FgtidaTerminologyWeb.TermHTML do
     <Layouts.app flash={@flash}>
       <h1 class="text-3xl font-bold">Licences</h1>
       <p class="text-sm opacity-70">
-        The licence each source body gives its text, where one has been recorded. A candidate
-        definition shows the licence of its source's body.
+        The licence each source body gives its text. Once a body's licence is recorded here,
+        every candidate definition from that body shows it.
       </p>
       <p :if={@catalog.licence_list == []} class="opacity-70">No licence is recorded yet.</p>
       <ol class="space-y-3">
