@@ -27,7 +27,7 @@ defmodule FgtidaTerminologyWeb.PrivacyTest do
     assert who =~ "sFractal Consulting"
     assert who =~ "working prototype"
     assert who =~ "FG-TIDA WG0"
-    assert who =~ "takes the site over"
+    assert who =~ "This note will be updated when FG-TIDA takes the site over"
   end
 
   @tag isc: 261

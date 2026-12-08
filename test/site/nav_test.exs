@@ -33,13 +33,18 @@ defmodule FgtidaTerminologyWeb.NavTest do
   end
 
   @tag isc: 182
-  test "ISC-182 no page calls the site read-only; the footer says WG0 decides", %{conn: conn} do
+  test "ISC-182 no page calls the site read-only or says who decides use; the footer carries the site's line",
+       %{conn: conn} do
     for path <- @pages do
       html = conn |> get(path) |> html_response(200)
       refute html =~ ~r/read-only/i, path
       f = doc(conn, path) |> LazyHTML.query("footer") |> LazyHTML.text()
-      assert f =~ "WG0 decides", path
-      refute f =~ "the FG decides", path
+
+      assert String.trim(f) =~
+               ~r/\AThe terminology of trust and identity for humans and agentic AI/,
+             path
+
+      refute html =~ ~r/(WG0|the FG) decides which/, path
     end
   end
 end

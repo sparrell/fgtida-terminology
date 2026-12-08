@@ -76,7 +76,7 @@ defmodule FgtidaTerminologyWeb.Layouts do
 
     <footer class="tida-footer px-4 py-6 sm:px-6 lg:px-8 text-xs">
       <div class={["mx-auto", if(@wide, do: "max-w-6xl", else: "max-w-4xl")]}>
-        Candidate definitions, kept in git; WG0 decides which ones FG-TIDA uses.
+        The terminology of trust and identity for humans and agentic AI
         · <a href="/about" class="link">About</a>
         · <a href="/privacy" class="link">Privacy</a>
         · <a id="site-version" href="/howto/versioning" class="link">v{site_version()}</a>
