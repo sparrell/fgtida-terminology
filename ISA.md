@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 267/270
+progress: 270/273
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-08T21:58:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -315,8 +315,8 @@ Reach: http://127.0.0.1:4000/privacy → heading "Privacy note" ; /signin → li
 Why: A reader who picks light or dark gets it, on the live site as on a local one, and a static file the pages name can never again be served locally and refused in production.
 Reach: https://terms.sfractal.com → header buttons system, light, dark
 
-- [ ] ISC-271: A top-level static file listed in `static_paths` is served under its fingerprinted production name as well as its plain name: `/theme-<hash>.js` answers 200 as JavaScript when that file exists.
-- [ ] ISC-272: Anti: a top-level path that is not a listed file or a fingerprinted name of one is still refused with 404.
+- [x] ISC-271: A top-level static file listed in `static_paths` is served under its fingerprinted production name as well as its plain name: `/theme-<hash>.js` answers 200 as JavaScript when that file exists.
+- [x] ISC-272: Anti: a top-level path that is not a listed file or a fingerprinted name of one is still refused with 404.
 - [ ] ISC-273: On the live site, clicking the dark button turns the page dark, a reload keeps it dark, and clicking the system button clears the choice.
 
 ### F11 · CAITS page (phase 4; plan F6)
@@ -444,7 +444,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-238: `docs/deploy.md` says a deploy runs two machines for a short time.
 - [x] ISC-239: `docs/deploy.md` says a sign-in code sent just before the switch has to be asked for again.
 - [x] ISC-240: Threat model E3 names the two-machine overlap during a deploy as accepted, with the reason.
-- [ ] ISC-241: On the live site a deploy fails no request: `scripts/deploy-gap.ts`, asking for `/about` twice a second through a whole deploy, gets 200 every time.
+- [x] ISC-241: On the live site a deploy fails no request: `scripts/deploy-gap.ts`, asking for `/about` twice a second through a whole deploy, gets 200 every time.
 - [x] ISC-242: After a blue-green deploy `fly status` shows one machine.
 
 ## Test Strategy
@@ -719,6 +719,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
+- issue 13 (theme buttons, F19, ISC-271..273): fixed 2026-12-08 in commit `8d833c2`, **not pushed**: the session's permission layer refused the push, so the live site still has the bug and ISC-273 stays open. ISC-271 and ISC-272 pass (`mix test test/site/static_test.exs`, 3 tests; the two ISC-271 tests were seen failing first, one with 404 for the fingerprinted name); `mix precommit` 255 passed; `Review.ts` on `8d833c2` PASS, standard tier, one minor note left as it is (`scripts/probe-theme.ts` names the Interceptor tool by its path under the home folder, as `probe-layout.ts` does). `SITE=https://terms.sfractal.com bun scripts/probe-theme.ts` run before the fix fails all five checks (`data-theme` stays unset after each click), which is the bug as Duncan reported it. Owed after the push: that probe passing against the live site, then the acceptance record.
+- ISC-241 closed 2026-12-08: `bun scripts/deploy-gap.ts terms.sfractal.com 540`, started at 22:43:50 UTC before the push of `9423097` and run through the whole of deploy run 48179486608, made 1079 requests for `/about` with 0 failed and a longest gap of 0.0 s. Issue 4's "measure that the HTTP gap is gone" box is met.
 - issue 10 live 2026-12-08 on Duncan's word ("1 yes", after reading the note on the local site and the acceptance pass): the push of `9423097` started run 48179486608; test job green 22:43:56 to 22:45:13 UTC, deploy job green 22:45:16 to 22:46:34; Fly version 14, one machine, check passing. Live: `/privacy`, `/signin`, `/` and `/about` answer 200; `SITE=https://terms.sfractal.com bun scripts/probe-layout.ts /privacy /signin /` passes at 1440 and 390; the footer and the "will be updated" sentence read off the live pages; captures `accept10/live-privacy-390.png` and `accept10/live-signin-1440.png` viewed. Issue 10's first two boxes ticked; the contact boxes and the handover box stay open. Found the same day and filed as issue 13: the theme buttons do nothing on the live site, because the fingerprinted `theme-<hash>.js` is not on the server's static list.
 - issue 10 (privacy note, F18, ISC-260..270): built 2026-12-08, committed locally, not pushed until Duncan had read the wording (pushed the same day, see the line above). `mix test test/site/privacy_test.exs`: 9 tests, all seen failing before the page existed and passing after. `mix precommit`: 252 tests pass. `bun scripts/probe-layout.ts /privacy /signin /`: pass at 1440 and 390 (ISC-269). Captures viewed by the builder, in the session scratchpad under `privacy/`: `privacy_1440.png`, `privacy_390.png`, `signin_1440.png`, `signin_390.png`. ISC-270 stays open until handover (issue 2). `PRIVACY_CONTACT` is not set on Fly, so the live page will name the maintainer on GitHub until Duncan gives an address. The version stays 0.14.2 (a bump still waits on `sbom`). Commit `02e2829`; independent code review on that commit (`Review.ts`, high tier, 10 files): pass, no defects found. Evidence per criterion: ISC-260..268 by `mix test --only isc:<n>` in `test/site/privacy_test.exs`, ISC-269 by the layout probe, ISC-270 open by design.
 - acceptance: pass 2026-12-08 (issue 10 and the three wording changes, against the issue text, Duncan's words and https://terms.sfractal.com; fresh Sol in audit mode, VerifyViewport at 1440 and 390; captures in the session scratchpad under `accept10/`: `privacy-1440.png`, `privacy-390.png`, `signin-1440.png`, `signin-390.png`, `home-1440.png`, `home-390.png`). No clipping, overlap or sideways scroll; the footer, the "will be updated" sentence and the home page sentence read as Duncan asked; "WG0 decides" is on none of the pages. Its shots covered only the top screen of `/privacy`, so the builder took and viewed whole-page captures at both widths (`privacy-full-1440.png`, `privacy-full-390.png`): the callout, the services list and the contact line render cleanly. Its two notes, both left as they are: the contact line names the maintainer and carries no address (Duncan: "leave tbd for now", issue 10 keeps the open box), and the home page still says "run by a WG0 participant" (ISC-222, not the claim he removed).
