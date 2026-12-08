@@ -39,6 +39,7 @@ defmodule FgtidaTerminologyWeb.Endpoint do
     from: :fgtida_terminology,
     gzip: not code_reloading?,
     only: FgtidaTerminologyWeb.static_paths(),
+    only_matching: FgtidaTerminologyWeb.static_fingerprint_prefixes(),
     raise_on_missing_only: code_reloading?
 
   # Code reloading can be explicitly enabled under the

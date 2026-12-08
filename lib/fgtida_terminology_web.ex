@@ -19,6 +19,18 @@ defmodule FgtidaTerminologyWeb do
 
   def static_paths, do: ~w(assets bom fonts images favicon.ico robots.txt theme.js)
 
+  @doc """
+  The start of the fingerprinted name of each top-level file in `static_paths/0`.
+
+  In production `~p"/theme.js"` is written as `/theme-<hash>.js`. `Plug.Static` matches
+  its `only:` list against the whole top-level name, so that name was refused and the theme
+  buttons did nothing on the live site (issue 13, ISC-271). Folders need no entry here: a
+  file inside a listed folder is matched by the folder's name.
+  """
+  def static_fingerprint_prefixes do
+    for p <- static_paths(), String.contains?(p, "."), do: Path.rootname(p) <> "-"
+  end
+
   def router do
     quote do
       use Phoenix.Router, helpers: false

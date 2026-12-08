@@ -311,6 +311,14 @@ Reach: http://127.0.0.1:4000/privacy → heading "Privacy note" ; /signin → li
 - [x] ISC-269: At 1440 and 390 px `/privacy` has no sideways scroll and the header title is not clipped.
 - [ ] ISC-270: Open until the site moves to FG-TIDA: the operator named on `/privacy` changes from Duncan to FG-TIDA, tracked with ISC-180 in GitHub issue 2.
 
+### F19 · Theme buttons work on the live site (issue 13)
+Why: A reader who picks light or dark gets it, on the live site as on a local one, and a static file the pages name can never again be served locally and refused in production.
+Reach: https://terms.sfractal.com → header buttons system, light, dark
+
+- [ ] ISC-271: A top-level static file listed in `static_paths` is served under its fingerprinted production name as well as its plain name: `/theme-<hash>.js` answers 200 as JavaScript when that file exists.
+- [ ] ISC-272: Anti: a top-level path that is not a listed file or a fingerprinted name of one is still refused with 404.
+- [ ] ISC-273: On the live site, clicking the dark button turns the page dark, a reload keeps it dark, and clicking the system button clears the choice.
+
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
 Reach: http://127.0.0.1:4000/caits → heading "CAITS: the Collaboration on AI Trust Standards"
@@ -704,6 +712,9 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-268 | bash | footer and sign-in link the privacy note | pass | `mix test --only isc:268` | literal |  | liveness |
 | ISC-269 | bash | privacy fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /privacy` | literal |  | liveness |
 | ISC-270 | bash | handover issue open | open | `gh issue view 2 --repo sparrell/fgtida-terminology` | literal |  | liveness |
+| ISC-271 | bash | fingerprinted top-level static file is served | pass | `mix test --only isc:271` | literal |  | liveness |
+| ISC-272 | bash | unlisted top-level path still refused | pass | `mix test --only isc:272` | literal |  | integrity |
+| ISC-273 | bash | theme buttons change and keep the theme on the live site | exit 0 | `SITE=https://terms.sfractal.com bun scripts/probe-theme.ts` | literal |  | build |
 | ISC-181 | bash | header link says Contribute on every page | pass | `mix test --only isc:181` | literal |  | liveness |
 
 ## Status
@@ -758,6 +769,8 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-08 22:52: Issue 13 (theme buttons) fixed on Duncan's word ("fix theme bug #13"). Reproduced before the code was read: on the live site clicking dark then light left `data-theme` unset, and `/theme-<hash>.js` answered 404; locally the same clicks worked. Cause: in production `~p"/theme.js"` is written as its fingerprinted name, and `Plug.Static`'s `only:` list matches top-level names exactly, so the fingerprinted name was refused. Fixed for the class, not the one file: every top-level file in `static_paths` is also allowed under its `name-` prefix (`only_matching`), so a file added to that list later cannot fail the same way. Class sweep: the live home page names one top-level static file, `theme.js`; the favicon is under `/images/` and `robots.txt` is asked for by its plain name. The check that was missing is ISC-273, a click probe against the live domain: every earlier browser pass ran against a local site, where the plain name is used.
 
 - 2026-12-08 22:30: Duncan: the privacy contact address stays undecided for now. First find out how ITU as a whole and FG-TIDA handle privacy questions and removal requests; he would rather do the same, or use the same contact. Added as a task on GitHub issue 10. Until then `PRIVACY_CONTACT` stays unset and the page names the maintainer on GitHub (ISC-267 unchanged).
 
