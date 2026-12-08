@@ -287,7 +287,14 @@ defmodule FgtidaTerminology.Catalog do
   def bodies(c) do
     for(t <- c.terms, e <- t.entries, b = body_of(c, e), is_binary(b), id <- chain(c, b), do: id)
     |> Enum.uniq()
-    |> Enum.sort_by(fn id -> c |> body_path(id) |> Enum.map(&String.downcase/1) end)
+    |> Enum.sort_by(fn id -> c |> body_path(id) |> Enum.map(&sort_key/1) end)
+  end
+
+  # Name order with a number counted as a number: "Study Group 2" before "Study Group 11".
+  defp sort_key(name) do
+    name
+    |> String.downcase()
+    |> then(&Regex.replace(~r/\d+/, &1, fn n -> String.pad_leading(n, 8, "0") end))
   end
 
   @doc "The body filter's choices: `{label, id}`, a child's label set in under its parent."

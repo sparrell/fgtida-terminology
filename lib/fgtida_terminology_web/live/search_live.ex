@@ -89,7 +89,7 @@ defmodule FgtidaTerminologyWeb.SearchLive do
           />
           <.filter
             name="body"
-            label="Standards body"
+            label="Issuing body"
             value={@spec["body"]}
             options={[{"Any body", ""}] ++ Catalog.body_options(@catalog)}
           />

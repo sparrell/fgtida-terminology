@@ -20,14 +20,28 @@ a5_list:
   read: "2026-12-07"
 bodies:
 # ---------- ITU
+# A Recommendation sits under the study group ITU-T's own lookup names as responsible for
+# its maintenance (https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=<number>, read
+# 2026-12-08). That is the group that holds it now, which may differ from the group that
+# first approved it. A draft sits under the group its citation names.
 - id: itu
   name: ITU
   a5: true
   note: ITU's own text; no A.5 step is needed.
 - id: itu.t
   name: ITU-T
+- id: itu.t.sg2
+  name: Study Group 2
+- id: itu.t.sg11
+  name: Study Group 11
+- id: itu.t.sg13
+  name: Study Group 13
 - id: itu.t.sg17
   name: Study Group 17
+- id: itu.t.sg20
+  name: Study Group 20
+- id: itu.t.sg21
+  name: Study Group 21
 - id: itu.t.fg-tida
   name: FG-TIDA
 - id: itu.t.fg-eai

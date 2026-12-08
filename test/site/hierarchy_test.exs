@@ -281,6 +281,19 @@ defmodule FgtidaTerminologyWeb.HierarchyTest do
     assert values == [""] ++ Catalog.bodies(c)
   end
 
+  @tag isc: 277
+  test "ISC-277 siblings are in name order with numbers counted as numbers", %{conn: conn} do
+    c = Catalog.build(Path.expand("data/fgtida"))
+    sgs = Enum.filter(Catalog.bodies(c), &String.starts_with?(&1, "itu.t.sg"))
+    nums = Enum.map(sgs, &(&1 |> String.replace_prefix("itu.t.sg", "") |> String.to_integer()))
+    assert length(nums) > 2
+    assert nums == Enum.sort(nums)
+
+    d = doc(conn, ~p"/search")
+    assert text(d, "label[for='filter-body'], #search-form") =~ "Issuing body"
+    refute text(d, "#search-form") =~ "Standards body"
+  end
+
   @tag isc: 278
   test "ISC-278 a5, licence and jurisdiction come from the nearest body that records one" do
     c = Catalog.build(fixture())
