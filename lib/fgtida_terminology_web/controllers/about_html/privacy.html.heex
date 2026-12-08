@@ -1,0 +1,99 @@
+<Layouts.app flash={@flash}>
+  <article id="privacy" class="space-y-6">
+    <h1 class="text-2xl font-bold">Privacy note</h1>
+
+    <section id="who" class="space-y-2">
+      <p>
+        This site is a working prototype, run by Duncan Sparrell (sFractal Consulting) for
+        FG-TIDA WG0. This note is updated when FG-TIDA takes the site over.
+      </p>
+    </section>
+
+    <section id="reading" class="space-y-2">
+      <h2 class="text-lg font-semibold">Reading the site</h2>
+      <p>
+        Reading needs no sign-in, and the site asks a reader for nothing. Three things still
+        happen:
+      </p>
+      <ul class="list-disc space-y-1 pl-6">
+        <li>
+          Your browser is given one cookie, which the site's forms need to work safely. It
+          holds no name or address and lasts 12 hours.
+        </li>
+        <li>
+          Each request is written to a log with its IP address, the time and the page asked
+          for. The hosting provider keeps the log for a short time.
+        </li>
+        <li>
+          If you pick a light or dark theme, that choice is kept in your own browser and is
+          not sent to the site.
+        </li>
+      </ul>
+      <p>There are no analytics, and nothing is loaded from another site.</p>
+    </section>
+
+    <section id="signing-in" class="space-y-2">
+      <h2 class="text-lg font-semibold">Signing in to contribute</h2>
+      <p>
+        People who may propose or review definitions are on a list kept by hand. For each
+        person it holds a name, an email address, an organization and a role.
+      </p>
+      <p>
+        When you sign in, a one-time code is sent to your email address through the mail
+        provider. While you are signed in, your cookie carries your email address in encrypted
+        form, for up to 12 hours. Sign-in events are logged with your name, the time and your
+        IP address.
+      </p>
+      <p>
+        This is used to control who can propose changes, and to record who contributed each
+        definition. It is used for nothing else.
+      </p>
+    </section>
+
+    <section id="public" class="space-y-2">
+      <h2 class="text-lg font-semibold">What is public</h2>
+      <p>
+        Your name and organization are attached to each definition you contribute. They are
+        shown on the site, in the pull request that carries the contribution, and in the public
+        git history, together with the text you contributed and its date.
+      </p>
+      <p>
+        Your email address is never displayed and is not in the repository. The site does not
+        ask for or record a GitHub account. If you contribute through GitHub yourself, your
+        GitHub account is visible there, as with any public repository.
+      </p>
+    </section>
+
+    <section id="cannot-undo" class="space-y-2 border-l-4 border-warning pl-4">
+      <h2 class="text-lg font-semibold">What cannot be undone</h2>
+      <p>
+        The record is kept in a git repository, so a contribution stays in its history. We can
+        correct or anonymise your name in the current record on request, but past versions of
+        a public repository cannot be fully erased. Please weigh this before you contribute.
+      </p>
+    </section>
+
+    <section id="services" class="space-y-2">
+      <h2 class="text-lg font-semibold">Who else handles the data</h2>
+      <ul class="list-disc space-y-1 pl-6">
+        <li>Fly.io hosts the site and keeps its logs, in the United States.</li>
+        <li>Postmark sends the sign-in code to your email address.</li>
+        <li>GitHub holds the public repository and its pull requests.</li>
+      </ul>
+      <p>The data is not shared with anyone else.</p>
+    </section>
+
+    <section id="contact" class="space-y-2">
+      <h2 class="text-lg font-semibold">Questions, corrections and removal</h2>
+      <p :if={@contact}>
+        Write to <a href={"mailto:" <> @contact} class="link">{@contact}</a>
+        to ask a question, to have your details corrected, or to be taken off the list.
+      </p>
+      <p :if={!@contact}>
+        Ask the maintainer, <a href="https://github.com/sparrell" class="link">@sparrell</a>
+        on GitHub, to answer a question, to have your details corrected, or to be taken off
+        the list.
+      </p>
+    </section>
+  </article>
+</Layouts.app>

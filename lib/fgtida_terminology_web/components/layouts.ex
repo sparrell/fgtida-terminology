@@ -78,6 +78,7 @@ defmodule FgtidaTerminologyWeb.Layouts do
       <div class={["mx-auto", if(@wide, do: "max-w-6xl", else: "max-w-4xl")]}>
         Candidate definitions, kept in git; WG0 decides which ones FG-TIDA uses.
         · <a href="/about" class="link">About</a>
+        · <a href="/privacy" class="link">Privacy</a>
         · <a id="site-version" href="/howto/versioning" class="link">v{site_version()}</a>
       </div>
     </footer>

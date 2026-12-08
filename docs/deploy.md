@@ -38,6 +38,7 @@ one leaking does not expose the others (V13.3.2).
 | `SMTP_PASSWORD` | secret | Its password (for Postmark, the same token). |
 | `MAIL_FROM` | secret | The sender address on sign-in mail. Must be a verified sender at the mail service. |
 | `FGTIDA_EDITORS_YAML` | secret | The editor list, as YAML (name, email, organization, role per editor). Kept as a secret so no address is in the image or the repository. A malformed list stops the app from starting. |
+| `PRIVACY_CONTACT` | secret | The address shown on the privacy note (`/privacy`) for questions, corrections and removal. Kept out of the repository; without it the page names the maintainer on GitHub. |
 | `GITHUB_APP_ID` | secret | The number of the site's GitHub App (step 6). Set together with the key. |
 | `GITHUB_APP_PRIVATE_KEY` | secret | The app's private key: PEM text, or one line of base64 of it. Used only to sign the short-lived request for a token limited to this repository. |
 | `DNS_CLUSTER_QUERY` | not set | For clustering several machines. This site runs one, so it stays unset. |

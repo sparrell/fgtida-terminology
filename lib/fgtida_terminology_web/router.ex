@@ -30,6 +30,7 @@ defmodule FgtidaTerminologyWeb.Router do
     get "/about", AboutController, :show
     get "/about/cits", AboutController, :cits
     get "/caits", AboutController, :caits
+    get "/privacy", AboutController, :privacy
     get "/signin", SigninController, :new
     post "/signin", SigninController, :request
     post "/signin/code", SigninController, :verify

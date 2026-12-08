@@ -57,6 +57,11 @@ if config_env() == :prod do
   end
 end
 
+# The address on the privacy note (ISC-267). Unset, the page names the maintainer instead.
+if contact = System.get_env("PRIVACY_CONTACT") do
+  config :fgtida_terminology, :privacy_contact, contact
+end
+
 if System.get_env("PHX_SERVER") do
   config :fgtida_terminology, FgtidaTerminologyWeb.Endpoint, server: true
 end

@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 202/204
+progress: 267/270
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-06T03:00:00Z
+updated: 2026-12-08T21:58:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -294,6 +294,22 @@ Reach: http://127.0.0.1:4000/terms/trust → line "Used in" or "Unused" ; /searc
 - [x] ISC-254: `/search` narrows results by an "In use" filter carried in the URL as `use=used` or `use=unused`.
 - [x] ISC-255: `mix terms.validate` fails on a `superseded_by` whose own entry does not have the status `superseded`, or whose id is not another entry of the same term.
 - [x] ISC-256: The card of an entry with `superseded_by` links to the replacing entry under the words "Superseded by".
+
+### F18 · Privacy note (issue 10)
+Why: Before sign-in opens to WG0, a person can read what the site holds about them, what becomes public, and what cannot be undone, and the note says only what the site really does.
+Reach: http://127.0.0.1:4000/privacy → heading "Privacy note" ; /signin → link "privacy note" ; any page → footer link "Privacy"
+
+- [x] ISC-260: `/privacy` is headed "Privacy note" and says who runs the site: Duncan Sparrell (sFractal Consulting), as a working prototype for FG-TIDA WG0, and that the note is updated when FG-TIDA takes the site over.
+- [x] ISC-261: `/privacy` says what a reader meets without signing in: no sign-in is needed; one session cookie, which the forms need, lasting 12 hours; a log line for each request with the IP address, kept by the hosting provider for a short time; the colour theme kept in the browser; no analytics and nothing loaded from another site.
+- [x] ISC-262: `/privacy` says what is held about an editor (name, email address, organization and role, on a list kept by hand) and what signing in does: the code is mailed through the mail provider, the session cookie carries the email address in encrypted form, and sign-in events are logged by name.
+- [x] ISC-263: `/privacy` says what is public: the name and organization attached to each contribution, on the site, in its pull request and in the public git history; and that the email address is never displayed and is not in the repository.
+- [x] ISC-264: `/privacy` says, before anyone contributes, what cannot be undone: a name can be corrected or anonymised in the current record on request, and past versions of a public repository cannot be fully erased.
+- [x] ISC-265: `/privacy` names the outside services that process the data: Fly.io (hosting, in the United States), Postmark (the sign-in mail) and GitHub (pull requests and the public repository).
+- [x] ISC-266: Anti: `/privacy` does not say the site collects a GitHub account, and does not say names appear in the generated reports; neither is true as built (checked against the code, 2026-12-08).
+- [x] ISC-267: The contact line on `/privacy` shows the address in the `PRIVACY_CONTACT` environment variable as a mail link when it is set; when it is not set, it names the maintainer on GitHub. Anti: no contact address is in any tracked file (ISC-8 holds).
+- [x] ISC-268: The footer of every page links `/privacy` under the word "Privacy", and `/signin` links it in its opening text.
+- [x] ISC-269: At 1440 and 390 px `/privacy` has no sideways scroll and the header title is not clipped.
+- [ ] ISC-270: Open until the site moves to FG-TIDA: the operator named on `/privacy` changes from Duncan to FG-TIDA, tracked with ISC-180 in GitHub issue 2.
 
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
@@ -677,9 +693,23 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-257 | bash | unlisted or missing publisher shows A.5 no | pass | `mix test --only isc:257` | literal |  | integrity |
 | ISC-258 | bash | licence on the card, linked; none when unrecorded | pass | `mix test --only isc:258` | literal |  | liveness |
 | ISC-259 | bash | home card and how-to link say Contribute | pass | `mix test --only isc:259` | literal |  | liveness |
+| ISC-260 | bash | privacy page heading and operator | pass | `mix test --only isc:260` | literal |  | liveness |
+| ISC-261 | bash | privacy page says what a reader meets | pass | `mix test --only isc:261` | literal |  | liveness |
+| ISC-262 | bash | privacy page says what is held about an editor | pass | `mix test --only isc:262` | literal |  | liveness |
+| ISC-263 | bash | privacy page says what is public | pass | `mix test --only isc:263` | literal |  | liveness |
+| ISC-264 | bash | privacy page says what cannot be undone | pass | `mix test --only isc:264` | literal |  | liveness |
+| ISC-265 | bash | privacy page names the outside services | pass | `mix test --only isc:265` | literal |  | liveness |
+| ISC-266 | bash | no GitHub-account or reports claim | pass | `mix test --only isc:266` | literal |  | integrity |
+| ISC-267 | bash | contact from PRIVACY_CONTACT, fallback without it | pass | `mix test --only isc:267` | literal |  | liveness |
+| ISC-268 | bash | footer and sign-in link the privacy note | pass | `mix test --only isc:268` | literal |  | liveness |
+| ISC-269 | bash | privacy fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /privacy` | literal |  | liveness |
+| ISC-270 | bash | handover issue open | open | `gh issue view 2 --repo sparrell/fgtida-terminology` | literal |  | liveness |
 | ISC-181 | bash | header link says Contribute on every page | pass | `mix test --only isc:181` | literal |  | liveness |
 
 ## Status
+
+- issue 10 (privacy note, F18, ISC-260..270): built 2026-12-08, committed locally, **not pushed**: a push to `main` deploys and publishes the note under Duncan's name, and that waits for his reading of the wording. `mix test test/site/privacy_test.exs`: 9 tests, all seen failing before the page existed and passing after. `mix precommit`: 252 tests pass. `bun scripts/probe-layout.ts /privacy /signin /`: pass at 1440 and 390 (ISC-269). Captures viewed by the builder, in the session scratchpad under `privacy/`: `privacy_1440.png`, `privacy_390.png`, `signin_1440.png`, `signin_390.png`. ISC-270 stays open until handover (issue 2). `PRIVACY_CONTACT` is not set on Fly, so the live page will name the maintainer on GitHub until Duncan gives an address. The version stays 0.14.2 (a bump still waits on `sbom`).
+- acceptance: pending 2026-12-08 (issue 10): no fresh-agent pass has run; only the builder has looked at the page. Owed before the push, or waived by Duncan.
 
 - acceptance: pass 2026-12-07 (issues 6 and 7 against the issue texts and https://terms.sfractal.com; fresh Sol in audit mode, VerifyViewport at 1440 and 390 px; captures in the session scratchpad under `accept/`: `p3_1440.png`, `p3_390.png`, `p4_1440.png`, `p5_1440.png`, `p6_1440.png`, `p6_390.png`, `p7_1440.png`, `p8_1440.png`, `p8_390.png`, `p9_1440.png`, `p9_390.png`). No overlap, clipping or sideways scroll; no long Contribute label on any link; used, unused and the A.5 flag read as plain labels. One wording fault fixed before the deploy: the `/licences` intro said a definition shows its licence while none is recorded. Raised, not built: a note beside "unused" saying how many work products were read (one today, so 209 of 235 terms read unused).
 - issues 6 and 7 (A.5 status and licence of a source, ISC-243..251, 257, 258; used and unused terms and a replaced definition, ISC-252..256; the shorter Contribute label, ISC-181, 259): built 2026-12-07, committed locally, **not pushed**: a push to `main` deploys, and that waits for Duncan. `mix test test/site/a5_usage_test.exs test/site/nav_test.exs test/site/home_test.exs`: 30 tests, 18 of them seen failing before the code and all passing after. `mix precommit`: exit 0, 243 tests pass. `mix terms.validate`: valid. ISC-144 re-checked with eight filters: VerifyViewport at 1440 and 390 px on `/search`, `/terms/trust`, `/terms/authority`, `/licences`, `/howto/filters` and a filtered search reports no sideways scroll, eight filter selects, the header title unclipped; screenshots of `/search` at both widths and `/terms/authority` at 390 px were read. Not built, left open on the issues: the A.5 flag and licence in the TR and README, any licence entry (none has been researched), the licence of the data as a whole, a record of a contributor withdrawing an entry. Acceptance ran before the deploy (below). Code review of `419f389` (Review.ts, pass, standard tier, one minor finding adopted: ISC-122 still named the long Contribute label on the home page card).
@@ -727,6 +757,8 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-08 21:50: Issue 10 (privacy note) started on Duncan's word ("do privacy note #10"). The proposer's wording was checked against the code first, as the issue's first box asks, and three of its claims are not true as built, so the note says what the site does: (1) no GitHub account is collected (the editor list holds name, email, organization and role; pull requests are opened by the site's GitHub App); (2) reading is not free of personal data: every visitor gets the session cookie the forms need, and every request is logged with its IP address; (3) names are not in the generated reports (`lib/fgtida_terminology/report*` never reads an attribution). Added, because a reader abroad would want it: the outside services and that hosting is in the United States. Choices made by KVX, open to his redirect: the page is `/privacy`; the contact address comes from `PRIVACY_CONTACT` at run time, because ISC-8 keeps email addresses out of tracked files and FG-TIDA can change it at handover without a code change; with none set the page names the maintainer on GitHub. The note names Duncan as operator, where the home page says only "a WG0 participant" (ISC-222): a privacy note has to say who holds the data. It makes no legal claim (no GDPR wording); it has had no legal review.
 
 - 2026-12-07 23:50: Issues 6 and 7 built on Duncan's word ("build the flags fields etc (and don't forget contribute fix)"). Choices made by KVX, open to his redirect. (1) Bodies live in their own file, `bodies.yaml`, keyed by the publisher name the bibliography already uses, so the A.5 flag and the licence are set once per body and inherited by every document; the bibliography hierarchy (a later issue) can take this file over. (2) The flag is yes or no (Duncan: no special category for ISO and IEC, and "not qualified" and "not listed" lead to the same route). ITU-T and FG-TIDA are recorded as yes with a note: they are ITU's own text and need no A.5 step. (3) No licence is recorded yet: nobody has read each body's terms, so `licences.yaml` is not created and no card shows a licence. The fields, the check and the page are built. The licence of the data as a whole is Duncan's to choose. (4) Use is shown per term, not per definition: the scan finds a term's words in a work product and cannot tell which candidate definition the authors meant. Duncan, 2026-12-07: no work product is at an approved draft yet, so nothing is settled as used; what the site shows is what the scan of the listed work products found. (5) `superseded` was already an off-ladder status; issue 7 adds only the link to the replacing entry. Not built: the A.5 flag and licence in the TR and the README, and a record of a contributor's withdrawal.
 - 2026-12-07 17:25: Issue 4 (blue-green deploys) started on Duncan's word ("implement blue green issue 4"). Choice made by KVX, open to his redirect: the short two-machine overlap is accepted against E3. Fly sends traffic to the old machine until the new one is healthy and then to the new one, so the two never share traffic for long; the worst case is a sign-in code asked for seconds before the switch, which the editor asks for again. A deploy already cleared codes, sessions and rate-limit counts before this change, so the overlap gives an attacker nothing a deploy did not already give. Editors are still signed out by a deploy; that is issue 5. The version stays 0.14.2: a bump needs `mix bom`, which refused on 2026-12-07 because `hex_core` 0.21.1 (pulled in by `sbom`, development only, not in the image) got two advisories that day (CVE-2026-141137, CVE-2026-141265) and `sbom` 0.12.1 does not yet allow the fixed 0.22.0. The check was left as it is; the bump waits for `sbom`.
