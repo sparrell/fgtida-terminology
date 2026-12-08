@@ -64,8 +64,10 @@ bodies:
 - id: un
   name: United Nations
   a5: false
+  jurisdiction: International
 - id: un.uncitral
   name: UNCITRAL
+  jurisdiction: International (model law)
 - id: unesco
   name: UNESCO
   a5: false

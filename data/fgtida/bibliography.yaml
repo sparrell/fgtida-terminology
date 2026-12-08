@@ -84,6 +84,7 @@
   citation: |-
     *International Covenant on Civil and Political Rights* (1966)
   body: un
+  legal: true
   url: "https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights"
 - key: b-IEEE 3152
   citation: IEEE Std 3152-2024
@@ -460,11 +461,13 @@
   citation: |-
     United Nations Commission on International Trade Law (UNCITRAL), *Model Law on Automated Contracting* (2024)
   body: un.uncitral
+  legal: true
   url: "https://uncitral.un.org/en/mlac"
 - key: b-UNCITRAL MLIT
   citation: |-
     UNCITRAL Model Law on the Use and Cross-border Recognition of Identity Management and Trust Services (2022)
   body: un.uncitral
+  legal: true
 - key: b-UNESCO
   citation: |-
     UNESCO, *Recommendation on the Ethics of Artificial Intelligence* (2021)
