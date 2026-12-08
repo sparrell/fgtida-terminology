@@ -6,19 +6,30 @@ defmodule FgtidaTerminologyWeb.NavTest do
   @pages ["/", "/search", "/bibliography", "/terms/trust", "/howto", "/about", "/signin"]
 
   @tag isc: 181
-  test "ISC-181 every header links Contribute term[src]:definition to /propose", %{conn: conn} do
+  test "ISC-181 every header links /propose under the one word Contribute", %{conn: conn} do
     for path <- @pages do
       d = doc(conn, path)
       a = LazyHTML.query(d, "header nav a[href='/propose']")
       assert Enum.count(a) == 1, path
-      t = LazyHTML.text(a)
-      assert t =~ "Contribute term[src]:definition" and t =~ "Contribute", path
+      assert a |> LazyHTML.text() |> String.trim() == "Contribute", path
       nav = LazyHTML.query(d, "header nav a") |> LazyHTML.attribute("href")
       assert nav == ~w(/search /bibliography /howto /propose), path
     end
+  end
 
-    assert conn |> get(~p"/howto/proposing-terms") |> html_response(200) =~
-             "Contribute term[src]:definition"
+  @tag isc: 259
+  test "ISC-259 the home page card and the how-to link to /propose say Contribute", %{conn: conn} do
+    card = doc(conn, "/") |> LazyHTML.query("#features a[href='/propose']") |> LazyHTML.text()
+    assert card =~ "Contribute"
+    refute card =~ "term[src]"
+
+    for a <- doc(conn, "/howto/proposing-terms") |> LazyHTML.query("main a[href='/propose']") do
+      assert a |> LazyHTML.text() |> String.trim() == "Contribute"
+    end
+
+    assert doc(conn, "/howto/proposing-terms")
+           |> LazyHTML.query("main a[href='/propose']")
+           |> Enum.count() >= 1
   end
 
   @tag isc: 182

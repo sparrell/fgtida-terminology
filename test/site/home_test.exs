@@ -15,7 +15,8 @@ defmodule FgtidaTerminologyWeb.HomeTest do
 
     cards = hrefs(d, "#features a")
     assert cards == ~w(/search /bibliography /howto /propose /caits)
-    assert text(d, "#features") =~ "Contribute term[src]:definition"
+    assert text(d, "#features") =~ "Contribute"
+    refute text(d, "#features") =~ "term[src]"
 
     lower = hrefs(d, "footer a")
     assert "/about" in lower and "/howto/versioning" in lower

@@ -1,0 +1,37 @@
+# The bodies that publish the sources in bibliography.yaml, and what is recorded once per body.
+# name: exactly as the bibliography's publisher field writes it. Every document of that
+#       publisher inherits the values here.
+# a5:   whether ITU-T may already reference the body under Recommendation ITU-T A.5:
+#       true for a body ITU-T's list marks as qualified, for ISO and IEC (A.5 needs no
+#       qualification step for them) and for ITU's own text; false otherwise.
+#       A publisher not listed here counts as false.
+# licence: optional, a key in licences.yaml.
+# After editing, run `mix terms.validate`.
+a5_list:
+  url: "https://www.itu.int/en/ITU-T/extcoop/Pages/sdo.aspx"
+  read: "2026-12-07"
+bodies:
+- name: FG-TIDA
+  a5: true
+  note: ITU's own text; no A.5 step is needed.
+- name: IEEE
+  a5: true
+  note: Qualified, TSAG-R39 (2000-06).
+- name: IETF
+  a5: true
+  note: Qualified as ISOC/IETF, TSAG-R21 (1998-09).
+- name: ISO
+  a5: true
+  note: A.5 needs no qualification step for ISO and IEC.
+- name: ITU-T
+  a5: true
+  note: ITU's own text; no A.5 step is needed.
+- name: NIST
+  a5: true
+  note: Qualified, TSAG-TD72 (2001-11).
+- name: OMG
+  a5: true
+  note: Qualified.
+- name: W3C
+  a5: true
+  note: Qualified, TSAG-TD55 (2002-06).

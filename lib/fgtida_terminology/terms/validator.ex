@@ -46,10 +46,26 @@ defmodule FgtidaTerminology.Terms.Validator do
     term_errs =
       Enum.flat_map(terms, fn {path, t} -> check_term(t, path, statuses, keys, targets) end)
 
+    publishers =
+      for b <- list(bib), is_map(b), str?(b["publisher"]), into: MapSet.new(), do: b["publisher"]
+
+    {licence_keys, lerrs} =
+      check_licences(Map.get(data, :licences), Path.join(dir, "licences.yaml"))
+
+    body_errs =
+      check_bodies(
+        Map.get(data, :bodies),
+        Path.join(dir, "bodies.yaml"),
+        publishers,
+        licence_keys
+      )
+
     gerrs ++
       berrs ++
       dup_errs ++
-      term_errs ++ usage_errs(Map.get(data, :work_products), Map.get(data, :usage), slugs, dir)
+      term_errs ++
+      lerrs ++
+      body_errs ++ usage_errs(Map.get(data, :work_products), Map.get(data, :usage), slugs, dir)
   end
 
   # work_products.yaml and usage.yaml are optional; when present they must be well formed
@@ -66,6 +82,103 @@ defmodule FgtidaTerminology.Terms.Validator do
         else: []
 
     wp_errs ++ u_errs
+  end
+
+  # ---------- bodies and licences (both optional)
+
+  defp check_licences(nil, _file), do: {MapSet.new(), []}
+
+  defp check_licences(ls, file) when is_list(ls) do
+    errs =
+      ls
+      |> Enum.with_index(1)
+      |> Enum.flat_map(fn
+        {l, i} when is_map(l) ->
+          [
+            unless(str?(l["key"]), do: err(file, "licence #{i}: key is required")),
+            unless(str?(l["name"]),
+              do: err(file, "licence #{i} (#{l["key"]}): name is required")
+            ),
+            unless(l["allows"] == nil or is_binary(l["allows"]),
+              do: err(file, "licence #{i} (#{l["key"]}): allows must be text")
+            ),
+            unless(
+              l["url"] == nil or
+                (is_binary(l["url"]) and String.starts_with?(l["url"], ["https://", "http://"])),
+              do: err(file, "licence #{i} (#{l["key"]}): url must be http(s)")
+            )
+          ]
+          |> Enum.reject(&is_nil/1)
+
+        {_, i} ->
+          [err(file, "licence #{i} must be a mapping")]
+      end)
+
+    keys = for l <- ls, is_map(l), str?(l["key"]), do: l["key"]
+    {MapSet.new(keys), errs ++ dup_errs(keys, file, "licence key")}
+  end
+
+  defp check_licences(_, file), do: {MapSet.new(), [err(file, "licences.yaml must be a list")]}
+
+  defp check_bodies(nil, _file, _publishers, _licences), do: []
+
+  defp check_bodies(%{} = doc, file, publishers, licences) do
+    bodies = doc["bodies"]
+    a5_list = doc["a5_list"]
+
+    head =
+      [
+        unless(is_list(bodies), do: err(file, "bodies must be a list")),
+        unless(
+          a5_list == nil or
+            (is_map(a5_list) and str?(a5_list["url"]) and str?(to_s(a5_list["read"]))),
+          do: err(file, "a5_list needs a url and the date it was read")
+        )
+      ]
+      |> Enum.reject(&is_nil/1)
+
+    each =
+      bodies
+      |> list()
+      |> Enum.with_index(1)
+      |> Enum.flat_map(fn
+        {b, i} when is_map(b) ->
+          label = "body #{i} (#{inspect(b["name"])})"
+
+          [
+            unless(str?(b["name"]), do: err(file, "body #{i}: name is required")),
+            unless(is_boolean(b["a5"]), do: err(file, "#{label}: a5 must be true or false")),
+            if(str?(b["name"]) and not MapSet.member?(publishers, b["name"]),
+              do: err(file, "#{label}: no bibliography entry has publisher #{inspect(b["name"])}")
+            ),
+            unless(b["note"] == nil or is_binary(b["note"]),
+              do: err(file, "#{label}: note must be text")
+            ),
+            unless(b["licence"] == nil or MapSet.member?(licences, b["licence"]),
+              do:
+                err(
+                  file,
+                  "#{label}: licence #{inspect(b["licence"])} is not a key in licences.yaml"
+                )
+            )
+          ]
+          |> Enum.reject(&is_nil/1)
+
+        {_, i} ->
+          [err(file, "body #{i} must be a mapping")]
+      end)
+
+    names = for b <- list(bodies), is_map(b), str?(b["name"]), do: b["name"]
+    head ++ each ++ dup_errs(names, file, "body")
+  end
+
+  defp check_bodies(_, file, _, _),
+    do: [err(file, "bodies.yaml must be a mapping with a bodies list")]
+
+  defp dup_errs(values, file, what) do
+    for {v, n} <- Enum.frequencies(values),
+        n > 1,
+        do: err(file, "#{what} #{inspect(v)} is listed #{n} times")
   end
 
   defp err(file, msg), do: %{file: file, line: nil, message: msg}
@@ -166,10 +279,31 @@ defmodule FgtidaTerminology.Terms.Validator do
       ]
       |> Enum.reject(&is_nil/1)
 
-    head ++ Enum.flat_map(list(t["entries"]), &check_entry(&1, path, statuses, keys, targets))
+    own = for e <- list(t["entries"]), is_map(e), is_binary(e["id"]), do: e["id"]
+
+    head ++
+      Enum.flat_map(list(t["entries"]), &check_entry(&1, path, statuses, keys, targets)) ++
+      Enum.flat_map(list(t["entries"]), &check_superseded(&1, path, own))
   end
 
   defp check_term(_, path, _, _, _), do: [err(path, "a term file must be a mapping")]
+
+  # superseded_by links a replaced entry to the one that replaced it, within the same term.
+  defp check_superseded(%{"superseded_by" => by} = e, path, own) when not is_nil(by) do
+    id = e["id"]
+
+    [
+      unless(e["status"] == "superseded",
+        do: err(path, "#{inspect(id)}: superseded_by needs the status superseded")
+      ),
+      unless(is_binary(by) and by != id and by in own,
+        do: err(path, "#{inspect(id)}: superseded_by must name another entry of the same term")
+      )
+    ]
+    |> Enum.reject(&is_nil/1)
+  end
+
+  defp check_superseded(_, _, _), do: []
 
   defp check_entry(e, path, statuses, keys, targets) when is_map(e) do
     id = e["id"]

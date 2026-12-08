@@ -16,6 +16,9 @@ defmodule FgtidaTerminologyWeb.TermComponents do
     assigns =
       assign(assigns,
         bib: bib,
+        a5: Catalog.a5(assigns.catalog, e),
+        licence: Catalog.licence_of(assigns.catalog, e),
+        replaced_by: e.superseded_by && Catalog.see_href(assigns.catalog, e.superseded_by),
         draft?: (bib && bib.draft?) || String.contains?(e.text, "[DRAFT]")
       )
 
@@ -34,7 +37,20 @@ defmodule FgtidaTerminologyWeb.TermComponents do
             @entry.kind
           )}</span>
           <span class={["badge badge-sm entry-status", status_class(@entry.status)]}>{@entry.status}</span>
+          <a
+            :if={@a5 != nil}
+            href="/howto/filters#a5"
+            class={[
+              "badge badge-sm badge-outline a5",
+              if(@a5, do: "badge-success", else: "opacity-60")
+            ]}
+            title="Whether ITU-T may already reference this source's body under Recommendation ITU-T A.5"
+          >A.5: {if @a5, do: "yes", else: "no"}</a>
         </div>
+
+        <p :if={@replaced_by} class="superseded-by text-sm">
+          Superseded by <a href={@replaced_by} class="link">#{@entry.superseded_by}</a>
+        </p>
 
         <p :if={@entry.text != ""} class="definition whitespace-pre-line leading-relaxed">
           {Rst.render(@entry.text, catalog: @catalog, self: @self, see: @entry.see)}
@@ -66,6 +82,10 @@ defmodule FgtidaTerminologyWeb.TermComponents do
 
         <p :if={@entry.citation} class="citation text-xs opacity-70">
           Source: {Rst.plain(@entry.citation, catalog: @catalog)}
+        </p>
+
+        <p :if={@licence} class="text-xs opacity-70">
+          Licence: <a href={"/licences#" <> @licence.anchor} class="link licence">{@licence.name}</a>
         </p>
 
         <p :for={a <- @entry.attributions} class="attribution text-xs opacity-80">
@@ -142,4 +162,21 @@ defmodule FgtidaTerminologyWeb.TermComponents do
   end
 
   def visible_count(t), do: length(Catalog.visible(t.entries))
+
+  @doc "A small mark on a term heading: used by some scanned work product, or unused."
+  attr :term, :map, required: true
+  attr :catalog, :map, required: true
+
+  def use_mark(assigns) do
+    assigns = assign(assigns, used?: Catalog.used_by(assigns.catalog, assigns.term.slug) != [])
+
+    ~H"""
+    <span class={[
+      "term-use badge badge-sm badge-ghost align-middle font-normal",
+      !@used? && "opacity-70"
+    ]}>{if @used?,
+      do: "used",
+      else: "unused"}</span>
+    """
+  end
 end

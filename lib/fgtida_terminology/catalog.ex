@@ -25,7 +25,11 @@ defmodule FgtidaTerminology.Catalog do
     link_regex: nil,
     link_targets: %{},
     work_products: [],
-    usage: %{}
+    usage: %{},
+    bodies: %{},
+    a5_list: nil,
+    licences: %{},
+    licence_list: []
   ]
 
   @doc "The catalog for the configured group directory."
@@ -93,6 +97,17 @@ defmodule FgtidaTerminology.Catalog do
           is_map(wp),
           do: %{id: wp["id"], title: wp["title"], scanned?: Map.has_key?(usage, wp["id"])}
 
+    licence_list =
+      for l <- list(data.licences), is_map(l), is_binary(l["key"]) do
+        %{
+          key: l["key"],
+          anchor: "licence-" <> Store.slugify(l["key"]),
+          name: l["name"] || l["key"],
+          url: blank_nil(l["url"]),
+          allows: blank_nil(l["allows"])
+        }
+      end
+
     %__MODULE__{
       dir: dir,
       group: group,
@@ -108,7 +123,11 @@ defmodule FgtidaTerminology.Catalog do
       link_regex: regex,
       link_targets: targets,
       work_products: work_products,
-      usage: usage
+      usage: usage,
+      bodies: body_map(data.bodies),
+      a5_list: a5_list(data.bodies),
+      licences: Map.new(licence_list, &{&1.key, &1}),
+      licence_list: licence_list
     }
   end
 
@@ -140,6 +159,7 @@ defmodule FgtidaTerminology.Catalog do
       editor_notes: list(e["editor_notes"]),
       status: status,
       hidden?: status in hidden,
+      superseded_by: blank_nil(e["superseded_by"]),
       attributions: list(e["attributions"]),
       status_history: list(e["status_history"]),
       see: if(is_map(e["see"]), do: e["see"], else: %{})
@@ -266,6 +286,47 @@ defmodule FgtidaTerminology.Catalog do
       _ -> nil
     end
   end
+
+  # ---------- bodies: ITU-T A.5 status and licence, set once per body
+
+  defp body_map(%{"bodies" => bs}) when is_list(bs) do
+    for b <- bs, is_map(b), is_binary(b["name"]), into: %{} do
+      {b["name"],
+       %{a5: b["a5"] == true, note: blank_nil(b["note"]), licence: blank_nil(b["licence"])}}
+    end
+  end
+
+  defp body_map(_), do: %{}
+
+  defp a5_list(%{"a5_list" => %{"url" => url, "read" => read}}) when is_binary(url),
+    do: %{url: url, read: to_string(read)}
+
+  defp a5_list(_), do: nil
+
+  @doc """
+  Whether an entry's source comes from a body ITU-T may reference under Recommendation
+  ITU-T A.5: true or false for a source in the bibliography, nil for a new entry. Only a
+  publisher recorded in bodies.yaml with `a5: true` is true; nothing is guessed.
+  """
+  def a5(c, e) do
+    case c.bib[e.origin] do
+      nil -> nil
+      %{publisher: p} -> match?(%{a5: true}, c.bodies[p])
+    end
+  end
+
+  @doc "The licence recorded for the body of an entry's source, or nil."
+  def licence_of(c, e) do
+    with %{publisher: p} when is_binary(p) <- c.bib[e.origin],
+         %{licence: key} when is_binary(key) <- c.bodies[p] do
+      c.licences[key]
+    else
+      _ -> nil
+    end
+  end
+
+  @doc "The scanned work products that use a term, per usage.yaml."
+  def used_by(c, slug), do: Enum.filter(scanned_work_products(c), &used_in?(c, &1.id, slug))
 
   @doc "Work products that have been scanned, for the used-in filter."
   def scanned_work_products(c), do: Enum.filter(c.work_products, & &1.scanned?)

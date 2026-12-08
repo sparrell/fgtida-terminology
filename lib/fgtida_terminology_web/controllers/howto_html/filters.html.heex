@@ -2,10 +2,10 @@
   <.howto_page page={@page}>
     <p>
       The <a href={~p"/search"} class="link">search page</a>
-      has six filters. They combine with the search words and with each other, and the
+      has eight filters. They combine with the search words and with each other, and the
       page address carries them, so a filtered search can be shared as a link.
       Status, Source, Contributor and Contribution are described on the search page itself.
-      This page covers the two that need more explanation.
+      This page covers the four that need more explanation.
     </p>
 
     <h2 id="body" class="text-xl font-semibold mt-6">Standards body</h2>
@@ -28,6 +28,52 @@
         shows as two choices until the bibliography is made consistent.
       </li>
     </ul>
+
+    <h2 id="a5" class="text-xl font-semibold mt-6">ITU-T A.5</h2>
+    <% a5 = FgtidaTerminology.Catalog.get().a5_list %>
+    <p>
+      Shows only the definitions whose source comes from a body ITU-T may already reference,
+      or only those that do not. Each definition with a source also carries the flag on its
+      card, as "A.5: yes" or "A.5: no".
+    </p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>
+        Recommendation ITU-T A.5 covers referencing another organization's documents. ITU-T
+        publishes the
+        <a
+          :if={a5}
+          href={a5.url}
+          class="link"
+          rel="noopener noreferrer"
+          target="_blank"
+        >list of organizations</a><span :if={!a5}>list of organizations</span>
+        qualified under it<span :if={a5}>; the flags here come from that list as read on {a5.read}</span>.
+      </li>
+      <li>
+        ISO and IEC count as qualified: A.5 needs no qualification step for them. ITU's own
+        text counts as well.
+      </li>
+      <li>
+        "No" means the source's body is not on that list as qualified, or the source records
+        no publisher. It says nothing about the definition itself.
+      </li>
+      <li>
+        A definition marked <code>[new]</code> has no outside source, so it carries no flag
+        and never passes this filter.
+      </li>
+      <li>
+        The flag is set once per body in <code>data/fgtida/bodies.yaml</code>, under the
+        publisher name the bibliography uses, and every document of that body inherits it.
+      </li>
+    </ul>
+
+    <h2 id="in-use" class="text-xl font-semibold mt-6">In use</h2>
+    <p>
+      Shows only the terms that some FG-TIDA work product uses, or only the unused ones. A
+      term no work product uses is marked unused. Use is recorded per term, not per
+      definition: the record cannot tell which candidate definition a document's authors
+      had in mind. It uses the same list as "Used in" below.
+    </p>
 
     <h2 id="used-in" class="text-xl font-semibold mt-6">Used in</h2>
     <p>

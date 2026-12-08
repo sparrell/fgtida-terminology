@@ -211,7 +211,8 @@ Reach: http://127.0.0.1:4000/about → heading "About this site"
 - [x] ISC-103: `/about` says why the stack was chosen, security included, and that nobody needs to know Elixir, Erlang/OTP or Phoenix to change the site because they can ask their AI.
 - [x] ISC-104: `/about` links the CITS site and names CAITS (Collaboration on AI Trust Standards; was CAISS until 2026-12-04) as a proposed work item for the Dispatch Committee that does not exist yet.
 - [x] ISC-105: Every page's footer links to `/about` and the version, styled like the rest of the footer text; the header does not link About (amended 2026-12-04, Duncan: About and the version belong in the lower text); at 390 px the header title is not clipped and nothing scrolls sideways.
-- [x] ISC-181: Every page's header links `/propose` beside Search, Bibliography and How-to, labelled "Contribute term[src]:definition" from `lg` up and "Contribute" below it (moved from `sm`, 2026-12-06, so the menu fits beside the name at tablet widths); `/propose`'s heading and the how-to's link use the same name (Duncan, 2026-12-04: reaching sign-in or the proposal form only through the how-to was a miss).
+- [x] ISC-181: Every page's header links `/propose` beside Search, Bibliography, How-to under the one word "Contribute", at every width (Duncan, 2026-12-07: a link to the page says "Contribute"; the long form "Contribute term[src]:definition" stays only as the heading of `/propose`, where it shows the form of an entry. Earlier: Duncan, 2026-12-04, reaching the proposal form only through the how-to was a miss).
+- [x] ISC-259: The home page card for `/propose` is titled "Contribute", the same word the how-to's link to `/propose` uses.
 - [x] ISC-182: Anti: no page calls the site read-only, and the footer says WG0 decides, not "the FG" (Duncan, 2026-12-04: the old footer was stale once proposals shipped).
 - [x] ISC-107: `/about/cits` describes CITS from a CAITS point of view, using only facts from the CITS page and the FG-TIDA ToR (full name, purpose, ITU-T hosting, who takes part, the Global ITS Communication Standards Database), quotes the ToR sentence naming CITS, links back to the CITS site, its ToR and its standards database, and is linked from `/about`.
 - [x] ISC-108: `/about` links each how-to page by name, not only the index.
@@ -266,7 +267,33 @@ Reach: http://127.0.0.1:4000/search → selects "Standards body" and "Used in" ;
 - [x] ISC-141: Anti: `mix terms.usage` runs git with an argument list, never a shell string, only against `https://github.com/<owner>/<name>`; a failed fetch or unreadable file exits non-zero naming the work product and leaves the old `usage.yaml` untouched.
 - [x] ISC-142: `mix terms.validate` fails when `usage.yaml` names a work product that is not in `work_products.yaml` or a slug that is not a term.
 - [x] ISC-143: `/howto/filters` is listed on `/howto` and says where each filter's data comes from (the bibliography's publisher; the latest baseline of each work product, document level), how to add a work product and how to refresh the usage list.
-- [x] ISC-144: At 1440 and 390 px `/search` with its six filters has no sideways scroll and the header title is not clipped.
+- [x] ISC-144: At 1440 and 390 px `/search` with its eight filters has no sideways scroll and the header title is not clipped.
+
+### F16 · ITU-T A.5 status and licence of each source (issue 6)
+Why: A working group sees at a glance which candidate definitions come from a body ITU-T may already reference, so it knows which are simple to adopt and which need more steps.
+Reach: http://127.0.0.1:4000/search → selects "ITU-T A.5" ; /terms/trust → badge "A.5: yes" ; /licences → heading "Licences"
+
+- [x] ISC-243: `data/<group>/bodies.yaml` (optional) records each body under the exact publisher name the bibliography uses, with `a5` true or false, which every document of that publisher inherits.
+- [x] ISC-244: `mix terms.validate` fails on a body with no name, an `a5` that is not true or false, a name listed twice, a name no bibliography entry has as its publisher, or a `licence` that is not a key in `licences.yaml`.
+- [x] ISC-245: Every entry whose source is in the bibliography shows "A.5: yes" or "A.5: no" on its card, wherever the card appears.
+- [x] ISC-246: Anti: an entry whose origin is `new` shows no A.5 flag.
+- [x] ISC-257: Anti: a source whose publisher is missing, or is not recorded in `bodies.yaml` with `a5: true`, shows "A.5: no" (the flag is read from the record, never guessed).
+- [x] ISC-247: `/search` narrows results by an "ITU-T A.5" filter carried in the URL as `a5=yes` or `a5=no`.
+- [x] ISC-248: `mix terms.validate` fails on a licence in the optional `data/<group>/licences.yaml` that has no `key`, no `name`, a key listed twice, or a `url` that is not http(s).
+- [x] ISC-249: `/licences` lists every licence in `licences.yaml` by name.
+- [x] ISC-258: An entry shows a licence name on its card, linked to `/licences`, only when its source's body records a `licence`.
+- [x] ISC-250: The committed `data/fgtida/bodies.yaml` records as `a5: true` exactly these publishers: IEEE, IETF, NIST, OMG, W3C (qualified on ITU-T's list on the date read), ISO (A.5 needs no qualification step for ISO or IEC; Duncan, 2026-12-07: treat them as qualified, no special category), ITU-T, FG-TIDA (ITU's own text).
+- [x] ISC-251: `/howto/filters` says the A.5 flag comes from ITU-T's published list of A.5 organizations, giving the date it was read.
+
+### F17 · Used and unused terms, and a replaced definition (issue 7)
+Why: A reader sees which terms FG-TIDA's work products use and which are unused, and what replaced a definition that was superseded, so the history is kept without any verdict on an unused candidate.
+Reach: http://127.0.0.1:4000/terms/trust → line "Used in" or "Unused" ; /search → selects "In use"
+
+- [x] ISC-252: A term page says, under the heading, "Used in" followed by the title of each scanned work product that uses the term, or "Unused" when no scanned work product uses it. Use is recorded per term, from `usage.yaml`, never per definition.
+- [x] ISC-253: Each term heading in search results carries "used" or "unused" by the same rule.
+- [x] ISC-254: `/search` narrows results by an "In use" filter carried in the URL as `use=used` or `use=unused`.
+- [x] ISC-255: `mix terms.validate` fails on a `superseded_by` whose own entry does not have the status `superseded`, or whose id is not another entry of the same term.
+- [x] ISC-256: The card of an entry with `superseded_by` links to the replacing entry under the words "Superseded by".
 
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
@@ -633,9 +660,28 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-178 | bash | BUILDING holds what left the README | pass | `mix test --only isc:178` | literal |  | liveness |
 | ISC-179 | bash | templates; community profile complete | pass | `mix test --only isc:179` + `gh api repos/sparrell/fgtida-terminology/community/profile` | literal |  | liveness |
 | ISC-180 | bash | handover issue open | open | `gh issue view 2 --repo sparrell/fgtida-terminology` | literal |  | liveness |
+| ISC-243 | bash | bodies.yaml loads: a5_list, bodies with a5, note, licence | pass | `mix test --only isc:243` | literal |  | liveness |
+| ISC-244 | bash | validator refuses malformed bodies | non-zero exit | `mix test --only isc:244` | derived: fail-loud |  | liveness |
+| ISC-245 | bash | A.5 yes or no on each sourced entry card | pass | `mix test --only isc:245` | literal |  | liveness |
+| ISC-246 | bash | no A.5 flag on a new entry | pass | `mix test --only isc:246` | literal |  | integrity |
+| ISC-247 | bash | A.5 filter, combined, in URL | pass | `mix test --only isc:247` | literal |  | liveness |
+| ISC-248 | bash | validator refuses malformed licences | non-zero exit | `mix test --only isc:248` | derived: fail-loud |  | liveness |
+| ISC-249 | bash | /licences lists every licence | pass | `mix test --only isc:249` | literal |  | liveness |
+| ISC-250 | bash | committed bodies.yaml matches the ITU-T list; data validates | pass | `mix test --only isc:250` | literal |  | liveness |
+| ISC-251 | bash | filters how-to explains the A.5 flag | pass | `mix test --only isc:251` | literal |  | liveness |
+| ISC-252 | bash | term page says Used in or Unused | pass | `mix test --only isc:252` | literal |  | liveness |
+| ISC-253 | bash | search headings carry used or unused | pass | `mix test --only isc:253` | literal |  | liveness |
+| ISC-254 | bash | In use filter, combined, in URL | pass | `mix test --only isc:254` | literal |  | liveness |
+| ISC-255 | bash | validator checks superseded_by | non-zero exit | `mix test --only isc:255` | derived: fail-loud |  | liveness |
+| ISC-256 | bash | card links to the replacing entry | pass | `mix test --only isc:256` | literal |  | liveness |
+| ISC-257 | bash | unlisted or missing publisher shows A.5 no | pass | `mix test --only isc:257` | literal |  | integrity |
+| ISC-258 | bash | licence on the card, linked; none when unrecorded | pass | `mix test --only isc:258` | literal |  | liveness |
+| ISC-259 | bash | home card and how-to link say Contribute | pass | `mix test --only isc:259` | literal |  | liveness |
+| ISC-181 | bash | header link says Contribute on every page | pass | `mix test --only isc:181` | literal |  | liveness |
 
 ## Status
 
+- issues 6 and 7 (A.5 status and licence of a source, ISC-243..251, 257, 258; used and unused terms and a replaced definition, ISC-252..256; the shorter Contribute label, ISC-181, 259): built 2026-12-07, committed locally, **not pushed**: a push to `main` deploys, and that waits for Duncan. `mix test test/site/a5_usage_test.exs test/site/nav_test.exs test/site/home_test.exs`: 30 tests, 18 of them seen failing before the code and all passing after. `mix precommit`: exit 0, 243 tests pass. `mix terms.validate`: valid. ISC-144 re-checked with eight filters: VerifyViewport at 1440 and 390 px on `/search`, `/terms/trust`, `/terms/authority`, `/licences`, `/howto/filters` and a filtered search reports no sideways scroll, eight filter selects, the header title unclipped; screenshots of `/search` at both widths and `/terms/authority` at 390 px were read. Not built, left open on the issues: the A.5 flag and licence in the TR and README, any licence entry (none has been researched), the licence of the data as a whole, a record of a contributor withdrawing an entry. Acceptance by someone other than the builder has not run.
 - issue 4 (blue-green deploys, ISC-235..242): built 2026-12-07, live the same day. ISC-235..240 pass (`mix test test/site/workflow_test.exs`, 12 tests; the strategy, guide and threat-model tests were seen failing before the change, the health-check and no-volume tests already held; `mix precommit`: all pass). `scripts/deploy-gap.ts` exits 0 against the live site and 1 against a host that does not answer. First live deploy: the push of `d76dbab` started run 47879426948; test job green, deploy job green from 17:30:54 to 17:33:23 UTC; Fly machine `894d55f6057398` (version 11) took over from `8572712f499678` (version 10), one machine, check passing (ISC-242). The probe saw no failed request between the start and end of the deploy job. It did log five timeouts between 17:29:13 and 17:29:50, before the deploy job began and with the old machine untouched and no control probe running, so their cause is unknown and ISC-241 stays open for a clean run.
 
 - phase 5 step 8 (final live check, ISC-231..234 and ISC-56): done 2026-12-07, v0.14.2. Phase 5's eight steps are all done. Still open outside the steps: Postmark approval for mail to addresses outside sfractal.com, and ISC-180 (conduct contact handover).
@@ -681,6 +727,7 @@ teardown: kill the mix phx.server it launched
 
 ## Decisions
 
+- 2026-12-07 23:50: Issues 6 and 7 built on Duncan's word ("build the flags fields etc (and don't forget contribute fix)"). Choices made by KVX, open to his redirect. (1) Bodies live in their own file, `bodies.yaml`, keyed by the publisher name the bibliography already uses, so the A.5 flag and the licence are set once per body and inherited by every document; the bibliography hierarchy (a later issue) can take this file over. (2) The flag is yes or no (Duncan: no special category for ISO and IEC, and "not qualified" and "not listed" lead to the same route). ITU-T and FG-TIDA are recorded as yes with a note: they are ITU's own text and need no A.5 step. (3) No licence is recorded yet: nobody has read each body's terms, so `licences.yaml` is not created and no card shows a licence. The fields, the check and the page are built. The licence of the data as a whole is Duncan's to choose. (4) Use is shown per term, not per definition: the scan finds a term's words in a work product and cannot tell which candidate definition the authors meant. Duncan, 2026-12-07: no work product is at an approved draft yet, so nothing is settled as used; what the site shows is what the scan of the listed work products found. (5) `superseded` was already an off-ladder status; issue 7 adds only the link to the replacing entry. Not built: the A.5 flag and licence in the TR and the README, and a record of a contributor's withdrawal.
 - 2026-12-07 17:25: Issue 4 (blue-green deploys) started on Duncan's word ("implement blue green issue 4"). Choice made by KVX, open to his redirect: the short two-machine overlap is accepted against E3. Fly sends traffic to the old machine until the new one is healthy and then to the new one, so the two never share traffic for long; the worst case is a sign-in code asked for seconds before the switch, which the editor asks for again. A deploy already cleared codes, sessions and rate-limit counts before this change, so the overlap gives an attacker nothing a deploy did not already give. Editors are still signed out by a deploy; that is issue 5. The version stays 0.14.2: a bump needs `mix bom`, which refused on 2026-12-07 because `hex_core` 0.21.1 (pulled in by `sbom`, development only, not in the image) got two advisories that day (CVE-2026-141137, CVE-2026-141265) and `sbom` 0.12.1 does not yet allow the fixed 0.22.0. The check was left as it is; the bump waits for `sbom`.
 
 - 2026-12-06 19:55: Code review of v0.12.0 (Review.ts, pass, two minor findings, both adopted as ISA edits): ISC-181 still said the long Contribute label shows from `sm`, and ISC-122 did not say the hero logo is hidden below `lg`. Both now say what is built.

@@ -13,6 +13,16 @@ defmodule FgtidaTerminologyWeb.TermHTML do
       <p class="text-sm opacity-70">
         {length(@visible)} {if length(@visible) == 1, do: "entry", else: "entries"} in the default view
       </p>
+      <p id="term-use" class="text-sm">
+        <span :if={@used_by == []}>Unused</span>
+        <span :if={@used_by != []}>
+          Used in
+          <span :for={{wp, i} <- Enum.with_index(@used_by)}><span :if={i > 0}>, </span><a
+            href={"/search?used_in=#{wp.id}"}
+            class="link"
+          >{wp.title}</a></span>
+        </span>
+      </p>
       <div class="grid gap-3 md:grid-cols-2">
         <.entry_card :for={e <- @visible} entry={e} catalog={@catalog} self={@term.slug} />
       </div>
@@ -24,6 +34,32 @@ defmodule FgtidaTerminologyWeb.TermHTML do
           <.entry_card :for={e <- @hidden} entry={e} catalog={@catalog} self={@term.slug} />
         </div>
       </details>
+    </Layouts.app>
+    """
+  end
+
+  def licences(assigns) do
+    ~H"""
+    <Layouts.app flash={@flash}>
+      <h1 class="text-3xl font-bold">Licences</h1>
+      <p class="text-sm opacity-70">
+        The licence each source body gives its text, where one has been recorded. A candidate
+        definition shows the licence of its source's body.
+      </p>
+      <p :if={@catalog.licence_list == []} class="opacity-70">No licence is recorded yet.</p>
+      <ol class="space-y-3">
+        <li
+          :for={l <- @catalog.licence_list}
+          id={l.anchor}
+          class="licence-entry scroll-mt-20 border-b border-base-300 pb-3"
+        >
+          <p class="font-semibold">{l.name}</p>
+          <p :if={l.allows}>{l.allows}</p>
+          <p :if={safe_url(l.url)} class="text-sm break-all">
+            <a href={safe_url(l.url)} class="link" rel="noopener noreferrer" target="_blank">{l.url}</a>
+          </p>
+        </li>
+      </ol>
     </Layouts.app>
     """
   end

@@ -94,6 +94,18 @@ defmodule FgtidaTerminologyWeb.SearchLive do
             options={[{"Any body", ""}] ++ Enum.map(Catalog.bodies(@catalog), &{&1, &1})}
           />
           <.filter
+            name="a5"
+            label="ITU-T A.5"
+            value={@spec["a5"]}
+            options={[{"Any", ""}, {"Qualified", "yes"}, {"Not qualified", "no"}]}
+          />
+          <.filter
+            name="use"
+            label="In use"
+            value={@spec["use"]}
+            options={[{"Used or unused", ""}, {"Used", "used"}, {"Unused", "unused"}]}
+          />
+          <.filter
             name="used_in"
             label="Used in"
             value={@spec["used_in"]}
@@ -139,7 +151,9 @@ defmodule FgtidaTerminologyWeb.SearchLive do
           Nothing matches. Try fewer words, or set Status to "All, incl. hidden".
         </p>
         <div :for={r <- @results} class="term-result space-y-2">
-          <h2 class="text-xl font-semibold"><.term_title term={r.term} /></h2>
+          <h2 class="text-xl font-semibold">
+            <.term_title term={r.term} /> <.use_mark term={r.term} catalog={@catalog} />
+          </h2>
           <div class="grid gap-3 md:grid-cols-2">
             <.entry_card :for={e <- r.entries} entry={e} catalog={@catalog} self={r.term.slug} />
           </div>

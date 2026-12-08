@@ -25,6 +25,7 @@ defmodule FgtidaTerminologyWeb.Router do
     live "/search", SearchLive
     get "/terms/:slug", TermController, :show
     get "/bibliography", TermController, :bibliography
+    get "/licences", TermController, :licences
     get "/howto", HowtoController, :index
     get "/about", AboutController, :show
     get "/about/cits", AboutController, :cits

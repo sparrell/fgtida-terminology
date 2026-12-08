@@ -19,9 +19,14 @@ defmodule FgtidaTerminologyWeb.TermController do
           term: t,
           visible: Catalog.visible(t.entries),
           hidden: Enum.filter(t.entries, & &1.hidden?),
+          used_by: Catalog.used_by(c, t.slug),
           page_title: t.term
         )
     end
+  end
+
+  def licences(conn, _params) do
+    render(conn, :licences, catalog: Catalog.get(), page_title: "Licences")
   end
 
   def bibliography(conn, _params) do

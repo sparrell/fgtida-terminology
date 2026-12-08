@@ -62,9 +62,7 @@ defmodule FgtidaTerminologyWeb.Layouts do
         <a href="/search" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">Search</a>
         <a href="/bibliography" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">Bibliography</a>
         <a href="/howto" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">How-to</a>
-        <a href="/propose" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">
-          <span class="lg:hidden">Contribute</span><span class="hidden lg:inline">Contribute term[src]:definition</span>
-        </a>
+        <a href="/propose" class="btn btn-ghost btn-sm px-1 text-xs sm:px-2 sm:text-sm">Contribute</a>
         <div class="hidden sm:block"><.theme_toggle /></div>
       </nav>
     </header>

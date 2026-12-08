@@ -8,7 +8,7 @@ defmodule FgtidaTerminology.Terms.TermYaml do
   alias FgtidaTerminology.Terms.YamlEmit
 
   @term_keys ~w(term slug abbreviation entries)
-  @entry_keys ~w(id kind text origin clause citation source_notes editor_notes see status attributions status_history)
+  @entry_keys ~w(id kind text origin clause citation source_notes editor_notes see status superseded_by attributions status_history)
   @attr_keys ~w(contributor organization date contribution)
   @hist_keys ~w(status date by)
 
