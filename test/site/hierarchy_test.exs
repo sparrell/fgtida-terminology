@@ -284,8 +284,8 @@ defmodule FgtidaTerminologyWeb.HierarchyTest do
   @tag isc: 277
   test "ISC-277 siblings are in name order with numbers counted as numbers", %{conn: conn} do
     c = Catalog.build(Path.expand("data/fgtida"))
-    sgs = Enum.filter(Catalog.bodies(c), &String.starts_with?(&1, "itu.t.sg"))
-    nums = Enum.map(sgs, &(&1 |> String.replace_prefix("itu.t.sg", "") |> String.to_integer()))
+    sgs = Enum.filter(Catalog.bodies(c), &String.starts_with?(&1, "itu-t.sg"))
+    nums = Enum.map(sgs, &(&1 |> String.replace_prefix("itu-t.sg", "") |> String.to_integer()))
     assert length(nums) > 2
     assert nums == Enum.sort(nums)
 
@@ -331,7 +331,7 @@ defmodule FgtidaTerminologyWeb.HierarchyTest do
     assert names == Enum.uniq(names)
     refute "eu" in names
     refute "us" in names
-    assert Catalog.body_path(c, c.bib["b-ITU-T X.1252"].body) |> hd() == "ITU"
+    assert Catalog.body_path(c, c.bib["b-ITU-T X.1252"].body) |> hd() == "ITU-T"
   end
 
   # ---------- issue 11: the legal-text tag
