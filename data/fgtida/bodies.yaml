@@ -1,7 +1,7 @@
 # The bodies that publish the sources in bibliography.yaml, as a hierarchy, and what is
 # recorded once per body. A bibliography entry names its body by `body: <id>`.
 # id:   a dotted lower-case path. The part before the last dot is the parent, which must
-#       be listed too: itu.t.sg17 sits under itu.t, which sits under itu.
+#       be listed too: itu-t.sg17 sits under itu-t.
 # name: the one spelling of the body, as shown on the site and in the report.
 # a5:   whether ITU-T may already reference the body under Recommendation ITU-T A.5:
 #       true for a body ITU-T's list marks as qualified, for ISO and IEC (A.5 needs no
@@ -19,7 +19,9 @@ a5_list:
   url: "https://www.itu.int/en/ITU-T/extcoop/Pages/sdo.aspx"
   read: "2026-12-07"
 bodies:
-# ---------- ITU
+# ---------- ITU-T
+# ITU-T is a top level of its own, not a level under ITU. If a source from ITU-R or ITU-D
+# appears, that sector becomes a top level too (editor, 2026-12-09).
 # A Recommendation sits under the study group ITU-T's own lookup names as responsible for
 # its maintenance (https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=<number>, read
 # 2026-12-08). That is the group that holds it now, which may differ from the group that
@@ -27,37 +29,31 @@ bodies:
 # D.1140/X.1261, X.arch-design, XSTR.id-AA-dis and the FG-TIDA terms of reference (Study
 # Group 17 set the focus group up) sit under Study Group 17 on the editor's
 # word (2026-12-08); the lookup does not carry them.
-- id: itu
-  name: ITU
+- id: itu-t
+  name: ITU-T
   a5: true
   note: ITU's own text; no A.5 step is needed.
-- id: itu.t
-  name: ITU-T
-- id: itu.t.sg2
+- id: itu-t.sg2
   name: Study Group 2
-- id: itu.t.sg11
+- id: itu-t.sg11
   name: Study Group 11
-- id: itu.t.sg13
+- id: itu-t.sg13
   name: Study Group 13
-- id: itu.t.sg17
+- id: itu-t.sg17
   name: Study Group 17
-- id: itu.t.sg20
+- id: itu-t.sg20
   name: Study Group 20
-- id: itu.t.sg21
+- id: itu-t.sg21
   name: Study Group 21
-- id: itu.t.fg-tida
+- id: itu-t.fg-tida
   name: FG-TIDA
-- id: itu.t.fg-eai
+- id: itu-t.fg-eai
   name: FG-EAI
 # ---------- other standards bodies
 - id: ieee
   name: IEEE
   a5: true
   note: Qualified, TSAG-R39 (2000-06).
-- id: ieee.smc
-  name: IEEE Systems, Man, and Cybernetics Society
-- id: ieee.usa
-  name: IEEE-USA
 - id: ietf
   name: IETF
   a5: true
@@ -115,38 +111,17 @@ bodies:
 - id: us.va
   name: Virginia
   jurisdiction: Virginia, United States
-# ---------- everything else, one level above the documents
+# ---------- everything else: flat. A source sits directly under one of these (and under
+# IEEE); its citation names who wrote it (editor, 2026-12-09).
 - id: academic
   name: Academic
   a5: false
-- id: academic.stanford-hai
-  name: Stanford HAI
 - id: caict
   name: CAICT
   a5: false
 - id: industry
   name: Industry and open-source projects
   a5: false
-- id: industry.a2a
-  name: A2A Project
-- id: industry.ap2
-  name: Agent Payments Protocol
-- id: industry.microsoft
-  name: Microsoft
-- id: industry.nvidia
-  name: NVIDIA
-- id: industry.oix
-  name: OIX
-- id: industry.sbj
-  name: Solutions by Jewel
-- id: industry.ucan
-  name: UCAN Working Group
 - id: reference
   name: Dictionaries and reference works
   a5: false
-- id: reference.cornell-lii
-  name: Cornell LII
-- id: reference.merriam-webster
-  name: Merriam-Webster
-- id: reference.parecki
-  name: Aaron Parecki

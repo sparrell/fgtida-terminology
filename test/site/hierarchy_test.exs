@@ -548,4 +548,22 @@ defmodule FgtidaTerminologyWeb.HierarchyTest do
     set |> form("#search-form", s: %{legal: ""}) |> render_change()
     refute assert_patch(set) =~ "legal="
   end
+
+  @tag isc: 292
+  test "ISC-292 committed data: ITU-T is a top level and four levels are flat" do
+    dir = Path.expand("data/fgtida")
+    assert Validator.validate_dir(dir) == []
+    c = Catalog.build(dir)
+    ids = Map.keys(c.bodies)
+
+    refute "itu" in ids
+    assert c.bodies["itu-t"].parent == nil
+    assert c.bodies["itu-t.sg17"].parent == "itu-t"
+    assert Catalog.body_path(c, "itu-t.sg17") == ["ITU-T", "Study Group 17"]
+
+    for top <- ~w(ieee academic industry reference) do
+      assert top in ids
+      assert Enum.filter(ids, &String.starts_with?(&1, top <> ".")) == []
+    end
+  end
 end

@@ -327,7 +327,7 @@ defmodule FgtidaTerminologyWeb.A5UsageTest do
 
     # the bodies that record a yes themselves; the bodies below them inherit it
     assert c.bodies |> Enum.filter(fn {_, b} -> b.a5 end) |> Enum.map(&elem(&1, 0)) |> Enum.sort() ==
-             ["ieee", "ietf", "iso", "itu", "omg", "us.nist", "w3c"]
+             ["ieee", "ietf", "iso", "itu-t", "omg", "us.nist", "w3c"]
 
     for {key, want} <- [
           {"b-ITU-T X.1252", true},

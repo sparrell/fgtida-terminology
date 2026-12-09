@@ -7,12 +7,12 @@
 - key: b-A2A
   citation: |-
     A2A Project, *A2A protocol specification v1.0.0*, Linux Foundation, 2025
-  body: industry.a2a
+  body: industry
   url: "https://a2a-protocol.org/v1.0.0/specification/"
 - key: b-AP2 Glossary
   citation: |-
     Agent Payments Protocol, Glossary, revision b4587ac (28 Apr 2026)
-  body: industry.ap2
+  body: industry
   url: "https://github.com/google-agentic-commerce/AP2/blob/b4587ac1d055888a73b4b21750973cffba961793/docs/glossary.md"
 - key: b-CAICT-2024
   citation: |-
@@ -54,32 +54,32 @@
 - key: b-FG-TIDA Theme 32
   citation: |-
     Cyril Gorlla, FG-TIDA Theme #32 comment, original post (4 Oct 2026)
-  body: itu.t.fg-tida
+  body: itu-t.fg-tida
   url: "https://github.com/FG-TIDA/themes/issues/32#issuecomment-5984034864"
 - key: b-FG-TIDA ToR
   citation: "FG-TIDA, *Terms of Reference*"
-  body: itu.t.sg17
+  body: itu-t.sg17
   url: "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx"
 - key: b-FG-TIDA-WG2-005
   citation: "FG-TIDA-WG2-005, Mohamed ElBendary, v0.1 (21 Nov 2026)"
-  body: itu.t.fg-tida
+  body: itu-t.fg-tida
   url: "https://tida-datatracker.org/doc/fg-tida-contribution-61/"
 - key: b-FGEAI-I-099
   citation: |-
     ITU-T Focus Group on Embodied AI for Multimedia Technologies, FGEAI-I-099, draft Technical Report on terminology
-  body: itu.t.fg-eai
+  body: itu-t.fg-eai
 - key: b-FGEAI-I-134
   citation: |-
     ITU-T Focus Group on Embodied AI for Multimedia Technologies, FGEAI-I-134, proposed terminology working method (Hangzhou meeting, October 2026)
-  body: itu.t.fg-eai
+  body: itu-t.fg-eai
 - key: b-FGEAI-I-226R1
   citation: |-
     ITU-T Focus Group on Embodied AI for Multimedia Technologies, FGEAI-I-226R1, report of the TG1.1 meeting, Hangzhou, 13-16 October 2026
-  body: itu.t.fg-eai
+  body: itu-t.fg-eai
 - key: b-FGEAI-WG7-007
   citation: |-
     ITU-T Focus Group on Embodied AI for Multimedia Technologies, WG7 document 007 (working definition, not published)
-  body: itu.t.fg-eai
+  body: itu-t.fg-eai
 - key: b-ICCPR
   citation: |-
     *International Covenant on Civil and Political Rights* (1966)
@@ -97,11 +97,11 @@
 - key: b-IEEE-SMC
   citation: |-
     IEEE Systems, Man, and Cybernetics Society, Technical Committee on Embodied AI Systems
-  body: ieee.smc
+  body: ieee
   url: "https://www.ieeesmc.org/wp-content/uploads/2024/10/TC-EmbodiedAI.pdf"
 - key: b-IEEE-USA
   citation: IEEE-USA Artificial Intelligence Policy Committee
-  body: ieee.usa
+  body: ieee
   url: "https://ieeeusa.org/?p=968"
 - key: b-IETF RFC 3198
   citation: "IETF RFC 3198, Terminology for Policy-Based Management"
@@ -174,154 +174,154 @@
 - key: b-ITU-T D.1140/X.1261
   citation: |-
     ITU-T D.1140/X.1261, Policy framework including principles for digital identity infrastructure
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T F.748.14
   citation: Recommendation ITU-T F.748.14 (03/2022)
-  body: itu.t.sg21
+  body: itu-t.sg21
   url: "https://www.itu.int/rec/T-REC-F.748.14-202203-I/en"
 - key: b-ITU-T F.748.15
   citation: Recommendation ITU-T F.748.15 (03/2022)
-  body: itu.t.sg21
+  body: itu-t.sg21
   url: "https://www.itu.int/rec/T-REC-F.748.15-202203-I/en"
 - key: b-ITU-T F.748.66
   citation: |-
     Recommendation ITU-T F.748.66 (12/2025), *Requirements and framework for embodied artificial intelligence systems*
-  body: itu.t.sg21
+  body: itu-t.sg21
 - key: b-ITU-T F.751.2
   citation: Recommendation ITU-T F.751.2 (08/2020)
-  body: itu.t.sg21
+  body: itu-t.sg21
 - key: b-ITU-T H.705.3
   citation: Recommendation ITU-T H.705.3 (06/2024)
-  body: itu.t.sg21
+  body: itu-t.sg21
 - key: b-ITU-T M.3080
   citation: |-
     Recommendation ITU-T M.3080, *Framework of artificial intelligence enhanced telecom operation and management (AITOM)*
-  body: itu.t.sg2
+  body: itu-t.sg2
 - key: b-ITU-T M.3410
   citation: Recommendation ITU-T M.3410 (08/2008)
-  body: itu.t.sg2
+  body: itu-t.sg2
 - key: b-ITU-T Q.3614
   citation: Recommendation ITU-T Q.3614 (01/2014)
-  body: itu.t.sg11
+  body: itu-t.sg11
 - key: b-ITU-T X.1129
   citation: Recommendation ITU-T X.1129 (12/2025)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1163
   citation: Recommendation ITU-T X.1163 (05/2015)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1212
   citation: Recommendation ITU-T X.1212 (03/2017)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1250
   citation: Recommendation ITU-T X.1250 (12/2025)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1251
   citation: Recommendation ITU-T X.1251 (09/2009)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1252
   citation: Recommendation ITU-T X.1252 (04/2021)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1255
   citation: Recommendation ITU-T X.1255 (09/2013)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1276
   citation: Recommendation ITU-T X.1276 (05/2018)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1403
   citation: Recommendation ITU-T X.1403 (09/2020)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1713
   citation: Recommendation ITU-T X.1713 (04/2024)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.1812
   citation: Recommendation ITU-T X.1812 (05/2022)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.509
   citation: Recommendation ITU-T X.509 (10/2019)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.800
   citation: Recommendation ITU-T X.800 (03/1991)
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.810
   citation: "Recommendation ITU-T X.810 (11/1995) \\| ISO/IEC 10181-1"
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.843
   citation: "Recommendation ITU-T X.843 (10/2000) \\| ISO/IEC 15945"
-  body: itu.t.sg17
+  body: itu-t.sg17
 - key: b-ITU-T X.arch-design
   citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
-  body: itu.t.sg17
+  body: itu-t.sg17
   missing: true
 - key: b-ITU-T X.Max-trust
   citation: |-
     Draft ITU-T X.Max-trust, 1st revised baseline, SG17 C-0554 (06/2026)
-  body: itu.t.sg17
+  body: itu-t.sg17
   draft: true
 - key: b-ITU-T XSTR.atcp
   citation: |-
     Draft ITU-T XSTR.atcp (proposed as X.atcp), SG17 TD 331-WP4 Rev.2 (06/2026)
-  body: itu.t.sg17
+  body: itu-t.sg17
   draft: true
 - key: b-ITU-T XSTR.id-AA-dis
   citation: |-
     ITU-T XSTR.id-AA-dis, Agentic artificial intelligence (AI) identity management mechanisms using decentralized identity systems
-  body: itu.t.sg17
+  body: itu-t.sg17
   draft: true
 - key: b-ITU-T XSTR.ltf-AAI
   citation: "Draft ITU-T TR XSTR.ltf-AAI, SG17 TD 302-WP4 (05/2026)"
-  body: itu.t.sg17
+  body: itu-t.sg17
   draft: true
 - key: b-ITU-T XSTR.trust
   citation: "Draft ITU-T TR XSTR.trust, SG17 TD 220-WP3 (09/2026)"
-  body: itu.t.sg17
+  body: itu-t.sg17
   draft: true
 - key: b-ITU-T Y.2701
   citation: Recommendation ITU-T Y.2701 (04/2007)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.2702
   citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
-  body: itu.t.sg13
+  body: itu-t.sg13
   missing: true
 - key: b-ITU-T Y.2720
   citation: Recommendation ITU-T Y.2720 (01/2009)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3052
   citation: Recommendation ITU-T Y.3052 (03/2017)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3053
   citation: Recommendation ITU-T Y.3053 (01/2018)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3057
   citation: Recommendation ITU-T Y.3057 (12/2021)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3058
   citation: Recommendation ITU-T Y.3058 (09/2023)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3060
   citation: Recommendation ITU-T Y.3060 (09/2023)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3062
   citation: Recommendation ITU-T Y.3062 (02/2025)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3140
   citation: Recommendation ITU-T Y.3140 (03/2023)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3172
   citation: |-
     Recommendation ITU-T Y.3172 (2019), *Architectural framework for machine learning in future networks including IMT-2020*
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3260
   citation: Recommendation ITU-T Y.3260 (09/2024)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3261
   citation: Recommendation ITU-T Y.3261 (11/2025)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.3501
   citation: Recommendation ITU-T Y.3501 (06/2016)
-  body: itu.t.sg13
+  body: itu-t.sg13
 - key: b-ITU-T Y.4500.3
   citation: Recommendation ITU-T Y.4500.3 (01/2023)
-  body: itu.t.sg20
+  body: itu-t.sg20
 - key: b-La. Civil Code
   citation: |-
     Louisiana Civil Code, Acts 1997 No. 261, effective 1 Jan 1998
@@ -331,12 +331,12 @@
 - key: b-Merriam-Webster
   citation: |-
     "Human being." *Merriam-Webster.com Dictionary*, Merriam-Webster. Accessed 22 Nov. 2026
-  body: reference.merriam-webster
+  body: reference
   url: "https://www.merriam-webster.com/dictionary/human%20being"
 - key: b-Microsoft OBO
   citation: |-
     Microsoft Learn, OAuth 2.0 On-Behalf-Of flow (updated 4 Jan 2025)
-  body: industry.microsoft
+  body: industry
   url: "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow"
 - key: b-NIST
   citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
@@ -398,12 +398,12 @@
   url: "https://csrc.nist.gov/glossary"
 - key: b-NVIDIA
   citation: "NVIDIA, *What Is Physical AI?* (glossary)"
-  body: industry.nvidia
+  body: industry
   url: "https://www.nvidia.com/en-us/glossary/generative-physical-ai/"
 - key: b-OAuth 2.0 Simplified
   citation: |-
     Aaron Parecki, OAuth 2.0 Simplified, Defining Scopes (updated 16 Dec 2021)
-  body: reference.parecki
+  body: reference
   url: "https://www.oauth.com/oauth2-servers/scope/defining-scopes/"
 - key: b-OECD
   citation: |-
@@ -412,7 +412,7 @@
   url: "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449"
 - key: b-OIX-TFIS
   citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
-  body: industry.oix
+  body: industry
   missing: true
 - key: b-OMG Commons
   citation: "OMG Commons Ontology Library, Organizations module"
@@ -421,27 +421,27 @@
 - key: b-SBJ Architecture V1.0
   citation: |-
     Solutions by Jewel, SBJ AI Governance Architecture V1.0 (2026)
-  body: industry.sbj
+  body: industry
   url: "https://solutionsbyjewel.com/sbj-ai-governance-architecture-v1"
 - key: b-SBJ Architecture V2.0
   citation: |-
     Solutions by Jewel, SBJ AI Governance Architecture V2.0 (2026)
-  body: industry.sbj
+  body: industry
   url: "https://solutionsbyjewel.com/ai-governance/architecture/"
 - key: b-SBJ Decision Record V2.0
   citation: |-
     Solutions by Jewel, SBJ AI Governance Decision Record V2.0 (2026)
-  body: industry.sbj
+  body: industry
   url: "https://solutionsbyjewel.com/ai-governance/decision-record/"
 - key: b-Stanford-HAI
   citation: |-
     Stanford Institute for Human-Centered Artificial Intelligence (HAI), *AI Definitions*
-  body: academic.stanford-hai
+  body: academic
   url: "https://hai.stanford.edu/ai-definitions/what-is-artificial-intelligence-ai"
 - key: b-UCAN 1.0
   citation: |-
     UCAN Working Group, UCAN Specification v1.0.0, revision 8072f3f (22 Oct 2026)
-  body: industry.ucan
+  body: industry
   url: "https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md#attenuation"
 - key: b-UDHR
   citation: "*Universal Declaration of Human Rights* (1948)"
@@ -491,11 +491,11 @@
 - key: b-Wex authority
   citation: |-
     Cornell Legal Information Institute, Wex, authority (reviewed Jun 2021)
-  body: reference.cornell-lii
+  body: reference
   url: "https://www.law.cornell.edu/wex/authority"
 - key: b-X.dpidm-aAI
   citation: |-
     ITU-T SG17, Question 10/17, work item X.dpidm-aAI, *Terminology and design guidelines for agentic AI identity management*, under study (study period 2025–2028)
-  body: itu.t.sg17
+  body: itu-t.sg17
   url: "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=23767"
   draft: true
