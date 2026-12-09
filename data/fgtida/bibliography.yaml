@@ -174,7 +174,7 @@
 - key: b-ITU-T D.1140/X.1261
   citation: |-
     ITU-T D.1140/X.1261, Policy framework including principles for digital identity infrastructure
-  body: itu.t
+  body: itu.t.sg17
 - key: b-ITU-T F.748.14
   citation: Recommendation ITU-T F.748.14 (03/2022)
   body: itu.t.sg21
@@ -250,7 +250,7 @@
   body: itu.t.sg17
 - key: b-ITU-T X.arch-design
   citation: Cited in FG-TIDA-WG0-047 but not listed in its bibliography
-  body: itu.t
+  body: itu.t.sg17
   missing: true
 - key: b-ITU-T X.Max-trust
   citation: |-
@@ -265,7 +265,7 @@
 - key: b-ITU-T XSTR.id-AA-dis
   citation: |-
     ITU-T XSTR.id-AA-dis, Agentic artificial intelligence (AI) identity management mechanisms using decentralized identity systems
-  body: itu.t
+  body: itu.t.sg17
   draft: true
 - key: b-ITU-T XSTR.ltf-AAI
   citation: "Draft ITU-T TR XSTR.ltf-AAI, SG17 TD 302-WP4 (05/2026)"

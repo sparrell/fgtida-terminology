@@ -500,4 +500,52 @@ defmodule FgtidaTerminologyWeb.HierarchyTest do
     refute legal =~ ~r/\b(better|worse|stricter|weaker|conflict|prefer)/i
     refute body =~ "shows as two choices"
   end
+
+  @tag isc: 289
+  test "ISC-289 A.5 and In use are three-button rows, Legal text is a checkbox", %{conn: conn} do
+    use_dir(fixture())
+    {:ok, view, _} = live(conn, ~p"/search")
+
+    for name <- ~w(a5 use legal) do
+      refute has_element?(view, "select[name='s[#{name}]']")
+    end
+
+    for {name, values} <- [{"a5", ["", "yes", "no"]}, {"use", ["", "used", "unused"]}] do
+      for v <- values do
+        assert has_element?(
+                 view,
+                 "input[type='radio'][name='s[#{name}]'][value='#{v}'][aria-label]"
+               )
+      end
+
+      assert has_element?(view, "[role='radiogroup'][aria-label] input[name='s[#{name}]']")
+    end
+
+    assert has_element?(view, "input[type='checkbox'][name='s[legal]'][value='yes']")
+    assert has_element?(view, "label", "Legal texts only")
+  end
+
+  @tag isc: 290
+  test "ISC-290 the three controls keep their URL parameters and show the choice", %{conn: conn} do
+    use_dir(fixture())
+    {:ok, view, _} = live(conn, ~p"/search")
+    assert has_element?(view, "input[name='s[a5]'][value=''][checked]")
+    assert has_element?(view, "input[name='s[use]'][value=''][checked]")
+    refute has_element?(view, "input[type='checkbox'][name='s[legal]'][checked]")
+
+    view |> form("#search-form", s: %{a5: "no", use: "unused", legal: "yes"}) |> render_change()
+    path = assert_patch(view)
+    assert path =~ "a5=no"
+    assert path =~ "use=unused"
+    assert path =~ "legal=yes"
+
+    {:ok, set, _} = live(conn, ~p"/search?a5=yes&use=used&legal=yes")
+    assert has_element?(set, "input[name='s[a5]'][value='yes'][checked]")
+    refute has_element?(set, "input[name='s[a5]'][value=''][checked]")
+    assert has_element?(set, "input[name='s[use]'][value='used'][checked]")
+    assert has_element?(set, "input[type='checkbox'][name='s[legal]'][checked]")
+
+    set |> form("#search-form", s: %{legal: ""}) |> render_change()
+    refute assert_patch(set) =~ "legal="
+  end
 end

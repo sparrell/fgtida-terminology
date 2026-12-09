@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 286/288
+progress: 289/291
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-08T21:58:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -338,6 +338,9 @@ Reach: http://127.0.0.1:4000/search → selects "Standards body" (bodies listed 
 - [x] ISC-286: `/caits` has one row per top-level body, counting every entry at or below it, linked to that body's filter; the rows, new entries and unrecorded ones add up to the default view.
 - [x] ISC-287: `/howto/filters` says the body filter works at any level and explains the legal-text tag, in words that pass no judgment on any law or jurisdiction.
 - [x] ISC-288: `/search`, `/bibliography` and a term page with a legal source have no sideways scroll at 1440 and 390.
+- [x] ISC-289: On `/search` the A.5 and In use filters are each a row of three buttons (any, yes, no) and Legal text is a checkbox; none of the three is a dropdown, and each group has a name a screen reader announces.
+- [x] ISC-290: The three controls keep the URL parameters they had (`a5=yes|no`, `use=used|unused`, `legal=yes`); a change patches the URL, and a URL carrying one shows that choice selected.
+- [x] ISC-291: At 1440 the three controls sit on one line under the dropdowns; at 390 `/search` has no sideways scroll.
 
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
@@ -750,11 +753,15 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-286 | bash | /caits rows per top-level body add up | pass | `mix test --only isc:286` | literal |  | liveness |
 | ISC-287 | bash | how-to explains levels and the legal tag | pass | `mix test --only isc:287` | literal |  | liveness |
 | ISC-288 | bash | no sideways scroll on the changed pages | exit 0 | `bun scripts/probe-layout.ts /search /bibliography /terms/<slug with a legal source>` | literal |  | build |
+| ISC-289 | bash | three-button rows and a checkbox, no dropdown | pass | `mix test --only isc:289` | literal |  | liveness |
+| ISC-290 | bash | URL parameters unchanged and reflected | pass | `mix test --only isc:290` | literal |  | integrity |
+| ISC-291 | bash | one line at 1440, no sideways scroll at 390 | exit 0 | `bun scripts/probe-filters.ts` | literal |  | build |
 | ISC-181 | bash | header link says Contribute on every page | pass | `mix test --only isc:181` | literal |  | liveness |
 
 ## Status
 
 - issues 12 and 11 (F20, ISC-274..288): built 2026-12-08, committed locally, **not pushed**: the hierarchy's form, its top levels and which sources are marked legal are Duncan's to read first. ISC-274..287 pass (`mix test test/site/hierarchy_test.exs`, 15 tests); `mix precommit` 270 passed; `mix terms.validate` valid with all 123 sources placed. The new tests were written before the code but first run after it; four then failed on the tests' own expectations (URL parameter order, markup inside the tag, key order in the report) and were corrected. ISC-288: `bun scripts/probe-layout.ts /search /bibliography /terms/provider /howto/filters /caits` passes at 1440 and 390. Seen in a real browser by the builder, captures in the session scratchpad under `h12/`: `search-1440.png` (body filter set to ITU-T), `provider-390.png` (the legal tag), `bib-1440.png`, `caits-1440.png`; a gap inside the legal tag was found there and fixed. The report written to the scratchpad groups 108 cited sources under 16 headings. Existing tests changed with their criteria: ISC-146 (CAITS rows are top-level bodies), ISC-143 (the how-to names `bodies.yaml`), ISC-250 (the bodies that record a yes are now ids).
+- filter row (ISC-289..291): built 2026-12-08 on Duncan's word ("build the checkbox and three-button row"), committed locally, not pushed. The two tests were seen failing before the code and pass after; `bun scripts/probe-filters.ts` passes at 1440 (the three controls on one line) and 390 (no sideways scroll). Seen by the builder in a real browser, captures in the session scratchpad under `h12/`: `toggles-1440.png`, `toggles-390.png`. Same turn, on his word: `b-ITU-T D.1140/X.1261`, `b-ITU-T X.arch-design` and `b-ITU-T XSTR.id-AA-dis` moved to Study Group 17; only the FG-TIDA terms of reference stay at ITU-T itself.
 - acceptance: pending 2026-12-08 (issues 12 and 11): no fresh-agent pass has run; only the builder has looked at the pages. Owed before the push, or waived by Duncan.
 - issue 13 live 2026-12-08: Duncan pushed `8a9cf24` himself; run 48181385344, test job green 22:54:59 to 22:56:06 UTC, deploy job green 22:56:08 to 22:57:55; Fly version 15, one machine, check passing. ISC-273 closed: `SITE=https://terms.sfractal.com bun scripts/probe-theme.ts` exits 0 with all five checks passing (light sets light, dark sets dark, the page colour changes, a reload keeps dark, system clears the stored choice); the same probe failed all five before the fix. The live `/theme-9299fc4123285c9cbc7240e3627326b1.js` answers 200 as `text/javascript`, and an unlisted fingerprinted name answers 404.
 - acceptance: pass 2026-12-08 (issue 13, against Duncan's words "clicking on them doesn't seem to do anything"): the builder's recorded run of the live click probe above in a real Chrome, and captures of the live `/about` after choosing light, viewed at both widths, in the session scratchpad under `accept10/`: `live-theme-light-1440.png`, `live-theme-light-390.png`. No fresh-agent pass was run for this fix. Seen in the 390 capture and left as it is: the three theme buttons are not shown in the header at phone width.
@@ -811,6 +818,7 @@ teardown: kill the mix phx.server it launched
 
 ## Decisions
 
+- 2026-12-09 01:05: Duncan: "yes issuing body. build the checkbox and three-button row. X.1261, X.arch-design, XSTR.id-AA-dis are all SG17." The title "Issuing body" is settled. A.5 and In use became rows of three buttons (radio inputs, so they work without scripts) and Legal text a checkbox, on one line under the six dropdowns; the URL parameters did not change, so saved links still work. The three sources sit under Study Group 17 on his word; ITU's lookup does not carry them.
 - 2026-12-08 23:40: Duncan, after reading the local site: "standards body is wrong title in filter as they aren't all standards bodies"; "data for ITU needs work. Many of standards came from other SG's ... and some came from SG17 but appear as ITU." (1) The filter and its how-to section are now titled "Issuing body" (KVX's word, open to his redirect); the CAITS table's column is "Body". (2) Each numbered ITU-T Recommendation now sits under the study group that ITU-T's own lookup (`https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=<number>`, read 2026-12-08, 38 lookups, all answered) names under "Maintenance responsibility": Study Groups 2, 11, 13, 17, 20 and 21. That is the group holding it today, which may differ from the group that first approved it (the F.748 and H.705 texts show Study Group 21); the how-to and `bodies.yaml` say so. Left at ITU-T: `b-ITU-T D.1140/X.1261` (numbered in two series; the lookup of D.1140 says Study Group 3), `b-ITU-T X.arch-design` and `b-ITU-T XSTR.id-AA-dis` (drafts whose citations name no group), and `b-FG-TIDA ToR`. (3) Sibling bodies are listed in name order with numbers counted as numbers; the test for it was seen failing first. (4) Asked and not built: whether the A.5, Legal text and In use filters should be checkboxes.
 
 - 2026-12-08 23:20: Duncan: "treaties and model laws mark as legal yes". Marked: the ICCPR (a treaty) and the two UNCITRAL model laws, so ten sources carry the tag. Their jurisdiction, KVX's wording and open to his redirect: "International" on United Nations and "International (model law)" on UNCITRAL. Still not marked: the UDHR (a declaration, not a treaty), the OECD and UNESCO recommendations, and the UK FCA and OfDIA guidance. `mix terms.validate` valid; `mix precommit` 270 passed.

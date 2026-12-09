@@ -24,6 +24,8 @@ bodies:
 # its maintenance (https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=<number>, read
 # 2026-12-08). That is the group that holds it now, which may differ from the group that
 # first approved it. A draft sits under the group its citation names.
+# D.1140/X.1261, X.arch-design and XSTR.id-AA-dis sit under Study Group 17 on the editor's
+# word (2026-12-08); the lookup does not carry them.
 - id: itu
   name: ITU
   a5: true

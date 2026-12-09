@@ -94,24 +94,6 @@ defmodule FgtidaTerminologyWeb.SearchLive do
             options={[{"Any body", ""}] ++ Catalog.body_options(@catalog)}
           />
           <.filter
-            name="a5"
-            label="ITU-T A.5"
-            value={@spec["a5"]}
-            options={[{"Any", ""}, {"Qualified", "yes"}, {"Not qualified", "no"}]}
-          />
-          <.filter
-            name="legal"
-            label="Legal text"
-            value={@spec["legal"]}
-            options={[{"Any source", ""}, {"Legal texts only", "yes"}]}
-          />
-          <.filter
-            name="use"
-            label="In use"
-            value={@spec["use"]}
-            options={[{"Used or unused", ""}, {"Used", "used"}, {"Unused", "unused"}]}
-          />
-          <.filter
             name="used_in"
             label="Used in"
             value={@spec["used_in"]}
@@ -134,6 +116,31 @@ defmodule FgtidaTerminologyWeb.SearchLive do
               [{"Any contribution", ""}] ++ Enum.map(Catalog.contributions(@catalog), &{&1, &1})
             }
           />
+        </div>
+        <div id="filter-toggles" class="flex flex-wrap items-end gap-x-6 gap-y-2">
+          <.choice
+            name="a5"
+            label="ITU-T A.5"
+            value={@spec["a5"]}
+            options={[{"Any", ""}, {"Qualified", "yes"}, {"Not qualified", "no"}]}
+          />
+          <.choice
+            name="use"
+            label="In use"
+            value={@spec["use"]}
+            options={[{"Any", ""}, {"Used", "used"}, {"Unused", "unused"}]}
+          />
+          <label class="flex items-center gap-2 text-sm cursor-pointer h-8" for="filter-legal">
+            <input type="hidden" name="s[legal]" value="" />
+            <input
+              type="checkbox"
+              id="filter-legal"
+              name="s[legal]"
+              value="yes"
+              checked={@spec["legal"] == "yes"}
+              class="checkbox checkbox-sm"
+            /> Legal texts only
+          </label>
         </div>
         <noscript><button type="submit" class="btn btn-sm">Search</button></noscript>
         <p class="text-xs opacity-70">
@@ -175,6 +182,30 @@ defmodule FgtidaTerminologyWeb.SearchLive do
         </ul>
       </section>
     </Layouts.app>
+    """
+  end
+
+  attr :name, :string, required: true
+  attr :label, :string, required: true
+  attr :value, :string, default: ""
+  attr :options, :list, required: true
+
+  defp choice(assigns) do
+    ~H"""
+    <div class="flex flex-col">
+      <span class="label-text text-xs opacity-70" id={"choice-#{@name}"}>{@label}</span>
+      <div class="join" role="radiogroup" aria-label={@label}>
+        <input
+          :for={{text, v} <- @options}
+          type="radio"
+          name={"s[#{@name}]"}
+          value={v}
+          checked={v == (@value || "")}
+          aria-label={text}
+          class="join-item btn btn-sm"
+        />
+      </div>
+    </div>
     """
   end
 

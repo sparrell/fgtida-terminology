@@ -239,8 +239,8 @@ defmodule FgtidaTerminologyWeb.A5UsageTest do
   test "ISC-247 the A.5 filter narrows results and is carried in the URL", %{conn: conn} do
     use_dir(fixture())
     {:ok, view, _} = live(conn, ~p"/search")
-    assert has_element?(view, "select[name='s[a5]'] option[value='yes']")
-    assert has_element?(view, "select[name='s[a5]'] option[value='no']")
+    assert has_element?(view, "input[type='radio'][name='s[a5]'][value='yes']")
+    assert has_element?(view, "input[type='radio'][name='s[a5]'][value='no']")
 
     view |> form("#search-form", s: %{q: "trust", a5: "yes"}) |> render_change()
     path = assert_patch(view)
