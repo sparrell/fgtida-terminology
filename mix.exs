@@ -4,7 +4,7 @@ defmodule FgtidaTerminology.MixProject do
   def project do
     [
       app: :fgtida_terminology,
-      version: "0.14.2",
+      version: "0.14.3",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -73,7 +73,10 @@ defmodule FgtidaTerminology.MixProject do
       {:gen_smtp, "~> 1.3"},
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:sobelow, "~> 0.14", only: [:dev, :test], runtime: false},
-      {:sbom, "~> 0.8", only: :dev, runtime: false}
+      {:sbom, "~> 0.8", only: :dev, runtime: false},
+      # sbom 0.12.1 caps hex_core below 0.22; 0.21.1 has EEF-CVE-2026-141137/141265.
+      # Drop this override once sbom allows ~> 0.22.
+      {:hex_core, "~> 0.22", only: :dev, runtime: false, override: true}
     ]
   end
 

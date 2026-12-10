@@ -334,8 +334,8 @@
       "version": "11.7.9"
     },
     {
-      "bom-ref": "otp:component:plug:hex:73932474",
-      "cpe": "cpe:2.3:a:elixir-plug:plug:1.20.4:*:*:*:*:*:*:*",
+      "bom-ref": "otp:component:plug:hex:42480536",
+      "cpe": "cpe:2.3:a:elixir-plug:plug:1.20.5:*:*:*:*:*:*:*",
       "description": "Compose web applications with functions",
       "externalReferences": [
         {
@@ -346,11 +346,11 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "96ee42c0b8b35bcb14e3e65afb85abe9bb7745a8576e8c602802bbb01e5acf72"
+              "content": "a52c27132d14e7cbbb0aeee2d038cdd74e204a8b3850ef2c16b2bb56369f01d2"
             }
           ],
           "type": "distribution",
-          "url": "https://repo.hex.pm/tarballs/plug-1.20.4.tar"
+          "url": "https://repo.hex.pm/tarballs/plug-1.20.5.tar"
         },
         {
           "comment": "changelog",
@@ -367,7 +367,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "96ee42c0b8b35bcb14e3e65afb85abe9bb7745a8576e8c602802bbb01e5acf72"
+          "content": "a52c27132d14e7cbbb0aeee2d038cdd74e204a8b3850ef2c16b2bb56369f01d2"
         }
       ],
       "licenses": [
@@ -379,10 +379,10 @@
         }
       ],
       "name": "plug",
-      "purl": "pkg:hex/plug@1.20.4?checksum=sha256:96ee42c0b8b35bcb14e3e65afb85abe9bb7745a8576e8c602802bbb01e5acf72&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fplug-1.20.4.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-plug%2Fplug",
+      "purl": "pkg:hex/plug@1.20.5?checksum=sha256:a52c27132d14e7cbbb0aeee2d038cdd74e204a8b3850ef2c16b2bb56369f01d2&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fplug-1.20.5.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-plug%2Fplug",
       "scope": "required",
       "type": "library",
-      "version": "1.20.4"
+      "version": "1.20.5"
     },
     {
       "bom-ref": "otp:component:logger:otp:75914615",
@@ -591,7 +591,7 @@
         {
           "comment": "function reference",
           "type": "other",
-          "url": "https://ninenines.eu/docs/en/ranch/2.4/manual/"
+          "url": "https://ninenines.eu/docs/en/ranch/latest/manual/"
         },
         {
           "comment": "github",
@@ -611,7 +611,7 @@
         {
           "comment": "user guide",
           "type": "other",
-          "url": "https://ninenines.eu/docs/en/ranch/2.4/guide/"
+          "url": "https://ninenines.eu/docs/en/ranch/latest/guide/"
         }
       ],
       "group": "hexpm",
@@ -673,8 +673,8 @@
       "version": "1.20.5"
     },
     {
-      "bom-ref": "otp:component:phoenix_live_view:hex:15243484",
-      "cpe": "cpe:2.3:a:phoenixframework:phoenix_live_view:1.2.15:*:*:*:*:*:*:*",
+      "bom-ref": "otp:component:phoenix_live_view:hex:47981903",
+      "cpe": "cpe:2.3:a:phoenixframework:phoenix_live_view:1.2.16:*:*:*:*:*:*:*",
       "description": "Rich, real-time user experiences with server-rendered HTML\n",
       "externalReferences": [
         {
@@ -685,11 +685,11 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "06de7d327a964c81e93a4d64f67088852bf3512f30c04af563101feaac1deaf1"
+              "content": "791e7a36c8c3288366362f515a2fe52e561a31fcb20ea6e1e8c12e108028ed5d"
             }
           ],
           "type": "distribution",
-          "url": "https://repo.hex.pm/tarballs/phoenix_live_view-1.2.15.tar"
+          "url": "https://repo.hex.pm/tarballs/phoenix_live_view-1.2.16.tar"
         },
         {
           "comment": "changelog",
@@ -706,7 +706,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "06de7d327a964c81e93a4d64f67088852bf3512f30c04af563101feaac1deaf1"
+          "content": "791e7a36c8c3288366362f515a2fe52e561a31fcb20ea6e1e8c12e108028ed5d"
         }
       ],
       "licenses": [
@@ -718,14 +718,14 @@
         }
       ],
       "name": "phoenix_live_view",
-      "purl": "pkg:hex/phoenix_live_view@1.2.15?checksum=sha256:06de7d327a964c81e93a4d64f67088852bf3512f30c04af563101feaac1deaf1&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix_live_view-1.2.15.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix_live_view",
+      "purl": "pkg:hex/phoenix_live_view@1.2.16?checksum=sha256:791e7a36c8c3288366362f515a2fe52e561a31fcb20ea6e1e8c12e108028ed5d&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix_live_view-1.2.16.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix_live_view",
       "scope": "required",
       "type": "library",
-      "version": "1.2.15"
+      "version": "1.2.16"
     },
     {
-      "bom-ref": "otp:component:phoenix:hex:74954488",
-      "cpe": "cpe:2.3:a:phoenixframework:phoenix:1.8.17:*:*:*:*:*:*:*",
+      "bom-ref": "otp:component:phoenix:hex:102756986",
+      "cpe": "cpe:2.3:a:phoenixframework:phoenix:1.8.18:*:*:*:*:*:*:*",
       "description": "Peace of mind from prototype to production",
       "externalReferences": [
         {
@@ -736,11 +736,11 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "21fd4d6a33c6af4e86b95156a49815a59140c2ba4ef8cf19565dbb7be881633e"
+              "content": "ca4a627c785835c13c645baa45af645271eb7287eae1e57ea6f53e1fe72858b6"
             }
           ],
           "type": "distribution",
-          "url": "https://repo.hex.pm/tarballs/phoenix-1.8.17.tar"
+          "url": "https://repo.hex.pm/tarballs/phoenix-1.8.18.tar"
         },
         {
           "comment": "changelog",
@@ -757,7 +757,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "21fd4d6a33c6af4e86b95156a49815a59140c2ba4ef8cf19565dbb7be881633e"
+          "content": "ca4a627c785835c13c645baa45af645271eb7287eae1e57ea6f53e1fe72858b6"
         }
       ],
       "licenses": [
@@ -769,10 +769,10 @@
         }
       ],
       "name": "phoenix",
-      "purl": "pkg:hex/phoenix@1.8.17?checksum=sha256:21fd4d6a33c6af4e86b95156a49815a59140c2ba4ef8cf19565dbb7be881633e&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix-1.8.17.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix",
+      "purl": "pkg:hex/phoenix@1.8.18?checksum=sha256:ca4a627c785835c13c645baa45af645271eb7287eae1e57ea6f53e1fe72858b6&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix-1.8.18.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix",
       "scope": "required",
       "type": "library",
-      "version": "1.8.17"
+      "version": "1.8.18"
     },
     {
       "bom-ref": "otp:component:kernel:otp:92391947",
@@ -2091,7 +2091,7 @@
     {
       "dependsOn": [
         "otp:component:mime:hex:25825086",
-        "otp:component:phoenix_live_view:hex:15243484",
+        "otp:component:phoenix_live_view:hex:47981903",
         "otp:component:telemetry_metrics:hex:37479828",
         "otp:component:kernel:otp:92391947",
         "otp:component:stdlib:otp:73596104",
@@ -2129,7 +2129,7 @@
         "otp:component:logger:otp:75914615",
         "otp:component:eex:otp:129852926"
       ],
-      "ref": "otp:component:plug:hex:73932474"
+      "ref": "otp:component:plug:hex:42480536"
     },
     {
       "dependsOn": [
@@ -2182,17 +2182,17 @@
     {
       "dependsOn": [
         "otp:component:jason:hex:102454825",
-        "otp:component:phoenix:hex:74954488",
+        "otp:component:phoenix:hex:102756986",
         "otp:component:phoenix_html:hex:19175624",
         "otp:component:phoenix_template:hex:7685138",
-        "otp:component:plug:hex:73932474",
+        "otp:component:plug:hex:42480536",
         "otp:component:telemetry:hex:23514697",
         "otp:component:kernel:otp:92391947",
         "otp:component:stdlib:otp:73596104",
         "otp:component:elixir:otp:62794086",
         "otp:component:logger:otp:75914615"
       ],
-      "ref": "otp:component:phoenix_live_view:hex:15243484"
+      "ref": "otp:component:phoenix_live_view:hex:47981903"
     },
     {
       "dependsOn": [
@@ -2200,7 +2200,7 @@
         "otp:component:jason:hex:102454825",
         "otp:component:phoenix_pubsub:hex:11491982",
         "otp:component:phoenix_template:hex:7685138",
-        "otp:component:plug:hex:73932474",
+        "otp:component:plug:hex:42480536",
         "otp:component:plug_crypto:hex:104705603",
         "otp:component:telemetry:hex:23514697",
         "otp:component:websock_adapter:hex:120639749",
@@ -2212,7 +2212,7 @@
         "otp:component:crypto:otp:110435755",
         "otp:component:public_key:otp:65801676"
       ],
-      "ref": "otp:component:phoenix:hex:74954488"
+      "ref": "otp:component:phoenix:hex:102756986"
     },
     {
       "dependsOn": [],
@@ -2257,9 +2257,9 @@
         "otp:component:elixir:otp:62794086",
         "otp:component:public_key:otp:65801676",
         "otp:component:inets:otp:22757808",
-        "otp:component:phoenix_live_view:hex:15243484",
+        "otp:component:phoenix_live_view:hex:47981903",
         "otp:component:runtime_tools:otp:94855964",
-        "otp:component:phoenix:hex:74954488",
+        "otp:component:phoenix:hex:102756986",
         "otp:component:phoenix_html:hex:19175624",
         "otp:component:phoenix_live_dashboard:hex:55828976",
         "otp:component:esbuild:hex:70584613",
@@ -2278,7 +2278,7 @@
         "tool:tailwindcss@4.3.3",
         "tool:esbuild@0.25.4"
       ],
-      "ref": "otp:component:fgtida_terminology:otp:67191291"
+      "ref": "otp:component:fgtida_terminology:otp:61391399"
     },
     {
       "dependsOn": [
@@ -2297,7 +2297,7 @@
         "otp:component:idna:hex:85476818",
         "otp:component:jason:hex:102454825",
         "otp:component:mime:hex:25825086",
-        "otp:component:plug:hex:73932474",
+        "otp:component:plug:hex:42480536",
         "otp:component:telemetry:hex:23514697",
         "otp:component:kernel:otp:92391947",
         "otp:component:stdlib:otp:73596104",
@@ -2343,7 +2343,7 @@
     {
       "dependsOn": [
         "otp:component:hpax:hex:55468305",
-        "otp:component:plug:hex:73932474",
+        "otp:component:plug:hex:42480536",
         "otp:component:telemetry:hex:23514697",
         "otp:component:thousand_island:hex:109548088",
         "otp:component:websock:hex:3898161",
@@ -2401,7 +2401,7 @@
     {
       "dependsOn": [
         "otp:component:bandit:hex:15941008",
-        "otp:component:plug:hex:73932474",
+        "otp:component:plug:hex:42480536",
         "otp:component:websock:hex:3898161",
         "otp:component:kernel:otp:92391947",
         "otp:component:stdlib:otp:73596104",
@@ -2473,14 +2473,14 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "otp:component:fgtida_terminology:otp:67191291",
+      "bom-ref": "otp:component:fgtida_terminology:otp:61391399",
       "name": "fgtida_terminology",
-      "purl": "pkg:otp/fgtida_terminology@0.14.2",
+      "purl": "pkg:otp/fgtida_terminology@0.14.3",
       "scope": "required",
       "type": "application",
-      "version": "0.14.2"
+      "version": "0.14.3"
     },
-    "timestamp": "2026-12-07T04:06:22Z",
+    "timestamp": "2026-12-10T16:01:17Z",
     "tools": {
       "components": [
         {
@@ -2495,7 +2495,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:7274d57c-67ae-4246-8cd2-4b7eab53f486",
+  "serialNumber": "urn:uuid:1d479ec9-e041-4252-993f-9a734f1ab893",
   "specVersion": "1.6",
   "version": 1
 }
