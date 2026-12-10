@@ -57,6 +57,9 @@ defmodule FgtidaTerminologyWeb.Endpoint do
   plug Plug.RequestId
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
+  # A link with a sentence's full stop glued on goes to the page it meant (ISC-293, ISC-294).
+  plug FgtidaTerminologyWeb.TrailingPunctuation
+
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],

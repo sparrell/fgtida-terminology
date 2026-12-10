@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 290/292
+progress: 293/296
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-08T21:58:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -342,6 +342,15 @@ Reach: http://127.0.0.1:4000/search → selects "Standards body" (bodies listed 
 - [x] ISC-290: The three controls keep the URL parameters they had (`a5=yes|no`, `use=used|unused`, `legal=yes`); a change patches the URL, and a URL carrying one shows that choice selected.
 - [x] ISC-292: In the committed FG-TIDA data ITU-T is a top-level body with its study groups and focus groups directly below it and no ITU level above; IEEE, Academic, Industry and open-source projects, and Dictionaries and reference works have no bodies below them, and every source still names a listed body.
 - [x] ISC-291: At 1440 the three controls sit on one line under the dropdowns; at 390 `/search` has no sideways scroll.
+
+### F21 · Links survive mail clients, and a wrong address is not a dead end (Siefollah, 2026-12-10)
+Why: A person who clicks the sign-in link in an email reaches the sign-in form, even when their mail app glued the sentence's full stop onto the link, and anyone who lands on a page that does not exist can still find their way to the site.
+Reach: https://terms.sfractal.com/signin. → the sign-in form ; any unknown path → a page linking home and sign-in
+
+- [x] ISC-293: A GET or HEAD for a path that ends in punctuation a mail client may take into a link (`.` `,` `;` `:` `!` `?` `)` `]` `'` and the encoded `"` `>` `)` `]`) answers 301 to the same path without it, query string kept; `/signin.` then shows the sign-in form.
+- [x] ISC-294: Anti: that redirect never leaves the site: it is sent only when the stripped path is made of plain segments (letters, digits, `-` `_` `~`, and `.` not at a segment's start), so `//host.` or `/\host.` gets no redirect; a POST is never redirected.
+- [x] ISC-295: An unknown page answers 404 with a page that says the page was not found and links the home page and `/signin`, never a bare "Not Found".
+- [ ] ISC-296: On the live site, `https://terms.sfractal.com/signin.` ends on the sign-in form with its email field, in a real browser.
 
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
@@ -739,6 +748,10 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-271 | bash | fingerprinted top-level static file is served | pass | `mix test --only isc:271` | literal |  | liveness |
 | ISC-272 | bash | unlisted top-level path still refused | pass | `mix test --only isc:272` | literal |  | integrity |
 | ISC-273 | bash | theme buttons change and keep the theme on the live site | exit 0 | `SITE=https://terms.sfractal.com bun scripts/probe-theme.ts` | literal |  | build |
+| ISC-293 | bash | trailing punctuation redirects to the clean path | pass | `mix test --only isc:293` | literal |  | liveness |
+| ISC-294 | bash | punctuation redirect never leaves the site | pass | `mix test --only isc:294` | literal |  | integrity |
+| ISC-295 | bash | 404 page links home and sign-in | pass | `mix test --only isc:295` | literal |  | liveness |
+| ISC-296 | bash | live `/signin.` ends on the sign-in form | match | Interceptor `read` of `https://terms.sfractal.com/signin.` shows textbox "Email address" | literal |  | build |
 | ISC-274 | bash | body ids, parents and `body:` on a source load into the catalog | pass | `mix test --only isc:274` | literal |  | liveness |
 | ISC-275 | bash | validator refuses a malformed hierarchy | pass | `mix test --only isc:275` | derived: fail-loud |  | integrity |
 | ISC-276 | bash | body filter matches at any level | pass | `mix test --only isc:276` | literal |  | liveness |
@@ -820,6 +833,8 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-10 13:20: Sign-in link fix on Duncan's word ("fix the sign-in bug"), from Siefollah's report that the invitation's sign-in link did not show the email field. Evidence: his copy of the invitation shows the link as plain text `https://terms.sfractal.com/signin.`, so his mail app linked it with the full stop, and `/signin.` answered a bare "Not Found" with no way on. His exact words ("redirects me to the homepage") were not reproduced: no code path sends `/signin` to `/`, and the live `/signin` serves the form to curl, an iPhone user agent and a real browser. Fixed for the class: trailing punctuation on any plain path redirects to the clean path (F21, ISC-293/294), and the 404 page links home and sign-in (ISC-295). Tests seen failing first (3 of 4); `mix precommit` 278 passed; local `/signin.` in the real browser ends on the form. ISC-296 owed after the push.
 
 - 2026-12-09 03:15: Duncan: "yes Move Parecki to Industry." `b-OAuth 2.0 Simplified` now sits under Industry and open-source projects; Dictionaries and reference works keeps Merriam-Webster and Cornell LII's Wex. He also noted WG0 is now UCTO (Use Cases, Terminology, Taxonomy and Ontology), confirmed on the datatracker's charter page; the site names the group only as WG0, so nothing on it changed.
 - 2026-12-09 02:05: Duncan: make ITU-T a top level (ITU-R and ITU-D, should a source appear, become top levels too, not levels under ITU); "make academic flat under academic"; "IEEE does not need layer underneath - flatten. Similarly industry and open source projects - flatten." Done as ISC-292: the `itu` level is gone and `itu-t` is a top level with the groups directly below; the 13 bodies under IEEE, Academic, Industry and Dictionaries and reference works are gone and their sources sit directly under those four (68 bibliography entries re-pointed). Dictionaries and reference works was flattened by the same rule though he only asked why Aaron Parecki and Cornell LII sat in it; whether Parecki's *OAuth 2.0 Simplified* belongs there or under Industry is his to say. The levels under United Nations, United Kingdom and United States stay; he did not name them. This supersedes choice (3) of the 23:25 entry. The mechanism still takes any depth (the fixtures keep three levels). The test was written after the data change, so it was not seen failing. Commit `e612c74` went in with two tests red (ISC-277 and ISC-279 still named the old ids; the check's exit code was lost in a pipe); the next commit points them at the new ids and the full run is 274 passed.
