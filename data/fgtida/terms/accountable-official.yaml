@@ -1,0 +1,21 @@
+term: accountable official
+slug: accountable-official
+entries:
+- id: accountable-official-site-20261210-49900962
+  kind: definition
+  text: |-
+    a named person answerable for an agentic AI system actions within a defined scope, identifiable from a register of AI systems.
+  origin: new
+  editor_notes:
+  - |-
+    Source: Eshaan Jain's FG-TIDA WG0 contribution submitted to the Secretariat on 4 December 2026. Submitter: Eshaan Jain, Independent Researcher.
+  status: contributed
+  attributions:
+  - contributor: Eshaan Jain
+    organization: Eshaan Jain
+    date: "2026-12-10"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-10"
+    by: site proposal
