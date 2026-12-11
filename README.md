@@ -35,7 +35,7 @@ The guides are pages on the website. Until it is public, these links show their 
 - [The two documents: Technical Report and Technical Specification](lib/fgtida_terminology_web/controllers/howto_html/tr_and_ts.html.heex)
 - [How the site is versioned](lib/fgtida_terminology_web/controllers/howto_html/versioning.html.heex)
 - [What the site is built from: the SBOM and AIBOM](lib/fgtida_terminology_web/controllers/howto_html/supply_chain.html.heex)
-- [Translations of a definition's source](lib/fgtida_terminology_web/controllers/howto_html/translations.html.heex)
+- [A definition's source in other languages (multilingual)](lib/fgtida_terminology_web/controllers/howto_html/multilingual.html.heex)
 
 ## Contributing
 

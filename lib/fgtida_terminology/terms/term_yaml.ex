@@ -8,10 +8,10 @@ defmodule FgtidaTerminology.Terms.TermYaml do
   alias FgtidaTerminology.Terms.YamlEmit
 
   @term_keys ~w(term slug abbreviation entries)
-  @entry_keys ~w(id kind text origin clause citation source_notes editor_notes see status superseded_by attributions status_history translations)
+  @entry_keys ~w(id kind text origin clause citation source_notes editor_notes see status superseded_by attributions status_history multilingual)
   @attr_keys ~w(contributor organization date contribution)
   @hist_keys ~w(status date by)
-  @translation_keys ~w(lang label link source)
+  @multilingual_keys ~w(lang label link source)
 
   def encode(%{} = t) do
     YamlEmit.encode(
@@ -30,8 +30,8 @@ defmodule FgtidaTerminology.Terms.TermYaml do
         "status_history" ->
           {k, Enum.map(e[k] || [], &ordered(&1, @hist_keys))}
 
-        "translations" ->
-          {k, if(is_list(e[k]), do: Enum.map(e[k], &ordered(&1, @translation_keys)), else: e[k])}
+        "multilingual" ->
+          {k, if(is_list(e[k]), do: Enum.map(e[k], &ordered(&1, @multilingual_keys)), else: e[k])}
 
         "see" ->
           {k, ordered(e[k], Map.keys(e[k] || %{}) |> Enum.sort())}

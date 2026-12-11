@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 303/305
+progress: 308/310
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-11T15:00:00Z
+updated: 2026-12-11T16:30:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -361,6 +361,10 @@ Reach: a term file's entry carries `translations:`; `mix terms.validate` checks 
 - [x] ISC-299: A term file with translations round-trips byte for byte through the writer, the list sitting last in each entry with its fields in the order lang, label, link, source.
 - [x] ISC-300: Anti: the Technical Report and the Technical Specification output are byte-identical with and without translations on an entry; no label, link or source from a translation reaches either.
 
+- [x] ISC-306: The field is named `multilingual`, not `translations` (Duncan, 2026-12-11: "We probably shouldn't use translation due to implications. multi-lingual is better term"); the validator, the writer, the how-to (`/howto/multilingual`) and What's new use the new name, and the validator refuses an entry that still carries `translations`, saying it is now `multilingual`.
+- [x] ISC-307: Stage 2: a term page shows, under each definition that has them, its other-language versions, each as the language's name, the label when there is one, a link to where that version can be read, and its source; a definition without them shows nothing extra.
+- [x] ISC-308: A term page with other-language versions has no sideways scroll at 1440 and 390.
+
 ### F23 · What's new on the home page, stage 1 (issue 22)
 Why: A participant opening the site sees what changed lately, which request it answered, and where to read how to use it, without asking the maintainer.
 Reach: http://127.0.0.1:4000/ → section "What's new"
@@ -369,6 +373,8 @@ Reach: http://127.0.0.1:4000/ → section "What's new"
 - [x] ISC-302: Anti: no line on What's new names a person; credit is by issue number only (Duncan, 2026-12-11: "don't credit people just issue #").
 - [x] ISC-303: Every how-to named in `data/whatsnew.yaml` is a page in the how-to list, every issue is a positive whole number, and the versions are in strictly descending order (a malformed file fails the build's tests).
 - [x] ISC-304: `/howto/translations` explains the translation pointers: each field, that a translation comes from an existing ITU translation or a contribution, that languages beyond the five can be added when one comes in, and no sentence saying where a translation never comes from (Duncan, 2026-12-11: "too strong - delete"), that one is added by pull request for now, and that none appears in the TR or TS.
+- [x] ISC-309: What's new has one line per issue, so a release that delivered several issues, or part of one, has several lines under its version; versions never go up down the list.
+- [x] ISC-310: What's new goes back to v0.14.2, built from the issue list and not from tags or commits (Duncan, 2026-12-11): the v0.14.3 lines name issues 4, 6, 7, 10, 11, 12 and 13 (each marked "part" where only part shipped), the sign-in link fix and the security fixes.
 - [x] ISC-305: `/` and `/howto/translations` have no sideways scroll at 1440 and 390.
 
 ### F11 · CAITS page (phase 4; plan F6)
@@ -949,6 +955,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- ISC-306..310 2026-12-11, local, not pushed (to ship with the batch of maintainer approvals as one release, Duncan's word): `translations` renamed `multilingual` throughout, `/howto/multilingual` replaces `/howto/translations` (now 404), and the validator refuses the old name with its new one. That refusal was written before its test, so its test was not seen failing. The term-page test (ISC-307) and the What's new tests (ISC-301, 303, 309, 310, run against the new data) were seen failing first (1 of 9, then 6 of 9), then pass. The link is shown only when it is https, even if a bad file got past the validator. Full `mix test` 296 pass; warnings-as-errors clean; `terms.validate` valid; sobelow 0; format clean. Real browser: with a temporary French and Spanish version on trust's X.1252 entry (removed afterwards; `trust.yaml` back to the committed file), captures `wn/trust-1440.png` and `wn/trust-390.png` read: "French: confiance (b-ITU-T X.1252)" and "Spanish: confianza" under the definition, above the attribution. `bun scripts/probe-layout.ts /terms/trust /howto/multilingual /` passes at 1440 and 390. What's new now has 13 lines back to v0.14.2; v0.14.3 has 9 of them.
 
 - ISC-304 revised 2026-12-11 on Duncan's word: the translations how-to's first paragraph now says other languages can be added when a translation in one comes in (the `lang` field stays at the five), and the "never comes from AI" sentence is gone. Test changed first and seen failing (0/1), then the page; `mix test` 291 pass; probe-layout passes `/howto/translations` at 1440 and 390; the running local page reads the new sentence. Issue 9 updated (box 1 and the TR decision ticked, a proposal-form box added); issue 22 rewritten (no names, history from issues back to v0.14.2). The unpushed local tag v0.16.0 was moved to this commit.
 

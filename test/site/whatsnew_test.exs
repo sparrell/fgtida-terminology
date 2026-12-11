@@ -35,9 +35,9 @@ defmodule FgtidaTerminologyWeb.WhatsNewTest do
   end
 
   @tag isc: 301
-  test "ISC-301 the translation release links issue 9 and its how-to" do
+  test "ISC-301 the multilingual release links issue 9 and its how-to" do
     e = Enum.find(WhatsNew.entries(), &(&1.version == "0.15.0"))
-    assert e.issue == 9 and e.howto == "translations"
+    assert e.issue == 9 and e.howto == "multilingual"
   end
 
   @tag isc: 302
@@ -64,7 +64,7 @@ defmodule FgtidaTerminologyWeb.WhatsNewTest do
     end
 
     versions = Enum.map(es, &Version.parse!(&1.version))
-    assert versions == Enum.sort(versions, {:desc, Version}) and versions == Enum.uniq(versions)
+    assert versions == Enum.sort(versions, {:desc, Version})
   end
 
   @tag isc: 303
@@ -112,14 +112,45 @@ defmodule FgtidaTerminologyWeb.WhatsNewTest do
   end
 
   @tag isc: 304
-  test "ISC-304 the translations how-to explains the pointers", %{conn: conn} do
-    t = doc(conn, ~p"/howto/translations") |> text("main")
+  test "ISC-304 the multilingual how-to explains the pointers", %{conn: conn} do
+    t = doc(conn, ~p"/howto/multilingual") |> text("main")
     for f <- ~w(lang label link source), do: assert(t =~ f)
     assert t =~ "ITU" and t =~ "contribution"
     assert t =~ "other languages can be added"
     refute t =~ "never comes from AI"
     assert t =~ "pull request"
     assert t =~ "Technical Report" and t =~ "Technical Specification"
-    assert "translations" in Enum.map(HowtoHTML.pages(), & &1.slug)
+    assert "multilingual" in Enum.map(HowtoHTML.pages(), & &1.slug)
+  end
+
+  @tag isc: 306
+  test "ISC-306 no user-facing What's new or how-to text calls it a translation tag", %{
+    conn: conn
+  } do
+    refute File.read!("data/whatsnew.yaml") =~ ~r/translation/i
+    refute "translations" in Enum.map(HowtoHTML.pages(), & &1.slug)
+    assert conn |> get("/howto/translations") |> response(404)
+  end
+
+  @tag isc: 309
+  test "ISC-309 a release can have several lines, one per issue" do
+    lines = Enum.filter(WhatsNew.entries(), &(&1.version == "0.14.3"))
+    assert length(lines) > 1
+
+    assert {:ok, [_, _]} =
+             WhatsNew.parse([
+               %{"version" => "0.2.0", "date" => "2026-12-02", "summary" => "a", "issue" => 1},
+               %{"version" => "0.2.0", "date" => "2026-12-02", "summary" => "b", "issue" => 2}
+             ])
+  end
+
+  @tag isc: 310
+  test "ISC-310 the list goes back to v0.14.2 and names the v0.14.3 issues" do
+    es = WhatsNew.entries()
+    assert List.last(es).version == "0.14.2"
+    issues = for e <- es, e.version == "0.14.3", e.issue, do: e.issue
+    assert Enum.sort(issues) == [4, 6, 7, 10, 11, 12, 13]
+    summaries = for e <- es, e.version == "0.14.3", do: e.summary
+    assert Enum.any?(summaries, &(&1 =~ "Security")) and Enum.any?(summaries, &(&1 =~ "Sign-in"))
   end
 end

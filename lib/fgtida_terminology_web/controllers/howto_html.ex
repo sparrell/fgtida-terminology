@@ -52,11 +52,10 @@ defmodule FgtidaTerminologyWeb.HowtoHTML do
       status: "in use"
     },
     %{
-      slug: "translations",
-      template: :translations,
-      title: "Translations of a definition's source",
-      summary:
-        "Pointing a definition to an existing ITU or contributed translation of its source.",
+      slug: "multilingual",
+      template: :multilingual,
+      title: "A definition's source in other languages (multilingual)",
+      summary: "Pointing a definition to where its source can be read in another language.",
       status: "in use"
     }
   ]

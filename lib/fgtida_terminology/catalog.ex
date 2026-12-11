@@ -163,6 +163,7 @@ defmodule FgtidaTerminology.Catalog do
       hidden?: status in hidden,
       superseded_by: blank_nil(e["superseded_by"]),
       attributions: list(e["attributions"]),
+      multilingual: Enum.filter(list(e["multilingual"]), &is_map/1),
       status_history: list(e["status_history"]),
       see: if(is_map(e["see"]), do: e["see"], else: %{})
     }

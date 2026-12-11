@@ -1,5 +1,5 @@
-defmodule FgtidaTerminology.Terms.TranslationsTest do
-  # F22: an entry may point at existing translations of its source (ITU or a contribution).
+defmodule FgtidaTerminology.Terms.MultilingualTest do
+  # F22: an entry may point at versions of its source in other languages (ITU or a contribution).
   # The pointers live on the site only; the Technical Report and Specification stay English.
   use ExUnit.Case, async: true
 
@@ -8,7 +8,7 @@ defmodule FgtidaTerminology.Terms.TranslationsTest do
   import FgtidaTerminology.TermsFixtures
 
   @good """
-    translations:
+    multilingual:
     - lang: fr
       label: confiance
       link: "https://www.itu.int/rec/T-REC-X.1252-202104-I/fr"
@@ -18,7 +18,7 @@ defmodule FgtidaTerminology.Terms.TranslationsTest do
       source: FG-TIDA-WG0-999
   """
 
-  defp with_translations(block) do
+  defp with_multilingual(block) do
     text = term_text()
     assert String.ends_with?(text, "    by: FG-TIDA-WG0-047\n")
     text <> block
@@ -28,7 +28,7 @@ defmodule FgtidaTerminology.Terms.TranslationsTest do
     do: group_dir(term: term) |> Validator.validate_dir() |> Enum.map(& &1.message)
 
   defp item(fields) do
-    "  translations:\n" <>
+    "  multilingual:\n" <>
       (fields
        |> Enum.with_index()
        |> Enum.map_join(fn {{k, v}, i} ->
@@ -44,17 +44,17 @@ defmodule FgtidaTerminology.Terms.TranslationsTest do
   ]
 
   @tag isc: 297
-  test "ISC-297 an entry with translations (lang, optional label, link, source) is valid" do
-    assert messages(with_translations(@good)) == []
+  test "ISC-297 an entry with multilingual (lang, optional label, link, source) is valid" do
+    assert messages(with_multilingual(@good)) == []
   end
 
   @tag isc: 297
-  test "ISC-297 an entry without translations is still valid" do
+  test "ISC-297 an entry without multilingual is still valid" do
     assert messages(term_text()) == []
   end
 
   @tag isc: 298
-  test "ISC-298 the validator refuses a bad translation item" do
+  test "ISC-298 the validator refuses a bad multilingual item" do
     bad = [
       {Keyword.put(@base, :lang, "en"), "lang"},
       {Keyword.put(@base, :lang, "de"), "lang"},
@@ -70,30 +70,30 @@ defmodule FgtidaTerminology.Terms.TranslationsTest do
     ]
 
     for {fields, word} <- bad do
-      msgs = messages(with_translations(item(fields)))
+      msgs = messages(with_multilingual(item(fields)))
 
-      assert Enum.any?(msgs, &(&1 =~ "translation" and &1 =~ word)),
+      assert Enum.any?(msgs, &(&1 =~ "multilingual" and &1 =~ word)),
              "#{inspect(fields)} should fail on #{word}, got #{inspect(msgs)}"
     end
   end
 
   @tag isc: 298
-  test "ISC-298 the same language twice on one entry fails, and translations must be a list" do
+  test "ISC-298 the same language twice on one entry fails, and multilingual must be a list" do
     twice =
       @good <>
         "  - lang: fr\n    link: https://www.itu.int/other/fr\n    source: b-ITU-T X.1252\n"
 
-    assert Enum.any?(messages(with_translations(twice)), &(&1 =~ "fr" and &1 =~ "more than once"))
+    assert Enum.any?(messages(with_multilingual(twice)), &(&1 =~ "fr" and &1 =~ "more than once"))
 
     assert Enum.any?(
-             messages(with_translations("  translations: fr\n")),
-             &(&1 =~ "translations must be a list")
+             messages(with_multilingual("  multilingual: fr\n")),
+             &(&1 =~ "multilingual must be a list")
            )
   end
 
   @tag isc: 299
-  test "ISC-299 a term file with translations round-trips byte for byte, translations last" do
-    # Start from the fixture as the writer formats it, then add the translations block.
+  test "ISC-299 a term file with multilingual round-trips byte for byte, multilingual last" do
+    # Start from the fixture as the writer formats it, then add the multilingual block.
     {:ok, plain} = YamlSafe.load_file(Path.join(group_dir(), "terms/trust.yaml"))
     text = TermYaml.encode(plain) <> @good
     path = Path.join(group_dir(term: text), "terms/trust.yaml")
@@ -102,9 +102,9 @@ defmodule FgtidaTerminology.Terms.TranslationsTest do
   end
 
   @tag isc: 300
-  test "ISC-300 the TR and TS output is the same with or without translations" do
+  test "ISC-300 the TR and TS output is the same with or without multilingual" do
     {plain, translated} =
-      for term <- [term_text(), with_translations(@good)] do
+      for term <- [term_text(), with_multilingual(@good)] do
         dir = group_dir(term: String.replace(term, "status: contributed", "status: fg"))
         {:ok, r} = Report.build(dir, statuses: ["fg"])
         assert r.count == 1
@@ -119,7 +119,7 @@ defmodule FgtidaTerminology.Terms.TranslationsTest do
   end
 
   @tag isc: 300
-  test "ISC-300 the Technical Specification chapters ignore translations" do
+  test "ISC-300 the Technical Specification chapters ignore multilingual" do
     root = tmp_dir("spec-tr")
     dir = Path.join(root, "fgtida")
     File.cp_r!("data/fgtida", dir)
@@ -130,7 +130,7 @@ defmodule FgtidaTerminology.Terms.TranslationsTest do
     [e | rest] = t["entries"]
 
     e =
-      Map.put(e, "translations", [
+      Map.put(e, "multilingual", [
         %{
           "lang" => "fr",
           "label" => "confiance",
@@ -143,5 +143,47 @@ defmodule FgtidaTerminology.Terms.TranslationsTest do
     assert Validator.validate_dir(dir) == []
     {:ok, after_} = Spec.build(dir)
     assert after_.files == before.files
+  end
+
+  @tag isc: 306
+  test "ISC-306 the old field name translations is refused with its new name" do
+    old = String.replace(@good, "multilingual:", "translations:")
+    assert Enum.any?(messages(with_multilingual(old)), &(&1 =~ "now called multilingual"))
+  end
+
+  @tag isc: 307
+  test "ISC-307 the entry card shows each other-language version with its link and source" do
+    import Phoenix.LiveViewTest
+    dir = group_dir(term: with_multilingual(@good))
+    c = FgtidaTerminology.Catalog.get(dir)
+    [e] = c.by_slug["trust"].entries
+
+    html =
+      render_component(&FgtidaTerminologyWeb.TermComponents.entry_card/1,
+        entry: e,
+        catalog: c,
+        self: "trust"
+      )
+
+    d = LazyHTML.from_fragment(html)
+    rows = LazyHTML.query(d, ".multilingual li")
+    assert Enum.count(rows) == 2
+    t = rows |> LazyHTML.text() |> String.replace(~r/\s+/, " ")
+    assert t =~ "French" and t =~ "confiance" and t =~ "b-ITU-T X.1252"
+    assert t =~ "Spanish" and t =~ "FG-TIDA-WG0-999"
+    hrefs = LazyHTML.query(d, ".multilingual a") |> LazyHTML.attribute("href")
+    assert "https://www.itu.int/rec/T-REC-X.1252-202104-I/fr" in hrefs
+    assert "https://tida-datatracker.org/doc/fg-tida-contribution-999/" in hrefs
+
+    plain = FgtidaTerminology.Catalog.get(group_dir()).by_slug["trust"].entries |> hd()
+
+    none =
+      render_component(&FgtidaTerminologyWeb.TermComponents.entry_card/1,
+        entry: plain,
+        catalog: c,
+        self: "trust"
+      )
+
+    refute none =~ "multilingual"
   end
 end

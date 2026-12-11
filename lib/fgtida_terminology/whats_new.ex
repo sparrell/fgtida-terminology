@@ -97,8 +97,8 @@ defmodule FgtidaTerminology.WhatsNew do
     vs = Enum.map(es, &Version.parse!(&1.version))
 
     if Enum.chunk_every(vs, 2, 1, :discard)
-       |> Enum.all?(fn [a, b] -> Version.compare(a, b) == :gt end),
+       |> Enum.all?(fn [a, b] -> Version.compare(a, b) != :lt end),
        do: :ok,
-       else: {:error, "versions must be strictly newest first"}
+       else: {:error, "versions must be newest first"}
   end
 end

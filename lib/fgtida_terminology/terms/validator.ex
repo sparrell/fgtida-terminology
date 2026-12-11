@@ -12,10 +12,10 @@ defmodule FgtidaTerminology.Terms.Validator do
   @attribution_fields ~w(contributor organization date contribution)
   @history_fields ~w(status date by)
 
-  # F22: pointers to existing translations of an entry's source. English is the entry itself,
+  # F22: pointers to versions of an entry's source in other languages (field `multilingual`). English is the entry itself,
   # so only the other five ITU official languages are allowed. Site-only: no export reads them.
-  @translation_langs ~w(ar es fr ru zh)
-  @translation_fields ~w(lang label link source)
+  @multilingual_langs ~w(ar es fr ru zh)
+  @multilingual_fields ~w(lang label link source)
   @contribution_no ~r/\AFG-[A-Z0-9]+(-[A-Z0-9]+)*-\d+\z/
   @label_max 200
 
@@ -445,7 +445,7 @@ defmodule FgtidaTerminology.Terms.Validator do
     |> Kernel.++(check_attributions(e, at))
     |> Kernel.++(check_history(e, at, statuses))
     |> Kernel.++(check_see(e, at, targets))
-    |> Kernel.++(check_translations(e, at, keys))
+    |> Kernel.++(check_multilingual(e, at, keys))
   end
 
   defp check_entry(_, path, _, _, _), do: [err(path, "an entry must be a mapping")]
@@ -507,8 +507,11 @@ defmodule FgtidaTerminology.Terms.Validator do
     end
   end
 
-  defp check_translations(e, at, keys) do
-    case Map.fetch(e, "translations") do
+  defp check_multilingual(%{"translations" => _}, at, _keys),
+    do: [at.("the field translations is now called multilingual")]
+
+  defp check_multilingual(e, at, keys) do
+    case Map.fetch(e, "multilingual") do
       :error ->
         []
 
@@ -518,46 +521,46 @@ defmodule FgtidaTerminology.Terms.Validator do
                 items |> Enum.filter(&is_map/1) |> Enum.map(& &1["lang"]) |> Enum.frequencies(),
               n > 1,
               is_binary(lang),
-              do: at.("translation lang #{inspect(lang)} appears more than once")
+              do: at.("multilingual lang #{inspect(lang)} appears more than once")
 
-        Enum.flat_map(items, &check_translation(&1, at, keys)) ++ dupes
+        Enum.flat_map(items, &check_multilingual_item(&1, at, keys)) ++ dupes
 
       _ ->
-        [at.("translations must be a list")]
+        [at.("multilingual must be a list")]
     end
   end
 
-  defp check_translation(t, at, keys) when is_map(t) do
-    unknown = t |> Map.keys() |> Enum.reject(&(&1 in @translation_fields)) |> Enum.sort()
+  defp check_multilingual_item(t, at, keys) when is_map(t) do
+    unknown = t |> Map.keys() |> Enum.reject(&(&1 in @multilingual_fields)) |> Enum.sort()
 
     [
-      unless(t["lang"] in @translation_langs,
+      unless(t["lang"] in @multilingual_langs,
         do:
           at.(
-            "translation lang #{inspect(t["lang"])} must be one of #{Enum.join(@translation_langs, ", ")}"
+            "multilingual lang #{inspect(t["lang"])} must be one of #{Enum.join(@multilingual_langs, ", ")}"
           )
       ),
-      unless(https?(t["link"]), do: at.("translation link must be an https URL")),
+      unless(https?(t["link"]), do: at.("multilingual link must be an https URL")),
       unless(
         str?(t["source"]) and (t["source"] in keys or Regex.match?(@contribution_no, t["source"])),
         do:
           at.(
-            "translation source #{inspect(t["source"])} is neither a bibliography key nor a contribution number"
+            "multilingual source #{inspect(t["source"])} is neither a bibliography key nor a contribution number"
           )
       ),
       unless(
         is_nil(t["label"]) or
           (is_binary(t["label"]) and str?(t["label"]) and String.length(t["label"]) <= @label_max and
              not String.contains?(t["label"], ["\n", "\r"])),
-        do: at.("translation label must be one line of at most #{@label_max} characters")
+        do: at.("multilingual label must be one line of at most #{@label_max} characters")
       ),
-      unless(unknown == [], do: at.("translation has unknown field #{Enum.join(unknown, ", ")}"))
+      unless(unknown == [], do: at.("multilingual has unknown field #{Enum.join(unknown, ", ")}"))
     ]
     |> Enum.reject(&is_nil/1)
   end
 
-  defp check_translation(_, at, _),
-    do: [at.("a translation must be a mapping with lang, link and source")]
+  defp check_multilingual_item(_, at, _),
+    do: [at.("a multilingual item must be a mapping with lang, link and source")]
 
   defp https?(s) when is_binary(s) do
     case URI.parse(s) do

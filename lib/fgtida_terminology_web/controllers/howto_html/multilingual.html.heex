@@ -1,0 +1,51 @@
+<Layouts.app flash={@flash}>
+  <.howto_page page={@page}>
+    <p>
+      A definition can point to where its source exists in another language. Today that means
+      the other five ITU official languages: Arabic, Chinese, French, Russian and Spanish; other
+      languages can be added when a version in one comes in. The English text in the record stays
+      the definition; each other-language version is a pointer to where that source can be read
+      in that language, with the term in that language if you know it.
+    </p>
+    <h2 class="text-xl font-bold">Where a version may come from</h2>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>
+        An existing ITU version, for example the French version of an ITU-T Recommendation.
+      </li>
+      <li>A contribution to the Focus Group that brings it.</li>
+    </ul>
+    <h2 class="text-xl font-bold">The fields</h2>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>
+        <code>lang</code>: one of <code>ar</code>, <code>es</code>, <code>fr</code>, <code>ru</code>, <code>zh</code>. One version per language per definition.
+      </li>
+      <li><code>label</code> (optional): the term in that language, on one line.</li>
+      <li>
+        <code>link</code>: an https address where that language's version of the source can be read.
+      </li>
+      <li>
+        <code>source</code>: the bibliography key of the source, or the number of the contribution that brought the version.
+      </li>
+    </ul>
+    <pre class="text-sm overflow-x-auto"><code>multilingual:
+- lang: fr
+  label: confiance
+  link: "https://www.itu.int/..."
+  source: b-ITU-T X.1252</code></pre>
+    <h2 class="text-xl font-bold">Where you see them</h2>
+    <p>
+      On a term's page, under each definition that has them: the language, the term in that
+      language linked to where it can be read, and its source.
+    </p>
+    <h2 class="text-xl font-bold">How to add one</h2>
+    <p>
+      For now a version is added by pull request on GitHub, by editing the term's file under <code>data/fgtida/terms/</code>; the proposal form on this site does not take them yet.
+      A maintainer reviews it like any other change.
+    </p>
+    <h2 class="text-xl font-bold">What they are not</h2>
+    <p>
+      They are not part of the Technical Report or the Technical Specification: both stay in
+      English, and the pointers never appear in either.
+    </p>
+  </.howto_page>
+</Layouts.app>

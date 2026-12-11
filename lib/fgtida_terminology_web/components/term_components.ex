@@ -95,6 +95,15 @@ defmodule FgtidaTerminologyWeb.TermComponents do
           Licence: <a href={"/licences#" <> @licence.anchor} class="link licence">{@licence.name}</a>
         </p>
 
+        <ul :if={@entry[:multilingual] not in [nil, []]} class="multilingual text-sm space-y-1">
+          <li :for={m <- @entry.multilingual} :if={https?(m["link"])}>
+            <span class="font-semibold">{language_name(m["lang"])}:</span>
+            <a href={m["link"]} class="link" target="_blank" rel="noopener">{m["label"] ||
+              "version in " <> language_name(m["lang"])}</a>
+            <span class="text-xs opacity-70">({m["source"]})</span>
+          </li>
+        </ul>
+
         <p :for={a <- @entry.attributions} class="attribution text-xs opacity-80">
           {attribution(a)}
         </p>
@@ -138,6 +147,20 @@ defmodule FgtidaTerminologyWeb.TermComponents do
   end
 
   def attribution(_), do: ""
+
+  @languages %{
+    "ar" => "Arabic",
+    "es" => "Spanish",
+    "fr" => "French",
+    "ru" => "Russian",
+    "zh" => "Chinese"
+  }
+
+  @doc "The English name of a language code used in `multilingual`."
+  def https?(s) when is_binary(s), do: String.starts_with?(s, "https://")
+  def https?(_), do: false
+
+  def language_name(code), do: Map.get(@languages, code, to_string(code))
 
   defp clause_label(c) do
     if String.length(c) <= 12, do: "clause #{c}", else: String.slice(c, 0, 40) <> "…"
