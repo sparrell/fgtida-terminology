@@ -34,7 +34,7 @@
           href="/propose"
           class="link"
         >Contribute</a>, and fill in the term, the
-        definition, its source and, if you like, the clause and a note. The site checks it, writes
+        definition, its source and, if you like, the clause, the term's abbreviation and a note. The site checks it, writes
         it as a new <code>contributed</code>
         entry with your name and organization, and opens a
         pull request for it. You get the link. The pull request is opened by the site's GitHub
@@ -60,6 +60,13 @@
         key cited in the definition or the note must be in the bibliography too.
       </li>
       <li>The clause is at most 40 characters, and the note at most 2000.</li>
+      <li>
+        Abbreviation: the short form of the term, such as SBOM for software bill of materials.
+        It is one line of at most 40 characters. It belongs to the term, so it is only taken
+        when the term has none yet or has the same one; to change an existing abbreviation, say
+        so in the note. It goes into the abbreviations list of a document only once the group
+        agrees to include the term.
+      </li>
       <li>The same definition cannot be added to a term twice.</li>
       <li>
         Sign-in: a code lasts 10 minutes and works once, only in the browser that asked for

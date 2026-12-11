@@ -33,6 +33,7 @@ defmodule FgtidaTerminology.Proposals do
   @max_term 200
   @max_clause 40
   @max_note 2000
+  @max_abbreviation 40
   @label "site-proposal"
   @marker "site-proposal-entries:"
 
@@ -65,6 +66,7 @@ defmodule FgtidaTerminology.Proposals do
     text = params["text"] |> to_string() |> String.replace("\r\n", "\n") |> String.trim()
     source = clean(params["source"])
     clause = clean(params["clause"])
+    abbreviation = params["abbreviation"] |> to_string() |> String.trim()
     note = params["note"] |> to_string() |> String.replace("\r\n", "\n") |> String.trim()
     {slug, path} = target(catalog, name)
 
@@ -93,6 +95,16 @@ defmodule FgtidaTerminology.Proposals do
           do: "The clause is over #{@max_clause} characters."
         ),
         if(String.length(note) > @max_note, do: "The note is over #{@max_note} characters."),
+        if(String.length(abbreviation) > @max_abbreviation,
+          do: "The abbreviation is over #{@max_abbreviation} characters."
+        ),
+        if(String.contains?(abbreviation, ["\n", "\r"]),
+          do: "The abbreviation must be one line."
+        ),
+        if(abbreviation != "" and base["abbreviation"] not in [nil, "", abbreviation],
+          do:
+            "This term already has the abbreviation #{base["abbreviation"]}; to change it, say so in the note."
+        ),
         if(Enum.any?(base["entries"] || [], &(&1["text"] == text)),
           do: "That definition is already on this term."
         )
@@ -129,7 +141,10 @@ defmodule FgtidaTerminology.Proposals do
           |> put_if("clause", clause)
           |> put_if("editor_notes", note != "" && [note])
 
-        term = Map.update(base, "entries", [entry], &(&1 ++ [entry]))
+        term =
+          base
+          |> Map.update("entries", [entry], &(&1 ++ [entry]))
+          |> put_if("abbreviation", abbreviation)
 
         {:ok,
          %{
@@ -137,6 +152,7 @@ defmodule FgtidaTerminology.Proposals do
            path: path,
            entry_id: id,
            term: term["term"],
+           abbreviation: if(abbreviation != "", do: abbreviation),
            content: TermYaml.encode(term)
          }}
 
@@ -208,7 +224,7 @@ defmodule FgtidaTerminology.Proposals do
 
     Proposed on the FG-TIDA Terminology site.
 
-    - Term: #{p.term}
+    - Term: #{p.term}#{abbreviation_line(p)}
     - Contributor: #{editor.name} (#{editor.organization})
     - New entry: `#{p.entry_id}` (status contributed)
 
@@ -222,6 +238,9 @@ defmodule FgtidaTerminology.Proposals do
       :off -> {:error, @off}
     end
   end
+
+  defp abbreviation_line(%{abbreviation: a}) when is_binary(a), do: "\n- Abbreviation: #{a}"
+  defp abbreviation_line(_), do: ""
 
   # The same pull request as the `gh` route makes, through the GitHub App (ISC-217).
   defp app_open_pr(r, branch, body, p, editor, file_sha) do

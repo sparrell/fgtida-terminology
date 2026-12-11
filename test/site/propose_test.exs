@@ -203,6 +203,8 @@ defmodule FgtidaTerminologyWeb.ProposeTest do
     assert flag.("--head") =~ ~r/^site-proposal\/zebra-trust-site-\d{8}-\d+$/
     body = flag.("--body")
     assert body =~ "Ada Editor" and body =~ "Example Org"
+    # list lines start at column 0, so the markdown stays a list (no stray indent)
+    assert body =~ "\n- Term: Zebra trust\n- Contributor: Ada Editor"
     assert body =~ ~r/site-proposal-entries: zebra-trust-site-\d{8}-\d+/
 
     # the branch is made from main, the file written on that branch, never with -F (file reads)
@@ -269,5 +271,87 @@ defmodule FgtidaTerminologyWeb.ProposeTest do
     assert html =~ "mix terms.approve_merged"
     assert html =~ ~s(href="/propose")
     refute html =~ "planned"
+  end
+
+  @tag isc: 311
+  test "ISC-311 the form has an Abbreviation field; a proposal writes it and the PR names it",
+       %{conn: conn} do
+    html = conn |> signed_in() |> get(~p"/propose") |> html_response(200)
+    assert html =~ ~s(name="proposal[abbreviation]")
+
+    c = Catalog.get()
+
+    {:ok, n} =
+      Proposals.build(params(%{"abbreviation" => " ZT "}), editor(), c, nil, ~D[2026-12-04])
+
+    {:ok, nt} = YamlSafe.load_string(n.content)
+    assert nt["abbreviation"] == "ZT"
+
+    # an existing term without one gets it, and its file is otherwise unchanged
+    path = "data/fgtida/terms/trust-anchor.yaml"
+    before = File.read!(path)
+    refute before =~ "abbreviation:"
+
+    {:ok, p} =
+      Proposals.build(
+        params(%{"term" => "trust anchor", "abbreviation" => "TA"}),
+        editor(),
+        c,
+        before,
+        ~D[2026-12-04]
+      )
+
+    {:ok, t} = YamlSafe.load_string(p.content)
+    assert t["abbreviation"] == "TA"
+    {:ok, b} = YamlSafe.load_string(before)
+    assert Map.delete(t, "abbreviation") |> Map.update!("entries", &Enum.drop(&1, -1)) == b
+
+    conn
+    |> signed_in()
+    |> post(~p"/propose", %{"proposal" => params(%{"abbreviation" => "ZT"})})
+    |> html_response(200)
+
+    [pr] = for ["pr", "create" | rest] <- drain(), do: rest
+    body = pr |> Enum.drop_while(&(&1 != "--body")) |> Enum.at(1)
+    assert body =~ "Abbreviation: ZT"
+  end
+
+  @tag isc: 312
+  test "ISC-312 a bad or clashing abbreviation is refused; the same one is accepted", %{
+    conn: conn
+  } do
+    c = Catalog.get()
+    ai = File.read!("data/fgtida/terms/artificial-intelligence.yaml")
+    ai_params = fn a -> params(%{"term" => "artificial intelligence", "abbreviation" => a}) end
+
+    for {p, cur, reason} <- [
+          {params(%{"abbreviation" => String.duplicate("A", 41)}), nil, "40"},
+          {params(%{"abbreviation" => "A\nB"}), nil, "one line"},
+          {ai_params.("ARTI"), ai, "already has"}
+        ] do
+      assert {:error, msgs} = Proposals.build(p, editor(), c, cur, ~D[2026-12-04])
+      assert Enum.any?(msgs, &(&1 =~ reason)), inspect(msgs)
+    end
+
+    {:ok, same} = Proposals.build(ai_params.("AI"), editor(), c, ai, ~D[2026-12-04])
+    {:ok, t} = YamlSafe.load_string(same.content)
+    assert t["abbreviation"] == "AI"
+
+    html =
+      conn
+      |> signed_in()
+      |> post(~p"/propose", %{
+        "proposal" => params(%{"abbreviation" => String.duplicate("A", 41)})
+      })
+      |> html_response(422)
+
+    assert html =~ "Not sent"
+    assert drain() |> Enum.filter(&match?(["pr" | _], &1)) == []
+  end
+
+  @tag isc: 313
+  test "ISC-313 the proposing how-to explains the Abbreviation field", %{conn: conn} do
+    t = conn |> get(~p"/howto/proposing-terms") |> html_response(200)
+    assert t =~ "Abbreviation"
   end
 end

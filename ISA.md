@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 308/310
+progress: 311/313
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-11T16:30:00Z
+updated: 2026-12-11T17:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -376,6 +376,11 @@ Reach: http://127.0.0.1:4000/ → section "What's new"
 - [x] ISC-309: What's new has one line per issue, so a release that delivered several issues, or part of one, has several lines under its version; versions never go up down the list.
 - [x] ISC-310: What's new goes back to v0.14.2, built from the issue list and not from tags or commits (Duncan, 2026-12-11): the v0.14.3 lines name issues 4, 6, 7, 10, 11, 12 and 13 (each marked "part" where only part shipped), the sign-in link fix and the security fixes.
 - [x] ISC-305: `/` and `/howto/translations` have no sideways scroll at 1440 and 390.
+
+### F24 · Abbreviation on the proposal form (issue 28)
+- [x] ISC-311: The proposal form has an optional Abbreviation field; a proposal with one writes `abbreviation:` on the term (a new term, or an existing term that has none), and the pull request body names it.
+- [x] ISC-312: An abbreviation is refused, with its reason and nothing opened, when it is longer than 40 characters, spans more than one line, or differs from the abbreviation the existing term already has; the same abbreviation as the term already has is accepted and changes nothing.
+- [x] ISC-313: The how-to for proposing terms says what the Abbreviation field is for.
 
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
@@ -955,6 +960,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- ISC-311..313 2026-12-11, local, not pushed (batch release): the three tests were written first and seen failing (7 of 10 in `propose_test.exs`), then pass. A layout bug turned up along the way: the first PR-body version left four spaces before "- Contributor" when there was no abbreviation, which turns the markdown list into a code block. It was fixed with a helper, and an assertion now pins the list lines to column 0. Full `mix test` 299 pass; warnings-as-errors clean; sobelow 0; format clean. Real browser, signed in on the local site (code from the dev mailbox): `/propose` lists the labels "Clause (optional) | Abbreviation (optional) | Note for the maintainers (optional)", and capture `wn/propose-1440.png` shows the field with placeholder "e.g. SBOM", with no sideways scroll. Not seen at 390: resizing the test window did not change the page width (innerWidth stayed 1437), and the layout probe cannot sign in. Also, `sm:w-1/3` did not take effect (the field is full width), which is harmless.
 
 - ISC-306..310 2026-12-11, local, not pushed (to ship with the batch of maintainer approvals as one release, Duncan's word): `translations` renamed `multilingual` throughout, `/howto/multilingual` replaces `/howto/translations` (now 404), and the validator refuses the old name with its new one. That refusal was written before its test, so its test was not seen failing. The term-page test (ISC-307) and the What's new tests (ISC-301, 303, 309, 310, run against the new data) were seen failing first (1 of 9, then 6 of 9), then pass. The link is shown only when it is https, even if a bad file got past the validator. Full `mix test` 296 pass; warnings-as-errors clean; `terms.validate` valid; sobelow 0; format clean. Real browser: with a temporary French and Spanish version on trust's X.1252 entry (removed afterwards; `trust.yaml` back to the committed file), captures `wn/trust-1440.png` and `wn/trust-390.png` read: "French: confiance (b-ITU-T X.1252)" and "Spanish: confianza" under the definition, above the attribution. `bun scripts/probe-layout.ts /terms/trust /howto/multilingual /` passes at 1440 and 390. What's new now has 13 lines back to v0.14.2; v0.14.3 has 9 of them.
 

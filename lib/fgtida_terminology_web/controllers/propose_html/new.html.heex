@@ -71,6 +71,18 @@
           />
         </label>
       </div>
+      <label class="form-control w-full sm:w-1/3">
+        <span class="label-text">Abbreviation (optional)</span>
+        <input
+          type="text"
+          name="proposal[abbreviation]"
+          id="proposal-abbreviation"
+          maxlength="40"
+          value={@values["abbreviation"]}
+          placeholder="e.g. SBOM"
+          class="input input-bordered w-full"
+        />
+      </label>
       <label class="form-control w-full">
         <span class="label-text">Note for the maintainers (optional)</span>
         <textarea
