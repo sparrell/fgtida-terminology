@@ -70,7 +70,22 @@ defmodule FgtidaTerminologyWeb.HomeTest do
     assert text(d, "#hero h1") =~ @hero_line
     assert LazyHTML.query(d, "h1") |> Enum.count() == 1
     assert text(d, "#hero") =~ "each with its source"
-    assert hrefs(d, "#hero a") == ~w(/search /propose)
+    assert hrefs(d, "#hero a.tida-btn") == ~w(/search /propose)
+  end
+
+  @tag isc: 322
+  test "ISC-322 the eyebrow names the Focus Group, WG0 UCTO and links to tida.community", %{
+    conn: conn
+  } do
+    d = doc(conn, ~p"/")
+
+    assert String.trim(text(d, "#hero p.tida-eyebrow")) ==
+             "Focus Group on Trust and Identity for Humans and Agentic AI (FG-TIDA) WG0 UCTO Terminology"
+
+    assert hrefs(d, "#hero p.tida-eyebrow a") == ["https://tida.community/"]
+
+    assert String.trim(text(d, "#hero p.tida-eyebrow a")) ==
+             "Focus Group on Trust and Identity for Humans and Agentic AI (FG-TIDA)"
   end
 
   @tag isc: 206

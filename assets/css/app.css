@@ -162,6 +162,18 @@ a.extlink:hover {
   text-transform: uppercase;
 }
 .tida-eyebrow-yellow { color: #f7cb15; }
+/* ISC-322: the Focus Group name in the hero eyebrow links to tida.community. */
+.tida-eyebrow-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.tida-eyebrow-link:hover { color: #ffffff; }
+.tida-eyebrow-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 /* Dark text: this caption sits on the yellow end of the hero. */
 .tida-caption { color: #110505; }
 .tida-title {

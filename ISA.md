@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 319/321
+progress: 321/323
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-11T17:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -449,7 +449,9 @@ Why: The terminology site should read as part of FG-TIDA's own web presence, so 
 Reach: https://terms.sfractal.com/ → a hero in FG-TIDA's blue-to-yellow, then the feature cards
 Reference: https://tida.community (named by Duncan, 2026-12-06), as captured that day at 1440 and 390 px.
 
-- [x] ISC-205: `/` opens with a full-width hero: a short upper-case eyebrow line, an `h1` that names trust and identity for humans and agentic AI, one or two sentences on what the site is, and two buttons, the first to `/search` and the second to `/propose`.
+- [x] ISC-205: `/` opens with a full-width hero: an upper-case eyebrow line, an `h1` that names trust and identity for humans and agentic AI, one or two sentences on what the site is, and two buttons, the first to `/search` and the second to `/propose`.
+- [x] ISC-322: The hero eyebrow reads "Focus Group on Trust and Identity for Humans and Agentic AI (FG-TIDA) WG0 UCTO Terminology", and the Focus Group name with "(FG-TIDA)" links to https://tida.community/ (issue 29, Duncan 2026-12-11; WG0 was renamed UCTO at the Paris meeting). The link is underlined and has a visible focus ring on the hero.
+- [x] ISC-323: With the longer eyebrow, `/` has no sideways scroll and no clipped hero text at 1440 and 390.
 - [x] ISC-206: The site's colours are the FG-TIDA website's: primary `#0F5082`, secondary `#F7CB15` and ITU blue `#009cd5` are set in `assets/css/app.css`, and the hero background runs from the blue to the yellow.
 - [x] ISC-207: Below the feature cards `/` has a dark-blue band with one statement about common words, and a link to `https://tida.community` named as FG-TIDA's own website.
 - [x] ISC-208: Anti: the home page does not present itself as the Focus Group's or ITU's official website, and repeats none of tida.community's news, press or supporter content.
@@ -641,6 +643,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-206 | bash | FG-TIDA colours in app.css, gradient hero | pass | `mix test --only isc:206` | literal |  | integrity |
 | ISC-207 | bash | statement band and link to tida.community | pass | `mix test --only isc:207` | literal |  | liveness |
 | ISC-208 | bash | no official-site claim, no copied news | pass | `mix test --only isc:208` | literal |  | integrity |
+| ISC-322 | bash | eyebrow text and tida.community link | pass | `mix test --only isc:322` | literal |  | liveness |
+| ISC-323 | bash | longer eyebrow fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts /` | literal |  | build |
 | ISC-209 | bash | home page fits at 1440 and 390 | pass | `bun scripts/probe-layout.ts /` | literal |  | build |
 | ISC-210 | manual | home page reads as the same family as tida.community | acceptance pass | fresh agent compares both sites in a real browser at 1440 and 390 | literal |  | build |
 | ISC-211 | bash | README opens with the hero line | pass | `mix test --only isc:211` | literal |  | integrity |
@@ -978,6 +982,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- ISC-322, 323 2026-12-11 (issue 29), local, not pushed: the ISC-322 test failed before the markup and passes after; ISC-205's button check now selects the two hero buttons, since the eyebrow carries a link too; `mix test` 307 pass; `bun scripts/probe-layout.ts /` passes at 1440 and 390; captures viewed (scratchpad `i29/home-1440.png`, `i29/home-390.png`): two lines at 1440, three at 390, the Focus Group name underlined in yellow, nothing clipped.
 
 - ISC-320, 321 2026-12-11 (issue 4), on a throwaway Fly app `fgtida-terms-bgtest` built from local main with the production fly.toml under another name and dummy mail secrets, destroyed afterwards. ISC-320: deploy with the check path set to `/no-such-health-check`; Fly created green machine 822717a73ed0e8, it stayed 0/1 passing, Fly logged "Rolling back failed deployment" and deleted it; blue machine 8407d0a2d77568 stayed on its old image; `/about` polled once a second through the deploy, 198 of 198 answered 200. ISC-321: first tried in the test profile, where the tab was `visibilityState: hidden` and the throttled reconnect timer had not fired 30 s after the close, so that run was discarded as hidden-tab; rerun in the headless VerifyViewport Chrome (visible, lifecycle live): `/search` with "trust" typed (`?q=trust`, 150 results), socket open/close hooked; a good blue-green deploy (784e233df10768 replaced 8d97936ce69e78) logged `20:32:41 close` and `20:32:41 open`, no page reload (marker kept), search box and 150 results unchanged; 61 readings every 2 s, all connected.
 
