@@ -46,6 +46,11 @@
   body: eu
   legal: true
   url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
+- key: b-EU CRA
+  citation: "EU Cyber Resilience Act, Regulation (EU) 2024/2847"
+  body: eu
+  legal: true
+  url: "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng"
 - key: b-EU PSD2
   citation: "Directive (EU) 2015/2366, consolidated text (8 Apr 2024)"
   body: eu
