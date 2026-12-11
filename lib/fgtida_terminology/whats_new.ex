@@ -62,6 +62,11 @@ defmodule FgtidaTerminology.WhatsNew do
       not (is_binary(m["summary"]) and String.trim(m["summary"]) != "") ->
         {:error, "summary missing"}
 
+      # ISC-318: approval always names its ladder step
+      Regex.match?(~r/(?<![-\w])approved\b/iu, m["summary"]) ->
+        {:error,
+         "summary says a bare approved; say maintainer-approved, WG0-approved or FG-approved"}
+
       not (is_nil(m["issue"]) or (is_integer(m["issue"]) and m["issue"] > 0)) ->
         {:error, "bad issue #{inspect(m["issue"])}"}
 

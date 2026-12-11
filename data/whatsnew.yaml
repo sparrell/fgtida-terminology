@@ -21,7 +21,7 @@
   summary: Proposal pull requests show the definition text
 - version: 0.16.0
   date: "2026-12-11"
-  summary: 13 proposed definitions approved; NTIA, CRA and GDPR sources added
+  summary: 13 proposed definitions maintainer-approved; NTIA, CRA and GDPR sources added
 - version: 0.15.0
   date: "2026-12-11"
   issue: 9

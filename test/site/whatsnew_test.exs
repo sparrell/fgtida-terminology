@@ -160,4 +160,15 @@ defmodule FgtidaTerminologyWeb.WhatsNewTest do
     assert t =~ "contributor"
     assert t =~ ~r/contributor: \S/
   end
+
+  @tag isc: 318
+  test "ISC-318 a What's new line never says a bare approved" do
+    line = fn s -> [%{"version" => "0.1.0", "date" => "2026-12-01", "summary" => s}] end
+    assert {:error, msg} = WhatsNew.parse(line.("13 proposed definitions approved"))
+    assert msg =~ "maintainer-approved"
+    assert {:error, _} = WhatsNew.parse(line.("Approved by the group"))
+
+    for ok <- ["13 definitions maintainer-approved", "2 WG0-approved", "FG-approved terms"],
+        do: assert({:ok, _} = WhatsNew.parse(line.(ok)), ok)
+  end
 end
