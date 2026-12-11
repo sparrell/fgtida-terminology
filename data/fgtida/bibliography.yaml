@@ -90,6 +90,10 @@
   citation: |-
     ITU-T Focus Group on Embodied AI for Multimedia Technologies, WG7 document 007 (working definition, not published)
   body: itu-t.fg-eai
+- key: b-FIPS 201-3
+  citation: "FIPS 201-3 (Jan 2022)"
+  body: us.nist
+  url: "https://doi.org/10.6028/NIST.FIPS.201-3"
 - key: b-ICCPR
   citation: |-
     *International Covenant on Civil and Political Rights* (1966)
@@ -382,6 +386,10 @@
   citation: NIST SP 800-207 (Aug 2020)
   body: us.nist
   url: "https://doi.org/10.6028/NIST.SP.800-207"
+- key: b-NIST SP 800-56B Rev. 2
+  citation: "NIST SP 800-56B Rev. 2 (Mar 2019)"
+  body: us.nist
+  url: "https://csrc.nist.gov/pubs/sp/800/56/b/r2/final"
 - key: b-NIST SP 800-53r5
   citation: "NIST SP 800-53 Rev. 5 (Sep 2020, updated 10 Dec 2020)"
   body: us.nist
