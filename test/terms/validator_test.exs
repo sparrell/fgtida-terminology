@@ -184,12 +184,17 @@ defmodule FgtidaTerminology.Terms.ValidatorTest do
              )
 
       # RST imports classify by the note marker; a manifest classifies by the source's own
-      # "Editor's notes" heading, so its notes carry no marker (manifest_import_test.exs)
-      if Enum.any?(e["attributions"], &(&1["organization"] == "sFractal Consulting")),
-        do:
-          assert(
-            Enum.all?(e["editor_notes"] || [], &FgtidaTerminology.Terms.Importer.editor_note?/1)
-          )
+      # "Editor's notes" heading, so its notes carry no marker (manifest_import_test.exs).
+      # A note typed on the proposal form is the proposer's own words, with no marker either.
+      if Enum.any?(
+           e["attributions"],
+           &(&1["organization"] == "sFractal Consulting" and
+               &1["contribution"] =~ ~r/^FG-[A-Z]+-WG0-\d+$/)
+         ),
+         do:
+           assert(
+             Enum.all?(e["editor_notes"] || [], &FgtidaTerminology.Terms.Importer.editor_note?/1)
+           )
     end
   end
 
