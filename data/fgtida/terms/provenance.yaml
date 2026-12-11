@@ -33,3 +33,22 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+- id: provenance-ntia-20210712
+  kind: definition
+  text: |-
+    Data about the chain of custody of the software and all of the constituent components, potentially including data about the authors and locations from where the components were obtained.
+  origin: b-NTIA SBOM Minimum Elements
+  clause: Glossary
+  status: maintainer-approved
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-11"
+    contribution: maintainer entry
+  status_history:
+  - status: contributed
+    date: "2026-12-11"
+    by: maintainer entry
+  - status: maintainer-approved
+    date: "2026-12-11"
+    by: release v0.16.0

@@ -20,3 +20,22 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+- id: software-bill-of-materials-eu-cra-3-39
+  kind: definition
+  text: |-
+    a formal record containing details and supply chain relationships of components included in the software elements of a product with digital elements
+  origin: b-EU CRA
+  clause: Article 3(39)
+  status: maintainer-approved
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-11"
+    contribution: maintainer entry
+  status_history:
+  - status: contributed
+    date: "2026-12-11"
+    by: maintainer entry
+  - status: maintainer-approved
+    date: "2026-12-11"
+    by: release v0.16.0

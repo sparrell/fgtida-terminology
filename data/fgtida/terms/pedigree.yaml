@@ -17,3 +17,22 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+- id: pedigree-ntia-20210712
+  kind: definition
+  text: |-
+    Data on the origins of components that have come together to make a piece of software and the process under which they came together. This could include data beyond the minimum elements, such as compiler details and settings.
+  origin: b-NTIA SBOM Minimum Elements
+  clause: Glossary
+  status: maintainer-approved
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-11"
+    contribution: maintainer entry
+  status_history:
+  - status: contributed
+    date: "2026-12-11"
+    by: maintainer entry
+  - status: maintainer-approved
+    date: "2026-12-11"
+    by: release v0.16.0
