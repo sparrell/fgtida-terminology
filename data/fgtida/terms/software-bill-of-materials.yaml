@@ -1,0 +1,21 @@
+term: software bill of materials
+slug: software-bill-of-materials
+entries:
+- id: software-bill-of-materials-site-20261211-62620800
+  kind: definition
+  text: |-
+    A formal record containing the details and supply chain relationships of various components used in building software. Software developers and vendors often create products by assembling existing open source and commercial software components. The SBOM enumerates these components in a product.
+  origin: b-NIST SP 800-161r1-upd1
+  clause: Glossary
+  editor_notes:
+  - Abbreviation SBOM
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-11"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-11"
+    by: site proposal
