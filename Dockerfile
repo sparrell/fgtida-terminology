@@ -33,6 +33,8 @@ RUN mix assets.setup
 COPY priv priv
 COPY lib lib
 COPY assets assets
+# The home page's What's new list is read when the app compiles (F23).
+COPY data/whatsnew.yaml data/whatsnew.yaml
 
 RUN mix compile
 RUN mix assets.deploy

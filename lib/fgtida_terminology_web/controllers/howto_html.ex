@@ -50,6 +50,14 @@ defmodule FgtidaTerminologyWeb.HowtoHTML do
       title: "The two documents: Technical Report and Technical Specification",
       summary: "What goes into the TR and what goes into the TS glossary, and how to make each.",
       status: "in use"
+    },
+    %{
+      slug: "translations",
+      template: :translations,
+      title: "Translations of a definition's source",
+      summary:
+        "Pointing a definition to an existing ITU or contributed translation of its source.",
+      status: "in use"
     }
   ]
 

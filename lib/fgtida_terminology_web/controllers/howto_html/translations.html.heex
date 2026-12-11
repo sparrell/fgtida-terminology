@@ -1,0 +1,46 @@
+<Layouts.app flash={@flash}>
+  <.howto_page page={@page}>
+    <p>
+      A definition can point to an existing translation of its source in the other five ITU
+      official languages: Arabic, Chinese, French, Russian and Spanish. The English text in the
+      record stays the definition; a translation is a pointer to where that source exists in
+      another language, with the term in that language if you know it.
+    </p>
+    <h2 class="text-xl font-bold">Where a translation may come from</h2>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>
+        An existing ITU translation, for example the French version of an ITU-T Recommendation.
+      </li>
+      <li>A contribution to the Focus Group that brings the translation.</li>
+    </ul>
+    <p>A translation never comes from AI, and none is made up on this site.</p>
+    <h2 class="text-xl font-bold">The fields</h2>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>
+        <code>lang</code>: one of <code>ar</code>, <code>es</code>, <code>fr</code>, <code>ru</code>, <code>zh</code>. One translation per language per definition.
+      </li>
+      <li><code>label</code> (optional): the term in that language, on one line.</li>
+      <li>
+        <code>link</code>: an https address where that language's version of the source can be read.
+      </li>
+      <li>
+        <code>source</code>: the bibliography key of the translated source, or the number of the contribution that brought the translation.
+      </li>
+    </ul>
+    <pre class="text-sm overflow-x-auto"><code>translations:
+- lang: fr
+  label: confiance
+  link: "https://www.itu.int/..."
+  source: b-ITU-T X.1252</code></pre>
+    <h2 class="text-xl font-bold">How to add one</h2>
+    <p>
+      For now a translation is added by pull request on GitHub, by editing the term's file under <code>data/fgtida/terms/</code>; the proposal form on this site does not take translations
+      yet. A maintainer reviews it like any other change.
+    </p>
+    <h2 class="text-xl font-bold">What they are not</h2>
+    <p>
+      Translations are not part of the Technical Report or the Technical Specification: both stay
+      in English, and the pointers never appear in either. The term pages do not show them yet.
+    </p>
+  </.howto_page>
+</Layouts.app>

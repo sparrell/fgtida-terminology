@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 298/300
+progress: 303/305
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-11T14:05:00Z
+updated: 2026-12-11T15:00:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -360,6 +360,16 @@ Reach: a term file's entry carries `translations:`; `mix terms.validate` checks 
 - [x] ISC-298: `mix terms.validate` fails on a translation whose lang is not one of the five, whose link is not an https URL, whose source is neither a bibliography key nor a contribution number, whose label is longer than one line of 200 characters, or which has any other field (so no translated definition text can be stored); it also fails on the same lang twice on one entry and on `translations` that is not a list.
 - [x] ISC-299: A term file with translations round-trips byte for byte through the writer, the list sitting last in each entry with its fields in the order lang, label, link, source.
 - [x] ISC-300: Anti: the Technical Report and the Technical Specification output are byte-identical with and without translations on an entry; no label, link or source from a translation reaches either.
+
+### F23 · What's new on the home page, stage 1 (issue 22)
+Why: A participant opening the site sees what changed lately, which request it answered, and where to read how to use it, without asking the maintainer.
+Reach: http://127.0.0.1:4000/ → section "What's new"
+
+- [x] ISC-301: The home page has a "What's new" section, read from `data/whatsnew.yaml`, newest release first; each line shows the version, the date, the GitHub issue number linked to that issue when there is one, a few-word summary, and a link to the how-to page when there is one.
+- [x] ISC-302: Anti: no line on What's new names a person; credit is by issue number only (Duncan, 2026-12-11: "don't credit people just issue #").
+- [x] ISC-303: Every how-to named in `data/whatsnew.yaml` is a page in the how-to list, every issue is a positive whole number, and the versions are in strictly descending order (a malformed file fails the build's tests).
+- [x] ISC-304: `/howto/translations` explains the translation pointers: each field, that a translation comes from an existing ITU translation or a contribution and never from AI, that one is added by pull request for now, and that none appears in the TR or TS.
+- [x] ISC-305: `/` and `/howto/translations` have no sideways scroll at 1440 and 390.
 
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
@@ -760,6 +770,11 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-293 | bash | trailing punctuation redirects to the clean path | pass | `mix test --only isc:293` | literal |  | liveness |
 | ISC-294 | bash | punctuation redirect never leaves the site | pass | `mix test --only isc:294` | literal |  | integrity |
 | ISC-295 | bash | 404 page links home and sign-in | pass | `mix test --only isc:295` | literal |  | liveness |
+| ISC-301 | bash | What's new lines, issue and how-to links | pass | `mix test --only isc:301` | literal |  | liveness |
+| ISC-302 | bash | no person named on What's new | pass | `mix test --only isc:302` | literal |  | integrity |
+| ISC-303 | bash | whatsnew.yaml well formed, newest first | pass | `mix test --only isc:303` | literal |  | integrity |
+| ISC-304 | bash | translations how-to says what it must | pass | `mix test --only isc:304` | literal |  | liveness |
+| ISC-305 | bash | no sideways scroll at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts / /howto/translations` | literal |  | build |
 | ISC-297 | bash | translations accepted, optional | pass | `mix test --only isc:297` | literal |  | integrity |
 | ISC-298 | bash | validator refuses bad translations | pass | `mix test --only isc:298` | literal |  | integrity |
 | ISC-299 | bash | translations round-trip, last in entry | pass | `mix test --only isc:299` | literal |  | integrity |
@@ -934,6 +949,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- F23 What's new stage 1 (ISC-301..305, v0.16.0) 2026-12-11, on Duncan's word ("do stage 1 of what new. don't credit people just issue #"): `test/site/whatsnew_test.exs` written after the criteria and run before the code (module missing, all failed), then 6 pass. `data/whatsnew.yaml` holds v0.16.0 (#22), v0.15.0 (#9, how-to `translations`) and v0.14.3 (security fixes, no issue); older releases are stage 2. The file is read at compile time, so the Dockerfile's builder now copies it before `mix compile`; `docker build` of the image exits 0. ISC-176 (README links every how-to) failed on the new page until the README listed it and git tracked it. Full `mix test` 291 pass; warnings-as-errors compile clean; sobelow 0; format clean. `bun scripts/probe-layout.ts / /howto/translations /howto` passes at 1440 and 390. Captures read by the builder, session scratchpad `wn/`: `home-1440.png` (three lines, links #22 and #9, "How to use it" on 0.15.0), `home-390.png` (lines wrap cleanly), `howto-390.png` (whole page). No fresh-agent acceptance pass.
 
 - F22 translations stage 1 (ISC-297..300) 2026-12-11, commit `5fd3981`, local, not pushed: `test/terms/translations_test.exs` written first and run before the code (3 of 7 passed; the validator and round-trip tests failed), then 7 pass. Mutation: dropping the `check_translations` call from `validator.ex` failed 2 tests; restored, 7 pass. Full `mix test` 285 pass; `mix compile --force --warnings-as-errors` clean; `mix terms.validate` valid; `mix sobelow --exit medium` clean; `mix format --check-formatted` clean; `bun scripts/scan-history.ts` 932 versions, 0 hits. The round-trip fixture is built through the writer first, because the shared fixture quotes one note the writer leaves plain. No page or browser check: stage 1 changes no page.
 

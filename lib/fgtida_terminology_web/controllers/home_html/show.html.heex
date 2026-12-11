@@ -78,6 +78,30 @@
     </div>
   </section>
 
+  <section id="whats-new">
+    <div class="tida-wrap space-y-4 py-12 sm:py-16">
+      <p class="tida-eyebrow text-primary">Releases</p>
+      <h2 class="tida-title">What's new</h2>
+      <ul class="max-w-3xl divide-y divide-base-300">
+        <li :for={e <- @whats_new} class="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-3">
+          <span class="font-mono font-semibold">v{e.version}</span>
+          <span class="text-sm opacity-70">{e.date}</span>
+          <a
+            :if={e.issue}
+            href={"https://github.com/sparrell/fgtida-terminology/issues/#{e.issue}"}
+            class="link text-sm"
+            target="_blank"
+            rel="noopener"
+          >
+            #{e.issue}
+          </a>
+          <span class="font-semibold">{e.summary}</span>
+          <a :if={e.howto} href={"/howto/#{e.howto}"} class="link text-sm">How to use it</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section id="why" class="tida-band">
     <div class="tida-wrap space-y-5 py-14 text-center sm:py-20">
       <p class="tida-eyebrow tida-eyebrow-yellow">Why terms</p>

@@ -5,5 +5,6 @@ defmodule FgtidaTerminologyWeb.HomeController do
   def show(%{query_string: qs} = conn, _params) when qs != "",
     do: redirect(conn, to: "/search?" <> qs)
 
-  def show(conn, _params), do: render(conn, :show, page_title: "Home")
+  def show(conn, _params),
+    do: render(conn, :show, page_title: "Home", whats_new: FgtidaTerminology.WhatsNew.entries())
 end

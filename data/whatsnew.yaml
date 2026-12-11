@@ -1,0 +1,15 @@
+# What's new, shown on the home page (F23, issue 22). Newest release first.
+# Each line: version, date, a few-word summary, and optionally the GitHub issue
+# number and the how-to page slug. Credit is by issue number only; no names.
+- version: 0.16.0
+  date: "2026-12-11"
+  issue: 22
+  summary: What's new list
+- version: 0.15.0
+  date: "2026-12-11"
+  issue: 9
+  summary: Translation tag
+  howto: translations
+- version: 0.14.3
+  date: "2026-12-10"
+  summary: Security fixes in Phoenix and LiveView
