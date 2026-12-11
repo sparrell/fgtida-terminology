@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 311/313
+progress: 315/317
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-11T17:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -822,6 +822,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
+- v0.16.0 2026-12-11, on Duncan's word ("release 16", one batched point release, one push): What's new (F23, issue 22), multilingual on term pages with an optional contributor (F22, issue 9 part, ISC-306..308, 315..317), the abbreviation field (F24, issue 28), definition text in proposal PR bodies (ISC-314, the 13 open bodies backfilled with `gh pr edit`), and the data: pull requests #14-21 and #23-27 merged locally into `main` (provenance #23 and #25 combined into one file, both entries kept), fix-ups (Eshaan's organization to Independent Researcher, relying-party NOTE moved to source_notes, pedigree clause Glossary, SBOM abbreviation), three maintainer reference entries (NTIA pedigree and provenance, EU CRA SBOM), `b-EU GDPR` added, and the 13 entries maintainer-approved by `Proposals.approve_merged` fed the open PR list marked merged today, so approval and merge go out in one push. The ISC-15 test now applies its Editor's-note marker rule to imported contributions only, since a form note carries no marker. Gates: `mix test` 303 pass; warnings-as-errors clean; `terms.validate` valid; format clean; sobelow, hex.audit, deps.audit clean; history scan 0 hits; `mix bom` four BOMs valid; tagged with `mix release.tag`.
+
 - v0.15.0 2026-12-11, on Duncan's word ("bump to 0.15.0 and tag the translation release"): the translation release (F22, ISC-297..300, issue 9 stage 1). `mix bom` regenerated the four BOMs for 0.15.0, all valid; `mix test` 285 pass; tagged with `mix release.tag` (ISC-10).
 
 - issues 12 and 11 (F20, ISC-274..288): built 2026-12-08, committed locally, **not pushed**: the hierarchy's form, its top levels and which sources are marked legal are Duncan's to read first. ISC-274..287 pass (`mix test test/site/hierarchy_test.exs`, 15 tests); `mix precommit` 270 passed; `mix terms.validate` valid with all 123 sources placed. The new tests were written before the code but first run after it; four then failed on the tests' own expectations (URL parameter order, markup inside the tag, key order in the report) and were corrected. ISC-288: `bun scripts/probe-layout.ts /search /bibliography /terms/provider /howto/filters /caits` passes at 1440 and 390. Seen in a real browser by the builder, captures in the session scratchpad under `h12/`: `search-1440.png` (body filter set to ITU-T), `provider-390.png` (the legal tag), `bib-1440.png`, `caits-1440.png`; a gap inside the legal tag was found there and fixed. The report written to the scratchpad groups 108 cited sources under 16 headings. Existing tests changed with their criteria: ISC-146 (CAITS rows are top-level bodies), ISC-143 (the how-to names `bodies.yaml`), ISC-250 (the bodies that record a yes are now ids).
@@ -968,6 +970,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- ISC-314..317 2026-12-11: the four tests were written first and seen failing (4 of 4), then pass with ISC-162, 304 and 307.
 
 - ISC-311..313 2026-12-11, local, not pushed (batch release): the three tests were written first and seen failing (7 of 10 in `propose_test.exs`), then pass. A layout bug turned up along the way: the first PR-body version left four spaces before "- Contributor" when there was no abbreviation, which turns the markdown list into a code block. It was fixed with a helper, and an assertion now pins the list lines to column 0. Full `mix test` 299 pass; warnings-as-errors clean; sobelow 0; format clean. Real browser, signed in on the local site (code from the dev mailbox): `/propose` lists the labels "Clause (optional) | Abbreviation (optional) | Note for the maintainers (optional)", and capture `wn/propose-1440.png` shows the field with placeholder "e.g. SBOM", with no sideways scroll. Not seen at 390: resizing the test window did not change the page width (innerWidth stayed 1437), and the layout probe cannot sign in. Also, `sm:w-1/3` did not take effect (the field is full width), which is harmless.
 
