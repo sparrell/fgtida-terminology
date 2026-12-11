@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 317/319
+progress: 319/321
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-11T17:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -515,6 +515,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 - [x] ISC-240: Threat model E3 names the two-machine overlap during a deploy as accepted, with the reason.
 - [x] ISC-241: On the live site a deploy fails no request: `scripts/deploy-gap.ts`, asking for `/about` twice a second through a whole deploy, gets 200 every time.
 - [x] ISC-242: After a blue-green deploy `fly status` shows one machine.
+- [x] ISC-320: A release that fails its health check never takes traffic: Fly deletes the new machine and the old one keeps serving, with no failed request (issue 4).
+- [x] ISC-321: An open LiveView page survives a deploy: its socket reconnects to the new machine without a page reload, and a search already typed and its results stay (issue 4).
 
 ## Test Strategy
 
@@ -660,6 +662,8 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-237 | bash | fly.toml has no volume | pass | `mix test --only isc:237` | literal |  | integrity |
 | ISC-238 | bash | deploy guide says two machines run for a short time | pass | `mix test --only isc:238` | literal |  | integrity |
 | ISC-239 | bash | deploy guide says the code has to be asked for again | pass | `mix test --only isc:239` | literal |  | integrity |
+| ISC-320 | bash | failed health check rolls back, old machine serves | pass | manual: throwaway Fly app, check path set to a 404, `/about` polled each second; see Verification 2026-12-11 | literal |  | build |
+| ISC-321 | bash | open LiveView page reconnects through a deploy | pass | manual: headless VerifyViewport page on a throwaway app, socket open/close hooks polled every 2 s; see Verification 2026-12-11 | literal |  | build |
 | ISC-240 | bash | threat model E3 names the deploy overlap | pass | `mix test --only isc:240` | literal |  | integrity |
 | ISC-241 | bash | no failed request through a live deploy | exit 0 | `bun scripts/deploy-gap.ts`, running while a push to `main` deploys | literal |  | build |
 | ISC-242 | bash | one machine after a deploy | one machine listed | `fly status -a fgtida-terms` | literal |  | build |
@@ -974,6 +978,8 @@ teardown: kill the mix phx.server it launched
 - 2026-12-02 18:30: 080's sources get ITU-style keys (`b-IETF RFC 8693`, `b-NIST SP 800-63C-4`, `b-SBJ Architecture V1.0`); 050's and 060's keys are taken as submitted. Where a key already existed (X.1252, XSTR.trust, EU AI Act, NIST SP 800-160v1r1) the first citation text is kept and the other wording reported.
 
 ## Verification
+
+- ISC-320, 321 2026-12-11 (issue 4), on a throwaway Fly app `fgtida-terms-bgtest` built from local main with the production fly.toml under another name and dummy mail secrets, destroyed afterwards. ISC-320: deploy with the check path set to `/no-such-health-check`; Fly created green machine 822717a73ed0e8, it stayed 0/1 passing, Fly logged "Rolling back failed deployment" and deleted it; blue machine 8407d0a2d77568 stayed on its old image; `/about` polled once a second through the deploy, 198 of 198 answered 200. ISC-321: first tried in the test profile, where the tab was `visibilityState: hidden` and the throttled reconnect timer had not fired 30 s after the close, so that run was discarded as hidden-tab; rerun in the headless VerifyViewport Chrome (visible, lifecycle live): `/search` with "trust" typed (`?q=trust`, 150 results), socket open/close hooked; a good blue-green deploy (784e233df10768 replaced 8d97936ce69e78) logged `20:32:41 close` and `20:32:41 open`, no page reload (marker kept), search box and 150 results unchanged; 61 readings every 2 s, all connected.
 
 - ISC-314..317 2026-12-11: the four tests were written first and seen failing (4 of 4), then pass with ISC-162, 304 and 307.
 

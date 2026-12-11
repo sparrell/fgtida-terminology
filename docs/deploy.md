@@ -90,6 +90,15 @@ for a new one.
 The new machine starts with empty memory, so a deploy still ends every session: editors
 sign in again. A merge during a working session signs every editor out.
 
+Both of these were seen on a throwaway copy of the app on 2026-12-11 (issue 4):
+
+- A release that fails its health check never takes traffic. Fly starts the new machine,
+  waits, logs "Rolling back failed deployment", deletes the new machine and leaves the old
+  one serving; a client asking for `/about` every second got 200 every time (198 of 198).
+- An open page reconnects by itself. On a `/search` page with a search typed in, the
+  LiveView socket closed when the old machine stopped and reopened within the same second,
+  with no page reload; the search box and its results stayed as they were.
+
 Blue-green needs the health check in `fly.toml` and cannot be used with a volume, so
 neither may change without changing the strategy.
 
