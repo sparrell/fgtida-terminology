@@ -153,4 +153,11 @@ defmodule FgtidaTerminologyWeb.WhatsNewTest do
     summaries = for e <- es, e.version == "0.14.3", do: e.summary
     assert Enum.any?(summaries, &(&1 =~ "Security")) and Enum.any?(summaries, &(&1 =~ "Sign-in"))
   end
+
+  @tag isc: 317
+  test "ISC-317 the multilingual how-to names the contributor field", %{conn: conn} do
+    t = doc(conn, ~p"/howto/multilingual") |> text("main")
+    assert t =~ "contributor"
+    assert t =~ ~r/contributor: \S/
+  end
 end

@@ -15,7 +15,7 @@ defmodule FgtidaTerminology.Terms.Validator do
   # F22: pointers to versions of an entry's source in other languages (field `multilingual`). English is the entry itself,
   # so only the other five ITU official languages are allowed. Site-only: no export reads them.
   @multilingual_langs ~w(ar es fr ru zh)
-  @multilingual_fields ~w(lang label link source)
+  @multilingual_fields ~w(lang label link source contributor)
   @contribution_no ~r/\AFG-[A-Z0-9]+(-[A-Z0-9]+)*-\d+\z/
   @label_max 200
 
@@ -553,6 +553,13 @@ defmodule FgtidaTerminology.Terms.Validator do
           (is_binary(t["label"]) and str?(t["label"]) and String.length(t["label"]) <= @label_max and
              not String.contains?(t["label"], ["\n", "\r"])),
         do: at.("multilingual label must be one line of at most #{@label_max} characters")
+      ),
+      unless(
+        is_nil(t["contributor"]) or
+          (is_binary(t["contributor"]) and str?(t["contributor"]) and
+             String.length(t["contributor"]) <= @label_max and
+             not String.contains?(t["contributor"], ["\n", "\r"])),
+        do: at.("multilingual contributor must be one line of at most #{@label_max} characters")
       ),
       unless(unknown == [], do: at.("multilingual has unknown field #{Enum.join(unknown, ", ")}"))
     ]

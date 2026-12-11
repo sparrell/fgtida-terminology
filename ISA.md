@@ -364,6 +364,9 @@ Reach: a term file's entry carries `translations:`; `mix terms.validate` checks 
 - [x] ISC-306: The field is named `multilingual`, not `translations` (Duncan, 2026-12-11: "We probably shouldn't use translation due to implications. multi-lingual is better term"); the validator, the writer, the how-to (`/howto/multilingual`) and What's new use the new name, and the validator refuses an entry that still carries `translations`, saying it is now `multilingual`.
 - [x] ISC-307: Stage 2: a term page shows, under each definition that has them, its other-language versions, each as the language's name, the label when there is one, a link to where that version can be read, and its source; a definition without them shows nothing extra.
 - [x] ISC-308: A term page with other-language versions has no sideways scroll at 1440 and 390.
+- [x] ISC-315: An other-language version may carry an optional `contributor` (who brought it, one line of at most 200 characters), written last after `source`; the validator refuses one that is empty, multi-line or longer (Duncan, 2026-12-11: "add it").
+- [x] ISC-316: A term page shows the contributor of an other-language version beside its source when there is one, and nothing extra when there is none.
+- [x] ISC-317: `/howto/multilingual` names the `contributor` field and shows it in its example.
 
 ### F23 · What's new on the home page, stage 1 (issue 22)
 Why: A participant opening the site sees what changed lately, which request it answered, and where to read how to use it, without asking the maintainer.
@@ -381,6 +384,7 @@ Reach: http://127.0.0.1:4000/ → section "What's new"
 - [x] ISC-311: The proposal form has an optional Abbreviation field; a proposal with one writes `abbreviation:` on the term (a new term, or an existing term that has none), and the pull request body names it.
 - [x] ISC-312: An abbreviation is refused, with its reason and nothing opened, when it is longer than 40 characters, spans more than one line, or differs from the abbreviation the existing term already has; the same abbreviation as the term already has is accepted and changes nothing.
 - [x] ISC-313: The how-to for proposing terms says what the Abbreviation field is for.
+- [x] ISC-314: A proposal's pull request body carries the definition text as typed, its source (`new`, or the bibliography key with the clause when there is one) and the note when there is one, after the marker line, so a reviewer reads the definition without opening the file (Duncan, 2026-12-11).
 
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
@@ -729,6 +733,10 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-160 | bash | proposal entry attributed; other lines unchanged; round-trip | pass | `mix test --only isc:160` | derived: attribution |  | integrity |
 | ISC-161 | bash | invalid proposal refused, nothing opened | pass | `mix test --only isc:161` | derived: fail-loud |  | integrity |
 | ISC-162 | bash | one PR, own branch, label, contributor in body, arg lists | pass | `mix test --only isc:162` | derived: input-safety |  | integrity |
+| ISC-314 | bash | PR body carries definition text, source, clause, note | pass | `mix test --only isc:314` | literal |  | liveness |
+| ISC-315 | bash | multilingual contributor accepted, bad one refused, last | pass | `mix test --only isc:315` | literal |  | integrity |
+| ISC-316 | bash | term page shows multilingual contributor | pass | `mix test --only isc:316` | literal |  | liveness |
+| ISC-317 | bash | multilingual how-to names contributor | pass | `mix test --only isc:317` | literal |  | liveness |
 | ISC-163 | bash | approve_merged flips only listed merged entries, idempotent | pass | `mix test --only isc:163` | literal |  | integrity |
 | ISC-164 | bash | proposing how-to describes the built process | pass | `mix test --only isc:164` | literal |  | liveness |
 | ISC-165 | bash | propose fits at 1440 and 390 | exit 0 | `bun scripts/probe-layout.ts --signin /propose` | literal |  | liveness |

@@ -153,6 +153,10 @@ defmodule FgtidaTerminology.Proposals do
            entry_id: id,
            term: term["term"],
            abbreviation: if(abbreviation != "", do: abbreviation),
+           text: text,
+           source: source,
+           clause: clause,
+           note: note,
            content: TermYaml.encode(term)
          }}
 
@@ -227,6 +231,11 @@ defmodule FgtidaTerminology.Proposals do
     - Term: #{p.term}#{abbreviation_line(p)}
     - Contributor: #{editor.name} (#{editor.organization})
     - New entry: `#{p.entry_id}` (status contributed)
+    - Source: #{source_line(p)}#{note_line(p)}
+
+    Definition:
+
+    #{quote_text(p)}
 
     Merging this pull request makes the entry maintainer-approved; then run
     `mix terms.approve_merged` to record it in the data.
@@ -241,6 +250,25 @@ defmodule FgtidaTerminology.Proposals do
 
   defp abbreviation_line(%{abbreviation: a}) when is_binary(a), do: "\n- Abbreviation: #{a}"
   defp abbreviation_line(_), do: ""
+
+  # ISC-314: the reviewer reads the definition in the pull request itself.
+  defp source_line(%{source: "new"}), do: "[new]"
+
+  defp source_line(%{source: s, clause: c}) when is_binary(s) and c not in [nil, ""],
+    do: "[#{s}, #{c}]"
+
+  defp source_line(%{source: s}) when is_binary(s), do: "[#{s}]"
+  defp source_line(_), do: "(not recorded)"
+
+  defp note_line(%{note: n}) when is_binary(n) and n != "",
+    do: "\n- Note: " <> String.replace(n, ~r/\s*\n\s*/, " ")
+
+  defp note_line(_), do: ""
+
+  defp quote_text(%{text: t}) when is_binary(t),
+    do: t |> String.split("\n") |> Enum.map_join("\n", &String.trim_trailing("> " <> &1))
+
+  defp quote_text(_), do: "(not recorded)"
 
   # The same pull request as the `gh` route makes, through the GitHub App (ISC-217).
   defp app_open_pr(r, branch, body, p, editor, file_sha) do

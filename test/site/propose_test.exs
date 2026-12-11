@@ -354,4 +354,36 @@ defmodule FgtidaTerminologyWeb.ProposeTest do
     t = conn |> get(~p"/howto/proposing-terms") |> html_response(200)
     assert t =~ "Abbreviation"
   end
+
+  @tag isc: 314
+  test "ISC-314 the PR body carries the definition text, source, clause and note", %{conn: conn} do
+    text = "A trust that has stripes.\nIt has a second line."
+
+    conn
+    |> signed_in()
+    |> post(~p"/propose", %{
+      "proposal" =>
+        params(%{
+          "text" => text,
+          "source" => "b-ITU-T X.1252",
+          "clause" => "6.76",
+          "note" => "Based on Y.2720."
+        })
+    })
+    |> html_response(200)
+
+    [pr] = for ["pr", "create" | rest] <- drain(), do: rest
+    body = pr |> Enum.drop_while(&(&1 != "--body")) |> Enum.at(1)
+    [marker, rest] = String.split(body, "\n", parts: 2)
+    assert marker =~ "site-proposal-entries"
+    assert rest =~ "> A trust that has stripes.\n> It has a second line."
+    assert rest =~ "Source: [b-ITU-T X.1252, 6.76]"
+    assert rest =~ "Note: Based on Y.2720."
+
+    conn |> signed_in() |> post(~p"/propose", %{"proposal" => params()}) |> html_response(200)
+    [pr] = for ["pr", "create" | rest] <- drain(), do: rest
+    body = pr |> Enum.drop_while(&(&1 != "--body")) |> Enum.at(1)
+    assert body =~ "Source: [new]"
+    refute body =~ "Note:"
+  end
 end

@@ -11,7 +11,7 @@ defmodule FgtidaTerminology.Terms.TermYaml do
   @entry_keys ~w(id kind text origin clause citation source_notes editor_notes see status superseded_by attributions status_history multilingual)
   @attr_keys ~w(contributor organization date contribution)
   @hist_keys ~w(status date by)
-  @multilingual_keys ~w(lang label link source)
+  @multilingual_keys ~w(lang label link source contributor)
 
   def encode(%{} = t) do
     YamlEmit.encode(

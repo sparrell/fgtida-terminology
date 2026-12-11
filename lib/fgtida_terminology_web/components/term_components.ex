@@ -100,7 +100,7 @@ defmodule FgtidaTerminologyWeb.TermComponents do
             <span class="font-semibold">{language_name(m["lang"])}:</span>
             <a href={m["link"]} class="link" target="_blank" rel="noopener">{m["label"] ||
               "version in " <> language_name(m["lang"])}</a>
-            <span class="text-xs opacity-70">({m["source"]})</span>
+            <span class="text-xs opacity-70">({m["source"]}<span :if={is_binary(m["contributor"])}>, added by {m["contributor"]}</span>)</span>
           </li>
         </ul>
 

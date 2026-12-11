@@ -186,4 +186,43 @@ defmodule FgtidaTerminology.Terms.MultilingualTest do
 
     refute none =~ "multilingual"
   end
+
+  @tag isc: 315
+  test "ISC-315 an optional contributor is accepted, written last, and a bad one refused" do
+    good = @good <> "    contributor: Siefollah (sFractal test)\n"
+    assert messages(with_multilingual(good)) == []
+
+    {:ok, plain} = YamlSafe.load_file(Path.join(group_dir(), "terms/trust.yaml"))
+    text = TermYaml.encode(plain) <> good
+    {:ok, t} = YamlSafe.load_file(Path.join(group_dir(term: text), "terms/trust.yaml"))
+    assert TermYaml.encode(t) == text
+
+    for bad <- ["\"\"", "\"a\\nb\"", String.duplicate("x", 201)] do
+      m = messages(with_multilingual(@good <> "    contributor: #{bad}\n"))
+      assert Enum.any?(m, &(&1 =~ "contributor")), inspect({bad, m})
+    end
+  end
+
+  @tag isc: 316
+  test "ISC-316 the entry card shows the contributor when there is one" do
+    import Phoenix.LiveViewTest
+    good = @good <> "    contributor: Ren Min\n"
+    dir = group_dir(term: with_multilingual(good))
+    c = FgtidaTerminology.Catalog.get(dir)
+    [e] = c.by_slug["trust"].entries
+
+    html =
+      render_component(&FgtidaTerminologyWeb.TermComponents.entry_card/1,
+        entry: e,
+        catalog: c,
+        self: "trust"
+      )
+
+    rows =
+      LazyHTML.from_fragment(html)
+      |> LazyHTML.query(".multilingual li")
+      |> Enum.map(&LazyHTML.text/1)
+
+    assert Enum.count(rows, &(&1 =~ "Ren Min")) == 1
+  end
 end
