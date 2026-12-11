@@ -1,0 +1,21 @@
+term: consent
+slug: consent
+entries:
+- id: consent-site-20261211-24046009
+  kind: definition
+  text: |-
+    A freely given, specific, informed and unambiguous indication of a natural person's wishes, by a statement or a clear affirmative action, signifying agreement to a defined act, such as the processing of data relating to that person or an action taken on that person's behalf by a human or an AI agent.
+  origin: new
+  editor_notes:
+  - |-
+    Proposed as the base term for the existing entries "scope of consent" and "withdrawal of consent". Adapted from Regulation (EU) 2016/679 (GDPR), Article 4(11), and extended to actions taken on a person's behalf by agents. GDPR is not yet in the bibliography; I suggest adding it as b-EU GDPR, so that a verbatim GDPR entry could also be recorded.
+  status: contributed
+  attributions:
+  - contributor: Siefollah Aslani
+    organization: QashqAI Voice
+    date: "2026-12-11"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-11"
+    by: site proposal
