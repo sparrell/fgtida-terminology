@@ -3,9 +3,12 @@ slug: relying-party
 entries:
 - id: relying-party-site-20261211-59415448
   kind: definition
-  text: "An entity that relies on an identity representation or claim by a requesting or asserting entity within some request context.\nNOTE – Based on [b-ITU-T Y.2720]."
+  text: |-
+    An entity that relies on an identity representation or claim by a requesting or asserting entity within some request context.
   origin: b-ITU-T X.1252
   clause: "6.76"
+  source_notes:
+  - "NOTE – Based on [b-ITU-T Y.2720]."
   status: contributed
   attributions:
   - contributor: Duncan Sparrell

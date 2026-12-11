@@ -1,5 +1,6 @@
 term: software bill of materials
 slug: software-bill-of-materials
+abbreviation: SBOM
 entries:
 - id: software-bill-of-materials-site-20261211-62620800
   kind: definition
