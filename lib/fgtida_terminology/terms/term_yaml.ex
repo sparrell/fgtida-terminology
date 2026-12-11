@@ -8,9 +8,10 @@ defmodule FgtidaTerminology.Terms.TermYaml do
   alias FgtidaTerminology.Terms.YamlEmit
 
   @term_keys ~w(term slug abbreviation entries)
-  @entry_keys ~w(id kind text origin clause citation source_notes editor_notes see status superseded_by attributions status_history)
+  @entry_keys ~w(id kind text origin clause citation source_notes editor_notes see status superseded_by attributions status_history translations)
   @attr_keys ~w(contributor organization date contribution)
   @hist_keys ~w(status date by)
+  @translation_keys ~w(lang label link source)
 
   def encode(%{} = t) do
     YamlEmit.encode(
@@ -23,10 +24,20 @@ defmodule FgtidaTerminology.Terms.TermYaml do
   defp entry(e) do
     for k <- @entry_keys ++ extra(e, @entry_keys), Map.has_key?(e, k) do
       case k do
-        "attributions" -> {k, Enum.map(e[k] || [], &ordered(&1, @attr_keys))}
-        "status_history" -> {k, Enum.map(e[k] || [], &ordered(&1, @hist_keys))}
-        "see" -> {k, ordered(e[k], Map.keys(e[k] || %{}) |> Enum.sort())}
-        _ -> {k, e[k]}
+        "attributions" ->
+          {k, Enum.map(e[k] || [], &ordered(&1, @attr_keys))}
+
+        "status_history" ->
+          {k, Enum.map(e[k] || [], &ordered(&1, @hist_keys))}
+
+        "translations" ->
+          {k, if(is_list(e[k]), do: Enum.map(e[k], &ordered(&1, @translation_keys)), else: e[k])}
+
+        "see" ->
+          {k, ordered(e[k], Map.keys(e[k] || %{}) |> Enum.sort())}
+
+        _ ->
+          {k, e[k]}
       end
     end
   end

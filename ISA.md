@@ -4,9 +4,9 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 294/296
+progress: 298/300
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-08T21:58:00Z
+updated: 2026-12-11T14:05:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -351,6 +351,15 @@ Reach: https://terms.sfractal.com/signin. → the sign-in form ; any unknown pat
 - [x] ISC-294: Anti: that redirect never leaves the site: it is sent only when the stripped path is made of plain segments (letters, digits, `-` `_` `~`, and `.` not at a segment's start), so `//host.` or `/\host.` gets no redirect; a POST is never redirected.
 - [x] ISC-295: An unknown page answers 404 with a page that says the page was not found and links the home page and `/signin`, never a bare "Not Found".
 - [x] ISC-296: On the live site, `https://terms.sfractal.com/signin.` ends on the sign-in form with its email field, in a real browser.
+
+### F22 · Pointers to translations, stage 1: the data model (Siefollah, 2026-12-11)
+Why: A reader who works in French, Spanish, Arabic, Chinese or Russian can find the existing translation of a definition's source, while the Technical Report stays English and never grows with translations (Duncan: translating the TR would become recursive). Translations come only from existing ITU translations or from contributions, never from AI.
+Reach: a term file's entry carries `translations:`; `mix terms.validate` checks it; no page shows it yet (stage 2).
+
+- [x] ISC-297: An entry may carry an optional `translations` list; each item has `lang` (one of ar, es, fr, ru, zh; English is the entry itself), `link` (where that language's version of the source is), `source` (the bibliography key of the translated source, or the contribution number that brought the translation) and an optional `label` (the term in that language). An entry without the list stays valid.
+- [x] ISC-298: `mix terms.validate` fails on a translation whose lang is not one of the five, whose link is not an https URL, whose source is neither a bibliography key nor a contribution number, whose label is longer than one line of 200 characters, or which has any other field (so no translated definition text can be stored); it also fails on the same lang twice on one entry and on `translations` that is not a list.
+- [x] ISC-299: A term file with translations round-trips byte for byte through the writer, the list sitting last in each entry with its fields in the order lang, label, link, source.
+- [x] ISC-300: Anti: the Technical Report and the Technical Specification output are byte-identical with and without translations on an entry; no label, link or source from a translation reaches either.
 
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
@@ -751,6 +760,10 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-293 | bash | trailing punctuation redirects to the clean path | pass | `mix test --only isc:293` | literal |  | liveness |
 | ISC-294 | bash | punctuation redirect never leaves the site | pass | `mix test --only isc:294` | literal |  | integrity |
 | ISC-295 | bash | 404 page links home and sign-in | pass | `mix test --only isc:295` | literal |  | liveness |
+| ISC-297 | bash | translations accepted, optional | pass | `mix test --only isc:297` | literal |  | integrity |
+| ISC-298 | bash | validator refuses bad translations | pass | `mix test --only isc:298` | literal |  | integrity |
+| ISC-299 | bash | translations round-trip, last in entry | pass | `mix test --only isc:299` | literal |  | integrity |
+| ISC-300 | bash | TR and TS unchanged by translations | pass | `mix test --only isc:300` | literal |  | integrity |
 | ISC-296 | bash | live `/signin.` ends on the sign-in form | match | Interceptor `read` of `https://terms.sfractal.com/signin.` shows textbox "Email address" | literal |  | build |
 | ISC-274 | bash | body ids, parents and `body:` on a source load into the catalog | pass | `mix test --only isc:274` | literal |  | liveness |
 | ISC-275 | bash | validator refuses a malformed hierarchy | pass | `mix test --only isc:275` | derived: fail-loud |  | integrity |
@@ -833,6 +846,8 @@ teardown: kill the mix phx.server it launched
 ```
 
 ## Decisions
+
+- 2026-12-11 14:05: Translations, stage 1 only, on Duncan's word ("do stage 1 with flag + link + label"), from Siefollah's suggestion (email of 2026-12-11) to design multilingual labels in from the start. Duncan set the bounds: translations come from existing ITU translations or from contributions, never from AI, and never enter the TR. Pointers sit on the entry, not the term, because a translation is of one source. No page shows them yet (stage 2), there is no way to propose one on the site (stage 3), and no data carries any. Choices by KVX: the field is named `translations`; `source` is required so every translation says where it came from; English is not allowed as a lang. Seen, not changed: `mix terms.import --force` rewrites a term file from its contribution and would drop any translations on it, as it already drops any status change; re-import is only for the initial data.
 
 - 2026-12-10 13:20: Sign-in link fix on Duncan's word ("fix the sign-in bug"), from Siefollah's report that the invitation's sign-in link did not show the email field. Evidence: his copy of the invitation shows the link as plain text `https://terms.sfractal.com/signin.`, so his mail app linked it with the full stop, and `/signin.` answered a bare "Not Found" with no way on. His exact words ("redirects me to the homepage") were not reproduced: no code path sends `/signin` to `/`, and the live `/signin` serves the form to curl, an iPhone user agent and a real browser. Fixed for the class: trailing punctuation on any plain path redirects to the clean path (F21, ISC-293/294), and the 404 page links home and sign-in (ISC-295). Tests seen failing first (3 of 4); `mix precommit` 278 passed; local `/signin.` in the real browser ends on the form. ISC-296 owed after the push. Live 2026-12-10 13:45 UTC: run 48559072288 test and deploy green on bc61593; in the real browser `https://terms.sfractal.com/signin.` ends on the form (textbox "Email address", button "Email me a code") and `/no-such-page` shows the new 404 with its three links (screenshots read). ISC-296 closed.
 
