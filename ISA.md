@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 316/318
+progress: 317/319
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-11T17:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -378,6 +378,7 @@ Reach: http://127.0.0.1:4000/ → section "What's new"
 - [x] ISC-304: `/howto/translations` explains the translation pointers: each field, that a translation comes from an existing ITU translation or a contribution, that languages beyond the five can be added when one comes in, and no sentence saying where a translation never comes from (Duncan, 2026-12-11: "too strong - delete"), that one is added by pull request for now, and that none appears in the TR or TS.
 - [x] ISC-309: What's new has one line per issue, so a release that delivered several issues, or part of one, has several lines under its version; versions never go up down the list.
 - [x] ISC-310: What's new goes back to v0.14.2, built from the issue list and not from tags or commits (Duncan, 2026-12-11): the v0.14.3 lines name issues 4, 6, 7, 10, 11, 12 and 13 (each marked "part" where only part shipped), the sign-in link fix and the security fixes.
+- [x] ISC-319: Every release has a What's new line (issue 22): the build's tests fail when the version in `mix.exs`, or any `v*` tag from v0.14.2 on that the checkout holds, has no line in `data/whatsnew.yaml`, and `mix release.tag` refuses to tag a version that has none.
 - [x] ISC-318: A What's new line that reports approval names the ladder step: "maintainer-approved" (or "WG0-approved", "FG-approved"), never a bare "approved" (Duncan, 2026-12-11); a bare one fails the build's tests.
 - [x] ISC-305: `/` and `/howto/translations` have no sideways scroll at 1440 and 390.
 
@@ -734,6 +735,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 | ISC-160 | bash | proposal entry attributed; other lines unchanged; round-trip | pass | `mix test --only isc:160` | derived: attribution |  | integrity |
 | ISC-161 | bash | invalid proposal refused, nothing opened | pass | `mix test --only isc:161` | derived: fail-loud |  | integrity |
 | ISC-162 | bash | one PR, own branch, label, contributor in body, arg lists | pass | `mix test --only isc:162` | derived: input-safety |  | integrity |
+| ISC-319 | bash | every release version has a What's new line | pass | `mix test --only isc:319` | literal |  | integrity |
 | ISC-318 | bash | What's new never says bare approved | pass | `mix test --only isc:318` | literal |  | integrity |
 | ISC-314 | bash | PR body carries definition text, source, clause, note | pass | `mix test --only isc:314` | literal |  | liveness |
 | ISC-315 | bash | multilingual contributor accepted, bad one refused, last | pass | `mix test --only isc:315` | literal |  | integrity |

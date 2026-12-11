@@ -16,6 +16,9 @@ defmodule FgtidaTerminology.WhatsNew do
 
   @fields ~w(version date issue summary howto)
 
+  @doc "True when `version` has at least one line (ISC-319)."
+  def listed?(version), do: Enum.any?(entries(), &(&1.version == version))
+
   @doc "The entries, newest first. Raises if the file is malformed (the tests catch that)."
   def entries do
     case parse(@raw) do

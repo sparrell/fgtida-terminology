@@ -171,4 +171,24 @@ defmodule FgtidaTerminologyWeb.WhatsNewTest do
     for ok <- ["13 definitions maintainer-approved", "2 WG0-approved", "FG-approved terms"],
         do: assert({:ok, _} = WhatsNew.parse(line.(ok)), ok)
   end
+
+  @tag isc: 319
+  test "ISC-319 the mix.exs version and every tag from v0.14.2 on have a What's new line" do
+    listed = WhatsNew.entries() |> Enum.map(& &1.version) |> MapSet.new()
+    current = Mix.Project.config()[:version]
+    assert current in listed, "version #{current} in mix.exs has no line in data/whatsnew.yaml"
+
+    {tags, _} = System.cmd("git", ["tag", "--list", "v*"], stderr_to_stdout: true)
+
+    for "v" <> v <- String.split(tags, "\n", trim: true),
+        match?({:ok, _}, Version.parse(v)),
+        Version.compare(v, "0.14.2") != :lt,
+        do: assert(v in listed, "tag v#{v} has no line in data/whatsnew.yaml")
+  end
+
+  @tag isc: 319
+  test "ISC-319 WhatsNew.listed? says whether a version has a line" do
+    assert WhatsNew.listed?("0.16.0")
+    refute WhatsNew.listed?("99.0.0")
+  end
 end

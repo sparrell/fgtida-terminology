@@ -8,6 +8,7 @@ defmodule Mix.Tasks.Release.Tag do
   It refuses unless:
 
     * the working tree is clean,
+    * `data/whatsnew.yaml` has a line for the version (ISC-319),
     * `mix bom` (which runs `mix sbom.cyclonedx`, the audits and the schema checks)
       leaves every file in `priv/static/bom/` byte for byte as committed, apart from
       the generation timestamps, and
@@ -29,6 +30,9 @@ defmodule Mix.Tasks.Release.Tag do
 
     if git!(["status", "--porcelain"]) != "", do: Mix.raise("working tree is not clean")
     if git!(["tag", "--list", tag]) != "", do: Mix.raise("tag #{tag} already exists")
+
+    unless FgtidaTerminology.WhatsNew.listed?(version),
+      do: Mix.raise("version #{version} has no line in data/whatsnew.yaml (ISC-319); not tagging")
 
     Mix.Task.run("bom")
 
