@@ -1119,8 +1119,8 @@
       "version": "2.13.0"
     },
     {
-      "bom-ref": "otp:component:hpax:hex:55468305",
-      "cpe": "cpe:2.3:a:elixir-mint:hpax:1.1.0:*:*:*:*:*:*:*",
+      "bom-ref": "otp:component:hpax:hex:85513107",
+      "cpe": "cpe:2.3:a:elixir-mint:hpax:1.1.1:*:*:*:*:*:*:*",
       "description": "Implementation of the HPACK protocol (RFC 7541) for Elixir",
       "externalReferences": [
         {
@@ -1131,11 +1131,11 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "0b8d0f05832f55571d65ac720f79bf8994138ffbb133209dc4685eae0ad456a8"
+              "content": "0eef23a72942a8959cd77f61ba681cf1f0a5c55082414d501a89cda411a86c78"
             }
           ],
           "type": "distribution",
-          "url": "https://repo.hex.pm/tarballs/hpax-1.1.0.tar"
+          "url": "https://repo.hex.pm/tarballs/hpax-1.1.1.tar"
         },
         {
           "comment": "github",
@@ -1147,7 +1147,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0b8d0f05832f55571d65ac720f79bf8994138ffbb133209dc4685eae0ad456a8"
+          "content": "0eef23a72942a8959cd77f61ba681cf1f0a5c55082414d501a89cda411a86c78"
         }
       ],
       "licenses": [
@@ -1159,10 +1159,10 @@
         }
       ],
       "name": "hpax",
-      "purl": "pkg:hex/hpax@1.1.0?checksum=sha256:0b8d0f05832f55571d65ac720f79bf8994138ffbb133209dc4685eae0ad456a8&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fhpax-1.1.0.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-mint%2Fhpax",
+      "purl": "pkg:hex/hpax@1.1.1?checksum=sha256:0eef23a72942a8959cd77f61ba681cf1f0a5c55082414d501a89cda411a86c78&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fhpax-1.1.1.tar&vcs_url=https:%2F%2Fgithub.com%2Felixir-mint%2Fhpax",
       "scope": "required",
       "type": "library",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "bom-ref": "otp:component:gen_smtp:hex:6471275",
@@ -2278,7 +2278,7 @@
         "tool:tailwindcss@4.3.3",
         "tool:esbuild@0.25.4"
       ],
-      "ref": "otp:component:fgtida_terminology:otp:115631587"
+      "ref": "otp:component:fgtida_terminology:otp:16560127"
     },
     {
       "dependsOn": [
@@ -2322,7 +2322,7 @@
         "otp:component:stdlib:otp:73596104",
         "otp:component:elixir:otp:62794086"
       ],
-      "ref": "otp:component:hpax:hex:55468305"
+      "ref": "otp:component:hpax:hex:85513107"
     },
     {
       "dependsOn": [
@@ -2342,7 +2342,7 @@
     },
     {
       "dependsOn": [
-        "otp:component:hpax:hex:55468305",
+        "otp:component:hpax:hex:85513107",
         "otp:component:plug:hex:42480536",
         "otp:component:telemetry:hex:23514697",
         "otp:component:thousand_island:hex:109548088",
@@ -2473,14 +2473,14 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "otp:component:fgtida_terminology:otp:115631587",
+      "bom-ref": "otp:component:fgtida_terminology:otp:16560127",
       "name": "fgtida_terminology",
-      "purl": "pkg:otp/fgtida_terminology@0.16.0",
+      "purl": "pkg:otp/fgtida_terminology@0.16.1",
       "scope": "required",
       "type": "application",
-      "version": "0.16.0"
+      "version": "0.16.1"
     },
-    "timestamp": "2026-12-11T17:38:21Z",
+    "timestamp": "2026-12-11T20:48:00Z",
     "tools": {
       "components": [
         {
@@ -2495,7 +2495,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:5baf0032-e12d-4785-b488-36cfee7bfd7c",
+  "serialNumber": "urn:uuid:dfa5c705-4654-457b-ae7c-be6c141dd675",
   "specVersion": "1.6",
   "version": 1
 }

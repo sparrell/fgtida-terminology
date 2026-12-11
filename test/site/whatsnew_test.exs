@@ -31,7 +31,7 @@ defmodule FgtidaTerminologyWeb.WhatsNewTest do
         else: refute(Enum.any?(hrefs, &(&1 =~ "/howto/")))
     end
 
-    assert hd(WhatsNew.entries()).version == "0.16.0"
+    assert hd(WhatsNew.entries()).version == Mix.Project.config()[:version]
   end
 
   @tag isc: 301

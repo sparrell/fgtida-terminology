@@ -2,6 +2,21 @@
 # One line per issue (or part of an issue) a release delivered, so a release can have
 # several lines. Each line: version, date, a few-word summary, and optionally the GitHub
 # issue number and the how-to page slug. Credit is by issue number only; no names.
+- version: 0.16.1
+  date: "2026-12-11"
+  issue: 29
+  summary: Full Focus Group name on the home page, linked to tida.community
+- version: 0.16.1
+  date: "2026-12-11"
+  issue: 22
+  summary: Every release has a What's new line
+- version: 0.16.1
+  date: "2026-12-11"
+  summary: Security fix in hpax (HTTP/2 headers)
+- version: 0.16.1
+  date: "2026-12-11"
+  issue: 4
+  summary: Deploy rollback and reconnect checked
 - version: 0.16.0
   date: "2026-12-11"
   issue: 22
