@@ -9,8 +9,19 @@
 - version: 0.16.0
   date: "2026-12-11"
   issue: 9
-  summary: Multilingual versions shown on term pages (part)
+  summary: Multilingual versions on term pages, with who brought them (part)
   howto: multilingual
+- version: 0.16.0
+  date: "2026-12-11"
+  issue: 28
+  summary: Abbreviation on the proposal form
+  howto: proposing-terms
+- version: 0.16.0
+  date: "2026-12-11"
+  summary: Proposal pull requests show the definition text
+- version: 0.16.0
+  date: "2026-12-11"
+  summary: 13 proposed definitions approved; NTIA, CRA and GDPR sources added
 - version: 0.15.0
   date: "2026-12-11"
   issue: 9
