@@ -10,7 +10,7 @@ entries:
   clause: Glossary
   editor_notes:
   - Abbreviation SBOM
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -20,6 +20,9 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-11"
+    by: "pull request #27"
 - id: software-bill-of-materials-eu-cra-3-39
   kind: definition
   text: |-

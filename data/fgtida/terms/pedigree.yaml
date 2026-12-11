@@ -7,7 +7,7 @@ entries:
     The validation of the composition and provenance of technologies, products, and services is referred to as the pedigree. For microelectronics, this includes material composition of components. For software this includes the composition of open source and proprietary code, including the version of the component at a given point in time. Pedigrees increase the assurance that the claims suppliers assert about the internal composition and provenance of the products, services, and technologies they provide are valid.
   origin: b-NIST SP 800-161r1-upd1
   clause: Glossary
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -17,6 +17,9 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-11"
+    by: "pull request #26"
 - id: pedigree-ntia-20210712
   kind: definition
   text: |-

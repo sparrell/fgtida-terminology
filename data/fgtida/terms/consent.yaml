@@ -9,7 +9,7 @@ entries:
   editor_notes:
   - |-
     Proposed as the base term for the existing entries "scope of consent" and "withdrawal of consent". Adapted from Regulation (EU) 2016/679 (GDPR), Article 4(11), and extended to actions taken on a person's behalf by agents. GDPR is not yet in the bibliography; I suggest adding it as b-EU GDPR, so that a verbatim GDPR entry could also be recorded.
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Siefollah Aslani
     organization: QashqAI Voice
@@ -19,3 +19,6 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-11"
+    by: "pull request #21"

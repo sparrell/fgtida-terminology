@@ -9,7 +9,7 @@ entries:
   clause: "6.76"
   source_notes:
   - "NOTE – Based on [b-ITU-T Y.2720]."
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -19,3 +19,6 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-11"
+    by: "pull request #24"
