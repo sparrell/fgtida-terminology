@@ -1,0 +1,22 @@
+term: identifier
+slug: identifier
+entries:
+- id: identifier-site-20261211-80282855
+  kind: definition
+  text: |-
+    A series of digits, characters and symbols used to identify uniquely a subscriber, a user, a network element, a function, a network entity, a service or an application. Identifiers can be used for registration or authorization. They can be either public to all networks or private to a specific network (private IDs are normally not disclosed to third parties).
+  origin: b-ITU-T X.1252
+  clause: "6.39"
+  editor_notes:
+  - |-
+    X.1252 quotes this definition from ITU-T E.101. Source NOTE – An identifier can be a specifically created attribute with a value assigned to be unique within the domain.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-11"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-11"
+    by: site proposal
