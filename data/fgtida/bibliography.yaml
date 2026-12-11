@@ -51,6 +51,11 @@
   body: eu
   legal: true
   url: "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng"
+- key: b-EU GDPR
+  citation: "Regulation (EU) 2016/679 (General Data Protection Regulation)"
+  body: eu
+  legal: true
+  url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"
 - key: b-EU PSD2
   citation: "Directive (EU) 2015/2366, consolidated text (8 Apr 2024)"
   body: eu
