@@ -116,7 +116,8 @@ defmodule FgtidaTerminologyWeb.WhatsNewTest do
     t = doc(conn, ~p"/howto/translations") |> text("main")
     for f <- ~w(lang label link source), do: assert(t =~ f)
     assert t =~ "ITU" and t =~ "contribution"
-    assert t =~ "never" and t =~ "AI"
+    assert t =~ "other languages can be added"
+    refute t =~ "never comes from AI"
     assert t =~ "pull request"
     assert t =~ "Technical Report" and t =~ "Technical Specification"
     assert "translations" in Enum.map(HowtoHTML.pages(), & &1.slug)
