@@ -1,0 +1,18 @@
+term: relying party
+slug: relying-party
+entries:
+- id: relying-party-site-20261211-59415448
+  kind: definition
+  text: "An entity that relies on an identity representation or claim by a requesting or asserting entity within some request context.\nNOTE – Based on [b-ITU-T Y.2720]."
+  origin: b-ITU-T X.1252
+  clause: "6.76"
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-11"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-11"
+    by: site proposal
