@@ -396,6 +396,10 @@
   citation: "NISTIR 8320A, as given in the NIST CSRC Glossary"
   body: us.nist
   url: "https://csrc.nist.gov/glossary"
+- key: b-NTIA SBOM Minimum Elements
+  citation: "U.S. Department of Commerce (NTIA), The Minimum Elements for a Software Bill of Materials (SBOM), 12 July 2021"
+  body: us.ntia
+  url: "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf"
 - key: b-NVIDIA
   citation: "NVIDIA, *What Is Physical AI?* (glossary)"
   body: industry

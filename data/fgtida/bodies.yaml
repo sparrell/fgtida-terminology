@@ -108,6 +108,8 @@ bodies:
   name: NIST
   a5: true
   note: Qualified, TSAG-TD72 (2001-11).
+- id: us.ntia
+  name: NTIA
 - id: us.va
   name: Virginia
   jurisdiction: Virginia, United States
