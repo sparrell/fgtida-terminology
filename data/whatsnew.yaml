@@ -2,6 +2,9 @@
 # One line per issue (or part of an issue) a release delivered, so a release can have
 # several lines. Each line: version, date, a few-word summary, and optionally the GitHub
 # issue number and the how-to page slug. Credit is by issue number only; no names.
+- version: 0.17.0
+  date: "2026-12-11"
+  summary: 8 proposed definitions maintainer-approved (identity, digital identity, identifier, subject); FIPS 201-3 and SP 800-56B sources added
 - version: 0.16.1
   date: "2026-12-11"
   issue: 29
