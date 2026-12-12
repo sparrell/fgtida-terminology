@@ -36,7 +36,7 @@ entries:
   editor_notes:
   - |-
     In SP 800-63-4, identity is defined as "See digital identity".
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -46,3 +46,6 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-12"
+    by: "pull request #31"

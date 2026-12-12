@@ -27,7 +27,7 @@ entries:
   source_notes:
   - |-
     NOTE – Each entity is represented by one holistic identity that comprises all possible information elements characterizing such entity (the attributes). However, this holistic identity is a theoretical issue and eludes any description and practical usage because the number of all possible attributes is indefinite.
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -37,13 +37,16 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-12"
+    by: "pull request #30"
 - id: identity-site-20261212-7810153
   kind: definition
   text: |-
     The set of physical and behavioral characteristics by which an individual is uniquely recognizable.
   origin: b-FIPS 201-3
   clause: Glossary
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -53,3 +56,6 @@ entries:
   - status: contributed
     date: "2026-12-12"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-12"
+    by: "pull request #37"

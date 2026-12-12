@@ -12,7 +12,7 @@ entries:
     NOTE – An identifier can be a specifically created attribute with a value assigned to be unique within the domain.
   editor_notes:
   - X.1252 quotes this definition from ITU-T E.101.
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -22,13 +22,16 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-12"
+    by: "pull request #32"
 - id: identifier-site-20261211-80290696
   kind: definition
   text: |-
     A data object that is associated with a single, unique entity (e.g., individual, device, or session) within a given context and is never assigned to any other entity within that context.
   origin: b-NIST SP 800-63-4
   clause: Glossary
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -38,13 +41,16 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-12"
+    by: "pull request #33"
 - id: identifier-site-20261211-80298682
   kind: definition
   text: |-
     A unique label used by a system to indicate a specific entity, object, or group.
   origin: b-NIST SP 800-53r5
   clause: "Appendix A, Glossary"
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -54,6 +60,9 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-12"
+    by: "pull request #34"
 - id: identifier-site-20261212-7818864
   kind: definition
   text: |-
@@ -62,7 +71,7 @@ entries:
   editor_notes:
   - |-
     The same document defines the abbreviation ID as "The bit string denoting the identifier associated with an entity."
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -72,3 +81,6 @@ entries:
   - status: contributed
     date: "2026-12-12"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-12"
+    by: "pull request #38"

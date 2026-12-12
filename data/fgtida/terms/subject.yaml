@@ -34,7 +34,7 @@ entries:
     A person, organization, device, hardware, network, software, or service. In these guidelines, a subject is a natural person.
   origin: b-NIST SP 800-63-4
   clause: Glossary
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Duncan Sparrell
     organization: sFractal Consulting
@@ -44,3 +44,6 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-12"
+    by: "pull request #35"
