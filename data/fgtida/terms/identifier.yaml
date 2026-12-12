@@ -1,0 +1,21 @@
+term: identifier
+slug: identifier
+entries:
+- id: identifier-site-20261212-7818864
+  kind: definition
+  text: |-
+    A bit string that is associated with a person, device or organization. It may be an identifying name, or may be something more abstract (for example, a string consisting of an Internet Protocol (IP) address).
+  origin: b-NIST SP 800-56B Rev. 2
+  editor_notes:
+  - |-
+    The same document defines the abbreviation ID as "The bit string denoting the identifier associated with an entity." Needs the b-NIST SP 800-56B Rev. 2 bibliography entry (commit 1b92ff3), which ships in the same release.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-12"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-12"
+    by: site proposal
