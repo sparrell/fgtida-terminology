@@ -27,3 +27,22 @@ entries:
   - status: contributed
     date: "2026-11-25"
     by: FG-TIDA-WG0-050
+- id: digital-identity-site-20261211-80275220
+  kind: definition
+  text: |-
+    An attribute or set of attributes that uniquely describes a subject within a given context.
+  origin: b-NIST SP 800-63-4
+  clause: Glossary
+  editor_notes:
+  - |-
+    In SP 800-63-4, identity is defined as "See digital identity".
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-11"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-11"
+    by: site proposal
