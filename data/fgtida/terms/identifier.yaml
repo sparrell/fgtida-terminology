@@ -7,9 +7,11 @@ entries:
     A series of digits, characters and symbols used to identify uniquely a subscriber, a user, a network element, a function, a network entity, a service or an application. Identifiers can be used for registration or authorization. They can be either public to all networks or private to a specific network (private IDs are normally not disclosed to third parties).
   origin: b-ITU-T X.1252
   clause: "6.39"
-  editor_notes:
+  source_notes:
   - |-
-    X.1252 quotes this definition from ITU-T E.101. Source NOTE – An identifier can be a specifically created attribute with a value assigned to be unique within the domain.
+    NOTE – An identifier can be a specifically created attribute with a value assigned to be unique within the domain.
+  editor_notes:
+  - X.1252 quotes this definition from ITU-T E.101.
   status: contributed
   attributions:
   - contributor: Duncan Sparrell
@@ -59,7 +61,7 @@ entries:
   origin: b-NIST SP 800-56B Rev. 2
   editor_notes:
   - |-
-    The same document defines the abbreviation ID as "The bit string denoting the identifier associated with an entity." Needs the b-NIST SP 800-56B Rev. 2 bibliography entry (commit 1b92ff3), which ships in the same release.
+    The same document defines the abbreviation ID as "The bit string denoting the identifier associated with an entity."
   status: contributed
   attributions:
   - contributor: Duncan Sparrell
