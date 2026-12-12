@@ -20,3 +20,19 @@ entries:
   - status: contributed
     date: "2026-12-11"
     by: site proposal
+- id: identifier-site-20261211-80290696
+  kind: definition
+  text: |-
+    A data object that is associated with a single, unique entity (e.g., individual, device, or session) within a given context and is never assigned to any other entity within that context.
+  origin: b-NIST SP 800-63-4
+  clause: Glossary
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-11"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-11"
+    by: site proposal
