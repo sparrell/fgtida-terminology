@@ -8,7 +8,7 @@ entries:
   origin: new
   editor_notes:
   - "Proposed as a companion to \"consent\" (site proposal, 2026-12-11), \"scope of consent\", \"withdrawal of consent\", \"mandate\" and \"time limits\".\n\nThe proposed term addresses the operational assessment of whether recorded consent applies to a particular action at the relevant time.\n\nIt is distinct from identity verification, verification of delegated authority and the legal assessment of whether consent was freely given and informed.\n\nA positive verification result is an input to an authorization decision and does not, by itself, establish authorization.\n\nVerification may occur immediately before execution and, where relevant, during an ongoing operation. Where evidence is unavailable, insufficient or no longer current, the outcome may be indeterminate.\n\nFor example, consent to archive a voice recording does not necessarily cover its use for AI model training.\n\nThis proposal is submitted for WG0 consideration. Cross-references to related terminology concerning authorization, evidence freshness and re-evaluation at execution are welcomed."
-  status: contributed
+  status: maintainer-approved
   attributions:
   - contributor: Siefollah Aslani
     organization: QashqAI Voice
@@ -18,3 +18,6 @@ entries:
   - status: contributed
     date: "2026-12-13"
     by: site proposal
+  - status: maintainer-approved
+    date: "2026-12-14"
+    by: "pull request #40"
