@@ -839,6 +839,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
+- v0.18.0 2026-12-14, on Duncan's word ("merge Siefollah's consent verification PR #40"; minor because it adds a term, per the project semver rule): pull request #40 merged on GitHub, its entry maintainer-approved with `mix terms.approve_merged`; #39, a fifth copy of the same proposal, closed as a duplicate. Gates: `mix test` 310 pass; warnings-as-errors and format clean; validate clean; `mix bom` four BOMs valid; tagged with `mix release.tag`.
 - v0.17.2 2026-12-14, on Duncan's word ("yes deploy"): F25, one proposal opens one pull request (ISC-324 to 326). Gates: `mix test` 310 pass; warnings-as-errors and format clean; `mix bom` four BOMs valid; tagged with `mix release.tag`.
 - v0.17.1 2026-12-11, on Duncan's word ("yes to 0.17.1"): the 0.17.0 What's new line gives counts only (8 definitions, 2 sources), no term or source names. Gates: `mix test` 307 pass; warnings-as-errors and format clean; `mix bom` four BOMs valid; tagged with `mix release.tag`.
 

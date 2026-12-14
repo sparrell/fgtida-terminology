@@ -2,6 +2,9 @@
 # One line per issue (or part of an issue) a release delivered, so a release can have
 # several lines. Each line: version, date, a few-word summary, and optionally the GitHub
 # issue number and the how-to page slug. Credit is by issue number only; no names.
+- version: 0.18.0
+  date: "2026-12-14"
+  summary: 1 proposed definition maintainer-approved
 - version: 0.17.2
   date: "2026-12-14"
   summary: One submit of the proposal form opens one pull request
