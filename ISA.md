@@ -839,6 +839,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
+- v0.17.2 2026-12-14, on Duncan's word ("yes deploy"): F25, one proposal opens one pull request (ISC-324 to 326). Gates: `mix test` 310 pass; warnings-as-errors and format clean; `mix bom` four BOMs valid; tagged with `mix release.tag`.
 - v0.17.1 2026-12-11, on Duncan's word ("yes to 0.17.1"): the 0.17.0 What's new line gives counts only (8 definitions, 2 sources), no term or source names. Gates: `mix test` 307 pass; warnings-as-errors and format clean; `mix bom` four BOMs valid; tagged with `mix release.tag`.
 
 - v0.17.0 2026-12-11, on Duncan's word ("cut 0.16.2"; numbered 0.17.0 because it adds new terms, per the project semver rule): 8 site proposals maintainer-approved, pull requests #30-35, #37 and #38 merged locally into `main` (the four that create identifier.yaml, #32-34 and #38, combined into one file, and #30 with #37 in identity.yaml, every entry kept), bibliography sources `b-FIPS 201-3` and `b-NIST SP 800-56B Rev. 2` added in the same push so the form accepted #37 and #38 against the local catalog, fix-ups (X.1252 NOTEs moved to source_notes, bibliography reminders dropped from editor notes), and approval by `Proposals.approve_merged` fed the open PR list marked merged today. Gates: `mix test` 307 pass; warnings-as-errors clean; `terms.validate` valid; format clean; sobelow, hex.audit, deps.audit clean; history scan clean; `mix bom` four BOMs valid; tagged with `mix release.tag`.
