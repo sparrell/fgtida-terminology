@@ -20,6 +20,7 @@ defmodule FgtidaTerminology.Application do
       {Phoenix.PubSub, name: FgtidaTerminology.PubSub},
       FgtidaTerminology.Auth.Codes,
       FgtidaTerminology.RateLimit,
+      FgtidaTerminology.ProposalGuard,
       # Start a worker by calling: FgtidaTerminology.Worker.start_link(arg)
       # {FgtidaTerminology.Worker, arg},
       # Start to serve requests, typically the last entry

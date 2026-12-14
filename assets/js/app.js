@@ -81,3 +81,14 @@ if (process.env.NODE_ENV === "development") {
   })
 }
 
+
+// One submit per proposal (ISC-326): opening a pull request takes a few seconds, and a
+// second click used to open a second one. The server guards too (ISC-324).
+document.addEventListener("submit", e => {
+  const form = e.target
+  if (form.id !== "propose-form") return
+  if (form.dataset.sent) { e.preventDefault(); return }
+  form.dataset.sent = "1"
+  const b = form.querySelector("#propose-submit")
+  if (b) { b.disabled = true; b.textContent = "Sending…" }
+})

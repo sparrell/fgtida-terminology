@@ -17,6 +17,7 @@ defmodule FgtidaTerminologyWeb.ProposeTest do
   """
 
   setup do
+    FgtidaTerminology.ProposalGuard.reset()
     dir = tmp_dir("propose")
     file = Path.join(dir, "editors.yaml")
     File.write!(file, @list)
@@ -385,5 +386,82 @@ defmodule FgtidaTerminologyWeb.ProposeTest do
     body = pr |> Enum.drop_while(&(&1 != "--body")) |> Enum.at(1)
     assert body =~ "Source: [new]"
     refute body =~ "Note:"
+  end
+
+  defp pr_creates(calls), do: for(["pr", "create" | _] <- calls, do: 1) |> length()
+
+  # Wraps the fake gh so `pr create` is slow (or fails), as GitHub can be.
+  defp slow_gh(opts) do
+    inner = Process.get(:base_gh) || Application.get_env(:fgtida_terminology, :gh_runner)
+    Process.put(:base_gh, inner)
+    test_pid = self()
+
+    Application.put_env(:fgtida_terminology, :gh_runner, fn
+      ["pr", "create" | _] = args ->
+        Process.sleep(Keyword.get(opts, :ms, 0))
+        if opts[:fail], do: send(test_pid, {:gh, args}) && {"boom", 1}, else: inner.(args)
+
+      args ->
+        inner.(args)
+    end)
+  end
+
+  @tag isc: 324
+  test "ISC-324 the same proposal sent again opens no second pull request", %{conn: conn} do
+    conn = signed_in(conn)
+    a = conn |> post(~p"/propose", %{"proposal" => params()}) |> html_response(200)
+    b = conn |> post(~p"/propose", %{"proposal" => params()}) |> html_response(200)
+    assert a =~ "https://github.com/o/r/pull/7" and b =~ "https://github.com/o/r/pull/7"
+    assert pr_creates(drain()) == 1
+
+    # Four at once, as a quadruple click arrives while the first is still being sent.
+    slow_gh(ms: 400)
+    p2 = params(%{"text" => "A trust sent four times."})
+
+    results =
+      1..4
+      |> Enum.map(fn _ -> Task.async(fn -> post(conn, ~p"/propose", %{"proposal" => p2}) end) end)
+      |> Enum.map(&Task.await(&1, 10_000))
+
+    assert Enum.all?(results, &(html_response(&1, 200) =~ "https://github.com/o/r/pull/7"))
+    assert pr_creates(drain()) == 1
+  end
+
+  @tag isc: 325
+  test "ISC-325 a failed send can be retried; other proposals and editors are not held", %{
+    conn: conn
+  } do
+    conn = signed_in(conn)
+    slow_gh(fail: true)
+    assert conn |> post(~p"/propose", %{"proposal" => params()}) |> html_response(422)
+    assert pr_creates(drain()) == 1
+
+    slow_gh([])
+
+    assert conn |> post(~p"/propose", %{"proposal" => params()}) |> html_response(200)
+    assert pr_creates(drain()) == 1
+
+    # A different proposal goes through.
+    assert conn
+           |> post(~p"/propose", %{"proposal" => params(%{"text" => "Another text."})})
+           |> html_response(200)
+
+    assert pr_creates(drain()) == 1
+
+    # The same proposal from another editor has its own key.
+    p = %{term: "t", text: "x", source: "new", clause: nil, abbreviation: nil, note: ""}
+    other = %{name: "Bo", organization: "O", email: "bo" <> "@" <> "example.test"}
+
+    refute FgtidaTerminology.ProposalGuard.key(editor(), p) ==
+             FgtidaTerminology.ProposalGuard.key(other, p)
+  end
+
+  @tag isc: 326
+  test "ISC-326 the form button disables itself on the first submit", %{conn: conn} do
+    html = conn |> signed_in() |> get(~p"/propose") |> html_response(200)
+    assert html =~ ~s(id="propose-submit")
+    js = File.read!("assets/js/app.js")
+    assert js =~ ~s(form.id !== "propose-form") and js =~ "b.disabled = true"
+    assert js =~ "if (form.dataset.sent) { e.preventDefault(); return }"
   end
 end

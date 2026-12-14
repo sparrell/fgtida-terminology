@@ -3,7 +3,7 @@ defmodule FgtidaTerminologyWeb.ProposeController do
   use FgtidaTerminologyWeb, :controller
   require Logger
 
-  alias FgtidaTerminology.{Catalog, Proposals}
+  alias FgtidaTerminology.{Catalog, ProposalGuard, Proposals}
 
   plug :require_editor
 
@@ -21,7 +21,10 @@ defmodule FgtidaTerminologyWeb.ProposeController do
 
     with {:ok, current, sha} <- Proposals.fetch_main(path),
          {:ok, p} <- Proposals.build(params, editor, c, current, Date.utc_today()),
-         {:ok, url} <- Proposals.open_pr(p, editor, sha) do
+         {:ok, url} <-
+           ProposalGuard.once(ProposalGuard.key(editor, p), fn ->
+             Proposals.open_pr(p, editor, sha)
+           end) do
       render(conn, :done, page_title: "Proposal sent", url: url, proposal: p)
     else
       {:error, errs} -> form(conn, 422, params, List.wrap(errs))

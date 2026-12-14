@@ -4,7 +4,7 @@ task: "Terminology data, site and TR generator for FG-TIDA"
 slug: 20261201-233233_fgtida-terminology
 project: FGTIDA
 phase: building
-progress: 321/323
+progress: 324/326
 started: 2026-12-01T23:32:33Z
 updated: 2026-12-11T17:45:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
@@ -387,6 +387,11 @@ Reach: http://127.0.0.1:4000/ → section "What's new"
 - [x] ISC-312: An abbreviation is refused, with its reason and nothing opened, when it is longer than 40 characters, spans more than one line, or differs from the abbreviation the existing term already has; the same abbreviation as the term already has is accepted and changes nothing.
 - [x] ISC-313: The how-to for proposing terms says what the Abbreviation field is for.
 - [x] ISC-314: A proposal's pull request body carries the definition text as typed, its source (`new`, or the bibliography key with the clause when there is one) and the note when there is one, after the marker line, so a reviewer reads the definition without opening the file (Duncan, 2026-12-11).
+
+### F25 · One proposal, one pull request (Siefollah, 2026-12-13: one submit of "consent verification" opened #40 to #43)
+- [x] ISC-324: The same editor sending the same proposal (term, text, source, clause, abbreviation, note) again within an hour opens no second pull request: a repeat that arrives while the first is still being sent waits for it, and a repeat after it is sent shows the first one's link. Probe: a test sends one proposal twice, including two at once, and the fake `gh` sees one `pr create`.
+- [x] ISC-325: A proposal whose sending failed can be sent again at once: the failure releases the guard. A different proposal, or the same one from another editor, is never held back by it.
+- [x] ISC-326: The proposal form's button is disabled and reads "Sending…" from the first submit, so a second click sends nothing.
 
 ### F11 · CAITS page (phase 4; plan F6)
 Why: A reader sees, from the data itself, which standards bodies and which FG-TIDA work products the record already spans, which is the terminology part a Collaboration on AI Trust Standards would need.
@@ -989,6 +994,7 @@ teardown: kill the mix phx.server it launched
 
 ## Verification
 
+- ISC-324, 325, 326 2026-12-14 (Siefollah: one submit opened #40 to #43; #41 to #43 closed as duplicates), local, not pushed: with the controller reverted to HEAD the new ISC-324 test fails (2 `pr create` for one proposal) and with the guard it passes; four concurrent posts of one proposal open one pull request; a failed send is retried at once; `mix test` 310 pass, warnings-as-errors, format, sobelow, validate clean. ISC-326 in the probe's real Chrome, signed in through the email code on the local dev server: on a filled /propose form four clicks let one submit through (the real send blocked in the page, so no pull request was made), and the button was disabled and read "Sending…"; `probe-layout --signin /propose` passes at 1440 and 390.
 - ISC-322, 323 2026-12-11 (issue 29), local, not pushed: the ISC-322 test failed before the markup and passes after; ISC-205's button check now selects the two hero buttons, since the eyebrow carries a link too; `mix test` 307 pass; `bun scripts/probe-layout.ts /` passes at 1440 and 390; captures viewed (scratchpad `i29/home-1440.png`, `i29/home-390.png`): two lines at 1440, three at 390, the Focus Group name underlined in yellow, nothing clipped.
 
 - ISC-320, 321 2026-12-11 (issue 4), on a throwaway Fly app `fgtida-terms-bgtest` built from local main with the production fly.toml under another name and dummy mail secrets, destroyed afterwards. ISC-320: deploy with the check path set to `/no-such-health-check`; Fly created green machine 822717a73ed0e8, it stayed 0/1 passing, Fly logged "Rolling back failed deployment" and deleted it; blue machine 8407d0a2d77568 stayed on its old image; `/about` polled once a second through the deploy, 198 of 198 answered 200. ISC-321: first tried in the test profile, where the tab was `visibilityState: hidden` and the throttled reconnect timer had not fired 30 s after the close, so that run was discarded as hidden-tab; rerun in the headless VerifyViewport Chrome (visible, lifecycle live): `/search` with "trust" typed (`?q=trust`, 150 results), socket open/close hooked; a good blue-green deploy (784e233df10768 replaced 8d97936ce69e78) logged `20:32:41 close` and `20:32:41 open`, no page reload (marker kept), search box and 150 results unchanged; 61 readings every 2 s, all connected.
