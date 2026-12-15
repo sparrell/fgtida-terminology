@@ -22,3 +22,22 @@ entries:
   - status: maintainer-approved
     date: "2026-12-11"
     by: "pull request #21"
+- id: consent-site-20261215-25885906
+  kind: definition
+  text: |-
+    ‘consent’ of the data subject means any freely given, specific, informed and unambiguous indication of the data subject's wishes by which he or she, by a statement or by a clear affirmative action, signifies agreement to the processing of personal data relating to him or her;
+  origin: b-EU GDPR
+  clause: Art. 4(11)
+  editor_notes:
+  - |-
+    Verbatim legal text, offered alongside the adapted definition already recorded for this term so that readers can compare the two. Under the GDPR, consent is the data subject's own indication of wishes, and the data subject is a natural person (Art. 4(1)). An AI agent has no legal personality: where it conveys or relies on consent, the consent remains that of the person concerned, and the agent is a means used by a person rather than a party. Two further points from the same Regulation may help designers of such agents. First, where processing is based on consent, the controller must be able to demonstrate that the data subject has consented (Art. 7(1)). Second, the data subject may withdraw consent at any time, and it must be as easy to withdraw as to give consent (Art. 7(3)). The legal definition covers the processing of personal data only; extending it to other acts, as the adapted entry does, goes beyond the text and may be worth flagging in the Technical Report.
+  status: contributed
+  attributions:
+  - contributor: Pierre de Roquefeuil
+    organization: "Attorney, Paris Bar"
+    date: "2026-12-15"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-15"
+    by: site proposal
