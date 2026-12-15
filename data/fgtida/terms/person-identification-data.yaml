@@ -1,0 +1,22 @@
+term: person identification data
+slug: person-identification-data
+entries:
+- id: person-identification-data-site-20261215-25904899
+  kind: definition
+  text: |-
+    ‘person identification data’ means a set of data that is issued in accordance with Union or national law and that enables the establishment of the identity of a natural or legal person, or of a natural person representing another natural person or a legal person.
+  origin: b-eIDAS
+  clause: Art. 3(3)
+  editor_notes:
+  - |-
+    Verbatim legal text (eIDAS as amended by Regulation (EU) 2024/1183), offered as a legal counterpart to the technical entries under 'identity'. In eIDAS, the identity established by such data is that of a natural or legal person, or of a natural person representing another person (see also Art. 3(1) and 3(5a)). By contrast, an 'attribute' may be a characteristic, quality, right or permission of a natural or legal person or of an object (Art. 3(43)). The distinction may help when discussing identifiers for AI agents. An agent has no legal personality, so in eIDAS terms it may carry attested attributes, as an object, but not person identification data of its own; its identifier is best linked to the natural or legal person who answers for it.
+  status: contributed
+  attributions:
+  - contributor: Pierre de Roquefeuil
+    organization: "Attorney, Paris Bar"
+    date: "2026-12-15"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-15"
+    by: site proposal
