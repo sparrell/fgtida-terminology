@@ -1,0 +1,22 @@
+term: accountability
+slug: accountability
+entries:
+- id: accountability-site-20261215-25899342
+  kind: definition
+  text: |-
+    The controller shall be responsible for, and be able to demonstrate compliance with, paragraph 1 (‘accountability’).
+  origin: b-EU GDPR
+  clause: Art. 5(2)
+  editor_notes:
+  - |-
+    Verbatim legal text. Paragraph 1 of Art. 5 sets out the principles relating to the processing of personal data (lawfulness, fairness and transparency; purpose limitation; data minimisation; accuracy; storage limitation; integrity and confidentiality). The 'controller' is a natural or legal person, public authority, agency or other body (Art. 4(7)), which must implement appropriate technical and organisational measures to ensure and to be able to demonstrate that processing complies with the Regulation (Art. 24(1)). In this legal sense, accountability rests with an identified person; an AI agent, which has no legal personality, cannot itself be the accountable party. Records such as an 'accountability record' support the demonstration of compliance. Proposed as a base term for 'accountability record' and 'accountable official'. Accountability is distinct from liability (the consequence of a breach), which could be the subject of a separate entry.
+  status: contributed
+  attributions:
+  - contributor: Pierre de Roquefeuil
+    organization: "Attorney, Paris Bar"
+    date: "2026-12-15"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-15"
+    by: site proposal
