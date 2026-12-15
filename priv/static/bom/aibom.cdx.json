@@ -102,7 +102,7 @@
       "description": "FG-TIDA Terminology site",
       "name": "fgtida_terminology",
       "type": "application",
-      "version": "0.18.0"
+      "version": "0.18.1"
     },
     "properties": [
       {
@@ -115,7 +115,7 @@
     },
     "timestamp": "2026-12-04T00:00:00Z"
   },
-  "serialNumber": "urn:uuid:5fa7a346-9c03-435e-8150-001cc56ffc83",
+  "serialNumber": "urn:uuid:fa575356-0b99-47b7-a022-6568f1837d7a",
   "specVersion": "1.6",
   "version": 1
 }

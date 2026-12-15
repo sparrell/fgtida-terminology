@@ -673,8 +673,8 @@
       "version": "1.20.5"
     },
     {
-      "bom-ref": "otp:component:phoenix_live_view:hex:47981903",
-      "cpe": "cpe:2.3:a:phoenixframework:phoenix_live_view:1.2.16:*:*:*:*:*:*:*",
+      "bom-ref": "otp:component:phoenix_live_view:hex:38432693",
+      "cpe": "cpe:2.3:a:phoenixframework:phoenix_live_view:1.2.17:*:*:*:*:*:*:*",
       "description": "Rich, real-time user experiences with server-rendered HTML\n",
       "externalReferences": [
         {
@@ -685,11 +685,11 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "791e7a36c8c3288366362f515a2fe52e561a31fcb20ea6e1e8c12e108028ed5d"
+              "content": "fc34e822402b305d7c33389c1467d6f7a1720b6e9724a29a814f54657044e957"
             }
           ],
           "type": "distribution",
-          "url": "https://repo.hex.pm/tarballs/phoenix_live_view-1.2.16.tar"
+          "url": "https://repo.hex.pm/tarballs/phoenix_live_view-1.2.17.tar"
         },
         {
           "comment": "changelog",
@@ -706,7 +706,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "791e7a36c8c3288366362f515a2fe52e561a31fcb20ea6e1e8c12e108028ed5d"
+          "content": "fc34e822402b305d7c33389c1467d6f7a1720b6e9724a29a814f54657044e957"
         }
       ],
       "licenses": [
@@ -718,10 +718,10 @@
         }
       ],
       "name": "phoenix_live_view",
-      "purl": "pkg:hex/phoenix_live_view@1.2.16?checksum=sha256:791e7a36c8c3288366362f515a2fe52e561a31fcb20ea6e1e8c12e108028ed5d&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix_live_view-1.2.16.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix_live_view",
+      "purl": "pkg:hex/phoenix_live_view@1.2.17?checksum=sha256:fc34e822402b305d7c33389c1467d6f7a1720b6e9724a29a814f54657044e957&download_url=https:%2F%2Frepo.hex.pm%2Ftarballs%2Fphoenix_live_view-1.2.17.tar&vcs_url=https:%2F%2Fgithub.com%2Fphoenixframework%2Fphoenix_live_view",
       "scope": "required",
       "type": "library",
-      "version": "1.2.16"
+      "version": "1.2.17"
     },
     {
       "bom-ref": "otp:component:phoenix:hex:102756986",
@@ -2091,7 +2091,7 @@
     {
       "dependsOn": [
         "otp:component:mime:hex:25825086",
-        "otp:component:phoenix_live_view:hex:47981903",
+        "otp:component:phoenix_live_view:hex:38432693",
         "otp:component:telemetry_metrics:hex:37479828",
         "otp:component:kernel:otp:92391947",
         "otp:component:stdlib:otp:73596104",
@@ -2192,7 +2192,7 @@
         "otp:component:elixir:otp:62794086",
         "otp:component:logger:otp:75914615"
       ],
-      "ref": "otp:component:phoenix_live_view:hex:47981903"
+      "ref": "otp:component:phoenix_live_view:hex:38432693"
     },
     {
       "dependsOn": [
@@ -2257,7 +2257,7 @@
         "otp:component:elixir:otp:62794086",
         "otp:component:public_key:otp:65801676",
         "otp:component:inets:otp:22757808",
-        "otp:component:phoenix_live_view:hex:47981903",
+        "otp:component:phoenix_live_view:hex:38432693",
         "otp:component:runtime_tools:otp:94855964",
         "otp:component:phoenix:hex:102756986",
         "otp:component:phoenix_html:hex:19175624",
@@ -2278,7 +2278,7 @@
         "tool:tailwindcss@4.3.3",
         "tool:esbuild@0.25.4"
       ],
-      "ref": "otp:component:fgtida_terminology:otp:77579939"
+      "ref": "otp:component:fgtida_terminology:otp:4965159"
     },
     {
       "dependsOn": [
@@ -2473,14 +2473,14 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "otp:component:fgtida_terminology:otp:77579939",
+      "bom-ref": "otp:component:fgtida_terminology:otp:4965159",
       "name": "fgtida_terminology",
-      "purl": "pkg:otp/fgtida_terminology@0.18.0",
+      "purl": "pkg:otp/fgtida_terminology@0.18.1",
       "scope": "required",
       "type": "application",
-      "version": "0.18.0"
+      "version": "0.18.1"
     },
-    "timestamp": "2026-12-14T22:42:53Z",
+    "timestamp": "2026-12-15T05:16:57Z",
     "tools": {
       "components": [
         {
@@ -2495,7 +2495,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:2a85ffb2-954e-454a-90f1-14a274143083",
+  "serialNumber": "urn:uuid:5ef501d5-9aa7-43d1-b9c1-9ebe4ae0446e",
   "specVersion": "1.6",
   "version": 1
 }

@@ -6,7 +6,7 @@ project: FGTIDA
 phase: building
 progress: 324/326
 started: 2026-12-01T23:32:33Z
-updated: 2026-12-11T17:45:00Z
+updated: 2026-12-15T05:20:00Z
 principal_stated_goal: "An open-source Elixir/Phoenix site holding FG-TIDA terms, their definitions and the bibliography, plus a generator that turns the same data into the terminology clause of an ITU Technical Report as .docx and .pdf."
 principal_stated_goal_source: prompt
 principal_stated_goal_signal: 2
@@ -839,6 +839,7 @@ Why: The group edits its own record, through a door that is safe on the open int
 
 ## Status
 
+- v0.18.1 2026-12-15, on Duncan's word ("yes" to the LiveView patch release): security update (ISC-5, 6, 10, 113, 134). `mix hex.audit` flagged phoenix_live_view 1.2.16 (EEF-CVE-2026-147458, MEDIUM, swapped tokens skip `live_session` `on_mount` hooks); `lib/` has no `live_session` or `on_mount`, and the only production LiveView is the public `/search`. Only that package moves, to 1.2.17; its formatter rewraps six templates, whitespace only. Phoenix 1.8.19, bandit 1.16.0, plug 1.20.6 and websock 0.5.4 are out, not flagged, and left for a later release. Gates: `mix test` 310 pass; warnings-as-errors and format clean; hex.audit and deps.audit clean; sobelow exit 0; `mix bom` four BOMs valid; tagged with `mix release.tag`.
 - v0.18.0 2026-12-14, on Duncan's word ("merge Siefollah's consent verification PR #40"; minor because it adds a term, per the project semver rule): pull request #40 merged on GitHub, its entry maintainer-approved with `mix terms.approve_merged`; #39, a fifth copy of the same proposal, closed as a duplicate. Gates: `mix test` 310 pass; warnings-as-errors and format clean; validate clean; `mix bom` four BOMs valid; tagged with `mix release.tag`.
 - v0.17.2 2026-12-14, on Duncan's word ("yes deploy"): F25, one proposal opens one pull request (ISC-324 to 326). Gates: `mix test` 310 pass; warnings-as-errors and format clean; `mix bom` four BOMs valid; tagged with `mix release.tag`.
 - v0.17.1 2026-12-11, on Duncan's word ("yes to 0.17.1"): the 0.17.0 What's new line gives counts only (8 definitions, 2 sources), no term or source names. Gates: `mix test` 307 pass; warnings-as-errors and format clean; `mix bom` four BOMs valid; tagged with `mix release.tag`.
