@@ -1,0 +1,21 @@
+term: zz hosting test
+slug: zz-hosting-test
+entries:
+- id: zz-hosting-test-site-20261230-45162006
+  kind: definition
+  text: |-
+    TEST ONLY, please ignore: checks that the trial host can open a pull request. It will be closed, not merged.
+  origin: new
+  editor_notes:
+  - |-
+    Test of the move from Fly.io to Gigalixir (ISA F26, step 8). Not a proposal.
+  status: contributed
+  attributions:
+  - contributor: Duncan Sparrell
+    organization: sFractal Consulting
+    date: "2026-12-30"
+    contribution: site proposal
+  status_history:
+  - status: contributed
+    date: "2026-12-30"
+    by: site proposal
